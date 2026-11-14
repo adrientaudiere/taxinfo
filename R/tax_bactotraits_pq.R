@@ -25,10 +25,13 @@
 #' @param physeq (required) A phyloseq object with bacterial taxonomic ranks
 #'  in its `tax_table`.
 #' @param file_name_species,file_name_genus (Character, default `NULL`) Paths
-#'  to the BactoTraits species-level and genus-level CSV files
-#'  (`BACTOTRAITS_DATASET_*_SPECIESLVL.csv` and `*_GENUSLVL.csv`). When `NULL`
-#'  (and the corresponding levels are requested), the files are downloaded
-#'  once from <https://doi.org/10.24396/ORDAR-182> and cached in `cache_dir`.
+#'  to BactoTraits species-level and genus-level CSV files, in the format of
+#'  the bundled `bactotraits_species_mini.csv` and `bactotraits_genus_mini.csv`.
+#'  When `NULL` (and the corresponding levels are requested), the strain-level
+#'  dataset is downloaded once from <https://doi.org/10.24396/ORDAR-182>
+#'  (about 2 MB: only that file is read from the 1.9 GB archive), aggregated
+#'  at the species and genus levels as in the scripts of the authors, and
+#'  cached in `cache_dir`.
 #'  Only the genus-level file is used for levels coarser than `genus`.
 #' @param taxonomic_rank (Character vector of 6, default
 #'  `c("Phylum", "Class", "Order", "Family", "Genus", "Species")`) The columns
@@ -63,7 +66,7 @@
 #' @param cache_dir (Character) Directory used to cache the downloaded
 #'  BactoTraits files. Defaults to [tools::R_user_dir()].
 #' @param refresh (Logical, default `FALSE`) If `TRUE`, re-download the
-#'  BactoTraits files even if they are already cached.
+#'  BactoTraits dataset and rebuild the cached files.
 #' @param verbose (Logical, default `TRUE`) If `TRUE`, prompt some messages.
 #'
 #' @details
@@ -130,8 +133,8 @@
 #' }
 #'
 #' \dontrun{
-#' # Full BactoTraits database: the species- and genus-level files are
-#' # downloaded from https://doi.org/10.24396/ORDAR-182 once, then cached
+#' # Full BactoTraits database: the strain-level dataset is downloaded from
+#' # https://doi.org/10.24396/ORDAR-182 once, then aggregated and cached
 #' res_full <- tax_bactotraits_pq(GlobalPatterns)
 #'
 #' # Keep the raw modality columns of the binary traits as well
@@ -192,6 +195,8 @@ tax_bactotraits_pq <- function(
   need_species <- "species" %in% level
   need_genus <- any(c("genus", "family", "order", "class", "phylum") %in% level)
 
+  species_from_cache <- need_species && is.null(file_name_species)
+
   if (need_species) {
     file_name_species <- bt_resolve_file(
       file_name_species,
@@ -206,7 +211,8 @@ tax_bactotraits_pq <- function(
       file_name_genus,
       kind = "genus",
       cache_dir = cache_dir,
-      refresh = refresh,
+      # The species-level call above already rebuilt both cached files.
+      refresh = refresh && !species_from_cache,
       verbose = verbose
     )
   }
@@ -422,20 +428,16 @@ BT_RANK_COLS <- c(
   species = "Species"
 )
 
-#' BactoTraits download URLs (CC-BY, https://doi.org/10.24396/ORDAR-182)
+#' BactoTraits archive (CC-BY) and the strain-level dataset inside it
+#'
+#' The DOI resolves to a single zip of about 1.9 GB (the whole R project of
+#' the authors); only the strain-level dataset is read from it, see
+#' [zip_remote_entry()].
 #' @noRd
-BT_URLS <- c(
-  species = paste0(
-    "https://ordar.otelo.univ-lorraine.fr/files/ORDAR-182/",
-    "BACTOTRAITS_DATASET_2026-01-28_SPECIESLVL.csv"
-  ),
-  genus = paste0(
-    "https://ordar.otelo.univ-lorraine.fr/files/ORDAR-182/",
-    "BACTOTRAITS_DATASET_2026-01-28_GENUSLVL.csv"
-  )
-)
+BT_ARCHIVE_URL <- "https://doi.org/10.24396/ORDAR-182"
+BT_ARCHIVE_ENTRY <- "BACTOTRAITS_R_PROJECT/OUTPUTS/BACTOTRAITS_DATASET.csv"
 
-#' Resolve a BactoTraits file: local path or download-once into `cache_dir`
+#' Resolve a BactoTraits file: local path, or a file built once in `cache_dir`
 #' @noRd
 bt_resolve_file <- function(file_name, kind, cache_dir, refresh, verbose) {
   if (!is.null(file_name)) {
@@ -444,21 +446,119 @@ bt_resolve_file <- function(file_name, kind, cache_dir, refresh, verbose) {
     }
     return(file_name)
   }
-  fname <- basename(BT_URLS[[kind]])
-  dest <- file.path(cache_dir, fname)
+  dest <- bt_cache_file(cache_dir, kind)
   if (refresh || !file.exists(dest)) {
-    if (!dir.exists(cache_dir)) {
-      dir.create(cache_dir, recursive = TRUE)
-    }
-    if (verbose) {
-      cli::cli_inform(c(
-        "i" = "Downloading the BactoTraits {.val {kind}}-level file to {.path {cache_dir}}.",
-        " " = "This happens once; subsequent calls reuse the cached file."
-      ))
-    }
-    utils::download.file(BT_URLS[[kind]], dest, mode = "wb", quiet = !verbose)
+    bt_build_cache(cache_dir, refresh = refresh, verbose = verbose)
   }
   dest
+}
+
+#' Path of a cached species- or genus-level BactoTraits file
+#' @noRd
+bt_cache_file <- function(cache_dir, kind) {
+  file.path(cache_dir, sprintf("bactotraits_%s.csv", kind))
+}
+
+#' Download the strain-level BactoTraits dataset and build both level files
+#'
+#' The authors only distribute the strain-level dataset (and a genus-level
+#' one), so the species- and genus-level files are computed here with
+#' [bt_aggregate_strains()].
+#' @noRd
+bt_build_cache <- function(cache_dir, refresh, verbose) {
+  if (!dir.exists(cache_dir)) {
+    dir.create(cache_dir, recursive = TRUE)
+  }
+  strain_file <- file.path(cache_dir, "BACTOTRAITS_DATASET.csv.gz")
+  if (refresh || !file.exists(strain_file)) {
+    if (verbose) {
+      cli::cli_inform(c(
+        "i" = "Downloading the BactoTraits strain-level dataset (about 2 MB) to {.path {cache_dir}}.",
+        " " = "This happens once; subsequent calls reuse the cached files."
+      ))
+    }
+    # Download next to the cache and move only a valid file into it, so that a
+    # failed or unexpected download is never reused.
+    tmp <- tempfile(fileext = ".csv.gz")
+    on.exit(unlink(tmp))
+    strains <- tryCatch(
+      {
+        zip_remote_entry(BT_ARCHIVE_URL, BT_ARCHIVE_ENTRY, tmp)
+        bt_read_bactotraits(tmp)
+      },
+      error = function(e) {
+        cli::cli_abort(
+          c(
+            "Could not download BactoTraits from {.url {BT_ARCHIVE_URL}}.",
+            "i" = "Download the archive by hand, build the species- and genus-level files, and pass them with {.arg file_name_species} and {.arg file_name_genus}."
+          ),
+          parent = e
+        )
+      }
+    )
+    if (!all(c("BacDive_id", unname(BT_RANK_COLS)) %in% colnames(strains))) {
+      cli::cli_abort(
+        "The file downloaded from {.url {BT_ARCHIVE_URL}} is not the BactoTraits strain-level dataset."
+      )
+    }
+    file.copy(tmp, strain_file, overwrite = TRUE)
+  } else {
+    strains <- bt_read_bactotraits(strain_file)
+  }
+
+  for (kind in c("species", "genus")) {
+    ranks <- unname(BT_RANK_COLS[seq_len(match(kind, names(BT_RANK_COLS)))])
+    utils::write.csv2(
+      bt_aggregate_strains(strains, ranks),
+      bt_cache_file(cache_dir, kind),
+      row.names = FALSE
+    )
+  }
+  invisible(cache_dir)
+}
+
+#' Aggregate the strain-level BactoTraits dataset at a taxonomic level
+#'
+#' Same computation as the script of the authors (`4__frequency_coding.R`):
+#' within each taxon and each trait, the affinities of the strains are summed
+#' per modality and divided by their total over the modalities of the trait,
+#' so that the modalities of a trait sum to one. A trait documented for no
+#' strain of the taxon is `NA`.
+#'
+#' @param strains The strain-level BactoTraits data frame.
+#' @param ranks The rank columns defining a taxon, from the highest to the
+#'  aggregation level (e.g. `Phylum` to `Genus`).
+#' @returns A data frame in the format of the distributed level files:
+#'  `Total_BacDive_ids` (number of strains), `ranks`, and the modality columns.
+#' @noRd
+bt_aggregate_strains <- function(strains, ranks) {
+  groups <- bt_trait_groups(colnames(strains))
+  mod_cols <- colnames(strains)[colnames(strains) %in% unlist(groups)]
+  key <- do.call(paste, c(strains[ranks], sep = "\r"))
+  first <- !duplicated(key)
+
+  affinities <- as.matrix(strains[mod_cols])
+  storage.mode(affinities) <- "numeric"
+  affinities[is.na(affinities)] <- 0
+  profile <- rowsum(affinities, key, reorder = FALSE)
+  for (cols in groups) {
+    profile[, cols] <- profile[, cols, drop = FALSE] /
+      rowSums(profile[, cols, drop = FALSE])
+  }
+  profile[is.nan(profile)] <- NA
+
+  n_strains <- tapply(
+    strains[["BacDive_id"]],
+    factor(key, levels = key[first]),
+    function(x) length(unique(x))
+  )
+  data.frame(
+    Total_BacDive_ids = as.vector(n_strains),
+    strains[first, ranks, drop = FALSE],
+    profile,
+    check.names = FALSE,
+    row.names = NULL
+  )
 }
 
 #' Read a BactoTraits CSV file

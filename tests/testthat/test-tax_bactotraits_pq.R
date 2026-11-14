@@ -347,3 +347,51 @@ test_that("tax_bactotraits_pq matches against the bundled real mini files", {
       !is.na(suppressWarnings(as.numeric(tt["Taxa_2", "bt_motility"])))
   )
 })
+
+test_that("bt_aggregate_strains sums affinities per taxon and trait", {
+  ranks <- c("Phylum", "Class", "Order", "Family", "Genus")
+  strains <- data.frame(
+    BacDive_id = 1:3,
+    Phylum = "P",
+    Class = "C",
+    Order = "O",
+    Family = "F",
+    Genus = c("G1", "G1", "G2"),
+    Species = c("G1 a", "G1 a", "G2 b"),
+    motility_yes = c(1, 0, NA),
+    motility_no = c(0, 1, NA),
+    gram_stain_positive = c(1, NA, 1),
+    gram_stain_negative = c(0, NA, 0),
+    check.names = FALSE
+  )
+  res <- bt_aggregate_strains(strains, ranks)
+
+  expect_named(
+    res,
+    c(
+      "Total_BacDive_ids",
+      ranks,
+      "motility_yes",
+      "motility_no",
+      "gram_stain_positive",
+      "gram_stain_negative"
+    )
+  )
+  expect_equal(res$Genus, c("G1", "G2"))
+  expect_equal(res$Total_BacDive_ids, c(2, 1))
+  expect_equal(res$motility_yes, c(0.5, NA))
+  expect_equal(res$motility_no, c(0.5, NA))
+  expect_equal(res$gram_stain_positive, c(1, 1))
+})
+
+test_that("bt_resolve_file returns a given path and rejects a missing one", {
+  fx <- bt_fixture()
+  expect_equal(
+    bt_resolve_file(fx$genus, "genus", tempdir(), FALSE, FALSE),
+    fx$genus
+  )
+  expect_error(
+    bt_resolve_file("no_such_file.csv", "genus", tempdir(), FALSE, FALSE),
+    "does not exist"
+  )
+})

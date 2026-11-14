@@ -24,3 +24,4 @@ README.Rmd
 ^(High|Middle|Low)_.*\.csv$
 ^network(High|Middle|Low)(_cover)?\.pdf$
 ^Power_law_distribution_.*\.pdf$
+^data-raw$

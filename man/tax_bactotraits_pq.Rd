@@ -25,10 +25,13 @@ tax_bactotraits_pq(
 in its `tax_table`.}
 
 \item{file_name_species, file_name_genus}{(Character, default `NULL`) Paths
-to the BactoTraits species-level and genus-level CSV files
-(`BACTOTRAITS_DATASET_*_SPECIESLVL.csv` and `*_GENUSLVL.csv`). When `NULL`
-(and the corresponding levels are requested), the files are downloaded
-once from <https://doi.org/10.24396/ORDAR-182> and cached in `cache_dir`.
+to BactoTraits species-level and genus-level CSV files, in the format of
+the bundled `bactotraits_species_mini.csv` and `bactotraits_genus_mini.csv`.
+When `NULL` (and the corresponding levels are requested), the strain-level
+dataset is downloaded once from <https://doi.org/10.24396/ORDAR-182>
+(about 2 MB: only that file is read from the 1.9 GB archive), aggregated
+at the species and genus levels as in the scripts of the authors, and
+cached in `cache_dir`.
 Only the genus-level file is used for levels coarser than `genus`.}
 
 \item{taxonomic_rank}{(Character vector of 6, default
@@ -72,7 +75,7 @@ return a tibble of the augmented `tax_table`.}
 BactoTraits files. Defaults to [tools::R_user_dir()].}
 
 \item{refresh}{(Logical, default `FALSE`) If `TRUE`, re-download the
-BactoTraits files even if they are already cached.}
+BactoTraits dataset and rebuild the cached files.}
 
 \item{verbose}{(Logical, default `TRUE`) If `TRUE`, prompt some messages.}
 }
@@ -154,8 +157,8 @@ table(res@tax_table[, "bt_motility"], useNA = "ifany")
 }
 
 \dontrun{
-# Full BactoTraits database: the species- and genus-level files are
-# downloaded from https://doi.org/10.24396/ORDAR-182 once, then cached
+# Full BactoTraits database: the strain-level dataset is downloaded from
+# https://doi.org/10.24396/ORDAR-182 once, then aggregated and cached
 res_full <- tax_bactotraits_pq(GlobalPatterns)
 
 # Keep the raw modality columns of the binary traits as well

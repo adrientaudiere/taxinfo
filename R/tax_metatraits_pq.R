@@ -6,7 +6,7 @@
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
 #'
 #' Augments the `tax_table` slot of a phyloseq object with harmonised microbial
-#' phenotypic traits from the metaTraits resource (Robbani et al. 2026,
+#' phenotypic traits from the metaTraits resource (Podlesny et al. 2026,
 #' <https://metatraits.embl.de>). metaTraits integrates culture-derived trait
 #' information (BacDive, BV-BRC, JGI IMG, GOLD) with genome-based predictions
 #' over GTDB r220, covering more than 140 traits (cell morphology, motility,
