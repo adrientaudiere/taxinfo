@@ -21,7 +21,7 @@ tax_globi_pq(
   interaction_types = NULL,
   valid_taxo_target_taxon = TRUE,
   add_target_canonical = TRUE,
-  data_sources = c(1, 12),
+  data_sources = 1,
   verbose = FALSE,
   strict_interaction_types = TRUE,
   max_interactions = 1000,
@@ -88,9 +88,10 @@ tax_globi_pq(
 
 - data_sources:
 
-  A character or integer vector with numbers corresponding to data
-  sources. See the Global Names Architecture documentation for a list of
-  available options.
+  (integer, default \`1\`, Catalogue of Life) GNA data source used to
+  verify the target taxon names. Use a single data source: several ids
+  mix several taxonomic backbones (see \[gna_verifier_pq()\] and
+  \`vignette("data-sources")\`).
 
 - verbose:
 

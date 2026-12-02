@@ -35,7 +35,7 @@ tax_bioshifts_pq(
   continent = "All",
   type = c("LAT", "ELE"),
   skip_name_verification = FALSE,
-  data_sources = c(1, 12),
+  data_sources = 1,
   shifts_data = NULL,
   col_prefix = "bioshift_",
   add_to_phyloseq = TRUE,
@@ -79,8 +79,10 @@ tax_bioshifts_pq(
 
 - data_sources:
 
-  (numeric, default \`c(1, 12)\`) Data sources passed to
-  \[gna_verifier_pq()\] when \`skip_name_verification = FALSE\`.
+  (numeric, default \`1\`, Catalogue of Life) GNA data source passed to
+  \[gna_verifier_pq()\] when \`skip_name_verification = FALSE\`. Use a
+  single data source, the same as the one used to verify the names of
+  \`physeq\` (see \`vignette("data-sources")\`).
 
 - shifts_data:
 

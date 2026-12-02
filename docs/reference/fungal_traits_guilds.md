@@ -39,7 +39,7 @@ fungal_traits_guilds(
   add_consensus = TRUE,
   consensus_col_prefix = "cons_",
   add_to_phyloseq = TRUE,
-  gna_data_sources = c(1, 12),
+  gna_data_sources = 1,
   verbose = TRUE
 )
 ```
@@ -111,8 +111,9 @@ fungal_traits_guilds(
 
 - gna_data_sources:
 
-  Integer or character vector passed to \[gna_verifier_pq()\] when
-  taxonomic names need to be verified. See \[taxize::gna_verifier()\].
+  (integer, default \`1\`, Catalogue of Life) GNA data source passed to
+  \[gna_verifier_pq()\] when taxonomic names need to be verified. Use a
+  single data source (see \`vignette("data-sources")\`).
 
 - verbose:
 
@@ -170,7 +171,7 @@ res_guild_2 <- fungal_traits_guilds(data_fungi_mini, gna_data_sources = 210)
 #> • Accepted names: 21 (including 6 uninomial)
 #> ℹ 6 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #>   (`species_only` = TRUE)
-#> ✔ Added 17 columns from /tmp/RtmpaNTklX/temp_libpath81dea51bcdc12/taxinfo/extdata/fungal_traits.csv with information for 36 taxa in the tax_table slot of the phyloseq object
+#> ✔ Information from /tmp/RtmpkNZWLG/temp_libpath22140079692c01/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 22 taxonomic names.
 #> Warning: Some `fg_tax_levels` not found in tax_table: "Kingdom".
 #> ✔ Added 11 FUNGuild columns to tax_table.
 #> ✔ Added 2 consensus columns:

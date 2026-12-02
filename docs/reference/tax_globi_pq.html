@@ -29,6 +29,7 @@ A wrapper of [rglobi::get_interactions_by_taxa()] function to get biotic
     <li><a class="dropdown-item" href="../articles/gbif-functions.html">GBIF functions</a></li>
     <li><a class="dropdown-item" href="../articles/checking-taxa-presence.html">Checking taxa presence</a></li>
     <li><a class="dropdown-item" href="../articles/external-information.html">Adding information using external sources</a></li>
+    <li><a class="dropdown-item" href="../articles/data-sources.html">Which data source for which function</a></li>
     <li><a class="dropdown-item" href="../articles/surprise.html">Bayesian surprise</a></li>
     <li><a class="dropdown-item" href="../articles/sbc.html">Species Bound Cluster (SBC)</a></li>
   </ul></li>
@@ -67,7 +68,7 @@ A wrapper of [rglobi::get_interactions_by_taxa()] function to get biotic
 <span>  interaction_types <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  valid_taxo_target_taxon <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  add_target_canonical <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  data_sources <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">12</span><span class="op">)</span>,</span>
+<span>  data_sources <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  strict_interaction_types <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  max_interactions <span class="op">=</span> <span class="fl">1000</span>,</span>
@@ -132,9 +133,10 @@ synonymie) of the target_taxon_name using [taxize::gna_verifier()] function.</p>
 
 
 <dt id="arg-data-sources">data_sources<a class="anchor" aria-label="anchor" href="#arg-data-sources"></a></dt>
-<dd><p>A character or integer vector with numbers corresponding
-to data sources. See the Global Names Architecture documentation for a list
-of available options.</p></dd>
+<dd><p>(integer, default `1`, Catalogue of Life) GNA data
+source used to verify the target taxon names. Use a single data source:
+several ids mix several taxonomic backbones (see [gna_verifier_pq()] and
+`vignette("data-sources")`).</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>

@@ -55,6 +55,7 @@ comes from.'><meta property="og:image" content="https://adrientaudiere.github.io
     <li><a class="dropdown-item" href="../articles/gbif-functions.html">GBIF functions</a></li>
     <li><a class="dropdown-item" href="../articles/checking-taxa-presence.html">Checking taxa presence</a></li>
     <li><a class="dropdown-item" href="../articles/external-information.html">Adding information using external sources</a></li>
+    <li><a class="dropdown-item" href="../articles/data-sources.html">Which data source for which function</a></li>
     <li><a class="dropdown-item" href="../articles/surprise.html">Bayesian surprise</a></li>
     <li><a class="dropdown-item" href="../articles/sbc.html">Species Bound Cluster (SBC)</a></li>
   </ul></li>
@@ -124,10 +125,13 @@ in its `tax_table`.</p></dd>
 
 <dt id="arg-file-name-species-file-name-genus">file_name_species, file_name_genus<a class="anchor" aria-label="anchor" href="#arg-file-name-species-file-name-genus"></a></dt>
 <dd><p>(Character, default `NULL`) Paths
-to the BactoTraits species-level and genus-level CSV files
-(`BACTOTRAITS_DATASET_*_SPECIESLVL.csv` and `*_GENUSLVL.csv`). When `NULL`
-(and the corresponding levels are requested), the files are downloaded
-once from &lt;https://doi.org/10.24396/ORDAR-182&gt; and cached in `cache_dir`.
+to BactoTraits species-level and genus-level CSV files, in the format of
+the bundled `bactotraits_species_mini.csv` and `bactotraits_genus_mini.csv`.
+When `NULL` (and the corresponding levels are requested), the strain-level
+dataset is downloaded once from &lt;https://doi.org/10.24396/ORDAR-182&gt;
+(about 2 MB: only that file is read from the 1.9 GB archive), aggregated
+at the species and genus levels as in the scripts of the authors, and
+cached in `cache_dir`.
 Only the genus-level file is used for levels coarser than `genus`.</p></dd>
 
 
@@ -189,7 +193,7 @@ BactoTraits files. Defaults to [tools::R_user_dir()].</p></dd>
 
 <dt id="arg-refresh">refresh<a class="anchor" aria-label="anchor" href="#arg-refresh"></a></dt>
 <dd><p>(Logical, default `FALSE`) If `TRUE`, re-download the
-BactoTraits files even if they are already cached.</p></dd>
+BactoTraits dataset and rebuild the cached files.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -284,8 +288,8 @@ bacterial communities. *Scientific Data* 13, 337.
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Full BactoTraits database: the species- and genus-level files are</span></span></span>
-<span class="r-in"><span><span class="co"># downloaded from https://doi.org/10.24396/ORDAR-182 once, then cached</span></span></span>
+<span class="r-in"><span><span class="co"># Full BactoTraits database: the strain-level dataset is downloaded from</span></span></span>
+<span class="r-in"><span><span class="co"># https://doi.org/10.24396/ORDAR-182 once, then aggregated and cached</span></span></span>
 <span class="r-in"><span><span class="va">res_full</span> <span class="op">&lt;-</span> <span class="fu">tax_bactotraits_pq</span><span class="op">(</span><span class="va">GlobalPatterns</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Keep the raw modality columns of the binary traits as well</span></span></span>

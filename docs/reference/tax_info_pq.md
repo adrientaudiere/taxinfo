@@ -78,13 +78,15 @@ tax_info_pq(
 - col_prefix:
 
   A character string to be added as a prefix to the new columns names
-  added to the tax_table slot of the phyloseq object.
+  added to the tax_table slot of the phyloseq object. Required when a
+  column of the csv file already exists in the tax_table (e.g.
+  \`Phylum\`): the function aborts otherwise.
 
 - use_duck_db:
 
-  (logical, default FALSE) If TRUE, use duckdb to handle the join
-  between the csv file and the tax_table of the phyloseq object. Useful
-  for large csv files.
+  (logical, default FALSE) If TRUE, use duckdb to read only the rows of
+  the csv file matching the taxonomic names, instead of reading the
+  whole file in memory. Useful for large csv files.
 
 - csv_cols_select:
 
@@ -116,7 +118,14 @@ tax_info_pq(
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
-if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+if add_to_phyloseq = TRUE, with new column(s) in the tax_table. The new
+columns (the \`csv_taxonomic_rank\` column, \`NA\` for taxa without a
+match, and the \`csv_cols_select\` columns, all prefixed by
+\`col_prefix\`) are appended after the existing columns of the
+tax_table, which are left untouched (including a \`taxa_name\` column).
+When \`taxnames\` is provided, the tibble has one row per name, starting
+with a \`taxa_name\` column. When a value of \`csv_taxonomic_rank\` is
+duplicated in the csv file, only its first row is used.
 
 ## Author
 

@@ -14,7 +14,7 @@ gna_verifier_pq(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = c("Genus", "Species"),
-  data_sources = c(1, 12),
+  data_sources = 1,
   all_matches = FALSE,
   capitalize = FALSE,
   species_group = FALSE,
@@ -57,9 +57,25 @@ gna_verifier_pq(
 
 - data_sources:
 
-  A character or integer vector of Global Names Architecture (GNA) data
-  source id(s). See \[taxize::gna_verifier()\]. For example, 1=Catalogue
-  of Life, 3=ITIS, 5=Index Fungarum, 11=GBIF backbone and 210=TaxRef.
+  (integer or character, default \`1\`, Catalogue of Life) Global Names
+  Architecture (GNA) data source id(s). See \[taxize::gna_verifier()\].
+  For example, 1=Catalogue of Life, 3=ITIS, 4=NCBI, 5=Index Fungorum,
+  11=GBIF backbone, 13=Catalogue of Life XR and 210=TaxRef. The
+  \`vignette("data-sources")\` article lists the data source matching
+  each function of taxinfo.
+
+  \*\*Use a single data source.\*\* With several ids, such as \`c(1,
+  12)\`, the GNA Verifier picks the best match of each name from
+  whichever of these data sources it comes from, so the result mixes
+  several taxonomic backbones: \`currentCanonicalSimple\` can follow
+  Catalogue of Life for one taxon and Encyclopedia of Life for another
+  (the \`currentCanonicalSimple_dataSourceId\` column records which
+  one). To keep verifications against several data sources, chain
+  several calls with one data source each and a different
+  \`col_prefix\`, e.g. \`gna_verifier_pq(physeq, data_sources = 210,
+  col_prefix = "taxref\_") \|\> gna_verifier_pq(data_sources = 11,
+  col_prefix = "gbif\_")\`: each set of columns keeps its own data
+  source.
 
   The choice of \`data_sources\` matters and should be adapted to the
   database queried by the downstream function: aligning names to the
@@ -71,10 +87,10 @@ gna_verifier_pq(
   (GBIF backbone; the default checklist with rgbif \< 3.9.0, with
   \`options(taxinfo.gbif_checklist = "backbone")\`, and for
   \[tax_iucn_code_pq()\] and \[tax_photos_pq()\]) or \`data_sources =
-  1\` (Catalogue of Life, the closest source to the COL XR checklist
-  used by default from rgbif 3.9.0). These functions inform when the
-  sources differ (see \[check_backbone_pq()\]). The data sources are
-  \*\*not\*\* all refreshed on the same schedule
+  13\` (Catalogue of Life XR, the checklist used by default from rgbif
+  3.9.0). These functions inform when the sources differ (see
+  \[check_backbone_pq()\]). The data sources are \*\*not\*\* all
+  refreshed on the same schedule
   (\<https://verifier.globalnames.org/data_sources\>), so no single
   source is universally best; a stale source can silently miss recently
   described taxa (see \`max_age_days\`).
@@ -152,23 +168,29 @@ gna_verifier_pq(
   (logical, default FALSE) If TRUE, two new columns are added with the
   identifiers of the best match in its data source: "recordId" (the id
   of the matched name, which can be a synonym) and "currentRecordId"
-  (the id of the current accepted name). With \`data_sources = 210\`
-  (TaxRef), "recordId" is the TAXREF \`CD_NOM\` and "currentRecordId" is
-  the TAXREF \`CD_REF\`. With \`data_sources = 11\` (GBIF backbone),
-  they are GBIF taxon keys. When only a genus (or a higher rank) was
-  matched, they are the ids of that higher-rank name, whatever
-  \`species_only\`.
+  (the id of the current accepted name). For example, with
+  \`data_sources = 210\` (TaxRef), "recordId" is the TAXREF \`CD_NOM\`
+  and "currentRecordId" is the TAXREF \`CD_REF\`. With \`data_sources =
+  11\` (GBIF backbone), they are GBIF taxon keys. When only a genus (or
+  a higher rank) was matched, they are set to \`NA\` if \`species_only =
+  TRUE\` (the default), so that a genus id is never reported for a
+  species name, and are the ids of that higher-rank name otherwise.
 
 - data_source_col:
 
   (logical, default TRUE) If TRUE, two new columns record the data
-  source of the best match of each taxon: "dataSourceId" (the GNA data
-  source id, e.g. \`11\` for the GBIF backbone) and
-  "dataSourceTitleShort" (e.g. \`"GBIF Backbone Taxonomy"\`). The
-  information is stored per taxon in the \`tax_table\` (so it survives
-  subsetting) and is used by \[check_backbone_pq()\] to detect a
-  mismatch between the backbone used to verify the names and the
-  database queried by a downstream function.
+  source of the best match of each taxon:
+  "currentCanonicalSimple_dataSourceId" (the GNA data source id, e.g.
+  \`11\` for the GBIF backbone) and
+  "currentCanonicalSimple_dataSourceTitleShort" (e.g. \`"GBIF Backbone
+  Taxonomy"\`). They are named after the "currentCanonicalSimple" column
+  they document and take the same \`col_prefix\`, so a tax_table
+  verified against several data sources (e.g. \`col_prefix =
+  "taxref\_"\` then \`col_prefix = "gbif\_"\`) keeps the source of each
+  set of columns. The information is stored per taxon in the
+  \`tax_table\` (so it survives subsetting) and is used by
+  \[check_backbone_pq()\] to detect a mismatch between the backbone used
+  to verify the names and the database queried by a downstream function.
 
 - classification_col:
 
@@ -238,7 +260,8 @@ gna_verifier_pq(
 
 - species_only:
 
-  (logical, default TRUE) If TRUE, \`currentCanonicalSimple\` is set to
+  (logical, default TRUE) If TRUE, \`currentCanonicalSimple\` (and
+  \`recordId\` / \`currentRecordId\` when \`id_col = TRUE\`) is set to
   \`NA\` for uninomial names (i.e. when \`matchedCardinality == 1\`,
   meaning only a genus or higher-rank name was matched, not a proper
   species binomial). The \`genusEpithet\` column is always populated
