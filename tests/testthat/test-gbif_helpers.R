@@ -59,6 +59,29 @@ test_that("compute_occur_stats circle_form = FALSE keeps all occurrences", {
   expect_equal(res$count_in_radius, 2)
 })
 
+test_that("occur_check_compute_df ignores the `key` column of occ_search() data", {
+  # rgbif::occ_search() returns the GBIF occurrence id in a `key` column.
+  occ_all <- data.frame(
+    key = c("4001", "4002", "4003"),
+    usageKey = c("5TYZ9", "5TYZ9", "OTHER"),
+    decimalLongitude = c(0, 0.1, 0),
+    decimalLatitude = c(0, 0, 0)
+  )
+  gbif_taxa <- tibble::tibble(
+    usageKey = c("5TYZ9", "OTHER"),
+    canonicalName = c("Aaa bbb", "Ccc ddd")
+  )
+  res <- occur_check_compute_df(
+    occ_all,
+    gbif_taxa,
+    world_counts = c(10, 20),
+    longitude = 0,
+    latitude = 0,
+    radius_km = 50
+  )
+  expect_equal(res$count_in_radius, c(2, 1))
+})
+
 test_that("attribute_gbif_records attributes by speciesKey and taxonKey", {
   gbif_taxa <- tibble::tibble(
     usageKey = c(100, 200),

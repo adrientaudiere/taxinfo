@@ -493,7 +493,8 @@ occur_check_compute_df <- function(
     if (is.null(occ_all)) {
       occ_i <- NULL
     } else {
-      occ_i <- occ_all |> filter(.data$usageKey == key)
+      # !!key: rgbif::occ_search() data have their own `key` column.
+      occ_i <- occ_all |> filter(.data$usageKey == !!key)
     }
     stats <- compute_occur_stats(
       occ_df = occ_i,
