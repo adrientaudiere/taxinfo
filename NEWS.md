@@ -1,4 +1,4 @@
-# taxinfo 0.4.0 (Development version)
+# taxinfo 0.4.0
 
 ## Breaking changes
 
