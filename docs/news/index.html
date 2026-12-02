@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,11 @@
       <small>Source: <a href="https://github.com/adrientaudiere/taxinfo/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.1" id="taxinfo-041">taxinfo 0.4.1<a class="anchor" aria-label="anchor" href="#taxinfo-041"></a></h2>
+<ul><li>
+<code><a href="../reference/tax_occur_check_pq.html">tax_occur_check_pq()</a></code> and <code><a href="../reference/tax_occur_multi_check_pq.html">tax_occur_multi_check_pq()</a></code> with <code>method = "search"</code> no longer return <code>count_in_radius = 0</code> for every taxon: the occurrences returned by <code><a href="https://docs.ropensci.org/rgbif/reference/occ_search.html" class="external-link">rgbif::occ_search()</a></code> have their own <code>key</code> column, which masked the taxon key when the records were attributed to each taxon.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="taxinfo-040">taxinfo 0.4.0<a class="anchor" aria-label="anchor" href="#taxinfo-040"></a></h2>
 <div class="section level3">

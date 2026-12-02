@@ -1,5 +1,16 @@
 # Changelog
 
+## taxinfo 0.4.1
+
+- [`tax_occur_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check_pq.md)
+  and
+  [`tax_occur_multi_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_multi_check_pq.md)
+  with `method = "search"` no longer return `count_in_radius = 0` for
+  every taxon: the occurrences returned by
+  [`rgbif::occ_search()`](https://docs.ropensci.org/rgbif/reference/occ_search.html)
+  have their own `key` column, which masked the taxon key when the
+  records were attributed to each taxon.
+
 ## taxinfo 0.4.0
 
 ### Breaking changes
