@@ -78,35 +78,35 @@ data_clean <- prune_taxa(taxa = taxa_names(data_fungi_mini)[1:20], data_fungi_mi
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-■■■■■■■■■■■                       33% | ETA:  2s[K
+■■■■■■■■■■■                       33% | ETA:  2s [K
 
-[Kℹ Processing GBIF occurrences for Stereum hirsutum
+ [Kℹ Processing GBIF occurrences for Stereum hirsutum
 #> ■■■■■■■■■■■                       33% | ETA:  2s
 
-■■■■■■■■■■■■■■                    44% | ETA:  2s[K
+■■■■■■■■■■■■■■                    44% | ETA:  2s [K
 
-[Kℹ Processing GBIF occurrences for Basidiodendron eyrei
+ [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> ■■■■■■■■■■■■■■                    44% | ETA:  2s
 
-[Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
+ [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> ■■■■■■■■■■■■■■                    44% | ETA:  2s
 
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s[K
+■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s [K
 
-[Kℹ Processing GBIF occurrences for Fomes fomentarius
+ [Kℹ Processing GBIF occurrences for Fomes fomentarius
 #> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s
 
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s[K
+■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s [K
 
-[Kℹ Processing GBIF occurrences for Cerocorticium molare
+ [Kℹ Processing GBIF occurrences for Cerocorticium molare
 #> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s
 
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s[K
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s [K
 
-[Kℹ Processing GBIF occurrences for Aporpium canescens
+ [Kℹ Processing GBIF occurrences for Aporpium canescens
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s
 
-[Kℹ Processing GBIF occurrences for Hypochnicium analogum
+ [Kℹ Processing GBIF occurrences for Hypochnicium analogum
 ```
 
 ``` r
@@ -151,42 +151,42 @@ Analyze geographic distribution patterns:
 ``` popup-pre
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> 
-■■■■■■■■                          22% | ETA: 39s[K
+■■■■■■■■                          22% | ETA: 39s [K
 
-[Kℹ Processing GBIF occurrences for Ossicaulis lachnopus
+ [Kℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> ■■■■■■■■                          22% | ETA: 39s
 
-■■■■■■■■■■■                       33% | ETA: 32s[K
+■■■■■■■■■■■                       33% | ETA: 32s [K
 
-[Kℹ Processing GBIF occurrences for Stereum hirsutum
+ [Kℹ Processing GBIF occurrences for Stereum hirsutum
 #> ■■■■■■■■■■■                       33% | ETA: 32s
 
-■■■■■■■■■■■■■■                    44% | ETA: 23s[K
+■■■■■■■■■■■■■■                    44% | ETA: 23s [K
 
-[Kℹ Processing GBIF occurrences for Basidiodendron eyrei
+ [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> ■■■■■■■■■■■■■■                    44% | ETA: 23s
 
-■■■■■■■■■■■■■■■■■■                56% | ETA: 15s[K
+■■■■■■■■■■■■■■■■■■                56% | ETA: 15s [K
 
-[Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
+ [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> ■■■■■■■■■■■■■■■■■■                56% | ETA: 15s
 
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 10s[K
+■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 10s [K
 
-[Kℹ Processing GBIF occurrences for Fomes fomentarius
+ [Kℹ Processing GBIF occurrences for Fomes fomentarius
 #> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 10s
 
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  6s[K
+■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  6s [K
 
-[Kℹ Processing GBIF occurrences for Cerocorticium molare
+ [Kℹ Processing GBIF occurrences for Cerocorticium molare
 #> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  6s
 
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  3s[K
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  3s [K
 
-[Kℹ Processing GBIF occurrences for Aporpium canescens
+ [Kℹ Processing GBIF occurrences for Aporpium canescens
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  3s
 
-[Kℹ Processing GBIF occurrences for Hypochnicium analogum
+ [Kℹ Processing GBIF occurrences for Hypochnicium analogum
 ```
 
 ``` r
@@ -248,37 +248,37 @@ since the data frame output is sufficient.
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-■■■■■■■■■■■                       33% | ETA:  2s[K
+■■■■■■■■■■■                       33% | ETA:  2s [K
 
-[Kℹ Processing GBIF occurrences for Stereum hirsutum
+ [Kℹ Processing GBIF occurrences for Stereum hirsutum
 #> ■■■■■■■■■■■                       33% | ETA:  2s
 
-■■■■■■■■■■■■■■                    44% | ETA:  2s[K
+■■■■■■■■■■■■■■                    44% | ETA:  2s [K
 
-[Kℹ Processing GBIF occurrences for Basidiodendron eyrei
+ [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> ■■■■■■■■■■■■■■                    44% | ETA:  2s
 
-■■■■■■■■■■■■■■■■■■                56% | ETA:  2s[K
+■■■■■■■■■■■■■■■■■■                56% | ETA:  2s [K
 
-[Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
+ [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> ■■■■■■■■■■■■■■■■■■                56% | ETA:  2s
 
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s[K
+■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s [K
 
-[Kℹ Processing GBIF occurrences for Fomes fomentarius
+ [Kℹ Processing GBIF occurrences for Fomes fomentarius
 #> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s
 
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s[K
+■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s [K
 
-[Kℹ Processing GBIF occurrences for Cerocorticium molare
+ [Kℹ Processing GBIF occurrences for Cerocorticium molare
 #> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s
 
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s[K
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s [K
 
-[Kℹ Processing GBIF occurrences for Aporpium canescens
+ [Kℹ Processing GBIF occurrences for Aporpium canescens
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s
 
-[Kℹ Processing GBIF occurrences for Hypochnicium analogum
+ [Kℹ Processing GBIF occurrences for Hypochnicium analogum
 ```
 
 ×
@@ -483,7 +483,7 @@ plot_tax_gbif_pq(select_taxa_pq(data_clean, taxnames = "Ossicaulis lachnopus"),
     #> | Kept records according to parameters:
     #> | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download starting...
     #> 
-    ------------- #1 (100%...)[K
+    ------------- #1 (100%...) [K
     #> ...Records (XY) filtering summary:
     #> ----------------------------------------------
     #>                     step removed remaining
@@ -531,7 +531,7 @@ distribution_maps <- plot_tax_gbif_pq(
     #> | Kept records according to parameters:
     #> | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download starting...
     #> 
-    ------------- #1 (100%...)[K
+    ------------- #1 (100%...) [K
     #> ...Records (XY) filtering summary:
     #> ----------------------------------------------
     #>                     step removed remaining
@@ -557,7 +557,7 @@ distribution_maps <- plot_tax_gbif_pq(
     #> | Kept records according to parameters:
     #> | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Basidiodendron eyrei: download starting...
     #> 
-    ------------- #1 (100%...)[K
+    ------------- #1 (100%...) [K
     #> ...Records (XY) filtering summary:
     #> ----------------------------------------------
     #>                     step removed remaining
@@ -655,7 +655,7 @@ data_clean_range <- range_bioreg_pq(
     #> | Kept records according to parameters:
     #> | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download of sample starting...
     #> 
-    ------------- #1 (100%...)[K
+    ------------- #1 (100%...) [K
     #> ...Records (XY) filtering summary:
     #> ----------------------------------------------
     #>                     step removed remaining
@@ -681,7 +681,7 @@ data_clean_range <- range_bioreg_pq(
     #> | Kept records according to parameters:
     #> | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Basidiodendron eyrei: download of sample starting...
     #> 
-    ------------- #1 (100%...)[K
+    ------------- #1 (100%...) [K
     #> ...Records (XY) filtering summary:
     #> ----------------------------------------------
     #>                     step removed remaining

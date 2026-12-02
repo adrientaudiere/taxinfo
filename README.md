@@ -123,16 +123,16 @@ concatenation of the `genusEpithet` and `specificEpithet` fields.
 
 ``` r
 library(taxinfo)
-#> Loading required package: MiscMetabar
-#> Loading required package: phyloseq
-#> Loading required package: ggplot2
-#> Loading required package: dplyr
+#> Le chargement a nécessité le package : MiscMetabar
+#> Le chargement a nécessité le package : phyloseq
+#> Le chargement a nécessité le package : ggplot2
+#> Le chargement a nécessité le package : dplyr
 #> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
+#> Attachement du package : 'dplyr'
+#> Les objets suivants sont masqués depuis 'package:stats':
 #> 
 #>     filter, lag
-#> The following objects are masked from 'package:base':
+#> Les objets suivants sont masqués depuis 'package:base':
 #> 
 #>     intersect, setdiff, setequal, union
 library(MiscMetabar)
@@ -167,25 +167,26 @@ data_with_gbif <- tax_gbif_occur_pq(data_fungi_clean)
 #>   `gna_verifier_pq(data_sources = 11)`.
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
-#> ■■■■■■                            17% | ETA:  7s
+#> ■■■■■■                            17% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
-#> ■■■■■■                            17% | ETA:  7sℹ Processing GBIF occurrences for Basidiodendron eyrei
-#> ■■■■■■                            17% | ETA:  7s■■■■■■■■■                         28% | ETA:  7s
-#> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Fomes fomentarius
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Cerocorticium molare
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Aporpium canescens
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Hypochnicium analogum
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Hyphoderma roseocremeum
-#> ■■■■■■■■■                         28% | ETA:  7sℹ Processing GBIF occurrences for Hyphoderma setigerum
-#> ■■■■■■■■■                         28% | ETA:  7s■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3s
-#> ℹ Processing GBIF occurrences for Trametes versicolor
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3sℹ Processing GBIF occurrences for Peniophora versiformis
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3sℹ Processing GBIF occurrences for Exidia glandulosa
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3sℹ Processing GBIF occurrences for Peniophorella pubera
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3sℹ Processing GBIF occurrences for Auricularia mesenterica
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3sℹ Processing GBIF occurrences for Hericium coralloides
-#> ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Basidiodendron eyrei
+#> ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#> ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■                       33% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Fomes fomentarius
+#> ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Cerocorticium molare
+#> ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens
+#> ■■■■■■■■■■■                       33% | ETA:  5s■■■■■■■■■■■■■■■■                  50% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Hypochnicium analogum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Peniophora versiformis
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s
+#> ℹ Processing GBIF occurrences for Exidia glandulosa
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> ℹ Processing GBIF occurrences for Xylodon flaviporus
 
 # Step 3: Add trait information
@@ -197,7 +198,7 @@ data_with_traits <- tax_info_pq(data_with_gbif,
   col_prefix = "ft_",
   sep = "\t"
 )
-#> ✔ Information from '/tmp/RtmpAVAx9X/temp_libpath528ea4c45a7fe/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.
+#> ✔ Information from '/tmp/RtmpmaCW9H/temp_libpath21d4f7f60162c/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.
 
 # Step 4: Add Wikipedia information (add_to_phyloseq defaults to TRUE)
 data_final <- tax_get_wk_info_pq(data_with_traits)
@@ -215,19 +216,21 @@ data_final <- tax_get_wk_info_pq(data_with_traits)
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
 #> ■■■■                              11% | ETA:  1m
-#> ■■■■■■                            16% | ETA:  1m
+#> ■■■■■■                            16% | ETA: 49s
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA:  1m
+#> ■■■■■■                            16% | ETA: 49s
 #> ■■■■■■■                           21% | ETA:  2m
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
 #> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■■■                         26% | ETA:  1m
+#> 
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■■■                         26% | ETA:  1m
 #> ■■■■■■■■■■                        32% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
@@ -250,34 +253,36 @@ data_final <- tax_get_wk_info_pq(data_with_traits)
 #> ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
 #> 
 #> ■■■■■■■■■■■■                      37% | ETA:  2m
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 39s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s
 #> 
 #> ℹ Getting page views from Wikipedia for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 39s
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 33s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s
 #> 
 #> ℹ Getting page views from Wikipedia for Trametes versicolor
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 33s
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 35s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophora versiformis
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 35s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 27s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
 #> 
 #> ℹ Getting page views from Wikipedia for Exidia glandulosa
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 27s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 22s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophorella pubera
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 22s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
+#> 
 #> ℹ Getting page views from Wikipedia for Auricularia mesenterica
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 22s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
 #> 
 #> ℹ Getting page views from Wikipedia for Hericium coralloides
@@ -341,11 +346,11 @@ head(data_final@tax_table)
 #> ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         
 #>       scientificNameAuthorship Global_occurences ft_GENUS     ft_jrk_template
 #> ASV7  NA                       NA                NA           NA             
-#> ASV8  "(Blume & T.Nees) Fr."   " 12078"          "Stereum"    "jrk08394"     
+#> ASV8  "(Blume & T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     
 #> ASV12 "(Pers.) Gray"           NA                "Xylodon"    "jrk09485"     
-#> ASV18 "(Blume & T.Nees) Fr."   " 12078"          "Stereum"    "jrk08394"     
-#> ASV25 "(Fr.) Contu"            "   232"          "Ossicaulis" "jrk05975"     
-#> ASV26 "(Willd.) Pers."         "125112"          "Stereum"    "jrk08394"     
+#> ASV18 "(Blume & T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     
+#> ASV25 "(Fr.) Contu"            "   237"          "Ossicaulis" "jrk05975"     
+#> ASV26 "(Willd.) Pers."         "125662"          "Stereum"    "jrk08394"     
 #>       ft_Phylum       ft_Class         ft_Order          ft_Family       
 #> ASV7  NA              NA               NA                NA              
 #> ASV8  "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    
@@ -418,11 +423,11 @@ head(data_final@tax_table)
 #> ASV26 ""                                 ""                   
 #>       ft_secondary_photobiont ft_X lang page_length page_views taxon_id   
 #> ASV7  NA                      NA   NA   NA          NA         NA         
-#> ASV8  ""                      ""   "10" "5228.500"  "1770"     "Q2710042" 
+#> ASV8  ""                      ""   "10" "5771.200"  "1391"     "Q2710042" 
 #> ASV12 ""                      ""   NA   NA          NA         NA         
-#> ASV18 ""                      ""   "10" "5228.500"  "1770"     "Q2710042" 
+#> ASV18 ""                      ""   "10" "5771.200"  "1391"     "Q2710042" 
 #> ASV25 ""                      ""   " 4" "2337.667"  "   0"     "Q10613125"
-#> ASV26 ""                      ""   "25" "4713.222"  " 131"     "Q557377"  
+#> ASV26 ""                      ""   "25" "4714.667"  "   0"     "Q557377"  
 #>       taxa_name             
 #> ASV7  "NA"                  
 #> ASV8  "Stereum ostrea"      
@@ -443,10 +448,10 @@ taxa_info <- tax_gbif_occur_pq(
 head(taxa_info)
 #> # A tibble: 2 × 13
 #> # Groups:   query_name [2]
-#>   query_name      NL    US    GB    DE    CA    DK    SE    RU    AT    AU    NO
+#>   query_name      NL    US    DE    GB    CA    DK    SE    RU    AT    AU    NO
 #>   <chr>        <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
-#> 1 Amanita mu… 133132 34303 28128 28032 11549 10254 10219  9939  8374  8332    NA
-#> 2 Boletus ed…   6849  6564 11078  5653    NA  6376 13630  4640  4021    NA  4800
+#> 1 Amanita mu… 136077 34855 32126 28672 11912 10302 10237  9989  8407  8369    NA
+#> 2 Boletus ed…   6888  6657  5826 11147    NA  6379 13646  4653  4032    NA  4825
 #> # ℹ 1 more variable: CH <int>
 ```
 

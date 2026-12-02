@@ -1,6 +1,23 @@
 # Changelog
 
-## taxinfo 0.4.0 (Development version)
+## taxinfo 0.4.0
+
+### Breaking changes
+
+- [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+  now uses `data_sources = 1` (Catalogue of Life) by default instead of
+  `c(1, 12)`, as do the `data_sources` argument of
+  [`tax_bioshifts_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bioshifts_pq.md)
+  and
+  [`tax_globi_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_globi_pq.md)
+  and the `gna_data_sources` argument of
+  [`fungal_traits_guilds()`](https://adrientaudiere.github.io/taxinfo/reference/fungal_traits_guilds.md).
+  With several data sources the GNA Verifier keeps the best match of
+  each name from whichever source it comes from, so the verified names
+  mixed two taxonomic backbones. To get the former behavior, set
+  `data_sources = c(1, 12)`.
+
+### Changes
 
 - Fix missing `Remotes` field in `DESCRIPTION` so that
   [`pak::pkg_install()`](https://pak.r-lib.org/reference/pkg_install.html)
@@ -11,8 +28,11 @@
   [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md))
   with the backbone queried downstream (by default the GBIF checklist of
   the `taxinfo.gbif_checklist` option: GNA data source `11` for the GBIF
-  Backbone, `1` for the Catalogue of Life) and informs when they differ,
-  so that two sources of taxonomic truth are not mixed silently.
+  Backbone, `13` for the Catalogue of Life XR) and informs when they
+  differ, so that two sources of taxonomic truth are not mixed silently.
+  The new
+  [`vignette("data-sources")`](https://adrientaudiere.github.io/taxinfo/articles/data-sources.md)
+  article lists the data source matching each function.
 - [`fungal_traits_guilds()`](https://adrientaudiere.github.io/taxinfo/reference/fungal_traits_guilds.md)
   now compares the FungalTraits and FUNGuild trophic modes taxon by
   taxon in `cons_trophicMode` and `cons_trophicMode_agreement`: a taxon
@@ -60,12 +80,34 @@
 - [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
   gains an `id_col` argument (default `FALSE`) that adds the `recordId`
   and `currentRecordId` of the best match: with `data_sources = 210`
-  (TaxRef) they are the TAXREF `CD_NOM` and `CD_REF`, e.g. to share a
-  list of taxa with French institutions such as the ONF.
+  (TaxRef) they are the TAXREF `CD_NOM` and `CD_REF` (`NA` for
+  genus-only matches when `species_only = TRUE`), e.g. to share a list
+  of taxa with French institutions such as the ONF.
 - [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
   now records the GNA data source of the best match of each taxon in two
-  new `tax_table` columns, `dataSourceId` and `dataSourceTitleShort`
-  (new `data_source_col` argument, default `TRUE`).
+  new `tax_table` columns named after the column they document,
+  `currentCanonicalSimple_dataSourceId` and
+  `currentCanonicalSimple_dataSourceTitleShort` (new `data_source_col`
+  argument, default `TRUE`); they take the same `col_prefix` as the
+  other columns, so several verifications against different data sources
+  (e.g. `col_prefix = "taxref_"` and `col_prefix = "gbif_"`) each keep
+  their own source.
+- [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+  now uses `data_sources = 1` (Catalogue of Life) by default instead of
+  `c(1, 12)`, as do the `data_sources` argument of
+  [`tax_bioshifts_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bioshifts_pq.md)
+  and
+  [`tax_globi_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_globi_pq.md)
+  and the `gna_data_sources` argument of
+  [`fungal_traits_guilds()`](https://adrientaudiere.github.io/taxinfo/reference/fungal_traits_guilds.md).
+  With several data sources the GNA Verifier keeps the best match of
+  each name from whichever source it comes from, so the verified names
+  mixed two taxonomic backbones. Symptom: `currentCanonicalSimple` (and
+  the columns derived from it) can differ from earlier runs for names
+  that were matched in the Encyclopedia of Life. To get the former
+  behaviour, set `data_sources = c(1, 12)`; to keep verifications
+  against several data sources, chain calls with one data source each
+  and a different `col_prefix`.
 - [`intra_taxnames_dist()`](https://adrientaudiere.github.io/taxinfo/reference/intra_taxnames_dist.md)
   gains an `align_method` argument and now aligns through
   [`MiscMetabar::align_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/align_pq.html),
@@ -84,7 +126,8 @@
 - [`tax_bactotraits_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bactotraits_pq.md)
   augments the `tax_table` of a bacterial phyloseq object with the
   BactoTraits functional-trait database (Laderriere et al. 2026),
-  joining its species- and genus-level CSV files (downloaded once from
+  joining its species- and genus-level tables (built once from the
+  strain-level dataset downloaded from
   <https://doi.org/10.24396/ORDAR-182> and cached, or passed via
   `file_name_species` / `file_name_genus`) with a species-to-phylum rank
   fallback whose coarser-level profiles are strain-weighted means; the
@@ -121,6 +164,12 @@
   [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
   against another backbone than the GBIF checklist they query (see
   [`check_backbone_pq()`](https://adrientaudiere.github.io/taxinfo/reference/check_backbone_pq.md)).
+- [`tax_ecoregion_occur_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_ecoregion_occur_pq.md)
+  and
+  [`tax_bactotraits_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bactotraits_pq.md)
+  no longer remove an existing `taxa_name` column (e.g. the one added by
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md))
+  from the `tax_table`.
 - [`tax_funendo_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_funendo_pq.md)
   summarises the FunEndo global fungal endophyte repository (Moghaddam
   2026, <https://doi.org/10.65390/fdiv.2026.136016>) per taxon: record,
@@ -161,6 +210,30 @@
   [`tax_ecoregion_occur()`](https://adrientaudiere.github.io/taxinfo/reference/tax_ecoregion_occur.md)
   and its wrappers keep these taxa as rows with `n_occur = 0`, as
   documented.
+- [`tax_get_wk_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_info_pq.md),
+  [`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md)
+  (with `source = "wikitaxa"`) and
+  [`tax_retroblast_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_retroblast_pq.md)
+  inform when a phyloseq object’s names were verified by
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+  against another data source than the one matching the queried
+  database: Wikidata (GNA data source `207`) or NCBI (GNA data source
+  `4`) (see
+  [`check_backbone_pq()`](https://adrientaudiere.github.io/taxinfo/reference/check_backbone_pq.md)).
+- [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)
+  now merges the CSV information like the other `tax_*_pq()` functions:
+  the new columns are appended after the existing `tax_table` columns
+  (the taxonomic ranks stay first), an existing `taxa_name` column is
+  kept, a CSV column already present in the `tax_table` gives an
+  informative error asking for `col_prefix` instead of crashing (even
+  with `col_prefix`), `use_duck_db = TRUE` no longer renames `tax_table`
+  columns that differ from a CSV column only by case (e.g. `Trait` to
+  `Trait_1`), and a two-column `taxonomic_rank` such as
+  `c("Genus", "Species")` no longer errors. The `csv_taxonomic_rank`
+  column is now `NA` for taxa without a match, a message reports
+  duplicated values of `csv_taxonomic_rank` (only the first row is
+  used), and with `taxnames` the returned tibble starts with a
+  `taxa_name` column.
 
 ## taxinfo 0.3.0
 
@@ -170,11 +243,11 @@
   attaches, for each taxon of a phyloseq object, a summary of documented
   range-shift rates from the current BioShifts release (the original
   BioShifts merged with the CoRE database, Comte et al. 2024) via
-  `BioShiftR::get_shifts()`, adding mean latitudinal
-  (`bioshift_LAT_rate`) and elevational (`bioshift_ELE_rate`) shift
-  rates plus a `bioshift_n_records` count. Taxa are matched on the
-  `taxonomic_rank` column(s) of the `tax_table`; by default the
-  BioShifts names are harmonised with
+  [`BioShiftR::get_shifts()`](https://bioshifts.github.io/BioShiftR/reference/get_shifts.html),
+  adding mean latitudinal (`bioshift_LAT_rate`) and elevational
+  (`bioshift_ELE_rate`) shift rates plus a `bioshift_n_records` count.
+  Taxa are matched on the `taxonomic_rank` column(s) of the `tax_table`;
+  by default the BioShifts names are harmonised with
   [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
   and the join is made on `currentCanonicalSimple` (disable with
   `skip_name_verification = TRUE`). A pre-fetched table can be supplied
@@ -216,7 +289,7 @@
 
 - [`tax_metatraits_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_metatraits_pq.md)
   augments the `tax_table` with harmonised microbial phenotypic traits
-  from the metaTraits resource (Robbani et al. 2026,
+  from the metaTraits resource (Podlesny et al. 2026,
   <https://metatraits.embl.de>). It matches GTDB names given by the
   `taxonomic_rank` column(s) (species-first, with genus fallback),
   downloads and caches the large summary tables once in
@@ -290,7 +363,7 @@
   them, consistent with the other `tax_*_pq()` functions, instead of
   overwriting the existing columns.
 
-## taxinfo 0.1.2 \[CRAN\]
+## taxinfo 0.1.2
 
 ### Breaking changes
 

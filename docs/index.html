@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="articles/gbif-functions.html">GBIF functions</a></li>
     <li><a class="dropdown-item" href="articles/checking-taxa-presence.html">Checking taxa presence</a></li>
     <li><a class="dropdown-item" href="articles/external-information.html">Adding information using external sources</a></li>
+    <li><a class="dropdown-item" href="articles/data-sources.html">Which data source for which function</a></li>
     <li><a class="dropdown-item" href="articles/surprise.html">Bayesian surprise</a></li>
     <li><a class="dropdown-item" href="articles/sbc.html">Species Bound Cluster (SBC)</a></li>
   </ul>
@@ -203,16 +204,16 @@
 </h3>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://adrientaudiere.github.io/taxinfo/">taxinfo</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; Loading required package: MiscMetabar</span></span>
-<span><span class="co">#&gt; Loading required package: phyloseq</span></span>
-<span><span class="co">#&gt; Loading required package: ggplot2</span></span>
-<span><span class="co">#&gt; Loading required package: dplyr</span></span>
+<span><span class="co">#&gt; Le chargement a nécessité le package : MiscMetabar</span></span>
+<span><span class="co">#&gt; Le chargement a nécessité le package : phyloseq</span></span>
+<span><span class="co">#&gt; Le chargement a nécessité le package : ggplot2</span></span>
+<span><span class="co">#&gt; Le chargement a nécessité le package : dplyr</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Attaching package: 'dplyr'</span></span>
-<span><span class="co">#&gt; The following objects are masked from 'package:stats':</span></span>
+<span><span class="co">#&gt; Attachement du package : 'dplyr'</span></span>
+<span><span class="co">#&gt; Les objets suivants sont masqués depuis 'package:stats':</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     filter, lag</span></span>
-<span><span class="co">#&gt; The following objects are masked from 'package:base':</span></span>
+<span><span class="co">#&gt; Les objets suivants sont masqués depuis 'package:base':</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/adrientaudiere/MiscMetabar" class="external-link">MiscMetabar</a></span><span class="op">)</span></span>
@@ -240,156 +241,155 @@
 <span></span>
 <span><span class="co"># Step 2: Add GBIF occurrence data (add_to_phyloseq defaults to TRUE)</span></span>
 <span><span class="va">data_with_gbif</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_gbif_occur_pq.html">tax_gbif_occur_pq</a></span><span class="op">(</span><span class="va">data_fungi_clean</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone</span></span>
+<span><span class="co">#&gt;   than the one queried here (GNA data source 11):</span></span>
+<span><span class="co">#&gt; • TAXREF (id 210): 36 taxa</span></span>
+<span><span class="co">#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.</span></span>
+<span><span class="co">#&gt;   `gna_verifier_pq(data_sources = 11)`.</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Stereum ostrea</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus</span></span>
 <span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6s</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Stereum hirsutum</span></span>
 <span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Basidiodendron eyrei</span></span>
 <span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Sistotrema oblongisporum</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Fomes fomentarius</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■■■                     39% | ETA:  5s</span></span>
-<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Cerocorticium molare</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hypochnicium analogum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hyphoderma roseocremeum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hyphoderma setigerum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Trametes versicolor</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  5s■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2s</span></span>
-<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Peniophora versiformis</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Exidia glandulosa</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■                       33% | ETA:  5s</span></span>
+<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Fomes fomentarius</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Cerocorticium molare</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5s■■■■■■■■■■■■■■■■                  50% | ETA:  6s</span></span>
+<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Peniophora versiformis</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s</span></span>
+<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Exidia glandulosa</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Xylodon flaviporus</span></span>
 <span></span>
 <span><span class="co"># Step 3: Add trait information</span></span>
-<span><span class="va">fungal_traits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"fun_trait_mini.csv"</span>, package <span class="op">=</span> <span class="st">"taxinfo"</span><span class="op">)</span></span>
+<span><span class="va">fungal_traits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"fungal_traits.csv"</span>, package <span class="op">=</span> <span class="st">"taxinfo"</span><span class="op">)</span></span>
 <span><span class="va">data_with_traits</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_info_pq.html">tax_info_pq</a></span><span class="op">(</span><span class="va">data_with_gbif</span>,</span>
 <span>  taxonomic_rank <span class="op">=</span> <span class="st">"genusEpithet"</span>,</span>
 <span>  file_name <span class="op">=</span> <span class="va">fungal_traits</span>,</span>
 <span>  csv_taxonomic_rank <span class="op">=</span> <span class="st">"GENUS"</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="st">"ft_"</span>,</span>
-<span>  sep <span class="op">=</span> <span class="st">";"</span></span>
+<span>  sep <span class="op">=</span> <span class="st">"\t"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Added 18 columns from '/tmp/RtmpxCRr90/temp_libpath105e85d1812e/taxinfo/extdata/fun_trait_mini.csv' with information for 0 taxa in the tax_table slot of the phyloseq object</span></span>
+<span><span class="co">#&gt; ✔ Information from '/tmp/RtmpmaCW9H/temp_libpath21d4f7f60162c/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.</span></span>
 <span></span>
 <span><span class="co"># Step 4: Add Wikipedia information (add_to_phyloseq defaults to TRUE)</span></span>
 <span><span class="va">data_final</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_get_wk_info_pq.html">tax_get_wk_info_pq</a></span><span class="op">(</span><span class="va">data_with_traits</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone</span></span>
+<span><span class="co">#&gt;   than the one queried here (GNA data source 207):</span></span>
+<span><span class="co">#&gt; • TAXREF (id 210): 36 taxa</span></span>
+<span><span class="co">#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.</span></span>
+<span><span class="co">#&gt;   `gna_verifier_pq(data_sources = 207)`.</span></span>
 <span><span class="co">#&gt; ℹ Getting taxonomic IDs from Wikidata...</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Stereum ostrea</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ■■■■                              11% | ETA:  1m</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus</span></span>
-<span><span class="co">#&gt; ■■■■                              11% | ETA:  1m■■■■■■                            16% | ETA:  1m</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■                              11% | ETA:  1m</span></span>
+<span><span class="co">#&gt; ■■■■■■                            16% | ETA: 49s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum</span></span>
-<span><span class="co">#&gt; ■■■■■■                            16% | ETA:  1m■■■■■■■                           21% | ETA:  2m</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■                            16% | ETA: 49s</span></span>
+<span><span class="co">#&gt; ■■■■■■■                           21% | ETA:  2m</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei</span></span>
-<span><span class="co">#&gt; ■■■■■■■                           21% | ETA:  2mℹ Getting page views from Wikipedia for Sistotrema oblongisporum</span></span>
-<span><span class="co">#&gt; ■■■■■■■                           21% | ETA:  2m■■■■■■■■■■                        32% | ETA:  1m</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■                           21% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■                         26% | ETA:  1m</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Sistotrema oblongisporum</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■                         26% | ETA:  1m</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■                        32% | ETA:  1m</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Fomes fomentarius</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■                        32% | ETA:  1m■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■                        32% | ETA:  1m</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Mycena renatii</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Cerocorticium molare</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Aporpium canescens</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Hypochnicium analogum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Hyphoderma roseocremeum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m■■■■■■■■■■■■■■■■■■■■              63% | ETA: 38s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Cerocorticium molare</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Aporpium canescens</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hypochnicium analogum</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hyphoderma setigerum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 38s■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 32s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Trametes versicolor</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 32s■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 34s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Peniophora versiformis</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 34s■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 26s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Exidia glandulosa</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 26s■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 21s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Peniophorella pubera</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 21s■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Auricularia mesenterica</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hericium coralloides</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Xylodon flaviporus</span></span>
 <span></span>
 <span><span class="co"># View the enriched taxonomic table</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_final</span><span class="op">@</span><span class="va">tax_table</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Taxonomy Table:     [6 taxa by 47 taxonomic ranks]:</span></span>
-<span><span class="co">#&gt;       ft_GENUS     ft_Source ft_COMMENT.on.genus ft_primary_lifestyle</span></span>
-<span><span class="co">#&gt; ASV7  "NA"         NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt; ASV8  "Stereum"    NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt; ASV12 "Xylodon"    NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt; ASV18 "Stereum"    NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt; ASV25 "Ossicaulis" NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt; ASV26 "Stereum"    NA        NA                  NA                  </span></span>
-<span><span class="co">#&gt;       ft_Secondary_lifestyle ft_Comment_on_lifestyle_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                     NA                              </span></span>
-<span><span class="co">#&gt; ASV8  NA                     NA                              </span></span>
-<span><span class="co">#&gt; ASV12 NA                     NA                              </span></span>
-<span><span class="co">#&gt; ASV18 NA                     NA                              </span></span>
-<span><span class="co">#&gt; ASV25 NA                     NA                              </span></span>
-<span><span class="co">#&gt; ASV26 NA                     NA                              </span></span>
-<span><span class="co">#&gt;       ft_Endophytic_interaction_capability_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                                           </span></span>
-<span><span class="co">#&gt; ASV8  NA                                           </span></span>
-<span><span class="co">#&gt; ASV12 NA                                           </span></span>
-<span><span class="co">#&gt; ASV18 NA                                           </span></span>
-<span><span class="co">#&gt; ASV25 NA                                           </span></span>
-<span><span class="co">#&gt; ASV26 NA                                           </span></span>
-<span><span class="co">#&gt;       ft_Plant_pathogenic_capacity_template ft_Decay_substrate_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                                    NA                         </span></span>
-<span><span class="co">#&gt; ASV8  NA                                    NA                         </span></span>
-<span><span class="co">#&gt; ASV12 NA                                    NA                         </span></span>
-<span><span class="co">#&gt; ASV18 NA                                    NA                         </span></span>
-<span><span class="co">#&gt; ASV25 NA                                    NA                         </span></span>
-<span><span class="co">#&gt; ASV26 NA                                    NA                         </span></span>
-<span><span class="co">#&gt;       ft_Decay_type_template ft_Aquatic_habitat_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                     NA                         </span></span>
-<span><span class="co">#&gt; ASV8  NA                     NA                         </span></span>
-<span><span class="co">#&gt; ASV12 NA                     NA                         </span></span>
-<span><span class="co">#&gt; ASV18 NA                     NA                         </span></span>
-<span><span class="co">#&gt; ASV25 NA                     NA                         </span></span>
-<span><span class="co">#&gt; ASV26 NA                     NA                         </span></span>
-<span><span class="co">#&gt;       ft_Animal_biotrophic_capacity_template ft_Specific_hosts</span></span>
-<span><span class="co">#&gt; ASV7  NA                                     NA               </span></span>
-<span><span class="co">#&gt; ASV8  NA                                     NA               </span></span>
-<span><span class="co">#&gt; ASV12 NA                                     NA               </span></span>
-<span><span class="co">#&gt; ASV18 NA                                     NA               </span></span>
-<span><span class="co">#&gt; ASV25 NA                                     NA               </span></span>
-<span><span class="co">#&gt; ASV26 NA                                     NA               </span></span>
-<span><span class="co">#&gt;       ft_Growth_form_template ft_Fruitbody_type_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                      NA                        </span></span>
-<span><span class="co">#&gt; ASV8  NA                      NA                        </span></span>
-<span><span class="co">#&gt; ASV12 NA                      NA                        </span></span>
-<span><span class="co">#&gt; ASV18 NA                      NA                        </span></span>
-<span><span class="co">#&gt; ASV25 NA                      NA                        </span></span>
-<span><span class="co">#&gt; ASV26 NA                      NA                        </span></span>
-<span><span class="co">#&gt;       ft_Hymenium_type_template ft_Ectomycorrhiza_exploration_type_template</span></span>
-<span><span class="co">#&gt; ASV7  NA                        NA                                         </span></span>
-<span><span class="co">#&gt; ASV8  NA                        NA                                         </span></span>
-<span><span class="co">#&gt; ASV12 NA                        NA                                         </span></span>
-<span><span class="co">#&gt; ASV18 NA                        NA                                         </span></span>
-<span><span class="co">#&gt; ASV25 NA                        NA                                         </span></span>
-<span><span class="co">#&gt; ASV26 NA                        NA                                         </span></span>
-<span><span class="co">#&gt;       ft_Ectomycorrhiza_lineage_template ft_primary_photobiont</span></span>
-<span><span class="co">#&gt; ASV7  NA                                 NA                   </span></span>
-<span><span class="co">#&gt; ASV8  NA                                 NA                   </span></span>
-<span><span class="co">#&gt; ASV12 NA                                 NA                   </span></span>
-<span><span class="co">#&gt; ASV18 NA                                 NA                   </span></span>
-<span><span class="co">#&gt; ASV25 NA                                 NA                   </span></span>
-<span><span class="co">#&gt; ASV26 NA                                 NA                   </span></span>
-<span><span class="co">#&gt;       ft_secondary_photobiont Domain  Phylum          Class           </span></span>
-<span><span class="co">#&gt; ASV7  NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt; ASV8  NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt; ASV12 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt; ASV18 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt; ASV25 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt; ASV26 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"</span></span>
-<span><span class="co">#&gt;       Order             Family           Genus        Species      Trophic.Mode</span></span>
-<span><span class="co">#&gt; ASV7  "Russulales"      "Stereaceae"     NA           NA           "Saprotroph"</span></span>
-<span><span class="co">#&gt; ASV8  "Russulales"      "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"</span></span>
-<span><span class="co">#&gt; ASV12 "Hymenochaetales" "Schizoporaceae" "Xylodon"    "raduloides" "Saprotroph"</span></span>
-<span><span class="co">#&gt; ASV18 "Russulales"      "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"</span></span>
-<span><span class="co">#&gt; ASV25 "Agaricales"      "Lyophyllaceae"  "Ossicaulis" "lachnopus"  "Saprotroph"</span></span>
-<span><span class="co">#&gt; ASV26 "Russulales"      "Stereaceae"     "Stereum"    "hirsutum"   "Saprotroph"</span></span>
+<span><span class="co">#&gt; Taxonomy Table:     [6 taxa by 54 taxonomic ranks]:</span></span>
+<span><span class="co">#&gt;       Domain  Phylum          Class            Order            </span></span>
+<span><span class="co">#&gt; ASV7  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     </span></span>
+<span><span class="co">#&gt; ASV8  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     </span></span>
+<span><span class="co">#&gt; ASV12 "Fungi" "Basidiomycota" "Agaricomycetes" "Hymenochaetales"</span></span>
+<span><span class="co">#&gt; ASV18 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     </span></span>
+<span><span class="co">#&gt; ASV25 "Fungi" "Basidiomycota" "Agaricomycetes" "Agaricales"     </span></span>
+<span><span class="co">#&gt; ASV26 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     </span></span>
+<span><span class="co">#&gt;       Family           Genus        Species      Trophic.Mode</span></span>
+<span><span class="co">#&gt; ASV7  "Stereaceae"     NA           NA           "Saprotroph"</span></span>
+<span><span class="co">#&gt; ASV8  "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"</span></span>
+<span><span class="co">#&gt; ASV12 "Schizoporaceae" "Xylodon"    "raduloides" "Saprotroph"</span></span>
+<span><span class="co">#&gt; ASV18 "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"</span></span>
+<span><span class="co">#&gt; ASV25 "Lyophyllaceae"  "Ossicaulis" "lachnopus"  "Saprotroph"</span></span>
+<span><span class="co">#&gt; ASV26 "Stereaceae"     "Stereum"    "hirsutum"   "Saprotroph"</span></span>
 <span><span class="co">#&gt;       Guild                                  Trait       Confidence.Ranking</span></span>
 <span><span class="co">#&gt; ASV7  "Wood Saprotroph-Undefined Saprotroph" "NULL"      "Probable"        </span></span>
 <span><span class="co">#&gt; ASV8  "Undefined Saprotroph"                 "White Rot" "Probable"        </span></span>
@@ -404,13 +404,20 @@
 <span><span class="co">#&gt; ASV18 "Stereum_ostrea"       "Stereum ostrea (Blume &amp; T.Nees) Fr., 1838"</span></span>
 <span><span class="co">#&gt; ASV25 "Ossicaulis_lachnopus" "Ossicaulis lachnopus (Fr.) Contu, 2000"   </span></span>
 <span><span class="co">#&gt; ASV26 "Stereum_hirsutum"     "Stereum hirsutum (Willd.) Pers., 1800"    </span></span>
-<span><span class="co">#&gt;       currentCanonicalSimple genusEpithet specificEpithet</span></span>
-<span><span class="co">#&gt; ASV7  NA                     NA           NA             </span></span>
-<span><span class="co">#&gt; ASV8  "Stereum ostrea"       "Stereum"    "ostrea"       </span></span>
-<span><span class="co">#&gt; ASV12 NA                     "Xylodon"    NA             </span></span>
-<span><span class="co">#&gt; ASV18 "Stereum ostrea"       "Stereum"    "ostrea"       </span></span>
-<span><span class="co">#&gt; ASV25 "Ossicaulis lachnopus" "Ossicaulis" "lachnopus"    </span></span>
-<span><span class="co">#&gt; ASV26 "Stereum hirsutum"     "Stereum"    "hirsutum"     </span></span>
+<span><span class="co">#&gt;       currentCanonicalSimple currentCanonicalSimple_dataSourceId</span></span>
+<span><span class="co">#&gt; ASV7  NA                     NA                                 </span></span>
+<span><span class="co">#&gt; ASV8  "Stereum ostrea"       "210"                              </span></span>
+<span><span class="co">#&gt; ASV12 NA                     "210"                              </span></span>
+<span><span class="co">#&gt; ASV18 "Stereum ostrea"       "210"                              </span></span>
+<span><span class="co">#&gt; ASV25 "Ossicaulis lachnopus" "210"                              </span></span>
+<span><span class="co">#&gt; ASV26 "Stereum hirsutum"     "210"                              </span></span>
+<span><span class="co">#&gt;       currentCanonicalSimple_dataSourceTitleShort genusEpithet specificEpithet</span></span>
+<span><span class="co">#&gt; ASV7  NA                                          NA           NA             </span></span>
+<span><span class="co">#&gt; ASV8  "TAXREF"                                    "Stereum"    "ostrea"       </span></span>
+<span><span class="co">#&gt; ASV12 "TAXREF"                                    "Xylodon"    NA             </span></span>
+<span><span class="co">#&gt; ASV18 "TAXREF"                                    "Stereum"    "ostrea"       </span></span>
+<span><span class="co">#&gt; ASV25 "TAXREF"                                    "Ossicaulis" "lachnopus"    </span></span>
+<span><span class="co">#&gt; ASV26 "TAXREF"                                    "Stereum"    "hirsutum"     </span></span>
 <span><span class="co">#&gt;       genusSpeciesEpithet    namePublishedInYear authorship bracketauthorship</span></span>
 <span><span class="co">#&gt; ASV7  NA                     NA                  NA         NA               </span></span>
 <span><span class="co">#&gt; ASV8  "Stereum ostrea"       "1838"              "Fr."      "Blume &amp; T.Nees" </span></span>
@@ -418,20 +425,97 @@
 <span><span class="co">#&gt; ASV18 "Stereum ostrea"       "1838"              "Fr."      "Blume &amp; T.Nees" </span></span>
 <span><span class="co">#&gt; ASV25 "Ossicaulis lachnopus" "2000"              "Contu"    "Fr."            </span></span>
 <span><span class="co">#&gt; ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         </span></span>
-<span><span class="co">#&gt;       scientificNameAuthorship Global_occurences lang page_length page_views</span></span>
-<span><span class="co">#&gt; ASV7  NA                       NA                NA   NA          NA        </span></span>
-<span><span class="co">#&gt; ASV8  "(Blume &amp; T.Nees) Fr."   " 11646"          " 9" "4404.667"  "1157"    </span></span>
-<span><span class="co">#&gt; ASV12 "(Pers.) Gray"           NA                NA   NA          NA        </span></span>
-<span><span class="co">#&gt; ASV18 "(Blume &amp; T.Nees) Fr."   " 11646"          " 9" "4404.667"  "1157"    </span></span>
-<span><span class="co">#&gt; ASV25 "(Fr.) Contu"            "   227"          " 4" "2340.000"  "  24"    </span></span>
-<span><span class="co">#&gt; ASV26 "(Willd.) Pers."         "122743"          "25" "4700.778"  "   0"    </span></span>
-<span><span class="co">#&gt;       taxon_id    taxa_name             </span></span>
-<span><span class="co">#&gt; ASV7  NA          "NA"                  </span></span>
-<span><span class="co">#&gt; ASV8  "Q2710042"  "Stereum ostrea"      </span></span>
-<span><span class="co">#&gt; ASV12 NA          "NA"                  </span></span>
-<span><span class="co">#&gt; ASV18 "Q2710042"  "Stereum ostrea"      </span></span>
-<span><span class="co">#&gt; ASV25 "Q10613125" "Ossicaulis lachnopus"</span></span>
-<span><span class="co">#&gt; ASV26 "Q557377"   "Stereum hirsutum"</span></span>
+<span><span class="co">#&gt;       scientificNameAuthorship Global_occurences ft_GENUS     ft_jrk_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                       NA                NA           NA             </span></span>
+<span><span class="co">#&gt; ASV8  "(Blume &amp; T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt; ASV12 "(Pers.) Gray"           NA                "Xylodon"    "jrk09485"     </span></span>
+<span><span class="co">#&gt; ASV18 "(Blume &amp; T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt; ASV25 "(Fr.) Contu"            "   237"          "Ossicaulis" "jrk05975"     </span></span>
+<span><span class="co">#&gt; ASV26 "(Willd.) Pers."         "125662"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt;       ft_Phylum       ft_Class         ft_Order          ft_Family       </span></span>
+<span><span class="co">#&gt; ASV7  NA              NA               NA                NA              </span></span>
+<span><span class="co">#&gt; ASV8  "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    </span></span>
+<span><span class="co">#&gt; ASV12 "Basidiomycota" "Agaricomycetes" "Hymenochaetales" "Schizoporaceae"</span></span>
+<span><span class="co">#&gt; ASV18 "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    </span></span>
+<span><span class="co">#&gt; ASV25 "Basidiomycota" "Agaricomycetes" "Agaricales"      "Lyophyllaceae" </span></span>
+<span><span class="co">#&gt; ASV26 "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    </span></span>
+<span><span class="co">#&gt;       ft_COMMENT.on.genus ft_primary_lifestyle ft_Secondary_lifestyle</span></span>
+<span><span class="co">#&gt; ASV7  NA                  NA                   NA                    </span></span>
+<span><span class="co">#&gt; ASV8  ""                  "wood_saprotroph"    ""                    </span></span>
+<span><span class="co">#&gt; ASV12 ""                  "wood_saprotroph"    ""                    </span></span>
+<span><span class="co">#&gt; ASV18 ""                  "wood_saprotroph"    ""                    </span></span>
+<span><span class="co">#&gt; ASV25 ""                  "wood_saprotroph"    ""                    </span></span>
+<span><span class="co">#&gt; ASV26 ""                  "wood_saprotroph"    ""                    </span></span>
+<span><span class="co">#&gt;       ft_Comment_on_lifestyle_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                              </span></span>
+<span><span class="co">#&gt; ASV8  ""                              </span></span>
+<span><span class="co">#&gt; ASV12 ""                              </span></span>
+<span><span class="co">#&gt; ASV18 ""                              </span></span>
+<span><span class="co">#&gt; ASV25 ""                              </span></span>
+<span><span class="co">#&gt; ASV26 ""                              </span></span>
+<span><span class="co">#&gt;       ft_Endophytic_interaction_capability_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                                           </span></span>
+<span><span class="co">#&gt; ASV8  ""                                           </span></span>
+<span><span class="co">#&gt; ASV12 ""                                           </span></span>
+<span><span class="co">#&gt; ASV18 ""                                           </span></span>
+<span><span class="co">#&gt; ASV25 ""                                           </span></span>
+<span><span class="co">#&gt; ASV26 ""                                           </span></span>
+<span><span class="co">#&gt;       ft_Plant_pathogenic_capacity_template ft_Decay_substrate_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                                    NA                         </span></span>
+<span><span class="co">#&gt; ASV8  ""                                    "wood"                     </span></span>
+<span><span class="co">#&gt; ASV12 ""                                    "wood"                     </span></span>
+<span><span class="co">#&gt; ASV18 ""                                    "wood"                     </span></span>
+<span><span class="co">#&gt; ASV25 ""                                    "wood"                     </span></span>
+<span><span class="co">#&gt; ASV26 ""                                    "wood"                     </span></span>
+<span><span class="co">#&gt;       ft_Decay_type_template ft_Aquatic_habitat_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                     NA                         </span></span>
+<span><span class="co">#&gt; ASV8  "white_rot"            "non-aquatic"              </span></span>
+<span><span class="co">#&gt; ASV12 "white_rot"            "partly_aquatic"           </span></span>
+<span><span class="co">#&gt; ASV18 "white_rot"            "non-aquatic"              </span></span>
+<span><span class="co">#&gt; ASV25 "brown_rot"            "non-aquatic"              </span></span>
+<span><span class="co">#&gt; ASV26 "white_rot"            "non-aquatic"              </span></span>
+<span><span class="co">#&gt;       ft_Animal_biotrophic_capacity_template ft_Specific_hosts</span></span>
+<span><span class="co">#&gt; ASV7  NA                                     NA               </span></span>
+<span><span class="co">#&gt; ASV8  ""                                     ""               </span></span>
+<span><span class="co">#&gt; ASV12 ""                                     ""               </span></span>
+<span><span class="co">#&gt; ASV18 ""                                     ""               </span></span>
+<span><span class="co">#&gt; ASV25 ""                                     ""               </span></span>
+<span><span class="co">#&gt; ASV26 ""                                     ""               </span></span>
+<span><span class="co">#&gt;       ft_Growth_form_template ft_Fruitbody_type_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                      NA                        </span></span>
+<span><span class="co">#&gt; ASV8  "filamentous_mycelium"  "polyporoid"              </span></span>
+<span><span class="co">#&gt; ASV12 "filamentous_mycelium"  "corticioid"              </span></span>
+<span><span class="co">#&gt; ASV18 "filamentous_mycelium"  "polyporoid"              </span></span>
+<span><span class="co">#&gt; ASV25 "filamentous_mycelium"  "agaricoid"               </span></span>
+<span><span class="co">#&gt; ASV26 "filamentous_mycelium"  "polyporoid"              </span></span>
+<span><span class="co">#&gt;       ft_Hymenium_type_template ft_Ectomycorrhiza_exploration_type_template</span></span>
+<span><span class="co">#&gt; ASV7  NA                        NA                                         </span></span>
+<span><span class="co">#&gt; ASV8  "smooth"                  ""                                         </span></span>
+<span><span class="co">#&gt; ASV12 "hydnoid"                 ""                                         </span></span>
+<span><span class="co">#&gt; ASV18 "smooth"                  ""                                         </span></span>
+<span><span class="co">#&gt; ASV25 "gills"                   ""                                         </span></span>
+<span><span class="co">#&gt; ASV26 "smooth"                  ""                                         </span></span>
+<span><span class="co">#&gt;       ft_Ectomycorrhiza_lineage_template ft_primary_photobiont</span></span>
+<span><span class="co">#&gt; ASV7  NA                                 NA                   </span></span>
+<span><span class="co">#&gt; ASV8  ""                                 ""                   </span></span>
+<span><span class="co">#&gt; ASV12 ""                                 ""                   </span></span>
+<span><span class="co">#&gt; ASV18 ""                                 ""                   </span></span>
+<span><span class="co">#&gt; ASV25 ""                                 ""                   </span></span>
+<span><span class="co">#&gt; ASV26 ""                                 ""                   </span></span>
+<span><span class="co">#&gt;       ft_secondary_photobiont ft_X lang page_length page_views taxon_id   </span></span>
+<span><span class="co">#&gt; ASV7  NA                      NA   NA   NA          NA         NA         </span></span>
+<span><span class="co">#&gt; ASV8  ""                      ""   "10" "5771.200"  "1391"     "Q2710042" </span></span>
+<span><span class="co">#&gt; ASV12 ""                      ""   NA   NA          NA         NA         </span></span>
+<span><span class="co">#&gt; ASV18 ""                      ""   "10" "5771.200"  "1391"     "Q2710042" </span></span>
+<span><span class="co">#&gt; ASV25 ""                      ""   " 4" "2337.667"  "   0"     "Q10613125"</span></span>
+<span><span class="co">#&gt; ASV26 ""                      ""   "25" "4714.667"  "   0"     "Q557377"  </span></span>
+<span><span class="co">#&gt;       taxa_name             </span></span>
+<span><span class="co">#&gt; ASV7  "NA"                  </span></span>
+<span><span class="co">#&gt; ASV8  "Stereum ostrea"      </span></span>
+<span><span class="co">#&gt; ASV12 "NA"                  </span></span>
+<span><span class="co">#&gt; ASV18 "Stereum ostrea"      </span></span>
+<span><span class="co">#&gt; ASV25 "Ossicaulis lachnopus"</span></span>
+<span><span class="co">#&gt; ASV26 "Stereum hirsutum"</span></span>
 <span></span>
 <span><span class="co"># Alternative: Query specific taxa without a phyloseq object</span></span>
 <span><span class="va">taxa_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_gbif_occur_pq.html">tax_gbif_occur_pq</a></span><span class="op">(</span></span>
@@ -445,10 +529,10 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">taxa_info</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 13</span></span>
 <span><span class="co">#&gt; # Groups:   query_name [2]</span></span>
-<span><span class="co">#&gt;   query_name      NL    US    GB    DE    CA    SE    DK    RU    AU    AT    NO</span></span>
+<span><span class="co">#&gt;   query_name      NL    US    DE    GB    CA    DK    SE    RU    AT    AU    NO</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Amanita mu… 129998 31892 25817 24581 10360  9176  9015  8851  8371  7773    NA</span></span>
-<span><span class="co">#&gt; 2 Boletus ed…   5828  5970 10549  4864    NA 12994  5976  4186    NA  3871  4593</span></span>
+<span><span class="co">#&gt; 1 Amanita mu… 136077 34855 32126 28672 11912 10302 10237  9989  8407  8369    NA</span></span>
+<span><span class="co">#&gt; 2 Boletus ed…   6888  6657  5826 11147    NA  6379 13646  4653  4032    NA  4825</span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: CH &lt;int&gt;</span></span></code></pre></div>
 </div>
 </div>
@@ -458,9 +542,9 @@
 <p><strong>taxinfo</strong> integrates with multiple authoritative data sources:</p>
 <table class="table">
 <colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
+<col width="6%">
+<col width="12%">
+<col width="81%">
 </colgroup>
 <thead><tr class="header">
 <th>Source</th>
@@ -469,18 +553,74 @@
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><strong>GBIF</strong></td>
-<td>Global biodiversity occurrence data</td>
+<td><strong>GNA</strong></td>
+<td>Global Names Architecture for name verification</td>
 <td>
-<code><a href="reference/tax_gbif_occur_pq.html">tax_gbif_occur_pq()</a></code>, <code><a href="reference/plot_tax_gbif_pq.html">plot_tax_gbif_pq()</a></code>
+<code><a href="reference/gna_verifier_pq.html">gna_verifier_pq()</a></code>, <code><a href="reference/tax_crosscheck_gbif_pq.html">tax_crosscheck_gbif_pq()</a></code>
 </td>
 </tr>
 <tr class="even">
-<td><strong>Wikipedia</strong></td>
-<td>Encyclopedia data and page statistics</td>
+<td><strong>GBIF</strong></td>
+<td>Global biodiversity occurrence data</td>
 <td>
-<code><a href="reference/tax_get_wk_info_pq.html">tax_get_wk_info_pq()</a></code>, <code><a href="reference/tax_get_wk_pages_info.html">tax_get_wk_pages_info()</a></code>
+<code><a href="reference/tax_gbif_occur_pq.html">tax_gbif_occur_pq()</a></code>, <code><a href="reference/tax_gbif_occur_coords.html">tax_gbif_occur_coords()</a></code>, <code><a href="reference/tax_gbif_alt.html">tax_gbif_alt()</a></code>, <code><a href="reference/tax_alt_ses_pq.html">tax_alt_ses_pq()</a></code>, <code><a href="reference/tax_occur_check.html">tax_occur_check()</a></code>, <code><a href="reference/tax_occur_check_pq.html">tax_occur_check_pq()</a></code>, <code><a href="reference/tax_occur_multi_check_pq.html">tax_occur_multi_check_pq()</a></code>, <code><a href="reference/tax_harmonize_backbone_pq.html">tax_harmonize_backbone_pq()</a></code>, <code><a href="reference/tax_crosscheck_gbif_pq.html">tax_crosscheck_gbif_pq()</a></code>, <code><a href="reference/range_bioreg_pq.html">range_bioreg_pq()</a></code>, <code><a href="reference/range_bioreg_pq.html">plot_range_bioreg_pq()</a></code>, <code><a href="reference/plot_tax_gbif_pq.html">plot_tax_gbif_pq()</a></code>, <code><a href="reference/plot_tax_alt_pq.html">plot_tax_alt_pq()</a></code>, <code><a href="reference/tax_photos_pq.html">tax_photos_pq()</a></code>
 </td>
+</tr>
+<tr class="odd">
+<td><strong>WWF/TNC ecoregions</strong></td>
+<td>Map of the terrestrial ecoregions</td>
+<td>
+<code><a href="reference/tax_ecoregion_occur.html">tax_ecoregion_occur()</a></code>, <code><a href="reference/tax_ecoregion_occur_pq.html">tax_ecoregion_occur_pq()</a></code>, <code><a href="reference/tax_check_ecoregion.html">tax_check_ecoregion()</a></code>, <code><a href="reference/points_to_ecoregions.html">points_to_ecoregions()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td><strong>NCBI Nucleotide</strong></td>
+<td>Public nucleotide sequences</td>
+<td><code><a href="reference/tax_retroblast_pq.html">tax_retroblast_pq()</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>FungalTraits</strong></td>
+<td>Genus-level traits of fungi</td>
+<td>
+<code><a href="reference/fungal_traits_guilds.html">fungal_traits_guilds()</a></code>, <code><a href="reference/tax_info_pq.html">tax_info_pq()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td><strong>FUNGuild</strong></td>
+<td>Trophic mode and guild of fungi</td>
+<td><code><a href="reference/fungal_traits_guilds.html">fungal_traits_guilds()</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>FunEndo</strong></td>
+<td>Fungal endophytes and their hosts</td>
+<td><code><a href="reference/tax_funendo_pq.html">tax_funendo_pq()</a></code></td>
+</tr>
+<tr class="even">
+<td><strong>Fungal spore traits</strong></td>
+<td>Spore size and shape of fungi</td>
+<td><code><a href="reference/tax_spores_volume_pq.html">tax_spores_volume_pq()</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>MycoDB</strong></td>
+<td>Spore sizes from a mycological website</td>
+<td>
+<code><a href="reference/tax_spores_size_pq.html">tax_spores_size_pq()</a></code>, <code><a href="reference/extract_spores_mycodb.html">extract_spores_mycodb()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td><strong>BactoTraits</strong></td>
+<td>Morphological and physiological traits of bacteria</td>
+<td><code><a href="reference/tax_bactotraits_pq.html">tax_bactotraits_pq()</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>FAPROTAX</strong></td>
+<td>Metabolic and ecological functions of prokaryotes</td>
+<td><code><a href="reference/tax_faprotax_pq.html">tax_faprotax_pq()</a></code></td>
+</tr>
+<tr class="even">
+<td><strong>metaTraits</strong></td>
+<td>Phenotypic traits of bacteria and archaea</td>
+<td><code><a href="reference/tax_metatraits_pq.html">tax_metatraits_pq()</a></code></td>
 </tr>
 <tr class="odd">
 <td><strong>GLOBI</strong></td>
@@ -488,19 +628,41 @@
 <td><code><a href="reference/tax_globi_pq.html">tax_globi_pq()</a></code></td>
 </tr>
 <tr class="even">
+<td><strong>BioShifts</strong></td>
+<td>Range shifts under climate change</td>
+<td><code><a href="reference/tax_bioshifts_pq.html">tax_bioshifts_pq()</a></code></td>
+</tr>
+<tr class="odd">
 <td><strong>OpenAlex</strong></td>
 <td>Scientific literature database</td>
 <td><code><a href="reference/tax_oa_pq.html">tax_oa_pq()</a></code></td>
 </tr>
+<tr class="even">
+<td><strong>Wikipedia</strong></td>
+<td>Encyclopedia data and page statistics</td>
+<td>
+<code><a href="reference/tax_get_wk_info_pq.html">tax_get_wk_info_pq()</a></code>, <code><a href="reference/tax_get_wk_lang.html">tax_get_wk_lang()</a></code>, <code><a href="reference/tax_get_wk_pages_info.html">tax_get_wk_pages_info()</a></code>, <code><a href="reference/tax_photos_pq.html">tax_photos_pq()</a></code>
+</td>
+</tr>
 <tr class="odd">
+<td><strong>IUCN Red List</strong></td>
+<td>Conservation status of species</td>
+<td><code><a href="reference/tax_iucn_code_pq.html">tax_iucn_code_pq()</a></code></td>
+</tr>
+<tr class="even">
 <td><strong>TAXREF</strong></td>
 <td>French national taxonomic reference</td>
 <td><code><a href="reference/tax_info_pq.html">tax_info_pq()</a></code></td>
 </tr>
+<tr class="odd">
+<td><strong>BDC-Statuts</strong></td>
+<td>Legal and conservation statuses in France</td>
+<td><code><a href="reference/tax_info_pq.html">tax_info_pq()</a></code></td>
+</tr>
 <tr class="even">
-<td><strong>GNA</strong></td>
-<td>Global Names Architecture for name verification</td>
-<td><code><a href="reference/gna_verifier_pq.html">gna_verifier_pq()</a></code></td>
+<td><strong>EPPO</strong></td>
+<td>Plant pests regulated in France</td>
+<td><code><a href="reference/tax_info_pq.html">tax_info_pq()</a></code></td>
 </tr>
 <tr class="odd">
 <td><strong>Custom CSV</strong></td>
@@ -509,6 +671,255 @@
 </tr>
 </tbody>
 </table>
+<p>The tables below list every database queried by taxinfo, grouped by what it is used for, with its size on 2026-11-12. They are generated by <code>data-raw/data_sources.R</code>.</p>
+<ul>
+<li>
+<strong>Traits</strong>: number of information columns of the database (taxon names, higher ranks and identifiers left out).</li>
+<li>
+<strong>Values</strong>: number of non-empty cells in those columns. For an online service, the number of records it announces that day.</li>
+<li>A description states the unit when a database is not a plain table.</li>
+</ul>
+<div class="section level3">
+<h3 id="flag-doubtful-assignments">Flag doubtful assignments<a class="anchor" aria-label="anchor" href="#flag-doubtful-assignments"></a>
+</h3>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="33%">
+<col width="60%">
+<col width="2%">
+<col width="4%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Database</th>
+<th align="left">Description</th>
+<th align="right">Traits</th>
+<th align="right">Values</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="https://verifier.globalnames.org" class="external-link">Global Names Verifier</a></td>
+<td align="left">Resolves scientific names against many taxonomic data sources (Catalogue of Life, GBIF, NCBI, Index Fungorum, TAXREF…); used to verify and correct the names. Values: name records over all its data sources.</td>
+<td align="right"></td>
+<td align="right">87,534,396</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://www.gbif.org" class="external-link">GBIF</a></td>
+<td align="left">Occurrence records and taxonomic backbone; used for occurrences around the samples, ecoregion and altitude profiles and name matching, and as a source of photos. Values: occurrence records.</td>
+<td align="right"></td>
+<td align="right">3,755,895,178</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.worldwildlife.org/publications/terrestrial-ecoregions-of-the-world" class="external-link">WWF/TNC terrestrial ecoregions</a></td>
+<td align="left">Map of the terrestrial ecoregions, biomes and realms; used to compare the ecoregion of a sample with those where a taxon is recorded in GBIF.</td>
+<td align="right">16</td>
+<td align="right">10,184</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://www.ncbi.nlm.nih.gov/nucleotide/" class="external-link">NCBI Nucleotide</a></td>
+<td align="left">Public nucleotide sequences; used to fetch the sequences of the assigned species name and BLAST them back against the ASVs. Values: sequence records.</td>
+<td align="right"></td>
+<td align="right">745,289,657</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="add-ecological-traits">Add ecological traits<a class="anchor" aria-label="anchor" href="#add-ecological-traits"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="21%">
+<col width="72%">
+<col width="2%">
+<col width="3%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Database</th>
+<th align="left">Description</th>
+<th align="right">Traits</th>
+<th align="right">Values</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="https://doi.org/10.1007/s13225-020-00466-2" class="external-link">FungalTraits</a></td>
+<td align="left">Genus-level traits of fungi: lifestyles, decay type, growth form, fruitbody and hymenium type, ectomycorrhizal exploration type…</td>
+<td align="right">18</td>
+<td align="right">59,848</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://github.com/UMNFuN/FUNGuild" class="external-link">FUNGuild</a></td>
+<td align="left">Trophic mode and ecological guild of fungal taxa, with a confidence ranking.</td>
+<td align="right">7</td>
+<td align="right">111,278</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://doi.org/10.65390/fdiv.2026.136016" class="external-link">FunEndo</a></td>
+<td align="left">Records of fungal endophytes with their host plant, plant organ, location, climate and reference.</td>
+<td align="right">21</td>
+<td align="right">1,424,188</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://github.com/bokulich-lab/q2-fungal-traits" class="external-link">Fungal spore traits</a></td>
+<td align="left">Spore type, length, width, area, volume and shape of fungal species.</td>
+<td align="right">6</td>
+<td align="right">171,045</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.mycodb.fr" class="external-link">MycoDB</a></td>
+<td align="left">French mycological website with one page per species; used to read spore sizes. Queried page by page, so it cannot be counted.</td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://doi.org/10.24396/ORDAR-182" class="external-link">BactoTraits</a></td>
+<td align="left">Morphological and physiological traits of bacterial strains (oxygen, pH, temperature and salinity preferences, shape, motility…) built from BacDive. Traits: number of traits; values: filled trait-modality cells of the strain-level dataset.</td>
+<td align="right">31</td>
+<td align="right">1,529,887</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="http://www.loucalab.com/archive/FAPROTAX/" class="external-link">FAPROTAX</a></td>
+<td align="left">Metabolic and ecological functions of prokaryotes (nitrification, methanogenesis, fermentation…) taken from the literature on cultured strains. Traits: functional groups; values: taxon-function entries.</td>
+<td align="right">90</td>
+<td align="right">7,827</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://metatraits.embl.de" class="external-link">metaTraits</a></td>
+<td align="left">Harmonised phenotypic traits of bacteria and archaea, from culture collections and genome-based predictions, on the GTDB taxonomy. Traits: distinct traits; values: species-trait summaries (GTDB species file).</td>
+<td align="right">2,229</td>
+<td align="right">7,549,523</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.globalbioticinteractions.org" class="external-link">GloBI</a></td>
+<td align="left">Species interactions (parasite of, eats, pollinates, has host…) gathered from the literature and from datasets. Traits: interaction types; the API gives no total number of interactions.</td>
+<td align="right">49</td>
+<td align="right"></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://bioshifts.github.io/BioShiftR/" class="external-link">BioShifts</a></td>
+<td align="left">Documented range shifts of species under climate change: latitudinal and elevational shift rates and their direction.</td>
+<td align="right">6</td>
+<td align="right">190,566</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="add-non-ecological-metadata">Add non-ecological metadata<a class="anchor" aria-label="anchor" href="#add-non-ecological-metadata"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="19%">
+<col width="73%">
+<col width="2%">
+<col width="4%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Database</th>
+<th align="left">Description</th>
+<th align="right">Traits</th>
+<th align="right">Values</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="https://openalex.org" class="external-link">OpenAlex</a></td>
+<td align="left">Open index of scholarly works; used to count (and list) the publications that name each taxon in their title or abstract. Values: indexed works.</td>
+<td align="right"></td>
+<td align="right">315,259,772</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://www.wikidata.org" class="external-link">Wikidata and Wikipedia</a></td>
+<td align="left">Taxon items linked to the Wikipedia pages in every language and to Wikimedia Commons; used for the number of pages, page views and photos. Values: Wikidata items with a taxon name.</td>
+<td align="right"></td>
+<td align="right">4,002,302</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://www.iucnredlist.org" class="external-link">IUCN Red List (through GBIF)</a></td>
+<td align="left">Conservation status of species (Least Concern to Extinct), read from the copy of the Red List held by GBIF. Values: accepted species in that copy.</td>
+<td align="right"></td>
+<td align="right">175,909</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://inpn.mnhn.fr/referentiels-donnees" class="external-link">TAXREF v18</a></td>
+<td align="left">French national taxonomic reference, all kingdoms: rank, vernacular names, habitat and biogeographic status in each French territory. taxinfo bundles its fungi.</td>
+<td align="right">26</td>
+<td align="right">7,464,596</td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="https://inpn.mnhn.fr/referentiels-donnees" class="external-link">BDC-Statuts v18</a></td>
+<td align="left">Legal and conservation statuses of species in France: red lists, protection, regulations, international conventions. Traits: status types; values: statuses given to a taxon in a territory. taxinfo bundles an extract in wide format.</td>
+<td align="right">24</td>
+<td align="right">447,664</td>
+</tr>
+<tr class="even">
+<td align="left"><a href="https://gd.eppo.int" class="external-link">EPPO: organisms regulated in France</a></td>
+<td align="left">List of the plant pests regulated in France and their category, taken from the EPPO Global Database; the lists of other countries are available on the same site.</td>
+<td align="right">4</td>
+<td align="right">3,167</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="references-of-the-databases">References of the databases<a class="anchor" aria-label="anchor" href="#references-of-the-databases"></a>
+</h3>
+<ul>
+<li>
+<strong>Global Names Verifier</strong>: Mozzherin, D. Global Names Verifier (GNverifier). Global Names Architecture.</li>
+<li>
+<strong>GBIF</strong>: GBIF.org. GBIF: the Global Biodiversity Information Facility. GBIF Secretariat (2023). GBIF Backbone Taxonomy. <a href="https://doi.org/10.15468/39omei" class="external-link uri">https://doi.org/10.15468/39omei</a>
+</li>
+<li>
+<strong>WWF/TNC terrestrial ecoregions</strong>: Olson, D. M. et al. (2001). Terrestrial ecoregions of the world: a new map of life on Earth. BioScience, 51(11), 933-938. <a href="https://doi.org/10.1641/0006-3568(2001)051%5B0933:TEOTWA%5D2.0.CO;2" class="external-link uri">https://doi.org/10.1641/0006-3568(2001)051%5B0933:TEOTWA%5D2.0.CO;2</a>
+</li>
+<li>
+<strong>NCBI Nucleotide</strong>: Sayers, E. W. et al. (2024). Database resources of the National Center for Biotechnology Information in 2025. Nucleic Acids Research, 53(D1). <a href="https://doi.org/10.1093/nar/gkae979" class="external-link uri">https://doi.org/10.1093/nar/gkae979</a>
+</li>
+<li>
+<strong>FungalTraits</strong>: Polme, S. et al. (2020). FungalTraits: a user-friendly traits database of fungi and fungus-like stramenopiles. Fungal Diversity, 105, 1-16. <a href="https://doi.org/10.1007/s13225-020-00466-2" class="external-link uri">https://doi.org/10.1007/s13225-020-00466-2</a>
+</li>
+<li>
+<strong>FUNGuild</strong>: Nguyen, N. H. et al. (2016). FUNGuild: an open annotation tool for parsing fungal community datasets by ecological guild. Fungal Ecology, 20, 241-248. <a href="https://doi.org/10.1016/j.funeco.2015.06.006" class="external-link uri">https://doi.org/10.1016/j.funeco.2015.06.006</a>
+</li>
+<li>
+<strong>FunEndo</strong>: Moghaddam, M. S. H. et al. (2026). FunEndo: a comprehensive global-scale fungal endophyte repository. Fungal Diversity, 136(2). <a href="https://doi.org/10.65390/fdiv.2026.136016" class="external-link uri">https://doi.org/10.65390/fdiv.2026.136016</a>
+</li>
+<li>
+<strong>Fungal spore traits</strong>: Aguilar-Trigueros, C. A. et al. (2023). Symbiotic status alters fungal eco-evolutionary offspring trajectories. Ecology Letters, 26(9), 1523-1534. <a href="https://doi.org/10.1111/ele.14271" class="external-link uri">https://doi.org/10.1111/ele.14271</a>
+</li>
+<li>
+<strong>MycoDB</strong>: MycoDB, base de donnees mycologique.</li>
+<li>
+<strong>BactoTraits</strong>: Laderriere, V. et al. (2026). BactoTraits: a trait database for exploring functional diversity of bacterial communities. Scientific Data, 13(1). <a href="https://doi.org/10.1038/s41597-026-06652-2" class="external-link uri">https://doi.org/10.1038/s41597-026-06652-2</a>
+</li>
+<li>
+<strong>FAPROTAX</strong>: Louca, S., Parfrey, L. W. &amp; Doebeli, M. (2016). Decoupling function and taxonomy in the global ocean microbiome. Science, 353(6305), 1272-1277. <a href="https://doi.org/10.1126/science.aaf4507" class="external-link uri">https://doi.org/10.1126/science.aaf4507</a>
+</li>
+<li>
+<strong>metaTraits</strong>: Podlesny, D. et al. (2026). metaTraits: a large-scale integration of microbial phenotypic trait information. Nucleic Acids Research, 54(D1), D835-D841. <a href="https://doi.org/10.1093/nar/gkaf1241" class="external-link uri">https://doi.org/10.1093/nar/gkaf1241</a>
+</li>
+<li>
+<strong>GloBI</strong>: Poelen, J. H., Simons, J. D. &amp; Mungall, C. J. (2014). Global biotic interactions: an open infrastructure to share and analyze species-interaction datasets. Ecological Informatics, 24, 148-159. <a href="https://doi.org/10.1016/j.ecoinf.2014.08.005" class="external-link uri">https://doi.org/10.1016/j.ecoinf.2014.08.005</a>
+</li>
+<li>
+<strong>BioShifts</strong>: Lenoir, J. et al. (2020). Species better track climate warming in the oceans than on land. Nature Ecology &amp; Evolution, 4(8), 1044-1059. <a href="https://doi.org/10.1038/s41559-020-1198-2" class="external-link uri">https://doi.org/10.1038/s41559-020-1198-2</a>
+</li>
+<li>
+<strong>OpenAlex</strong>: Priem, J., Piwowar, H. &amp; Orr, R. (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv. <a href="https://doi.org/10.48550/arXiv.2205.01833" class="external-link uri">https://doi.org/10.48550/arXiv.2205.01833</a>
+</li>
+<li>
+<strong>Wikidata and Wikipedia</strong>: Vrandecic, D. &amp; Krotzsch, M. (2014). Wikidata: a free collaborative knowledgebase. Communications of the ACM, 57(10), 78-85. <a href="https://doi.org/10.1145/2629489" class="external-link uri">https://doi.org/10.1145/2629489</a>
+</li>
+<li>
+<strong>IUCN Red List (through GBIF)</strong>: IUCN. The IUCN Red List of Threatened Species.</li>
+<li>
+<strong>TAXREF v18</strong>: TAXREF [Eds] (2025). TAXREF v18.0, referentiel taxonomique pour la France. PatriNat (OFB-CNRS-MNHN-IRD), Museum national d’Histoire naturelle, Paris. <a href="https://inpn.mnhn.fr/telechargement/referentielEspece/taxref/18.0/menu" class="external-link uri">https://inpn.mnhn.fr/telechargement/referentielEspece/taxref/18.0/menu</a>
+</li>
+<li>
+<strong>BDC-Statuts v18</strong>: PatriNat (OFB-CNRS-MNHN-IRD). Base de connaissance Statuts des especes, version 18.</li>
+<li>
+<strong>EPPO: organisms regulated in France</strong>: EPPO. EPPO Global Database.</li>
+</ul>
+</div>
 </div>
 <div class="section level2">
 <h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>

@@ -51,6 +51,7 @@ Note that the csv file need to be in a wide-format, i.e. one line for each
     <li><a class="dropdown-item" href="../articles/gbif-functions.html">GBIF functions</a></li>
     <li><a class="dropdown-item" href="../articles/checking-taxa-presence.html">Checking taxa presence</a></li>
     <li><a class="dropdown-item" href="../articles/external-information.html">Adding information using external sources</a></li>
+    <li><a class="dropdown-item" href="../articles/data-sources.html">Which data source for which function</a></li>
     <li><a class="dropdown-item" href="../articles/surprise.html">Bayesian surprise</a></li>
     <li><a class="dropdown-item" href="../articles/sbc.html">Species Bound Cluster (SBC)</a></li>
   </ul></li>
@@ -144,13 +145,15 @@ Cannot be TRUE if `taxnames` is provided.</p></dd>
 
 <dt id="arg-col-prefix">col_prefix<a class="anchor" aria-label="anchor" href="#arg-col-prefix"></a></dt>
 <dd><p>A character string to be added as a prefix to the new
-columns names added to the tax_table slot of the phyloseq object.</p></dd>
+columns names added to the tax_table slot of the phyloseq object. Required
+when a column of the csv file already exists in the tax_table (e.g.
+`Phylum`): the function aborts otherwise.</p></dd>
 
 
 <dt id="arg-use-duck-db">use_duck_db<a class="anchor" aria-label="anchor" href="#arg-use-duck-db"></a></dt>
-<dd><p>(logical, default FALSE) If TRUE, use duckdb to handle
-the join between the csv file and the tax_table of the phyloseq object.
-Useful for large csv files.</p></dd>
+<dd><p>(logical, default FALSE) If TRUE, use duckdb to read
+only the rows of the csv file matching the taxonomic names, instead of
+reading the whole file in memory. Useful for large csv files.</p></dd>
 
 
 <dt id="arg-csv-cols-select">csv_cols_select<a class="anchor" aria-label="anchor" href="#arg-csv-cols-select"></a></dt>
@@ -183,7 +186,14 @@ Useful for large csv files.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
-object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.</p>
+object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+The new columns (the `csv_taxonomic_rank` column, `NA` for taxa without a
+match, and the `csv_cols_select` columns, all prefixed by `col_prefix`)
+are appended after the existing columns of the tax_table, which are left
+untouched (including a `taxa_name` column). When `taxnames` is provided,
+the tibble has one row per name, starting with a `taxa_name` column. When
+a value of `csv_taxonomic_rank` is duplicated in the csv file, only its
+first row is used.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

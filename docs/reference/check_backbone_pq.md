@@ -6,22 +6,31 @@ href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle
 alt="lifecycle-experimental"\>\</a\>
 
 \[gna_verifier_pq()\] records, for each taxon, the Global Names
-Architecture (GNA) data source of its best match (columns
-\`dataSourceId\` and \`dataSourceTitleShort\` of the \`tax_table\`).
-This function compares these data sources with the backbone queried by a
-downstream function and emits an informative message when they differ.
-Mixing two sources of taxonomic truth (e.g. names verified against
-TAXREF then queried in the GBIF backbone) silently lowers match rates,
-because each backbone has its own synonymy and spelling.
+Architecture (GNA) data source of its best match, in columns named after
+the column they document: \`currentCanonicalSimple_dataSourceId\` and
+\`currentCanonicalSimple_dataSourceTitleShort\` (prefixed like the other
+columns when \`col_prefix\` is used, e.g.
+\`taxref_currentCanonicalSimple_dataSourceId\`). This function compares
+these data sources with the backbone queried by a downstream function
+and emits an informative message when they differ. Mixing two sources of
+taxonomic truth (e.g. names verified against TAXREF then queried in the
+GBIF backbone) silently lowers match rates, because each backbone has
+its own synonymy and spelling.
 
 By default the expected backbone is the GBIF checklist used by the GBIF
 functions of taxinfo (see the \`taxinfo.gbif_checklist\` option in
 \[gbif_key_to_col()\]): the GBIF backbone (GNA data source \`11\`) or
-the Catalogue of Life Extended Release (closest GNA data source: \`1\`,
-Catalogue of Life). The GBIF functions (\[tax_gbif_occur_pq()\],
-\[tax_gbif_alt()\], \[tax_iucn_code_pq()\], \[tax_photos_pq()\],
-\[tax_occur_check_pq()\], \[tax_ecoregion_occur_pq()\]) call this check
-automatically when a phyloseq object is provided.
+the Catalogue of Life Extended Release (GNA data source \`13\`,
+Catalogue of Life XR; names verified against the base Catalogue of Life,
+GNA data source \`1\`, are also accepted). The GBIF functions
+(\[tax_gbif_occur_pq()\], \[tax_gbif_alt()\], \[tax_iucn_code_pq()\],
+\[tax_photos_pq()\], \[tax_occur_check_pq()\],
+\[tax_ecoregion_occur_pq()\]) call this check automatically when a
+phyloseq object is provided. So do \[tax_retroblast_pq()\] (expected
+data source: NCBI, \`4\`), \[tax_get_wk_info_pq()\] and
+\[tax_photos_pq()\] with \`source = "wikitaxa"\` (expected data source:
+Wikidata, \`207\`). See \`vignette("data-sources")\` for the data source
+matching each function.
 
 ## Usage
 
@@ -30,7 +39,7 @@ check_backbone_pq(
   physeq,
   expected_source = NULL,
   checklist = NULL,
-  taxonomic_rank = NULL,
+  taxonomic_rank = "currentCanonicalSimple",
   source_col = NULL,
   verbose = TRUE
 )
@@ -46,8 +55,9 @@ check_backbone_pq(
 - expected_source:
 
   (integer vector, default \`NULL\`) GNA data source id(s) of the
-  backbone queried downstream (e.g. \`11\` for the GBIF backbone,
-  \`210\` for TaxRef). If \`NULL\`, it is derived from \`checklist\`.
+  backbone queried downstream (e.g. \`11\` for the GBIF backbone, \`4\`
+  for NCBI, \`210\` for TaxRef). If \`NULL\`, it is derived from
+  \`checklist\`.
 
 - checklist:
 
@@ -59,16 +69,19 @@ check_backbone_pq(
 
 - taxonomic_rank:
 
-  (character, default \`NULL\`) The \`tax_table\` column(s) used as
-  taxonomic names by the downstream function. If given, the check only
-  runs when one of them is a \[gna_verifier_pq()\] output column (e.g.
-  \`"currentCanonicalSimple"\`, possibly prefixed), and the data source
-  column with the same prefix is used.
+  (character, default \`"currentCanonicalSimple"\`) The \`tax_table\`
+  column(s) used as taxonomic names by the downstream function. The data
+  source column is \`\<taxonomic_rank\>\_dataSourceId\`. For the other
+  \[gna_verifier_pq()\] output columns (e.g. \`"genusEpithet"\` or
+  \`"taxref_genusSpeciesEpithet"\`), the source column of the
+  \`currentCanonicalSimple\` column with the same prefix is used. When
+  no source column applies (e.g. \`c("Genus", "Species")\`), nothing is
+  checked.
 
 - source_col:
 
-  (character, default \`NULL\`) Name of the data source column. If
-  \`NULL\`, it is detected (column ending in \`"dataSourceId"\`).
+  (character, default \`NULL\`) Name of the data source column, to
+  bypass the lookup from \`taxonomic_rank\`.
 
 - verbose:
 
@@ -98,5 +111,14 @@ check_backbone_pq(data_fungi_mini_taxref, checklist = "backbone")
 
 # Expected backbone given explicitly
 check_backbone_pq(data_fungi_mini_taxref, expected_source = 210)
+
+# Two verifications kept side by side, each with its own data source
+data_fungi_mini_2 <- data_fungi_mini_taxref |>
+  gna_verifier_pq(data_sources = 11, col_prefix = "gbif_")
+check_backbone_pq(
+  data_fungi_mini_2,
+  checklist = "backbone",
+  taxonomic_rank = "gbif_currentCanonicalSimple"
+)
 } # }
 ```

@@ -122,16 +122,16 @@ concatenation of the `genusEpithet` and `specificEpithet` fields.
 
 ``` r
 library(taxinfo)
-#> Loading required package: MiscMetabar
-#> Loading required package: phyloseq
-#> Loading required package: ggplot2
-#> Loading required package: dplyr
+#> Le chargement a nécessité le package : MiscMetabar
+#> Le chargement a nécessité le package : phyloseq
+#> Le chargement a nécessité le package : ggplot2
+#> Le chargement a nécessité le package : dplyr
 #> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
+#> Attachement du package : 'dplyr'
+#> Les objets suivants sont masqués depuis 'package:stats':
 #> 
 #>     filter, lag
-#> The following objects are masked from 'package:base':
+#> Les objets suivants sont masqués depuis 'package:base':
 #> 
 #>     intersect, setdiff, setequal, union
 library(MiscMetabar)
@@ -159,156 +159,155 @@ data_fungi_clean <- gna_verifier_pq(data_fungi_mini,
 
 # Step 2: Add GBIF occurrence data (add_to_phyloseq defaults to TRUE)
 data_with_gbif <- tax_gbif_occur_pq(data_fungi_clean)
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data source 11):
+#> • TAXREF (id 210): 36 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 11)`.
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> ■■■■■■                            17% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#> ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Fomes fomentarius
-#> ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■■■                     39% | ETA:  5s
-#> ℹ Processing GBIF occurrences for Cerocorticium molare
-#> ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens
-#> ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hypochnicium analogum
-#> ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hyphoderma roseocremeum
-#> ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Hyphoderma setigerum
-#> ■■■■■■■■■■■■■                     39% | ETA:  5sℹ Processing GBIF occurrences for Trametes versicolor
-#> ■■■■■■■■■■■■■                     39% | ETA:  5s■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2s
-#> ℹ Processing GBIF occurrences for Peniophora versiformis
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Exidia glandulosa
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■                       33% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Fomes fomentarius
+#> ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Cerocorticium molare
+#> ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens
+#> ■■■■■■■■■■■                       33% | ETA:  5s■■■■■■■■■■■■■■■■                  50% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Hypochnicium analogum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Peniophora versiformis
+#> ■■■■■■■■■■■■■■■■                  50% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s
+#> ℹ Processing GBIF occurrences for Exidia glandulosa
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides
+#> ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> ℹ Processing GBIF occurrences for Xylodon flaviporus
 
 # Step 3: Add trait information
-fungal_traits <- system.file("extdata", "fun_trait_mini.csv", package = "taxinfo")
+fungal_traits <- system.file("extdata", "fungal_traits.csv", package = "taxinfo")
 data_with_traits <- tax_info_pq(data_with_gbif,
   taxonomic_rank = "genusEpithet",
   file_name = fungal_traits,
   csv_taxonomic_rank = "GENUS",
   col_prefix = "ft_",
-  sep = ";"
+  sep = "\t"
 )
-#> ✔ Added 18 columns from '/tmp/RtmpxCRr90/temp_libpath105e85d1812e/taxinfo/extdata/fun_trait_mini.csv' with information for 0 taxa in the tax_table slot of the phyloseq object
+#> ✔ Information from '/tmp/RtmpmaCW9H/temp_libpath21d4f7f60162c/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.
 
 # Step 4: Add Wikipedia information (add_to_phyloseq defaults to TRUE)
 data_final <- tax_get_wk_info_pq(data_with_traits)
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data source 207):
+#> • TAXREF (id 210): 36 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 207)`.
 #> ℹ Getting taxonomic IDs from Wikidata...
+#> 
 #> ℹ Getting page views from Wikipedia for Stereum ostrea
+#> 
 #> ■■■■                              11% | ETA:  1m
+#> 
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
-#> ■■■■                              11% | ETA:  1m■■■■■■                            16% | ETA:  1m
+#> 
+#> ■■■■                              11% | ETA:  1m
+#> ■■■■■■                            16% | ETA: 49s
+#> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
-#> ■■■■■■                            16% | ETA:  1m■■■■■■■                           21% | ETA:  2m
+#> 
+#> ■■■■■■                            16% | ETA: 49s
+#> ■■■■■■■                           21% | ETA:  2m
+#> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
-#> ■■■■■■■                           21% | ETA:  2mℹ Getting page views from Wikipedia for Sistotrema oblongisporum
-#> ■■■■■■■                           21% | ETA:  2m■■■■■■■■■■                        32% | ETA:  1m
+#> 
+#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■■■                         26% | ETA:  1m
+#> 
+#> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
+#> 
+#> ■■■■■■■■■                         26% | ETA:  1m
+#> ■■■■■■■■■■                        32% | ETA:  1m
+#> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
-#> ■■■■■■■■■■                        32% | ETA:  1m■■■■■■■■■■■■                      37% | ETA:  2m
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  1m
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> 
 #> ℹ Getting page views from Wikipedia for Mycena renatii
-#> ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Cerocorticium molare
-#> ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Aporpium canescens
-#> ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Hypochnicium analogum
-#> ■■■■■■■■■■■■                      37% | ETA:  2mℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
-#> ■■■■■■■■■■■■                      37% | ETA:  2m■■■■■■■■■■■■■■■■■■■■              63% | ETA: 38s
+#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> ℹ Getting page views from Wikipedia for Cerocorticium molare
+#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> ℹ Getting page views from Wikipedia for Aporpium canescens
+#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> ℹ Getting page views from Wikipedia for Hypochnicium analogum
+#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
+#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  2m
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s
+#> 
 #> ℹ Getting page views from Wikipedia for Hyphoderma setigerum
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 38s■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 32s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s
+#> 
 #> ℹ Getting page views from Wikipedia for Trametes versicolor
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 32s■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 34s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s
+#> 
 #> ℹ Getting page views from Wikipedia for Peniophora versiformis
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 34s■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 26s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
+#> 
 #> ℹ Getting page views from Wikipedia for Exidia glandulosa
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 26s■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 21s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
+#> 
 #> ℹ Getting page views from Wikipedia for Peniophorella pubera
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 21s■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
+#> 
 #> ℹ Getting page views from Wikipedia for Auricularia mesenterica
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
+#> 
 #> ℹ Getting page views from Wikipedia for Hericium coralloides
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> 
 #> ℹ Getting page views from Wikipedia for Xylodon flaviporus
 
 # View the enriched taxonomic table
 head(data_final@tax_table)
-#> Taxonomy Table:     [6 taxa by 47 taxonomic ranks]:
-#>       ft_GENUS     ft_Source ft_COMMENT.on.genus ft_primary_lifestyle
-#> ASV7  "NA"         NA        NA                  NA                  
-#> ASV8  "Stereum"    NA        NA                  NA                  
-#> ASV12 "Xylodon"    NA        NA                  NA                  
-#> ASV18 "Stereum"    NA        NA                  NA                  
-#> ASV25 "Ossicaulis" NA        NA                  NA                  
-#> ASV26 "Stereum"    NA        NA                  NA                  
-#>       ft_Secondary_lifestyle ft_Comment_on_lifestyle_template
-#> ASV7  NA                     NA                              
-#> ASV8  NA                     NA                              
-#> ASV12 NA                     NA                              
-#> ASV18 NA                     NA                              
-#> ASV25 NA                     NA                              
-#> ASV26 NA                     NA                              
-#>       ft_Endophytic_interaction_capability_template
-#> ASV7  NA                                           
-#> ASV8  NA                                           
-#> ASV12 NA                                           
-#> ASV18 NA                                           
-#> ASV25 NA                                           
-#> ASV26 NA                                           
-#>       ft_Plant_pathogenic_capacity_template ft_Decay_substrate_template
-#> ASV7  NA                                    NA                         
-#> ASV8  NA                                    NA                         
-#> ASV12 NA                                    NA                         
-#> ASV18 NA                                    NA                         
-#> ASV25 NA                                    NA                         
-#> ASV26 NA                                    NA                         
-#>       ft_Decay_type_template ft_Aquatic_habitat_template
-#> ASV7  NA                     NA                         
-#> ASV8  NA                     NA                         
-#> ASV12 NA                     NA                         
-#> ASV18 NA                     NA                         
-#> ASV25 NA                     NA                         
-#> ASV26 NA                     NA                         
-#>       ft_Animal_biotrophic_capacity_template ft_Specific_hosts
-#> ASV7  NA                                     NA               
-#> ASV8  NA                                     NA               
-#> ASV12 NA                                     NA               
-#> ASV18 NA                                     NA               
-#> ASV25 NA                                     NA               
-#> ASV26 NA                                     NA               
-#>       ft_Growth_form_template ft_Fruitbody_type_template
-#> ASV7  NA                      NA                        
-#> ASV8  NA                      NA                        
-#> ASV12 NA                      NA                        
-#> ASV18 NA                      NA                        
-#> ASV25 NA                      NA                        
-#> ASV26 NA                      NA                        
-#>       ft_Hymenium_type_template ft_Ectomycorrhiza_exploration_type_template
-#> ASV7  NA                        NA                                         
-#> ASV8  NA                        NA                                         
-#> ASV12 NA                        NA                                         
-#> ASV18 NA                        NA                                         
-#> ASV25 NA                        NA                                         
-#> ASV26 NA                        NA                                         
-#>       ft_Ectomycorrhiza_lineage_template ft_primary_photobiont
-#> ASV7  NA                                 NA                   
-#> ASV8  NA                                 NA                   
-#> ASV12 NA                                 NA                   
-#> ASV18 NA                                 NA                   
-#> ASV25 NA                                 NA                   
-#> ASV26 NA                                 NA                   
-#>       ft_secondary_photobiont Domain  Phylum          Class           
-#> ASV7  NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#> ASV8  NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#> ASV12 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#> ASV18 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#> ASV25 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#> ASV26 NA                      "Fungi" "Basidiomycota" "Agaricomycetes"
-#>       Order             Family           Genus        Species      Trophic.Mode
-#> ASV7  "Russulales"      "Stereaceae"     NA           NA           "Saprotroph"
-#> ASV8  "Russulales"      "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
-#> ASV12 "Hymenochaetales" "Schizoporaceae" "Xylodon"    "raduloides" "Saprotroph"
-#> ASV18 "Russulales"      "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
-#> ASV25 "Agaricales"      "Lyophyllaceae"  "Ossicaulis" "lachnopus"  "Saprotroph"
-#> ASV26 "Russulales"      "Stereaceae"     "Stereum"    "hirsutum"   "Saprotroph"
+#> Taxonomy Table:     [6 taxa by 54 taxonomic ranks]:
+#>       Domain  Phylum          Class            Order            
+#> ASV7  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+#> ASV8  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+#> ASV12 "Fungi" "Basidiomycota" "Agaricomycetes" "Hymenochaetales"
+#> ASV18 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+#> ASV25 "Fungi" "Basidiomycota" "Agaricomycetes" "Agaricales"     
+#> ASV26 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+#>       Family           Genus        Species      Trophic.Mode
+#> ASV7  "Stereaceae"     NA           NA           "Saprotroph"
+#> ASV8  "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
+#> ASV12 "Schizoporaceae" "Xylodon"    "raduloides" "Saprotroph"
+#> ASV18 "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
+#> ASV25 "Lyophyllaceae"  "Ossicaulis" "lachnopus"  "Saprotroph"
+#> ASV26 "Stereaceae"     "Stereum"    "hirsutum"   "Saprotroph"
 #>       Guild                                  Trait       Confidence.Ranking
 #> ASV7  "Wood Saprotroph-Undefined Saprotroph" "NULL"      "Probable"        
 #> ASV8  "Undefined Saprotroph"                 "White Rot" "Probable"        
@@ -323,13 +322,20 @@ head(data_final@tax_table)
 #> ASV18 "Stereum_ostrea"       "Stereum ostrea (Blume & T.Nees) Fr., 1838"
 #> ASV25 "Ossicaulis_lachnopus" "Ossicaulis lachnopus (Fr.) Contu, 2000"   
 #> ASV26 "Stereum_hirsutum"     "Stereum hirsutum (Willd.) Pers., 1800"    
-#>       currentCanonicalSimple genusEpithet specificEpithet
-#> ASV7  NA                     NA           NA             
-#> ASV8  "Stereum ostrea"       "Stereum"    "ostrea"       
-#> ASV12 NA                     "Xylodon"    NA             
-#> ASV18 "Stereum ostrea"       "Stereum"    "ostrea"       
-#> ASV25 "Ossicaulis lachnopus" "Ossicaulis" "lachnopus"    
-#> ASV26 "Stereum hirsutum"     "Stereum"    "hirsutum"     
+#>       currentCanonicalSimple currentCanonicalSimple_dataSourceId
+#> ASV7  NA                     NA                                 
+#> ASV8  "Stereum ostrea"       "210"                              
+#> ASV12 NA                     "210"                              
+#> ASV18 "Stereum ostrea"       "210"                              
+#> ASV25 "Ossicaulis lachnopus" "210"                              
+#> ASV26 "Stereum hirsutum"     "210"                              
+#>       currentCanonicalSimple_dataSourceTitleShort genusEpithet specificEpithet
+#> ASV7  NA                                          NA           NA             
+#> ASV8  "TAXREF"                                    "Stereum"    "ostrea"       
+#> ASV12 "TAXREF"                                    "Xylodon"    NA             
+#> ASV18 "TAXREF"                                    "Stereum"    "ostrea"       
+#> ASV25 "TAXREF"                                    "Ossicaulis" "lachnopus"    
+#> ASV26 "TAXREF"                                    "Stereum"    "hirsutum"     
 #>       genusSpeciesEpithet    namePublishedInYear authorship bracketauthorship
 #> ASV7  NA                     NA                  NA         NA               
 #> ASV8  "Stereum ostrea"       "1838"              "Fr."      "Blume & T.Nees" 
@@ -337,20 +343,97 @@ head(data_final@tax_table)
 #> ASV18 "Stereum ostrea"       "1838"              "Fr."      "Blume & T.Nees" 
 #> ASV25 "Ossicaulis lachnopus" "2000"              "Contu"    "Fr."            
 #> ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         
-#>       scientificNameAuthorship Global_occurences lang page_length page_views
-#> ASV7  NA                       NA                NA   NA          NA        
-#> ASV8  "(Blume & T.Nees) Fr."   " 11646"          " 9" "4404.667"  "1157"    
-#> ASV12 "(Pers.) Gray"           NA                NA   NA          NA        
-#> ASV18 "(Blume & T.Nees) Fr."   " 11646"          " 9" "4404.667"  "1157"    
-#> ASV25 "(Fr.) Contu"            "   227"          " 4" "2340.000"  "  24"    
-#> ASV26 "(Willd.) Pers."         "122743"          "25" "4700.778"  "   0"    
-#>       taxon_id    taxa_name             
-#> ASV7  NA          "NA"                  
-#> ASV8  "Q2710042"  "Stereum ostrea"      
-#> ASV12 NA          "NA"                  
-#> ASV18 "Q2710042"  "Stereum ostrea"      
-#> ASV25 "Q10613125" "Ossicaulis lachnopus"
-#> ASV26 "Q557377"   "Stereum hirsutum"
+#>       scientificNameAuthorship Global_occurences ft_GENUS     ft_jrk_template
+#> ASV7  NA                       NA                NA           NA             
+#> ASV8  "(Blume & T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     
+#> ASV12 "(Pers.) Gray"           NA                "Xylodon"    "jrk09485"     
+#> ASV18 "(Blume & T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     
+#> ASV25 "(Fr.) Contu"            "   237"          "Ossicaulis" "jrk05975"     
+#> ASV26 "(Willd.) Pers."         "125662"          "Stereum"    "jrk08394"     
+#>       ft_Phylum       ft_Class         ft_Order          ft_Family       
+#> ASV7  NA              NA               NA                NA              
+#> ASV8  "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    
+#> ASV12 "Basidiomycota" "Agaricomycetes" "Hymenochaetales" "Schizoporaceae"
+#> ASV18 "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    
+#> ASV25 "Basidiomycota" "Agaricomycetes" "Agaricales"      "Lyophyllaceae" 
+#> ASV26 "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    
+#>       ft_COMMENT.on.genus ft_primary_lifestyle ft_Secondary_lifestyle
+#> ASV7  NA                  NA                   NA                    
+#> ASV8  ""                  "wood_saprotroph"    ""                    
+#> ASV12 ""                  "wood_saprotroph"    ""                    
+#> ASV18 ""                  "wood_saprotroph"    ""                    
+#> ASV25 ""                  "wood_saprotroph"    ""                    
+#> ASV26 ""                  "wood_saprotroph"    ""                    
+#>       ft_Comment_on_lifestyle_template
+#> ASV7  NA                              
+#> ASV8  ""                              
+#> ASV12 ""                              
+#> ASV18 ""                              
+#> ASV25 ""                              
+#> ASV26 ""                              
+#>       ft_Endophytic_interaction_capability_template
+#> ASV7  NA                                           
+#> ASV8  ""                                           
+#> ASV12 ""                                           
+#> ASV18 ""                                           
+#> ASV25 ""                                           
+#> ASV26 ""                                           
+#>       ft_Plant_pathogenic_capacity_template ft_Decay_substrate_template
+#> ASV7  NA                                    NA                         
+#> ASV8  ""                                    "wood"                     
+#> ASV12 ""                                    "wood"                     
+#> ASV18 ""                                    "wood"                     
+#> ASV25 ""                                    "wood"                     
+#> ASV26 ""                                    "wood"                     
+#>       ft_Decay_type_template ft_Aquatic_habitat_template
+#> ASV7  NA                     NA                         
+#> ASV8  "white_rot"            "non-aquatic"              
+#> ASV12 "white_rot"            "partly_aquatic"           
+#> ASV18 "white_rot"            "non-aquatic"              
+#> ASV25 "brown_rot"            "non-aquatic"              
+#> ASV26 "white_rot"            "non-aquatic"              
+#>       ft_Animal_biotrophic_capacity_template ft_Specific_hosts
+#> ASV7  NA                                     NA               
+#> ASV8  ""                                     ""               
+#> ASV12 ""                                     ""               
+#> ASV18 ""                                     ""               
+#> ASV25 ""                                     ""               
+#> ASV26 ""                                     ""               
+#>       ft_Growth_form_template ft_Fruitbody_type_template
+#> ASV7  NA                      NA                        
+#> ASV8  "filamentous_mycelium"  "polyporoid"              
+#> ASV12 "filamentous_mycelium"  "corticioid"              
+#> ASV18 "filamentous_mycelium"  "polyporoid"              
+#> ASV25 "filamentous_mycelium"  "agaricoid"               
+#> ASV26 "filamentous_mycelium"  "polyporoid"              
+#>       ft_Hymenium_type_template ft_Ectomycorrhiza_exploration_type_template
+#> ASV7  NA                        NA                                         
+#> ASV8  "smooth"                  ""                                         
+#> ASV12 "hydnoid"                 ""                                         
+#> ASV18 "smooth"                  ""                                         
+#> ASV25 "gills"                   ""                                         
+#> ASV26 "smooth"                  ""                                         
+#>       ft_Ectomycorrhiza_lineage_template ft_primary_photobiont
+#> ASV7  NA                                 NA                   
+#> ASV8  ""                                 ""                   
+#> ASV12 ""                                 ""                   
+#> ASV18 ""                                 ""                   
+#> ASV25 ""                                 ""                   
+#> ASV26 ""                                 ""                   
+#>       ft_secondary_photobiont ft_X lang page_length page_views taxon_id   
+#> ASV7  NA                      NA   NA   NA          NA         NA         
+#> ASV8  ""                      ""   "10" "5771.200"  "1391"     "Q2710042" 
+#> ASV12 ""                      ""   NA   NA          NA         NA         
+#> ASV18 ""                      ""   "10" "5771.200"  "1391"     "Q2710042" 
+#> ASV25 ""                      ""   " 4" "2337.667"  "   0"     "Q10613125"
+#> ASV26 ""                      ""   "25" "4714.667"  "   0"     "Q557377"  
+#>       taxa_name             
+#> ASV7  "NA"                  
+#> ASV8  "Stereum ostrea"      
+#> ASV12 "NA"                  
+#> ASV18 "Stereum ostrea"      
+#> ASV25 "Ossicaulis lachnopus"
+#> ASV26 "Stereum hirsutum"
 
 # Alternative: Query specific taxa without a phyloseq object
 taxa_info <- tax_gbif_occur_pq(
@@ -364,10 +447,10 @@ taxa_info <- tax_gbif_occur_pq(
 head(taxa_info)
 #> # A tibble: 2 × 13
 #> # Groups:   query_name [2]
-#>   query_name      NL    US    GB    DE    CA    SE    DK    RU    AU    AT    NO
+#>   query_name      NL    US    DE    GB    CA    DK    SE    RU    AT    AU    NO
 #>   <chr>        <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
-#> 1 Amanita mu… 129998 31892 25817 24581 10360  9176  9015  8851  8371  7773    NA
-#> 2 Boletus ed…   5828  5970 10549  4864    NA 12994  5976  4186    NA  3871  4593
+#> 1 Amanita mu… 136077 34855 32126 28672 11912 10302 10237  9989  8407  8369    NA
+#> 2 Boletus ed…   6888  6657  5826 11147    NA  6379 13646  4653  4032    NA  4825
 #> # ℹ 1 more variable: CH <int>
 ```
 
@@ -375,15 +458,137 @@ head(taxa_info)
 
 **taxinfo** integrates with multiple authoritative data sources:
 
-| Source         | Description                                     | Functions                                                                                                                                                                                                    |
-|----------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **GBIF**       | Global biodiversity occurrence data             | [`tax_gbif_occur_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_occur_pq.md), [`plot_tax_gbif_pq()`](https://adrientaudiere.github.io/taxinfo/reference/plot_tax_gbif_pq.md)             |
-| **Wikipedia**  | Encyclopedia data and page statistics           | [`tax_get_wk_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_info_pq.md), [`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md) |
-| **GLOBI**      | Species interaction networks                    | [`tax_globi_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_globi_pq.md)                                                                                                                       |
-| **OpenAlex**   | Scientific literature database                  | [`tax_oa_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_oa_pq.md)                                                                                                                             |
-| **TAXREF**     | French national taxonomic reference             | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                         |
-| **GNA**        | Global Names Architecture for name verification | [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)                                                                                                                 |
-| **Custom CSV** | Any taxonomic database in CSV format            | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                         |
+| Source                  | Description                                        | Functions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|-------------------------|----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **GNA**                 | Global Names Architecture for name verification    | [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md), [`tax_crosscheck_gbif_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_crosscheck_gbif_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **GBIF**                | Global biodiversity occurrence data                | [`tax_gbif_occur_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_occur_pq.md), [`tax_gbif_occur_coords()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_occur_coords.md), [`tax_gbif_alt()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_alt.md), [`tax_alt_ses_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_alt_ses_pq.md), [`tax_occur_check()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check.md), [`tax_occur_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check_pq.md), [`tax_occur_multi_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_multi_check_pq.md), [`tax_harmonize_backbone_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_harmonize_backbone_pq.md), [`tax_crosscheck_gbif_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_crosscheck_gbif_pq.md), [`range_bioreg_pq()`](https://adrientaudiere.github.io/taxinfo/reference/range_bioreg_pq.md), [`plot_range_bioreg_pq()`](https://adrientaudiere.github.io/taxinfo/reference/range_bioreg_pq.md), [`plot_tax_gbif_pq()`](https://adrientaudiere.github.io/taxinfo/reference/plot_tax_gbif_pq.md), [`plot_tax_alt_pq()`](https://adrientaudiere.github.io/taxinfo/reference/plot_tax_alt_pq.md), [`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md) |
+| **WWF/TNC ecoregions**  | Map of the terrestrial ecoregions                  | [`tax_ecoregion_occur()`](https://adrientaudiere.github.io/taxinfo/reference/tax_ecoregion_occur.md), [`tax_ecoregion_occur_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_ecoregion_occur_pq.md), [`tax_check_ecoregion()`](https://adrientaudiere.github.io/taxinfo/reference/tax_check_ecoregion.md), [`points_to_ecoregions()`](https://adrientaudiere.github.io/taxinfo/reference/points_to_ecoregions.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **NCBI Nucleotide**     | Public nucleotide sequences                        | [`tax_retroblast_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_retroblast_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **FungalTraits**        | Genus-level traits of fungi                        | [`fungal_traits_guilds()`](https://adrientaudiere.github.io/taxinfo/reference/fungal_traits_guilds.md), [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **FUNGuild**            | Trophic mode and guild of fungi                    | [`fungal_traits_guilds()`](https://adrientaudiere.github.io/taxinfo/reference/fungal_traits_guilds.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **FunEndo**             | Fungal endophytes and their hosts                  | [`tax_funendo_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_funendo_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Fungal spore traits** | Spore size and shape of fungi                      | [`tax_spores_volume_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_spores_volume_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **MycoDB**              | Spore sizes from a mycological website             | [`tax_spores_size_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_spores_size_pq.md), [`extract_spores_mycodb()`](https://adrientaudiere.github.io/taxinfo/reference/extract_spores_mycodb.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **BactoTraits**         | Morphological and physiological traits of bacteria | [`tax_bactotraits_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bactotraits_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **FAPROTAX**            | Metabolic and ecological functions of prokaryotes  | [`tax_faprotax_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_faprotax_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **metaTraits**          | Phenotypic traits of bacteria and archaea          | [`tax_metatraits_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_metatraits_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **GLOBI**               | Species interaction networks                       | [`tax_globi_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_globi_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **BioShifts**           | Range shifts under climate change                  | [`tax_bioshifts_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_bioshifts_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **OpenAlex**            | Scientific literature database                     | [`tax_oa_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_oa_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Wikipedia**           | Encyclopedia data and page statistics              | [`tax_get_wk_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_info_pq.md), [`tax_get_wk_lang()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_lang.md), [`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md), [`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **IUCN Red List**       | Conservation status of species                     | [`tax_iucn_code_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_iucn_code_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **TAXREF**              | French national taxonomic reference                | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **BDC-Statuts**         | Legal and conservation statuses in France          | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **EPPO**                | Plant pests regulated in France                    | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Custom CSV**          | Any taxonomic database in CSV format               | [`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+
+The tables below list every database queried by taxinfo, grouped by what
+it is used for, with its size on 2026-11-12. They are generated by
+`data-raw/data_sources.R`.
+
+- **Traits**: number of information columns of the database (taxon
+  names, higher ranks and identifiers left out).
+- **Values**: number of non-empty cells in those columns. For an online
+  service, the number of records it announces that day.
+- A description states the unit when a database is not a plain table.
+
+### Flag doubtful assignments
+
+| Database                                                                                                         | Description                                                                                                                                                                                                   | Traits |        Values |
+|:-----------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------:|--------------:|
+| [Global Names Verifier](https://verifier.globalnames.org)                                                        | Resolves scientific names against many taxonomic data sources (Catalogue of Life, GBIF, NCBI, Index Fungorum, TAXREF…); used to verify and correct the names. Values: name records over all its data sources. |        |    87,534,396 |
+| [GBIF](https://www.gbif.org)                                                                                     | Occurrence records and taxonomic backbone; used for occurrences around the samples, ecoregion and altitude profiles and name matching, and as a source of photos. Values: occurrence records.                 |        | 3,755,895,178 |
+| [WWF/TNC terrestrial ecoregions](https://www.worldwildlife.org/publications/terrestrial-ecoregions-of-the-world) | Map of the terrestrial ecoregions, biomes and realms; used to compare the ecoregion of a sample with those where a taxon is recorded in GBIF.                                                                 |     16 |        10,184 |
+| [NCBI Nucleotide](https://www.ncbi.nlm.nih.gov/nucleotide/)                                                      | Public nucleotide sequences; used to fetch the sequences of the assigned species name and BLAST them back against the ASVs. Values: sequence records.                                                         |        |   745,289,657 |
+
+### Add ecological traits
+
+| Database                                                                | Description                                                                                                                                                                                                                                     | Traits |    Values |
+|:------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------:|----------:|
+| [FungalTraits](https://doi.org/10.1007/s13225-020-00466-2)              | Genus-level traits of fungi: lifestyles, decay type, growth form, fruitbody and hymenium type, ectomycorrhizal exploration type…                                                                                                                |     18 |    59,848 |
+| [FUNGuild](https://github.com/UMNFuN/FUNGuild)                          | Trophic mode and ecological guild of fungal taxa, with a confidence ranking.                                                                                                                                                                    |      7 |   111,278 |
+| [FunEndo](https://doi.org/10.65390/fdiv.2026.136016)                    | Records of fungal endophytes with their host plant, plant organ, location, climate and reference.                                                                                                                                               |     21 | 1,424,188 |
+| [Fungal spore traits](https://github.com/bokulich-lab/q2-fungal-traits) | Spore type, length, width, area, volume and shape of fungal species.                                                                                                                                                                            |      6 |   171,045 |
+| [MycoDB](https://www.mycodb.fr)                                         | French mycological website with one page per species; used to read spore sizes. Queried page by page, so it cannot be counted.                                                                                                                  |        |           |
+| [BactoTraits](https://doi.org/10.24396/ORDAR-182)                       | Morphological and physiological traits of bacterial strains (oxygen, pH, temperature and salinity preferences, shape, motility…) built from BacDive. Traits: number of traits; values: filled trait-modality cells of the strain-level dataset. |     31 | 1,529,887 |
+| [FAPROTAX](http://www.loucalab.com/archive/FAPROTAX/)                   | Metabolic and ecological functions of prokaryotes (nitrification, methanogenesis, fermentation…) taken from the literature on cultured strains. Traits: functional groups; values: taxon-function entries.                                      |     90 |     7,827 |
+| [metaTraits](https://metatraits.embl.de)                                | Harmonised phenotypic traits of bacteria and archaea, from culture collections and genome-based predictions, on the GTDB taxonomy. Traits: distinct traits; values: species-trait summaries (GTDB species file).                                |  2,229 | 7,549,523 |
+| [GloBI](https://www.globalbioticinteractions.org)                       | Species interactions (parasite of, eats, pollinates, has host…) gathered from the literature and from datasets. Traits: interaction types; the API gives no total number of interactions.                                                       |     49 |           |
+| [BioShifts](https://bioshifts.github.io/BioShiftR/)                     | Documented range shifts of species under climate change: latitudinal and elevational shift rates and their direction.                                                                                                                           |      6 |   190,566 |
+
+### Add non-ecological metadata
+
+| Database                                                     | Description                                                                                                                                                                                                                             | Traits |      Values |
+|:-------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------:|------------:|
+| [OpenAlex](https://openalex.org)                             | Open index of scholarly works; used to count (and list) the publications that name each taxon in their title or abstract. Values: indexed works.                                                                                        |        | 315,259,772 |
+| [Wikidata and Wikipedia](https://www.wikidata.org)           | Taxon items linked to the Wikipedia pages in every language and to Wikimedia Commons; used for the number of pages, page views and photos. Values: Wikidata items with a taxon name.                                                    |        |   4,002,302 |
+| [IUCN Red List (through GBIF)](https://www.iucnredlist.org)  | Conservation status of species (Least Concern to Extinct), read from the copy of the Red List held by GBIF. Values: accepted species in that copy.                                                                                      |        |     175,909 |
+| [TAXREF v18](https://inpn.mnhn.fr/referentiels-donnees)      | French national taxonomic reference, all kingdoms: rank, vernacular names, habitat and biogeographic status in each French territory. taxinfo bundles its fungi.                                                                        |     26 |   7,464,596 |
+| [BDC-Statuts v18](https://inpn.mnhn.fr/referentiels-donnees) | Legal and conservation statuses of species in France: red lists, protection, regulations, international conventions. Traits: status types; values: statuses given to a taxon in a territory. taxinfo bundles an extract in wide format. |     24 |     447,664 |
+| [EPPO: organisms regulated in France](https://gd.eppo.int)   | List of the plant pests regulated in France and their category, taken from the EPPO Global Database; the lists of other countries are available on the same site.                                                                       |      4 |       3,167 |
+
+### References of the databases
+
+- **Global Names Verifier**: Mozzherin, D. Global Names Verifier
+  (GNverifier). Global Names Architecture.
+- **GBIF**: GBIF.org. GBIF: the Global Biodiversity Information
+  Facility. GBIF Secretariat (2023). GBIF Backbone Taxonomy.
+  <https://doi.org/10.15468/39omei>
+- **WWF/TNC terrestrial ecoregions**: Olson, D. M. et al. (2001).
+  Terrestrial ecoregions of the world: a new map of life on Earth.
+  BioScience, 51(11), 933-938.
+  <https://doi.org/10.1641/0006-3568(2001)051%5B0933:TEOTWA%5D2.0.CO;2>
+- **NCBI Nucleotide**: Sayers, E. W. et al. (2024). Database resources
+  of the National Center for Biotechnology Information in 2025. Nucleic
+  Acids Research, 53(D1). <https://doi.org/10.1093/nar/gkae979>
+- **FungalTraits**: Polme, S. et al. (2020). FungalTraits: a
+  user-friendly traits database of fungi and fungus-like stramenopiles.
+  Fungal Diversity, 105, 1-16.
+  <https://doi.org/10.1007/s13225-020-00466-2>
+- **FUNGuild**: Nguyen, N. H. et al. (2016). FUNGuild: an open
+  annotation tool for parsing fungal community datasets by ecological
+  guild. Fungal Ecology, 20, 241-248.
+  <https://doi.org/10.1016/j.funeco.2015.06.006>
+- **FunEndo**: Moghaddam, M. S. H. et al. (2026). FunEndo: a
+  comprehensive global-scale fungal endophyte repository. Fungal
+  Diversity, 136(2). <https://doi.org/10.65390/fdiv.2026.136016>
+- **Fungal spore traits**: Aguilar-Trigueros, C. A. et al. (2023).
+  Symbiotic status alters fungal eco-evolutionary offspring
+  trajectories. Ecology Letters, 26(9), 1523-1534.
+  <https://doi.org/10.1111/ele.14271>
+- **MycoDB**: MycoDB, base de donnees mycologique.
+- **BactoTraits**: Laderriere, V. et al. (2026). BactoTraits: a trait
+  database for exploring functional diversity of bacterial communities.
+  Scientific Data, 13(1). <https://doi.org/10.1038/s41597-026-06652-2>
+- **FAPROTAX**: Louca, S., Parfrey, L. W. & Doebeli, M. (2016).
+  Decoupling function and taxonomy in the global ocean microbiome.
+  Science, 353(6305), 1272-1277.
+  <https://doi.org/10.1126/science.aaf4507>
+- **metaTraits**: Podlesny, D. et al. (2026). metaTraits: a large-scale
+  integration of microbial phenotypic trait information. Nucleic Acids
+  Research, 54(D1), D835-D841. <https://doi.org/10.1093/nar/gkaf1241>
+- **GloBI**: Poelen, J. H., Simons, J. D. & Mungall, C. J. (2014).
+  Global biotic interactions: an open infrastructure to share and
+  analyze species-interaction datasets. Ecological Informatics, 24,
+  148-159. <https://doi.org/10.1016/j.ecoinf.2014.08.005>
+- **BioShifts**: Lenoir, J. et al. (2020). Species better track climate
+  warming in the oceans than on land. Nature Ecology & Evolution, 4(8),
+  1044-1059. <https://doi.org/10.1038/s41559-020-1198-2>
+- **OpenAlex**: Priem, J., Piwowar, H. & Orr, R. (2022). OpenAlex: a
+  fully-open index of scholarly works, authors, venues, institutions,
+  and concepts. arXiv. <https://doi.org/10.48550/arXiv.2205.01833>
+- **Wikidata and Wikipedia**: Vrandecic, D. & Krotzsch, M. (2014).
+  Wikidata: a free collaborative knowledgebase. Communications of the
+  ACM, 57(10), 78-85. <https://doi.org/10.1145/2629489>
+- **IUCN Red List (through GBIF)**: IUCN. The IUCN Red List of
+  Threatened Species.
+- **TAXREF v18**: TAXREF \[Eds\] (2025). TAXREF v18.0, referentiel
+  taxonomique pour la France. PatriNat (OFB-CNRS-MNHN-IRD), Museum
+  national d’Histoire naturelle, Paris.
+  <https://inpn.mnhn.fr/telechargement/referentielEspece/taxref/18.0/menu>
+- **BDC-Statuts v18**: PatriNat (OFB-CNRS-MNHN-IRD). Base de
+  connaissance Statuts des especes, version 18.
+- **EPPO: organisms regulated in France**: EPPO. EPPO Global Database.
 
 ## Contributing
 
@@ -653,6 +858,8 @@ Package documentation and metadata.
 
 - [Checking Taxa Presence in
   Samples](https://adrientaudiere.github.io/taxinfo/articles/checking-taxa-presence.md):
+- [Which taxonomic data source for which
+  function?](https://adrientaudiere.github.io/taxinfo/articles/data-sources.md):
 - [Adding External Information: Wikipedia, GLOBI, and Custom
   Databases](https://adrientaudiere.github.io/taxinfo/articles/external-information.md):
 - [GBIF-based Functions for Occurrence

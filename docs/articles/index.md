@@ -4,6 +4,8 @@
 
 - [Checking Taxa Presence in
   Samples](https://adrientaudiere.github.io/taxinfo/articles/checking-taxa-presence.md):
+- [Which taxonomic data source for which
+  function?](https://adrientaudiere.github.io/taxinfo/articles/data-sources.md):
 - [Adding External Information: Wikipedia, GLOBI, and Custom
   Databases](https://adrientaudiere.github.io/taxinfo/articles/external-information.md):
 - [GBIF-based Functions for Occurrence
