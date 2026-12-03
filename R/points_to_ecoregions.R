@@ -58,6 +58,17 @@ points_to_ecoregions <- function(
     cli::cli_abort("{.arg latitudes} must be in [-90, 90]")
   }
 
+  if (length(longitudes) == 0) {
+    return(tibble::tibble(
+      point_id = integer(),
+      longitude = numeric(),
+      latitude = numeric(),
+      ECO_NAME = character(),
+      biome = character(),
+      realm = character()
+    ))
+  }
+
   if (is.null(ecoregions)) {
     ecoregions <- load_ecoregions()
   }

@@ -69,6 +69,8 @@ tax_ecoregion_occur_pq <- function(
   batch_size = 250,
   min_points = 100,
   patience = 2,
+  method = "search",
+  country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 ) {
@@ -101,7 +103,9 @@ tax_ecoregion_occur_pq <- function(
     saturation = saturation,
     batch_size = batch_size,
     min_points = min_points,
-    patience = patience
+    patience = patience,
+    method = method,
+    country = country
   )
 
   summary_tbl <- long_tbl |>

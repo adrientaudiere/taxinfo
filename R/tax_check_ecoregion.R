@@ -6,19 +6,39 @@
 #'
 #' For each name in `taxnames` (or for each taxon of a `physeq` object), checks
 #' whether a set of test GPS points lie within a WWF/TNC terrestrial ecoregion
-#' that is present in the taxon's GBIF range. The function is a thin
-#' comparison wrapper around [tax_ecoregion_occur()] (for the taxa) and
-#' [points_to_ecoregions()] (for the test points).
+#' that is present in the taxon's GBIF range. The test points are mapped to
+#' ecoregions with [points_to_ecoregions()]; the GBIF occurrences of the taxa
+#' are fetched as set by `method` and `sampling`.
+#'
+#' **Prefer `method = "download"` whenever GBIF credentials are available**
+#' (see [check_gbif_credentials()]): a single download request for all taxa
+#' is much lighter for the GBIF infrastructure than repeated searches, and
+#' the answer rests on a random sample of all the records of each taxon.
 #'
 #' @inheritParams tax_ecoregion_occur_pq
 #' @param longitudes (numeric vector) Longitudes of the points to test.
 #' @param latitudes (numeric vector) Latitudes of the points to test. Must
 #'  have the same length as `longitudes`.
+#' @param sampling (character, default `"points"`). Which occurrences are
+#'  fetched when `method = "search"`; not used with the download methods.
+#'  - `"points"`: one request per taxon and per distinct ecoregion of the test
+#'    points, restricted to the bounding box of that ecoregion. `n_occur` is
+#'    shared equally between these ecoregions. The number of requests does
+#'    not depend on the number of GBIF records of the taxon, and
+#'    `taxon_ecoregions` only describes the occurrences fetched around the
+#'    ecoregions of the points, not the whole range of the taxon. A bounding
+#'    box is larger than its ecoregion: when a request reaches its limit
+#'    without any record inside the ecoregion, the absence is not certain and
+#'    a warning says so.
+#'  - `"first"`: the first `n_occur` records returned by GBIF for the taxon,
+#'    wherever they are (see [tax_ecoregion_occur()]). Not a random sample: an
+#'    ecoregion where a widespread taxon does occur can be missing.
 #'
 #' @returns A list with four elements:
 #' - `taxon_ecoregions`: the long tibble produced by [tax_ecoregion_occur()].
-#'   When `saturation = TRUE`, `attr(result$taxon_ecoregions, "saturation")`
-#'   holds the per-taxon fetch summary.
+#'   When `saturation = TRUE` (which needs `sampling = "first"`),
+#'   `attr(result$taxon_ecoregions, "saturation")` holds the per-taxon fetch
+#'   summary.
 #' - `points_ecoregion`: the tibble produced by [points_to_ecoregions()].
 #' - `is_in_ecoregion`: a logical matrix with rownames = taxon names and
 #'   colnames = `"point_<i>"`, shape `n_taxa x n_points`. `TRUE` means the
@@ -64,6 +84,9 @@ tax_check_ecoregion <- function(
   batch_size = 250,
   min_points = 100,
   patience = 2,
+  method = c("search", "download", "download_sql"),
+  sampling = c("points", "first"),
+  country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 ) {
@@ -72,6 +95,15 @@ tax_check_ecoregion <- function(
       "{.arg longitudes} and {.arg latitudes} must be provided"
     )
   }
+  method <- match.arg(method)
+  sampling <- match.arg(sampling)
+  by_points <- method == "search" && sampling == "points"
+  if (saturation && by_points) {
+    cli::cli_abort(
+      "{.code saturation = TRUE} needs {.code sampling = \"first\"}."
+    )
+  }
+  check_country_codes(country)
 
   taxnames <- resolve_taxa_input(
     physeq = physeq,
@@ -81,25 +113,46 @@ tax_check_ecoregion <- function(
     discard_NA = discard_NA
   )$taxnames
 
-  taxon_tbl <- tax_ecoregion_occur(
-    taxnames = taxnames,
-    n_occur = n_occur,
-    min_nb_occur = min_nb_occur,
-    min_proportion = min_proportion,
-    clean_coord = clean_coord,
-    verbose = verbose,
-    time_to_sleep = time_to_sleep,
-    saturation = saturation,
-    batch_size = batch_size,
-    min_points = min_points,
-    patience = patience
-  )
+  points_tbl <- points_to_ecoregions(longitudes, latitudes)
 
-  points_tbl <- points_to_ecoregions(
-    longitudes = longitudes,
-    latitudes = latitudes,
-    ecoregions = load_ecoregions()
-  )
+  truncated <- NULL
+  if (by_points) {
+    occ <- ecoregion_points_fetch(
+      gbif_taxa = gbif_match_taxa(unique(taxnames)),
+      eco_names = unique(stats::na.omit(points_tbl$ECO_NAME)),
+      ecoregions = load_ecoregions(),
+      n_occur = n_occur,
+      country = country,
+      time_to_sleep = time_to_sleep
+    )
+    truncated <- attr(occ, "truncated")
+    if (clean_coord && nrow(occ) > 0) {
+      occ <- clean_occ_coords(occ, verbose = verbose)
+    }
+    attr(occ, "missing_taxa") <- setdiff(unique(taxnames), occ$taxon_name)
+    taxon_tbl <- ecoregion_occur_summary(
+      occ,
+      taxnames,
+      min_nb_occur,
+      min_proportion
+    )
+  } else {
+    taxon_tbl <- tax_ecoregion_occur(
+      taxnames = taxnames,
+      n_occur = n_occur,
+      method = method,
+      min_nb_occur = min_nb_occur,
+      min_proportion = min_proportion,
+      clean_coord = clean_coord,
+      verbose = verbose,
+      time_to_sleep = time_to_sleep,
+      saturation = saturation,
+      batch_size = batch_size,
+      min_points = min_points,
+      patience = patience,
+      country = country
+    )
+  }
 
   is_in <- matrix(
     FALSE,
@@ -118,6 +171,20 @@ tax_check_ecoregion <- function(
       ) |>
       dplyr::pull(.data$ECO_NAME)
     is_in[tn, ] <- points_tbl$ECO_NAME %in% taxon_eco
+  }
+
+  if (!is.null(truncated)) {
+    found <- paste(taxon_tbl$taxon_name, taxon_tbl$ECO_NAME)
+    unsure <- truncated[
+      !paste(truncated$taxon_name, truncated$ECO_NAME) %in% found,
+    ]
+    if (nrow(unsure) > 0) {
+      cli::cli_warn(c(
+        "{.val {nrow(unsure)}} absence{?s} {?is/are} not certain: GBIF holds more records in the bounding box of the ecoregion than were examined.",
+        "i" = "For example: {.val {utils::head(paste(unsure$taxon_name, unsure$ECO_NAME, sep = ' / '), 3)}}.",
+        "i" = "Raise {.arg n_occur} or use {.code method = \"download\"}."
+      ))
+    }
   }
 
   ecoregion_list <- lapply(

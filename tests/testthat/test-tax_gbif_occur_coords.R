@@ -41,3 +41,43 @@ test_that("tax_gbif_occur_coords handles unmatched taxa", {
   })
   expect_true("NotARealTaxon ZzYy" %in% attr(res, "missing_taxa"))
 })
+
+test_that("tax_gbif_occur_coords applies the country filter to the search method", {
+  sent <- NULL
+  local_mocked_bindings(
+    gbif_match_taxa = function(taxnames, ...) {
+      tibble::tibble(
+        usageKey = 1,
+        canonicalName = taxnames,
+        verbatim_name = taxnames
+      )
+    },
+    gbif_occ_checklist_args = function(...) list()
+  )
+  local_mocked_bindings(
+    occ_search = function(...) {
+      sent <<- list(...)
+      list(
+        data = tibble::tibble(
+          decimalLongitude = 2,
+          decimalLatitude = 48,
+          countryCode = "FR"
+        )
+      )
+    },
+    .package = "rgbif"
+  )
+  res <- tax_gbif_occur_coords(
+    "Aaa bbb",
+    method = "search",
+    country = c("FR", "CH"),
+    verbose = FALSE,
+    time_to_sleep = 0
+  )
+  expect_equal(sent$country, "FR;CH")
+  expect_equal(nrow(res), 1)
+  expect_error(
+    tax_gbif_occur_coords("Aaa bbb", method = "search", country = "fr"),
+    "ISO"
+  )
+})

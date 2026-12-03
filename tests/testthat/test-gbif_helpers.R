@@ -125,13 +125,13 @@ test_that("attribute_gbif_records falls back to name match for higher rank", {
 test_that("build_gbif_coords_sql builds the expected query", {
   sql <- build_gbif_coords_sql(
     keys = c(1, 2),
-    country = "FR",
+    country = c("FR", "CH"),
     year_gte = 2000,
     year_lte = 2020
   )
   expect_true(grepl("taxonkey IN \\(1, 2\\)", sql))
   expect_true(grepl("hascoordinate = TRUE", sql))
-  expect_true(grepl("countrycode = 'FR'", sql))
+  expect_true(grepl("countrycode IN ('FR', 'CH')", sql, fixed = TRUE))
   expect_true(grepl("year >= 2000", sql))
   expect_true(grepl("year <= 2020", sql))
 })

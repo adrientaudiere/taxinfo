@@ -61,3 +61,12 @@ test_that("points_to_ecoregions returns NA for ocean points", {
   expect_equal(nrow(res), 1)
   expect_true(is.na(res$ECO_NAME))
 })
+
+test_that("points_to_ecoregions returns an empty tibble for empty vectors", {
+  expect_no_warning(res <- points_to_ecoregions(numeric(0), numeric(0)))
+  expect_equal(nrow(res), 0)
+  expect_named(
+    res,
+    c("point_id", "longitude", "latitude", "ECO_NAME", "biome", "realm")
+  )
+})

@@ -202,6 +202,7 @@ test_that("tax_ecoregion_occur rejects bad saturation parameters before any call
       longitudes = 2,
       latitudes = 48,
       saturation = TRUE,
+      sampling = "first",
       min_points = -1
     ),
     "min_points"
@@ -268,6 +269,7 @@ test_that("the saturation summary is where each ecoregion function documents it"
     longitudes = 2,
     latitudes = 45,
     saturation = TRUE,
+    sampling = "first",
     verbose = FALSE
   )
   expect_equal(attr(res_check$taxon_ecoregions, "saturation"), sat)
@@ -330,4 +332,33 @@ test_that("ecoregion_saturation_fetch reports unmatched names of a mixed call", 
   expect_equal(unique(occ$taxon_name), "A b")
   expect_equal(attr(occ, "missing_taxa"), "Xxx yyy")
   expect_equal(attr(occ, "saturation")$taxon_name, "A b")
+})
+
+test_that("ecoregion_points_fetch shares n_occur between ecoregions and flags full pages", {
+  eco <- sf::st_sf(
+    ECO_NAME = c("A", "B"),
+    geometry = sf::st_sfc(
+      sf::st_polygon(list(rbind(c(0, 0), c(1, 0), c(1, 1), c(0, 1), c(0, 0)))),
+      sf::st_polygon(list(rbind(c(5, 5), c(6, 5), c(6, 6), c(5, 6), c(5, 5)))),
+      crs = 4326
+    )
+  )
+  calls <- list()
+  fetch_page <- function(taxon_key, limit, geometry) {
+    calls[[length(calls) + 1]] <<- list(limit = limit, geometry = geometry)
+    n <- if (grepl("\\(\\(5 5", geometry)) limit else 1
+    tibble::tibble(decimalLongitude = rep(0.5, n), decimalLatitude = 0.5)
+  }
+  occ <- ecoregion_points_fetch(
+    fake_gbif_taxa(1),
+    eco_names = c("A", "B"),
+    ecoregions = eco,
+    n_occur = 5,
+    fetch_page = fetch_page
+  )
+  expect_equal(vapply(calls, \(x) x$limit, numeric(1)), c(3, 3))
+  expect_equal(calls[[1]]$geometry, "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))")
+  expect_equal(nrow(occ), 4)
+  expect_equal(unique(occ$taxon_name), "Taxon 1")
+  expect_equal(attr(occ, "truncated")$ECO_NAME, "B")
 })

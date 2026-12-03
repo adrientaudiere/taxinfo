@@ -63,6 +63,11 @@ ecoregion_saturation_step <- function(
 #' @param start (numeric) Offset of the first record of the page.
 #' @param time_to_sleep (numeric) Seconds to sleep before the call (GBIF
 #'  rate-limiting courtesy delay).
+#' @param country (character or `NULL`) ISO 3166-1 alpha-2 country codes used
+#'  as a server-side filter.
+#' @param geometry (character or `NULL`) WKT polygon used as a server-side
+#'  spatial filter.
+#' @param cols (character) Occurrence columns to keep, when available.
 #' @returns A tibble with `decimalLongitude`, `decimalLatitude` and, when
 #'  available, `countryCode`, `year` and `gbifID`.
 #' @author Adrien Taudiere
@@ -71,7 +76,16 @@ gbif_occ_search_page <- function(
   taxon_key,
   limit,
   start,
-  time_to_sleep = 0.3
+  time_to_sleep = 0.3,
+  country = NULL,
+  geometry = NULL,
+  cols = c(
+    "decimalLongitude",
+    "decimalLatitude",
+    "countryCode",
+    "year",
+    "gbifID"
+  )
 ) {
   Sys.sleep(time_to_sleep)
   args <- c(
@@ -80,22 +94,99 @@ gbif_occ_search_page <- function(
       limit = limit,
       start = start,
       hasCoordinate = TRUE,
-      hasGeospatialIssue = FALSE
+      hasGeospatialIssue = FALSE,
+      geometry = geometry
     ),
     gbif_occ_checklist_args(taxon_key)
   )
+  if (!is.null(country)) {
+    args$country <- paste(country, collapse = ";")
+  }
   res <- do.call(rgbif::occ_search, args)$data
   if (is.null(res) || nrow(res) == 0) {
     return(tibble::tibble())
   }
-  res |>
-    dplyr::select(dplyr::any_of(c(
-      "decimalLongitude",
-      "decimalLatitude",
-      "countryCode",
-      "year",
-      "gbifID"
-    )))
+  dplyr::select(res, dplyr::any_of(cols))
+}
+
+#' Fetch GBIF occurrences of taxa in the bounding box of given ecoregions
+#'
+#' Behind `sampling = "points"` of [tax_check_ecoregion()]: one
+#' [rgbif::occ_search()] request per (taxon, ecoregion), restricted to the
+#' bounding box of the ecoregion, so that the number of requests depends on
+#' the ecoregions to test and not on the number of GBIF records of the taxon.
+#'
+#' @param gbif_taxa (tibble) Resolved GBIF taxa with columns `usageKey` and
+#'  `verbatim_name`.
+#' @param eco_names (character) Names (`ECO_NAME`) of the ecoregions to query.
+#' @param ecoregions An `sf` object of ecoregions with an `ECO_NAME` column.
+#' @param n_occur (numeric) Maximum number of occurrences per taxon, shared
+#'  equally between the ecoregions.
+#' @inheritParams gbif_occ_search_page
+#' @param fetch_page (function or `NULL`) `function(taxon_key, limit,
+#'  geometry)` returning one page of occurrences. Defaults to
+#'  [gbif_occ_search_page()].
+#'
+#' @returns A tibble of occurrences with `taxon_name` and `usageKey`.
+#'  `attr(, "truncated")` lists the (`taxon_name`, `ECO_NAME`) pairs whose
+#'  request reached its limit: GBIF holds more records in the bounding box
+#'  than were examined.
+#'
+#' @author Adrien Taudiere
+#' @keywords internal
+ecoregion_points_fetch <- function(
+  gbif_taxa,
+  eco_names,
+  ecoregions,
+  n_occur = 1000,
+  country = NULL,
+  time_to_sleep = 0.3,
+  fetch_page = NULL
+) {
+  if (is.null(fetch_page)) {
+    fetch_page <- function(taxon_key, limit, geometry) {
+      gbif_occ_search_page(
+        taxon_key,
+        limit,
+        start = 0,
+        time_to_sleep = time_to_sleep,
+        country = country,
+        geometry = geometry
+      )
+    }
+  }
+  quota <- ceiling(n_occur / max(length(eco_names), 1))
+  wkt <- vapply(
+    eco_names,
+    \(en) {
+      sf::st_as_text(sf::st_as_sfc(sf::st_bbox(
+        ecoregions[ecoregions$ECO_NAME %in% en, ]
+      )))
+    },
+    character(1)
+  )
+
+  strata <- expand.grid(
+    taxon = seq_len(nrow(gbif_taxa)),
+    eco = seq_along(eco_names)
+  )
+  pages <- lapply(seq_len(nrow(strata)), function(j) {
+    i <- strata$taxon[j]
+    fetch_page(gbif_taxa$usageKey[i], quota, wkt[[strata$eco[j]]]) |>
+      dplyr::mutate(
+        taxon_name = rep(gbif_taxa$verbatim_name[i], dplyr::n()),
+        usageKey = rep(gbif_taxa$usageKey[i], dplyr::n()),
+        .before = 1
+      )
+  })
+
+  occ <- dplyr::bind_rows(pages)
+  full <- vapply(pages, nrow, integer(1)) >= quota
+  attr(occ, "truncated") <- tibble::tibble(
+    taxon_name = gbif_taxa$verbatim_name[strata$taxon[full]],
+    ECO_NAME = eco_names[strata$eco[full]]
+  )
+  occ
 }
 
 #' Fetch GBIF occurrences per taxon until its ecoregion set saturates
@@ -123,6 +214,8 @@ gbif_occ_search_page <- function(
 #' @param key_fun (function or `NULL`) `function(batch)` returning the
 #'  grouping keys (ecoregion names) of one batch of points. Defaults to a
 #'  WWF/TNC lookup through [points_to_ecoregions()].
+#' @param country (character or `NULL`) ISO 3166-1 alpha-2 country codes used
+#'  as a server-side filter by the default `fetch_page`.
 #'
 #' @returns A tibble of occurrences with `taxon_name` and `usageKey`, with
 #'  `attr(, "missing_taxa")` (query names without any occurrence) and
@@ -143,7 +236,8 @@ ecoregion_saturation_fetch <- function(
   time_to_sleep = 0.3,
   verbose = TRUE,
   fetch_page = NULL,
-  key_fun = NULL
+  key_fun = NULL,
+  country = NULL
 ) {
   if (!is.numeric(n_occur) || length(n_occur) != 1 || n_occur <= 0) {
     cli::cli_abort("{.arg n_occur} must be a positive number")
@@ -179,7 +273,13 @@ ecoregion_saturation_fetch <- function(
 
   if (is.null(fetch_page)) {
     fetch_page <- function(taxon_key, limit, start) {
-      gbif_occ_search_page(taxon_key, limit, start, time_to_sleep)
+      gbif_occ_search_page(
+        taxon_key,
+        limit,
+        start,
+        time_to_sleep,
+        country = country
+      )
     }
   }
   if (is.null(key_fun)) {
@@ -274,21 +374,7 @@ ecoregion_saturation_fetch <- function(
   occ <- dplyr::bind_rows(occ_list)
 
   if (clean_coord && nrow(occ) > 0) {
-    check_package("CoordinateCleaner")
-    n_before <- nrow(occ)
-    occ <- CoordinateCleaner::clean_coordinates(
-      occ,
-      lon = "decimalLongitude",
-      lat = "decimalLatitude",
-      species = "taxon_name",
-      verbose = FALSE
-    ) |>
-      dplyr::filter(.data$.summary)
-    if (verbose) {
-      cli::cli_alert_info(
-        "CoordinateCleaner kept {.val {nrow(occ)}} / {.val {n_before}} rows"
-      )
-    }
+    occ <- clean_occ_coords(occ, verbose = verbose)
   }
 
   query_names <- if (is.null(taxnames)) {

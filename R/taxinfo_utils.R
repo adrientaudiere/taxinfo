@@ -610,3 +610,59 @@ compute_occur_stats <- function(
     occ_data = occ_df
   )
 }
+
+#' Evaluate an expression without the warnings matching a fixed pattern
+#'
+#' @param expr An expression.
+#' @param pattern (character) Fixed string looked for in the warning message.
+#' @returns The value of `expr`.
+#' @noRd
+muffle_warning <- function(expr, pattern) {
+  withCallingHandlers(
+    expr,
+    warning = function(w) {
+      if (grepl(pattern, conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+}
+
+#' [CoordinateCleaner::clean_coordinates()] without the terra warning
+#' "[vect] guessed crs", raised at every call on longitude / latitude data
+#'
+#' @param ... Passed on to [CoordinateCleaner::clean_coordinates()].
+#' @noRd
+clean_coordinates_quiet <- function(...) {
+  muffle_warning(CoordinateCleaner::clean_coordinates(...), "guessed crs")
+}
+
+# Keep the occurrences that pass every CoordinateCleaner test
+clean_occ_coords <- function(occ, verbose = TRUE) {
+  check_package("CoordinateCleaner")
+  n_before <- nrow(occ)
+  occ <- clean_coordinates_quiet(
+    occ,
+    lon = "decimalLongitude",
+    lat = "decimalLatitude",
+    species = "taxon_name",
+    verbose = FALSE
+  ) |>
+    dplyr::filter(.data$.summary)
+  if (verbose) {
+    cli::cli_alert_info(
+      "CoordinateCleaner kept {.val {nrow(occ)}} / {.val {n_before}} rows"
+    )
+  }
+  occ
+}
+
+# Abort unless `country` is NULL or a vector of ISO 3166-1 alpha-2 codes
+check_country_codes <- function(country, call = parent.frame()) {
+  if (!is.null(country) && !all(grepl("^[A-Z]{2}$", country))) {
+    cli::cli_abort(
+      "{.arg country} must hold two-letter upper-case ISO country codes (e.g. {.val FR}), not {.val {country}}.",
+      call = call
+    )
+  }
+}

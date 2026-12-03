@@ -13,9 +13,16 @@
 #'
 #' @inheritParams tax_gbif_occur_coords
 #' @param method (character, default `"search"`). How GBIF occurrences are
-#'  fetched, passed to [tax_gbif_occur_coords()]. Ecoregion profiling defaults to
-#'  the credential-free, per-taxon-capped `"search"` path; set `"download"` (or
-#'  `"download_sql"`) to use the Download API (**requires GBIF credentials**).
+#'  fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
+#'  no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
+#'  GBIF credentials are available**: a single download request for all taxa
+#'  is much lighter for the GBIF infrastructure than repeated searches, and
+#'  `n_occur` is then a random sample of all the records.
+#'  With `"search"`, the `n_occur` records are the first ones returned by GBIF,
+#'  **not a random sample**: they can come from a few datasets and countries
+#'  (e.g. the first 300 records of *Amanita muscaria* are from the United
+#'  States, New Zealand and Portugal), so an ecoregion where a widespread
+#'  taxon does occur can be missing from the result.
 #' @param min_nb_occur (numeric, default `0`). Keep only (taxon, ecoregion)
 #'  pairs with at least this many occurrences.
 #' @param min_proportion (numeric, default `0`). Keep only (taxon, ecoregion)
@@ -74,8 +81,10 @@ tax_ecoregion_occur <- function(
   saturation = FALSE,
   batch_size = 250,
   min_points = 100,
-  patience = 2
+  patience = 2,
+  country = NULL
 ) {
+  check_country_codes(country)
   if (!is.numeric(min_nb_occur) || min_nb_occur < 0) {
     cli::cli_abort("{.arg min_nb_occur} must be a non-negative number")
   }
@@ -96,7 +105,8 @@ tax_ecoregion_occur <- function(
       patience = patience,
       clean_coord = clean_coord,
       time_to_sleep = time_to_sleep,
-      verbose = verbose
+      verbose = verbose,
+      country = country
     )
   } else {
     if (saturation && verbose) {
@@ -108,11 +118,30 @@ tax_ecoregion_occur <- function(
       taxnames = taxnames,
       n_occur = n_occur,
       method = method,
+      country = country,
       clean_coord = clean_coord,
       verbose = verbose,
       time_to_sleep = time_to_sleep
     )
   }
+  ecoregion_occur_summary(occ, taxnames, min_nb_occur, min_proportion)
+}
+
+#' Count occurrences per (taxon, ecoregion)
+#'
+#' @param occ A tibble of occurrences with `taxon_name`, `decimalLongitude`
+#'  and `decimalLatitude`, and the optional attributes `"missing_taxa"` and
+#'  `"saturation"`.
+#' @inheritParams tax_ecoregion_occur
+#' @returns The long tibble documented in [tax_ecoregion_occur()].
+#' @author Adrien Taudiere
+#' @keywords internal
+ecoregion_occur_summary <- function(
+  occ,
+  taxnames,
+  min_nb_occur = 0,
+  min_proportion = 0
+) {
   missing_taxa <- attr(occ, "missing_taxa")
   saturation_info <- attr(occ, "saturation")
 

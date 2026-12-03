@@ -16,7 +16,12 @@
 #'  keep per taxon. With `method = "search"` this is a server-side limit; with
 #'  the download methods it is applied as a local sample after import (a warning
 #'  is issued when a taxon exceeded `n_occur`).
-#' @param method (character, default `"download"`). How occurrences are fetched:
+#' @param method (character, default `"download"`). How occurrences are
+#'  fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+#'  a single asynchronous request for all taxa is much lighter for the GBIF
+#'  infrastructure than repeated [rgbif::occ_search()] calls, it is not
+#'  capped, it mints a citable DOI and `n_occur` is then a random sample of
+#'  all the records. Keep `"search"` for quick looks at a few taxa.
 #'  - `"download"`: a single [rgbif::occ_download()] request for all taxa at
 #'    once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
 #'    credentials** (see [check_gbif_credentials()]).
@@ -27,9 +32,11 @@
 #'    under-return records for names matched at a higher rank (`HIGHERRANK`); use
 #'    `"download"` if you need full hierarchical coverage.
 #'  - `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-#'    at 100,000 records, no credentials).
-#' @param country (character, default `NULL`). Optional ISO2 country code used as
-#'  a server-side filter for the download methods (e.g. `"FR"`).
+#'    at 100,000 records, no credentials). The `n_occur` records are the first
+#'    ones returned by GBIF, **not a random sample**.
+#' @param country (character vector, default `NULL`). Optional ISO 3166-1
+#'  alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+#'  server-side filter by the three methods.
 #' @param year_gte,year_lte (numeric, default `NULL`). Optional inclusive year
 #'  bounds used as server-side filters for the download methods.
 #' @param geometry (character, default `NULL`). Optional WKT polygon used as a
@@ -99,6 +106,7 @@ tax_gbif_occur_coords <- function(
   if (!is.numeric(n_occur) || length(n_occur) != 1 || n_occur <= 0) {
     cli::cli_abort("{.arg n_occur} must be a positive number")
   }
+  check_country_codes(country)
 
   taxnames <- unique(taxnames)
 
@@ -136,6 +144,7 @@ tax_gbif_occur_coords <- function(
       gbif_taxa = gbif_taxa,
       n_occur = n_occur,
       keep_cols = keep_cols,
+      country = country,
       verbose = verbose,
       time_to_sleep = time_to_sleep
     )
@@ -164,21 +173,7 @@ tax_gbif_occur_coords <- function(
     )
 
   if (clean_coord) {
-    check_package("CoordinateCleaner")
-    n_before <- nrow(tib_occur)
-    tib_occur <- CoordinateCleaner::clean_coordinates(
-      tib_occur,
-      lon = "decimalLongitude",
-      lat = "decimalLatitude",
-      species = "taxon_name",
-      verbose = FALSE
-    ) |>
-      filter(.data$.summary)
-    if (verbose) {
-      cli::cli_alert_info(
-        "CoordinateCleaner kept {.val {nrow(tib_occur)}} / {.val {n_before}} rows"
-      )
-    }
+    tib_occur <- clean_occ_coords(tib_occur, verbose = verbose)
   }
 
   tib_occur <- tib_occur |>
@@ -215,6 +210,7 @@ gbif_occur_coords_search <- function(
   gbif_taxa,
   n_occur,
   keep_cols,
+  country = NULL,
   verbose = TRUE,
   time_to_sleep = 0.3
 ) {
@@ -240,6 +236,9 @@ gbif_occur_coords_search <- function(
       ),
       gbif_occ_checklist_args(gbif_taxa$usageKey[i])
     )
+    if (!is.null(country)) {
+      args$country <- paste(country, collapse = ";")
+    }
     res_i <- do.call(rgbif::occ_search, args)$data
 
     if (!is.null(res_i) && nrow(res_i) > 0) {
@@ -320,7 +319,7 @@ gbif_occur_coords_download <- function(
       rgbif::pred("hasGeospatialIssue", FALSE)
     )
     if (!is.null(country)) {
-      preds <- c(preds, list(rgbif::pred("country", country)))
+      preds <- c(preds, list(rgbif::pred_in("country", country)))
     }
     if (!is.null(year_gte)) {
       preds <- c(preds, list(rgbif::pred_gte("year", year_gte)))
@@ -416,7 +415,10 @@ build_gbif_coords_sql <- function(
     "hasgeospatialissue = FALSE"
   )
   if (!is.null(country)) {
-    where <- c(where, paste0("countrycode = '", country, "'"))
+    where <- c(
+      where,
+      paste0("countrycode IN ('", paste(country, collapse = "', '"), "')")
+    )
   }
   if (!is.null(year_gte)) {
     where <- c(where, paste0("year >= ", year_gte))
