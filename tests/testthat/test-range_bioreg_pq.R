@@ -32,3 +32,28 @@ test_that("range_bioreg_pq returns range outputs and plots", {
   }
   unlink("inst", recursive = TRUE)
 })
+
+test_that("range_bioreg_pq announces the number of GBIF records before the fetch", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, ...) {
+      tibble::tibble(
+        usageKey = 1,
+        canonicalName = name_data,
+        verbatim_name = name_data,
+        matchType = "EXACT"
+      )
+    },
+    gbif_occ_count = function(taxon_key, ...) 345248
+  )
+  local_mocked_bindings(
+    read_ecoreg = function(...) NULL,
+    get_gbif = function(...) data.frame(),
+    get_range = function(...) stop("no occurrence"),
+    .package = "gbif.range"
+  )
+  expect_message(
+    res <- range_bioreg_pq(taxnames = "Amanita muscaria"),
+    "345248|345,248|345 248"
+  )
+  expect_null(res[["Amanita muscaria"]])
+})

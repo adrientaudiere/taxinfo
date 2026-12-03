@@ -12,7 +12,9 @@
 #'   occurrence records with non-null elevation values. This is the recommended
 #'   approach by GBIF for research purposes. **Requires GBIF credentials.**
 #' - **"elevatr"**: Computes elevation from GPS coordinates retrieved from GBIF
-#'   using AWS Terrain Tiles via the `elevatr` package.
+#'   using AWS Terrain Tiles via the `elevatr` package. By default, the
+#'   coordinates come from a direct GBIF search capped at `n_coor_alt`
+#'   occurrences per taxon, which needs no GBIF credentials.
 #'   This provides more complete coverage for occurrences that lack elevation
 #'   data but requires the `elevatr` and `rnaturalearth` packages.
 #'
@@ -36,10 +38,16 @@
 #' @param elev_zoom (numeric, default 5) Zoom level for AWS Terrain Tiles.
 #'   Only used when `method = "elevatr"`. Higher values give finer resolution
 #'   but are slower. Range: 1-14. See [elevatr::get_elev_point()] for details.
-#' @param n_coor_alt (int, default NULL) Number of occurrences to samples. If
-#'   left to NULL, all occurrences are used to computed the altitude. It allow
-#'   quicker computation when using method "elevatr" on taxa with a large
-#'   number of occurrences.
+#' @param n_coor_alt (int, default NULL) Number of occurrences used per taxon.
+#'   - With `method = "gbif"`, the occurrences are sampled after the download;
+#'     `NULL` uses all of them.
+#'   - With `method = "elevatr"`, it is the limit of the GBIF search: `NULL`
+#'     stands for 1000, and at most `n_coor_alt` occurrences per taxon are
+#'     fetched (about one second per 100 occurrences, before the elevation
+#'     lookup). These are the first
+#'     records returned by GBIF, not a random sample. `Inf` fetches every
+#'     occurrence through the Download API instead, which requires GBIF
+#'     credentials and takes several minutes for a widespread taxon.
 #' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
 #' @param discard_genus_alone (logical, default `TRUE` when
 #'  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
@@ -91,6 +99,16 @@
 #' elevation using AWS Terrain Tiles via the `elevatr` package. This provides more
 #' complete coverage than relying on GBIF's elevation field.
 #'
+#' The coordinates come from [rgbif::occ_search()], capped at `n_coor_alt`
+#' occurrences per taxon (1000 by default), so no GBIF credentials are needed.
+#' The first records returned by GBIF are not a random sample of the range of
+#' a taxon: for a result based on every occurrence, use `n_coor_alt = Inf`
+#' (Download API) or `method = "gbif"`.
+#'
+#' The elevation lookup downloads the terrain tiles covering the extent of the
+#' occurrences: for a taxon with a worldwide range and `elev_zoom = 5`, it
+#' takes about a minute and a half, almost whatever `n_coor_alt`.
+#'
 #' Ocean points are detected using land boundaries from `rnaturalearth` and
 #' are reported in the `altitude_n_ocean` column. A warning is issued if
 #' ocean points are detected for a taxon.
@@ -116,7 +134,8 @@
 #' )
 #'
 #' # Use elevatr method to compute elevation from GPS coordinates
-#' # (provides more coverage, no GBIF credentials needed)
+#' # (provides more coverage, no GBIF credentials needed: the coordinates
+#' # come from a search capped at n_coor_alt occurrences per taxon)
 #' altitude_elevatr <- tax_gbif_alt(
 #'   taxnames = c("Amanita muscaria"),
 #'   method = "elevatr",
@@ -165,6 +184,32 @@ tax_gbif_alt <- function(
 ) {
   # Validate and set method
   method <- match.arg(method)
+  if (
+    !is.numeric(elev_zoom) ||
+      length(elev_zoom) != 1 ||
+      elev_zoom < 1 ||
+      elev_zoom > 14
+  ) {
+    cli::cli_abort("{.arg elev_zoom} must be a number between 1 and 14.")
+  }
+  if (
+    !is.null(n_coor_alt) &&
+      (!is.numeric(n_coor_alt) ||
+        length(n_coor_alt) != 1 ||
+        is.na(n_coor_alt) ||
+        n_coor_alt < 1)
+  ) {
+    cli::cli_abort("{.arg n_coor_alt} must be {.code NULL} or a number >= 1.")
+  }
+  # "elevatr": capped search by default, the complete download with Inf.
+  by_search <- method == "elevatr" &&
+    (is.null(n_coor_alt) || is.finite(n_coor_alt))
+  if (method == "elevatr" && is.null(n_coor_alt)) {
+    n_coor_alt <- 1000
+  }
+  if (!is.null(n_coor_alt) && is.infinite(n_coor_alt)) {
+    n_coor_alt <- NULL
+  }
 
   # Check required packages for elevatr method
   if (method == "elevatr") {
@@ -198,7 +243,7 @@ tax_gbif_alt <- function(
 
   gbif_taxon_keys <- gbif_taxa$usageKey
 
-  if (verbose) {
+  if (verbose && !by_search) {
     cli::cli_alert_info(
       "Submitting download request to GBIF for {.val {length(gbif_taxon_keys)}} taxa..."
     )
@@ -313,7 +358,6 @@ tax_gbif_alt <- function(
     }
   } else if (method == "elevatr") {
     # Method 2: Compute elevation from GPS coordinates using elevatr
-    # Use occ_download to get coordinates, then compute elevation
 
     # Load world land boundaries for ocean detection
     world_land <- NULL
@@ -322,9 +366,26 @@ tax_gbif_alt <- function(
       returnclass = "sf"
     )
 
-    # Submit download request to get coordinates
     occ_data <- NULL
-    if (nrow(gbif_taxa) > 0) {
+    if (by_search) {
+      occ_data <- lapply(gbif_taxon_keys, function(key) {
+        occ <- gbif_occ_search_page(key, limit = n_coor_alt, start = 0)
+        if (nrow(occ) > 0) {
+          occ$usageKey <- key
+        }
+        occ
+      }) |>
+        dplyr::bind_rows()
+      capped <- gbif_taxa$canonicalName[
+        gbif_taxon_keys %in%
+          names(which(table(occ_data[["usageKey"]]) >= n_coor_alt))
+      ]
+      if (verbose && length(capped) > 0) {
+        cli::cli_alert_info(
+          "Only the first {.val {n_coor_alt}} GBIF occurrences are used for {.emph {capped}}: raise {.arg n_coor_alt}, or pass {.code n_coor_alt = Inf} for every occurrence."
+        )
+      }
+    } else if (nrow(gbif_taxa) > 0) {
       occ_data <- do.call(
         gbif_download,
         c(
@@ -340,7 +401,7 @@ tax_gbif_alt <- function(
     }
     # Records carry GBIF Backbone keys whatever the queried checklist, and a
     # taxonKey download is hierarchical: attribute by key or by name.
-    if (!is.null(occ_data) && nrow(occ_data) > 0) {
+    if (!by_search && !is.null(occ_data) && nrow(occ_data) > 0) {
       occ_data <- attribute_gbif_records(occ_data, gbif_taxa)
     }
 

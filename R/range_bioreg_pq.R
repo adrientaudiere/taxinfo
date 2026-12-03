@@ -19,11 +19,19 @@
 #'  The column(s) present in the @tax_table slot of the phyloseq object. Can
 #'  be a vector of two columns (e.g. c("Genus", "Species")).
 #' @param occ_samp (Numeric, default 5000) Number of occurrences to sample from GBIF.
-#'   See [gbif.range::get_gbif()] for more details.
-#' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
-#' @param verbose_gbif_range (logical, default TRUE) If TRUE, prompt some
+#'   See [gbif.range::get_gbif()] for more details. It does not bound the
+#'   run time: above 10,000 GBIF records, [gbif.range::get_gbif()] splits the
+#'   extent into tiles, counts the records of each tile and applies
+#'   `occ_samp` to each of them, which takes several minutes per taxon. With
+#'   `verbose = TRUE`, the number of GBIF records of each taxon is given
+#'   before the fetch.
+#' @param verbose (logical, default TRUE) If TRUE, prompt some messages. The
+#'   ecoregion layer is downloaded once and kept in the folder given by
+#'   `getOption("gbif.range.save_dir")`, by default the per-user cache of
+#'   taxinfo (`tools::R_user_dir("taxinfo", "cache")`).
+#' @param verbose_gbif_range (logical, default FALSE) If TRUE, prompt some
 #'    messages from gbif.range functions.
-#' @param make_plot (logical, default TRUE) If TRUE, return a list of ggplot objects. Else return a list of range outputs from [gbif.range::get_range()].
+#' @param make_plot (logical, default FALSE; TRUE in [plot_range_bioreg_pq()]) If TRUE, return a list of ggplot objects. Else return a list of range outputs from [gbif.range::get_range()].
 #' @param crop_plot (logical, default TRUE) If TRUE, crop the plot to the extent of the bioregion.
 #' @param remove_legend (logical, default TRUE) If TRUE, remove the legend from the plot.
 #' @param discard_genus_alone (logical, default `TRUE` when
@@ -38,8 +46,8 @@
 #'
 #' @export
 #' @seealso [gbif.range::get_gbif()], [plot_tax_gbif_pq()], [gbif.range::get_range()]
-#' @return If make_plot = TRUE (default), a list of ggplot objects, one for each taxon.
-#' If make_plot = FALSE, a list of range outputs from [gbif.range::get_range()].
+#' @return If make_plot = TRUE, a list of ggplot objects, one for each taxon.
+#' If make_plot = FALSE (default), a list of range outputs from [gbif.range::get_range()].
 #' @author Adrien Taudiere
 #' @examples
 #' \dontrun{
@@ -92,9 +100,14 @@ range_bioreg_pq <- function(
     filter(matchType %in% c("EXACT", "HIGHERRANK")) |>
     distinct()
 
+  save_dir <- getOption(
+    "gbif.range.save_dir",
+    tools::R_user_dir("taxinfo", "cache")
+  )
+  dir.create(save_dir, recursive = TRUE, showWarnings = FALSE)
   eco.terra <- gbif.range::read_ecoreg(
     ecoreg_name = "eco_terra",
-    save_dir = NULL
+    save_dir = save_dir
   )
 
   range_taxa_i_bioreg <- vector(mode = "list", length = length(taxnames))
@@ -119,6 +132,19 @@ range_bioreg_pq <- function(
     if (verbose) {
       cli::cli_progress_update(id = pb, set = i)
       cli::cli_alert_info("Finding GBIF occurrence for {.emph {tax_i}}")
+      key <- gbif_taxa$usageKey[match(tax_i, gbif_taxa$verbatim_name)]
+      if (!is.na(key)) {
+        n_gbif <- gbif_occ_count(key, hasCoordinate = TRUE)
+        if (n_gbif > 10000) {
+          cli::cli_alert_warning(
+            "{.emph {tax_i}} has {.val {n_gbif}} georeferenced GBIF records: above 10,000 the fetch takes several minutes, whatever {.arg occ_samp}."
+          )
+        } else {
+          cli::cli_alert_info(
+            "{.emph {tax_i}} has {.val {n_gbif}} georeferenced GBIF records."
+          )
+        }
+      }
     }
     range_taxa_i <- gbif.range::get_gbif(tax_i, occ_samp = occ_samp, ...)
     if (verbose) {
@@ -128,15 +154,15 @@ range_bioreg_pq <- function(
     range_taxa_i_bioreg[[tax_i]] <- tryCatch(
       gbif.range::get_range(
         range_taxa_i,
-        bioreg = eco.terra,
-        bioreg_name = "ECO_NAME",
+        ecoreg = eco.terra,
+        ecoreg_name = "ECO_NAME",
         verbose = verbose_gbif_range,
-        raster = FALSE
+        format = "SpatVector"
       ),
       error = function(e) {
         if (verbose) {
           cli::cli_alert_warning(
-            "Not enough occurrence data for {.emph {tax_i}}"
+            "No range computed for {.emph {tax_i}}: {conditionMessage(e)}"
           )
         }
         return(NULL)

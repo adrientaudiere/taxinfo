@@ -155,3 +155,62 @@ test_that("tax_gbif_alt returns empty altitudes without any GBIF call when no na
   expect_s4_class(res_pq, "phyloseq")
   expect_true(all(is.na(res_pq@tax_table[, "altitude_min"])))
 })
+
+test_that("tax_gbif_alt rejects an elev_zoom outside 1-14", {
+  expect_error(
+    tax_gbif_alt(taxnames = "Aaa bbb", method = "elevatr", elev_zoom = 99),
+    "elev_zoom"
+  )
+})
+
+test_that("tax_gbif_alt with elevatr uses a capped search by default", {
+  skip_if_not_installed("elevatr")
+  skip_if_not_installed("rnaturalearth")
+  limits <- c()
+  local_mocked_bindings(
+    gbif_match_taxa = function(taxnames, ...) {
+      tibble::tibble(
+        usageKey = "1",
+        canonicalName = taxnames,
+        verbatim_name = taxnames
+      )
+    },
+    gbif_occ_search_page = function(taxon_key, limit, start, ...) {
+      limits <<- c(limits, limit)
+      n <- min(limit, 5)
+      tibble::tibble(
+        decimalLongitude = seq(5, 6, length.out = n),
+        decimalLatitude = seq(45, 46, length.out = n)
+      )
+    },
+    gbif_download = function(...) stop("no download expected")
+  )
+  local_mocked_bindings(
+    get_elev_point = function(locations, ...) {
+      locations$elevation <- seq_len(nrow(locations)) * 100
+      locations
+    },
+    .package = "elevatr"
+  )
+  local_mocked_bindings(
+    ne_countries = function(...) {
+      sf::st_sf(
+        geometry = sf::st_as_sfc(sf::st_bbox(
+          c(xmin = 0, ymin = 40, xmax = 10, ymax = 50),
+          crs = 4326
+        ))
+      )
+    },
+    .package = "rnaturalearth"
+  )
+  alt <- function(...) {
+    tax_gbif_alt(taxnames = "Aaa bbb", method = "elevatr", verbose = FALSE, ...)
+  }
+  res <- alt()
+  expect_equal(res$altitude_n_records, 5)
+  expect_equal(res$altitude_max, 500)
+  expect_equal(alt(n_coor_alt = 3)$altitude_n_records, 3)
+  expect_equal(limits, c(1000, 3))
+  expect_error(alt(n_coor_alt = Inf), "no download expected")
+  expect_error(alt(n_coor_alt = 0), "n_coor_alt")
+})

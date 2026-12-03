@@ -49,7 +49,7 @@ Suggests:
     duckdb,
     elevatr,
     forcats,
-    gbif.range,
+    gbif.range (>= 1.9.2),
     ggforce,
     ggpmisc,
     ggrepel,

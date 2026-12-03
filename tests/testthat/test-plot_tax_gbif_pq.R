@@ -25,8 +25,7 @@ test_that("plot_tax_gbif_pq plotting functionality", {
     hexagons = TRUE,
     verbose = TRUE,
     bins = 50,
-    occ_samp = 10,
-    grain = 10000
+    n_occur = 10
   )
   expect_equal(length(p1), 2)
   expect_s3_class(p1[[1]], "ggplot")
@@ -36,8 +35,7 @@ test_that("plot_tax_gbif_pq plotting functionality", {
     interactive_plot = TRUE,
     countries = "france",
     bins = 50,
-    occ_samp = 10,
-    grain = 10000
+    n_occur = 10
   )
   expect_equal(length(p2), 2)
   expect_s4_class(p2[[1]], "mapview")
@@ -97,7 +95,44 @@ test_that("plot_tax_gbif_pq verbose parameter works", {
     plot_tax_gbif_pq(
       taxnames = c("Amanita muscaria"),
       verbose = FALSE,
-      occ_samp = 10
+      n_occur = 10
     )
+  )
+})
+
+test_that("plot_tax_gbif_pq caps the fetch at n_occur without gbif.range", {
+  asked <- NULL
+  local_mocked_bindings(
+    gbif_match_taxa = function(taxnames, ...) {
+      tibble::tibble(
+        usageKey = 1,
+        canonicalName = "Aaa bbb",
+        verbatim_name = "Aaa bbb"
+      )
+    },
+    gbif_occ_search_page = function(taxon_key, limit, ...) {
+      asked <<- limit
+      tibble::tibble(
+        decimalLongitude = seq_len(limit),
+        decimalLatitude = 45,
+        basisOfRecord = "HUMAN_OBSERVATION",
+        acceptedScientificName = "Aaa bbb L."
+      )
+    }
+  )
+  expect_message(
+    p <- plot_tax_gbif_pq(
+      taxnames = c("Aaa bbb", "Ccc ddd"),
+      hexagons = TRUE,
+      n_occur = 5
+    ),
+    "hexagon counts describe this sample"
+  )
+  expect_equal(asked, 5)
+  expect_s3_class(p[[1]], "ggplot")
+  expect_null(p[[2]])
+  expect_warning(
+    plot_tax_gbif_pq(taxnames = "Aaa bbb", occ_samp = 10, verbose = FALSE),
+    "ignored"
   )
 })

@@ -4,7 +4,8 @@
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
 #'
-#' A wrapper of [gbif.range::get_gbif()] function to plot the range of taxa
+#' Plot the GBIF occurrences of taxa (at most `n_occur` per taxon by default,
+#'   all of them through [gbif.range::get_gbif()] with `n_occur = Inf`)
 #'   using ggplot2. The function can take either a phyloseq object or a vector of
 #'   taxonomic names. If a phyloseq object is provided, the taxonomic names are
 #'   extracted from the specified taxonomic rank.
@@ -23,6 +24,14 @@
 #' @param bins (Number of bins for hexagonal binning, default 100) Only used if hexagons is TRUE and interactive_plot is FALSE.
 #' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
 #' @param countries A character vector of country names to filter the occurrences. If NULL (default), all countries are used (no filter).
+#' @param n_occur (numeric, default `1000`) Maximum number of occurrences
+#'  fetched per taxon, with a direct [rgbif::occ_search()] request (about one
+#'  second per 100 occurrences, whatever the number of GBIF records of the
+#'  taxon). These are the first records returned by GBIF, not a random
+#'  sample: for a widespread taxon they can come from a few countries, and
+#'  with `hexagons = TRUE` the counts describe this sample. Set
+#'  `n_occur = Inf` to fetch every occurrence with [gbif.range::get_gbif()],
+#'  which takes several minutes per taxon above 10,000 GBIF records.
 #' @param info_names (Character vector)
 #'   The information to retrieve from GBIF for each occurrence. See
 #'   [gbif.range::get_gbif()] for more details.
@@ -31,7 +40,8 @@
 #'  [taxonomic_rank_to_taxnames()].
 #' @param discard_NA (logical, default `TRUE`). Passed to
 #'  [taxonomic_rank_to_taxnames()].
-#' @param ... Additional arguments to pass to [gbif.range::get_gbif()].
+#' @param ... Additional arguments to pass to [gbif.range::get_gbif()]. Only
+#'  used with `n_occur = Inf`.
 #'
 #' @returns A list of ggplot2 objects, one for each taxon.
 #' @export
@@ -49,7 +59,7 @@
 #'     taxa_sums(data_fungi_mini) > 20000
 #'   ),
 #'   hexagons = TRUE,
-#'   verbose = TRUE, bins = 50, occ_samp = 100, grain = 10000
+#'   verbose = TRUE, bins = 50, n_occur = 100
 #' )
 #'
 #' p <- plot_tax_gbif_pq(taxnames = c("Xylobolus subpileatus", "Stereum subpileatus"))
@@ -79,7 +89,7 @@
 #'     "Xylobolus subpileatus"
 #'   ),
 #'   hexagons = TRUE,
-#'   verbose = F, bins = 50, occ_samp = 100, grain = 10000
+#'   verbose = F, bins = 50, n_occur = 100
 #' )
 #'
 #' requireNamespace("patchwork")
@@ -96,6 +106,7 @@ plot_tax_gbif_pq <- function(
   bins = 100,
   verbose = TRUE,
   countries = NULL,
+  n_occur = 1000,
   info_names = c(
     "country",
     "country code",
@@ -114,20 +125,82 @@ plot_tax_gbif_pq <- function(
     discard_NA = discard_NA
   )$taxnames
 
+  if (!is.numeric(n_occur) || length(n_occur) != 1 || n_occur <= 0) {
+    cli::cli_abort("{.arg n_occur} must be a positive number")
+  }
+  capped <- is.finite(n_occur)
+  if (capped && ...length() > 0) {
+    cli::cli_warn(
+      "Arguments in {.arg ...} are passed to {.fn gbif.range::get_gbif}, which is only used with {.code n_occur = Inf}: they are ignored."
+    )
+  }
+  if (capped) {
+    gbif_taxa <- gbif_match_taxa(unique(taxnames))
+  }
+  country_codes <- NULL
+  hex_note <- ""
+  if (hexagons) {
+    hex_note <- ", so hexagon counts describe this sample"
+  }
+
   p <- vector("list", length(taxnames))
   check_package("maps")
   world <- map_data("world")
 
   if (!is.null(countries)) {
     check_package("rnaturalearth")
+    # terra converts the sf object of rnaturalearth only if sf is loaded
+    loadNamespace("sf")
     countries_sv <- rnaturalearth::ne_states(countries, returnclass = "sv")
+    country_codes <- grep(
+      "^[A-Z]{2}$",
+      unique(countries_sv$iso_a2),
+      value = TRUE
+    )
   }
 
   for (i in seq_along(taxnames)) {
     if (verbose) {
       cli::cli_alert_info(paste0("Start the computation of ", taxnames[i]))
     }
-    if (is.null(countries)) {
+    if (capped) {
+      key <- gbif_taxa$usageKey[match(taxnames[i], gbif_taxa$verbatim_name)]
+      if (is.na(key)) {
+        cli::cli_alert_warning(
+          "No GBIF taxon matches {.emph {taxnames[i]}}: no plot."
+        )
+        next
+      }
+      tax_gbif <- gbif_occ_search_page(
+        key,
+        limit = n_occur,
+        start = 0,
+        country = country_codes,
+        cols = c(
+          "decimalLongitude",
+          "decimalLatitude",
+          "basisOfRecord",
+          "acceptedScientificName",
+          "scientificName",
+          "taxonomicStatus",
+          "year",
+          "country",
+          "countryCode",
+          "gbifID"
+        )
+      )
+      if (nrow(tax_gbif) == 0) {
+        cli::cli_alert_warning(
+          "No GBIF occurrence found for {.emph {taxnames[i]}}: no plot."
+        )
+        next
+      }
+      if (verbose && nrow(tax_gbif) >= n_occur) {
+        cli::cli_alert_info(
+          "{.emph {taxnames[i]}}: only the first {.val {n_occur}} GBIF occurrences are plotted{hex_note}. Set {.code n_occur = Inf} to fetch them all."
+        )
+      }
+    } else if (is.null(countries)) {
       tax_gbif <- gbif.range::get_gbif(taxnames[i], ...)
     } else {
       tax_gbif <- gbif.range::get_gbif(
