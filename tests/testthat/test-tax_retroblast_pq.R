@@ -79,3 +79,22 @@ test_that("tax_retroblast_pq verbose parameter works", {
     ))
   })
 })
+
+test_that("tax_retroblast_pq rejects a missing marker and a wrong date format", {
+  skip_if_not_installed("rentrez")
+  physeq <- no_match_physeq()
+  expect_error(
+    tax_retroblast_pq(physeq, taxonomic_rank = "Genus", verbose = FALSE),
+    "marker"
+  )
+  expect_error(
+    tax_retroblast_pq(
+      physeq,
+      taxonomic_rank = "Genus",
+      marker = "ITS",
+      start_date = "01/01/2015",
+      verbose = FALSE
+    ),
+    "YYYY-MM-DD"
+  )
+})

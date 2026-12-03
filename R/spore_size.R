@@ -27,9 +27,12 @@
 #'  [taxonomic_rank_to_taxnames()].
 #'
 #' @returns If `add_to_phyloseq` is TRUE, returns a phyloseq object with
-#' new columns in the tax_table slot: `spore_size`, `spore_length`, `spore_width`.
-#' If `add_to_phyloseq` is FALSE, returns a data.frame with columns `taxa_name`,
-#' `spore_size`, `spore_length`, `spore_width`.
+#' new columns in the tax_table slot: `spore_size` (the size as written in
+#' mycoDB, e.g. "9-11 x 6-8 \u00b5m"), `spore_length_max`, `spore_length_min`,
+#' `spore_width_max`, `spore_width_min`, `spore_length_mean` and
+#' `spore_width_mean` (in \u00b5m; the length is the larger of the two
+#' dimensions). If `add_to_phyloseq` is FALSE, returns a data.frame with the
+#' same columns and `taxa_name`.
 #' @export
 #' @author Adrien Taudiere
 #' @seealso [extract_spores_mycodb()]
@@ -163,6 +166,7 @@ tax_spores_size_pq <- function(
     "taxa_name" = names(spore_sizes)
   ) |>
     mutate(
+      max_left = coalesce(max_left, min_left),
       # Determine which dimension should be length (larger mean)
       left_is_length = (max_left + min_left) >= (max_right + min_right),
 
@@ -204,27 +208,13 @@ tax_spores_size_pq <- function(
     )
 
   if (add_to_phyloseq) {
-    if (!is.null(col_prefix)) {
-      spore_sizes_df <- spore_sizes_df |>
-        rename_with(~ paste0(col_prefix, .))
-    }
-
-    new_physeq <- physeq
-    tax_tab <- as.data.frame(new_physeq@tax_table)
-    tax_tab$taxa_name <- apply(
-      unclass(new_physeq@tax_table[, taxonomic_rank]),
-      1,
-      paste0,
-      collapse = " "
-    )
-    new_physeq@tax_table <-
-      left_join(tax_tab, spore_sizes_df, by = join_by(taxa_name)) |>
-      as.matrix() |>
-      tax_table()
-
-    rownames(new_physeq@tax_table) <- taxa_names(physeq)
-
-    return(new_physeq)
+    return(augment_tax_table(
+      physeq,
+      spore_sizes_df,
+      taxonomic_rank = taxonomic_rank,
+      col_prefix = col_prefix,
+      default_prefix = "mycodb_"
+    ))
   } else {
     return(spore_sizes_df)
   }

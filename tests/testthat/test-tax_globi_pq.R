@@ -122,3 +122,28 @@ test_that("tax_globi_pq discard_synonym parameter works", {
 
   expect_s3_class(result_keep, "tbl_df")
 })
+
+test_that("tax_globi_pq joins several targets of an interaction type", {
+  skip_if_not_installed("rglobi")
+  local_mocked_bindings(
+    get_interactions_by_taxa = function(sourcetaxon, ...) {
+      data.frame(
+        source_taxon_name = sourcetaxon,
+        interaction_type = "hasHost",
+        target_taxon_name = c("Fagus sylvatica", "Quercus robur"),
+        stringsAsFactors = FALSE
+      )
+    },
+    .package = "rglobi"
+  )
+  expect_no_warning(
+    res <- tax_globi_pq(
+      taxnames = "Fomes fomentarius",
+      interaction_types = list("hasHost"),
+      valid_taxo_target_taxon = FALSE,
+      add_to_phyloseq = FALSE,
+      verbose = FALSE
+    )
+  )
+  expect_equal(res$hasHost, "Fagus sylvatica; Quercus robur")
+})

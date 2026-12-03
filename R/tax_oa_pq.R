@@ -230,25 +230,35 @@ tax_oa_pq <- function(
     list_publi[is.null(list_publi)] <- NA
 
     tib_publi <- list_publi |>
-      map_dfr(~ .x |> as_tibble(), .id = "taxa_name") |>
-      filter(type %in% type_works) |>
-      mutate(
-        keywords = map(
-          keywords,
-          ~ paste(as.vector(.x["display_name"][[1]]), collapse = ";")
-        )
-      )
+      map_dfr(~ .x |> as_tibble(), .id = "taxa_name")
 
-    tib_publi <- tib_publi |>
-      group_by(taxa_name) |>
-      filter(!is.na(doi)) |>
-      summarise(
-        n_doi = n(),
-        list_doi = paste0(doi, collapse = "; "),
-        n_citation = sum(cited_by_count),
-        list_keywords = paste0(keywords, collapse = ";")
-      ) |>
-      arrange(desc(n_doi))
+    if (nrow(tib_publi) == 0) {
+      tib_publi <- tibble(
+        taxa_name = character(),
+        n_doi = integer(),
+        list_doi = character(),
+        n_citation = integer(),
+        list_keywords = character()
+      )
+    } else {
+      tib_publi <- tib_publi |>
+        filter(type %in% type_works) |>
+        mutate(
+          keywords = map(
+            keywords,
+            ~ paste(as.vector(.x["display_name"][[1]]), collapse = ";")
+          )
+        ) |>
+        group_by(taxa_name) |>
+        filter(!is.na(doi)) |>
+        summarise(
+          n_doi = n(),
+          list_doi = paste0(doi, collapse = "; "),
+          n_citation = sum(cited_by_count),
+          list_keywords = paste0(keywords, collapse = ";")
+        ) |>
+        arrange(desc(n_doi))
+    }
   }
 
   if (add_to_phyloseq) {

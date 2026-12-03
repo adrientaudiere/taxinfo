@@ -55,6 +55,11 @@ intra_taxnames_dist <- function(
   ...
 ) {
   align_method <- match.arg(align_method)
+  if (is.null(physeq@refseq)) {
+    cli::cli_abort(
+      "{.arg physeq} has no reference sequences ({.field refseq} slot): distances cannot be computed."
+    )
+  }
   taxnames <- taxonomic_rank_to_taxnames(
     physeq,
     taxonomic_rank,

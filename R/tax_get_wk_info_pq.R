@@ -54,6 +54,7 @@
 #'   - `lang`: Number of languages in which the taxon has a wikipedia page
 #'   - `page_length`: Mean length of the wikipedia pages (in characters)
 #'   - `page_views`: Total number of page views over the last 'n_days' days
+#'     (`NA` when a page-view request fails, e.g. when the API throttles it)
 #'   - `taxon_id`: Wikidata taxon identifier (e.g. "Q10723171" for Stereum ostrea)
 #'   - `taxa_name`: Taxonomic name used to query wikipedia
 #'
@@ -250,6 +251,11 @@ tax_get_wk_info_pq <- function(
 #'
 #' tax_get_wk_lang("Q10723171")
 tax_get_wk_lang <- function(taxon_id, languages_pages = NULL) {
+  if (length(taxon_id) != 1) {
+    cli::cli_abort(
+      "{.arg taxon_id} must be a single Wikidata identifier, not {.val {length(taxon_id)}} values."
+    )
+  }
   if (is.na(taxon_id) | taxon_id == "") {
     tib_links <- tibble("title" = taxon_id, "site" = NA, "lang" = NA)
     return(tib_links)
@@ -263,7 +269,7 @@ tax_get_wk_lang <- function(taxon_id, languages_pages = NULL) {
         "&format=json&props=sitelinks"
       )
 
-      response <- httr::GET(url)
+      response <- wk_get(url)
       if (httr::status_code(response) == 200) {
         data <- jsonlite::fromJSON(httr::content(
           response,
@@ -335,7 +341,7 @@ tax_get_wk_lang <- function(taxon_id, languages_pages = NULL) {
 #' Input can be either a taxon_id (Wikidata taxon identifier) or a tibble as
 #' returned by [tax_get_wk_lang()].
 #'
-#' @param taxon_id (Character string, required) The Wikidata taxon identifier (e.g. "Q10723171" for Xylobolus subpileatus)
+#' @param taxon_id (Character string) The Wikidata taxon identifier; either `taxon_id` or `tib_list` must be given (e.g. "Q10723171" for Xylobolus subpileatus)
 #' @param tib_list A tibble as returned by [tax_get_wk_lang()] with columns
 #'   "title", "site" and "lang".
 #' @param languages_pages (Character vector)
@@ -362,6 +368,7 @@ tax_get_wk_lang <- function(taxon_id, languages_pages = NULL) {
 #' @returns A list with two elements:
 #'  - `page_length`: Mean length of the wikipedia pages (in characters)
 #'  - `page_views`: Total number of page views over the last 'n_days' days
+#'    (`NA` when a page-view request fails, e.g. when the API throttles it)
 #'
 #' @author Adrien Taudiere
 #' @export
@@ -410,7 +417,9 @@ tax_get_wk_pages_info <- function(
   } else if (!is.null(tib_list) & is.null(taxon_id)) {
     tib_list_pages <- tib_list
   } else {
-    stop("Please provide either taxon_id or tib_list, not both.")
+    cli::cli_abort(
+      "Provide exactly one of {.arg taxon_id} and {.arg tib_list}."
+    )
   }
 
   if (!is.null(languages_pages)) {
@@ -460,7 +469,7 @@ tax_get_wk_pages_info <- function(
           URLencode(title)
         )
 
-        wiki_response <- httr::GET(wiki_url)
+        wiki_response <- wk_get(wiki_url)
         if (httr::status_code(wiki_response) == 200) {
           wiki_data <- jsonlite::fromJSON(httr::content(
             wiki_response,
@@ -509,7 +518,7 @@ tax_get_wk_pages_info <- function(
           end_str
         )
 
-        stats_response <- httr::GET(stats_url)
+        stats_response <- wk_get(stats_url)
         if (httr::status_code(stats_response) == 200) {
           stats_data <- jsonlite::fromJSON(httr::content(
             stats_response,
@@ -523,6 +532,9 @@ tax_get_wk_pages_info <- function(
               sum(stats_data$items$views, na.rm = TRUE)
             )
           }
+        } else if (httr::status_code(stats_response) != 404) {
+          # 404 = no view recorded; any other failure must not read as 0 views
+          lang_views <- c(lang_views, NA)
         }
       }
 
@@ -542,5 +554,29 @@ tax_get_wk_pages_info <- function(
       )
       return(NA)
     }
+  )
+}
+
+#' GET a Wikimedia URL (Wikidata, Wikipedia, page views)
+#'
+#' Wikimedia refuses most requests of a client without an identifying
+#' User-Agent (HTTP 429), so every request names the package. A request still
+#' throttled is retried after the delay asked by the server.
+#'
+#' @param url (character) The URL to query.
+#' @returns A `httr` response.
+#' @noRd
+wk_get <- function(url) {
+  httr::RETRY(
+    "GET",
+    url,
+    httr::user_agent(paste0(
+      "taxinfo/",
+      utils::packageVersion("taxinfo"),
+      " (https://github.com/adrientaudiere/taxinfo)"
+    )),
+    times = 3,
+    terminate_on = c(200, 404),
+    quiet = TRUE
   )
 }

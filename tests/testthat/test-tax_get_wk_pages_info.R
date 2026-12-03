@@ -39,3 +39,25 @@ test_that("tax_get_wk_pages_info returns page view summaries", {
   expect_gte(ti1$page_views, ti2$page_views)
   expect_length(ti3, 2)
 })
+
+test_that("tax_get_wk_pages_info returns NA views when the page-view request fails", {
+  local_mocked_bindings(
+    wk_get = function(url) {
+      structure(list(status_code = 429L), class = "response")
+    }
+  )
+  res <- suppressWarnings(tax_get_wk_pages_info(
+    tib_list = tibble::tibble(
+      title = "Amanita muscaria",
+      site = "enwiki",
+      lang = "en"
+    ),
+    time_to_sleep = 0
+  ))
+  expect_true(is.na(res$page_views))
+})
+
+test_that("the Wikidata helpers name a wrong number of identifiers", {
+  expect_error(tax_get_wk_lang(c("Q1", "Q2")), "single")
+  expect_error(tax_get_wk_pages_info(), "exactly one")
+})

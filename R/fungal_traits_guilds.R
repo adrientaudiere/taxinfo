@@ -21,7 +21,7 @@
 #'   `tax_table` used to match against the FungalTraits genus column.
 #' @param ft_csv_rank (Character, default `"GENUS"`) Column in the FungalTraits
 #'   CSV file that contains genus names.
-#' @param ft_sep (Character, default `";"`) Field separator of the FungalTraits
+#' @param ft_sep (Character, default `"\t"`, a tabulation) Field separator of the FungalTraits
 #'   CSV file. See [utils::read.csv()].
 #' @param ft_col_prefix (Character, default `"ft_"`) Prefix applied to all
 #'   columns imported from FungalTraits.

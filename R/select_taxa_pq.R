@@ -4,7 +4,9 @@
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
 #'
 #' @param physeq A phyloseq object
-#' @param taxnames (optional) A character vector of taxonomic names.
+#' @param taxnames (required) A character vector of taxonomic names to
+#'  select. When a single taxon is selected, the phylogenetic tree of
+#'  `physeq` is dropped (a tree cannot hold a single tip).
 #' @param taxonomic_rank (Character, default "currentCanonicalSimple")
 #'  The column(s) present in the @tax_table slot of the phyloseq object. Can
 #'  be a vector of two columns (e.g. c("Genus", "Species")).
@@ -39,13 +41,18 @@
 #'   summary_plot_pq()
 select_taxa_pq <- function(
   physeq,
-  taxnames = NULL,
+  taxnames,
   taxonomic_rank = "currentCanonicalSimple",
   verbose = TRUE,
   clean_pq = FALSE,
   ...
 ) {
   verify_pq(physeq, verbose = verbose)
+  if (missing(taxnames) || length(taxnames) == 0) {
+    cli::cli_abort(
+      "{.arg taxnames} must hold at least one taxonomic name to select."
+    )
+  }
 
   taxnames_in_physeq <- apply(
     physeq@tax_table[, taxonomic_rank],
@@ -64,14 +71,23 @@ select_taxa_pq <- function(
     ))
   }
 
-  new_physeq <- subset_taxa_pq(
-    physeq,
-    cond,
-    verbose = verbose,
-    clean_pq = clean_pq,
-    ...
-  ) |>
-    clean_pq(silent = !verbose, remove_empty_samples = FALSE)
+  if (verbose && sum(cond) < 2 && !is.null(phyloseq::phy_tree(physeq, FALSE))) {
+    cli::cli_alert_info(
+      "A single taxon is selected: the phylogenetic tree is dropped."
+    )
+  }
+  # phyloseq warns that a tree cannot hold a single tip
+  new_physeq <- muffle_warning(
+    subset_taxa_pq(
+      physeq,
+      cond,
+      verbose = verbose,
+      clean_pq = clean_pq,
+      ...
+    ) |>
+      clean_pq(silent = !verbose, remove_empty_samples = FALSE),
+    "attempted to reduce tree"
+  )
 
   return(new_physeq)
 }

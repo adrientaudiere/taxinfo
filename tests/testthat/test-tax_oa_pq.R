@@ -116,3 +116,14 @@ test_that("tax_oa_pq with return_raw_oa = TRUE returns list", {
   expect_type(list_pub_raw, "list")
   expect_equal(list_pub_raw[["Amanita muscaria"]]$doi, "10.1/x")
 })
+
+test_that("tax_oa_pq returns an empty tibble when no name has any work", {
+  skip_if_not_installed("openalexR")
+  local_mocked_bindings(oa_fetch = function(...) NULL, .package = "openalexR")
+  res <- tax_oa_pq(taxnames = "Ghost name", verbose = FALSE)
+  expect_equal(nrow(res), 0)
+  expect_named(
+    res,
+    c("taxa_name", "n_doi", "list_doi", "n_citation", "list_keywords")
+  )
+})

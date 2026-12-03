@@ -79,3 +79,23 @@ test_that("extract_spores_mycodb verbose parameter works", {
   # Test with verbose = FALSE
   expect_no_error(extract_spores_mycodb("Boletus edulis", verbose = FALSE))
 })
+
+test_that("tax_spores_size_pq parses a size without range and merges with col_prefix", {
+  local_mocked_bindings(
+    extract_spores_mycodb = function(species_name, verbose = TRUE) {
+      "10 x 8 µm"
+    }
+  )
+  res <- tax_spores_size_pq(taxnames = "Amanita muscaria", time_to_sleep = 0)
+  expect_equal(res$spore_length_mean, 10)
+  expect_equal(res$spore_width_mean, 8)
+  physeq <- no_match_physeq()
+  res_pq <- tax_spores_size_pq(
+    physeq,
+    taxonomic_rank = "Genus",
+    col_prefix = "sp_",
+    time_to_sleep = 0
+  )
+  expect_true("sp_spore_length_mean" %in% colnames(res_pq@tax_table))
+  expect_equal(phyloseq::taxa_names(res_pq), phyloseq::taxa_names(physeq))
+})

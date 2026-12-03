@@ -604,7 +604,7 @@ scale_fill_idest_c <- function(
 #' @param direction Direction of the palette. 1 for standard, -1 for reversed.
 #' @param override_order Logical (default FALSE),
 #'   whether to override the order of the palette.
-#' @param ... Additional arguments passed to [ggplot2::scale_color_gradientn()].
+#' @param ... Additional arguments passed to [ggplot2::discrete_scale()].
 #' @export
 #' @returns A ggplot2 scale object.
 #' @author Adrien Taudiere

@@ -270,3 +270,45 @@ test_that("tax_info_pq with taxnames returns one row per name", {
     "not in your CSV"
   )
 })
+
+test_that("tax_info_pq converts numbers written with another decimal separator", {
+  path <- withr::local_tempfile(fileext = ".csv")
+  write.csv2(
+    data.frame(
+      sp = "Fomes fomentarius",
+      size = "1,5",
+      code = "007",
+      txt = "a,b"
+    ),
+    path,
+    row.names = FALSE
+  )
+  read_info <- function(...) {
+    tax_info_pq(
+      taxnames = "Fomes fomentarius",
+      file_name = path,
+      csv_taxonomic_rank = "sp",
+      sep = ";",
+      verbose = FALSE,
+      ...
+    )
+  }
+  res <- read_info(dec = ",")
+  expect_equal(res$size, "1.5")
+  expect_equal(res$code, "007")
+  expect_equal(res$txt, "a,b")
+  expect_equal(read_info()$size, "1,5")
+})
+
+test_that("tax_info_pq names an empty file", {
+  path <- withr::local_tempfile(fileext = ".csv")
+  file.create(path)
+  expect_error(
+    tax_info_pq(
+      taxnames = "Fomes fomentarius",
+      file_name = path,
+      csv_taxonomic_rank = "sp"
+    ),
+    "is empty"
+  )
+})

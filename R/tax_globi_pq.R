@@ -42,7 +42,7 @@
 #'   strict_interaction_types is set to FALSE.
 #' @param max_interactions (numeric, default 1000) The maximum number of interactions
 #'  to query for each taxon.
-#' @param batch_size_gna_verifier (numeric, default 100) The number of names to
+#' @param batch_size_gna_verifier (numeric, default 50) The number of names to
 #'  verify at once with' [taxize::gna_verifier()] function. Its a hack because
 #'  gna_verifier seems to fail when too many names are sent at once including
 #'  strange ones such as what is obtain with rglobi. Only used if
@@ -225,7 +225,8 @@ tax_globi_pq <- function(
         tib_globi_i <- tib_globi |>
           tidyr::pivot_wider(
             names_from = interaction_type,
-            values_from = target_taxon_name
+            values_from = target_taxon_name,
+            values_fn = \(x) paste0(x, collapse = "; ")
           ) |>
           mutate(across(everything(), function(x) {
             paste0(na.omit(x), collapse = "; ")

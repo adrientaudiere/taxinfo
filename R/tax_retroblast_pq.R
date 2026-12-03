@@ -151,6 +151,26 @@ tax_retroblast_pq <- function(
     )
   }
 
+  # Without these checks every taxon comes back with blast_result = FALSE,
+  # which reads as "no hit"
+  if (is.null(marker)) {
+    cli::cli_abort(
+      "{.arg marker} is required, e.g. {.code c(\"ITS\", \"internal transcribed spacer\")}."
+    )
+  }
+  if (is.null(physeq@refseq)) {
+    cli::cli_abort(
+      "The phyloseq object has no {.field refseq} slot: the sequences are needed for the BLAST."
+    )
+  }
+  for (date in c(start_date, end_date)) {
+    if (is.na(as.Date(date, format = "%Y-%m-%d"))) {
+      cli::cli_abort(
+        "{.arg start_date} and {.arg end_date} must be in the format {.val YYYY-MM-DD}, not {.val {date}}."
+      )
+    }
+  }
+
   taxnames <- taxonomic_rank_to_taxnames(
     physeq = physeq,
     taxonomic_rank = taxonomic_rank,

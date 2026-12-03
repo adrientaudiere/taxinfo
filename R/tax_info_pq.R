@@ -17,7 +17,7 @@
 #'
 #'  Note that the csv file need to be in a wide-format, i.e. one line for each
 #'  distinct value in the `csv_taxonomic_rank` columns. You may want to transform
-#'  your data.frame using [tidyr::tidyr::pivot_wider()] fonctions prior to write it in
+#'  your data.frame using [tidyr::pivot_wider()] fonctions prior to write it in
 #'  a new file.
 #'
 #'
@@ -42,7 +42,13 @@
 #'  reading the whole file in memory. Useful for large csv files.
 #' @param csv_cols_select A character vector of the column names to select in the csv file.
 #' @param sep the field separator character. See [utils::read.csv()].
-#' @param dec the field separator character. See [utils::read.csv()].
+#' @param dec (character, default `"."`) The decimal separator of the file.
+#'   Every column is read as text. When `dec` is not `"."`, the cells that
+#'   are entirely a number written with `dec` get a `"."` instead (e.g.
+#'   `"1,5"` becomes `"1.5"` with `dec = ","`), so that `as.numeric()` reads
+#'   them; other cells (e.g. `"007"`, `"a,b"`) and the `csv_taxonomic_rank`
+#'   column are kept as written. A cell such as `"1,5"` standing for two
+#'   codes is converted too.
 #' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
 #' @param discard_genus_alone (logical, default `TRUE` when
 #'  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
@@ -192,6 +198,9 @@ tax_info_pq <- function(
   if (!file.exists(file_name)) {
     cli::cli_abort("The file path {.path {file_name}} does not exist")
   }
+  if (file.size(file_name) == 0) {
+    cli::cli_abort("The file {.path {file_name}} is empty.")
+  }
 
   if (is.null(csv_taxonomic_rank)) {
     cli::cli_abort(
@@ -244,6 +253,15 @@ tax_info_pq <- function(
   }
 
   info_df <- as.data.frame(info_df)
+  if (dec != ".") {
+    num_pattern <- paste0("^[-+]?[0-9]+[", dec, "][0-9]+$")
+    value_cols <- setdiff(colnames(info_df), csv_taxonomic_rank)
+    info_df[value_cols] <- lapply(info_df[value_cols], function(x) {
+      is_num <- grepl(num_pattern, x)
+      x[is_num] <- sub(dec, ".", x[is_num], fixed = TRUE)
+      x
+    })
+  }
   info_keys <- as.character(info_df[[csv_taxonomic_rank]])
   n_dup <- sum(duplicated(info_keys[info_keys %in% query_names]))
   if (verbose && n_dup > 0) {

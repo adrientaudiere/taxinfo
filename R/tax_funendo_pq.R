@@ -184,6 +184,15 @@ tax_funendo_pq <- function(
   fe$fe_species_key <- fe_clean_name(fe$Species)
   fe$fe_genus_key <- fe_clean_name(fe$Genus)
   fe$fe_ref_key <- fe_reference_key(fe$DOI, fe$Reference)
+  # Aggregating the whole table takes several seconds: keep the queried names
+  queried <- fe_clean_name(unique(taxnames_vec))
+  fe <- fe[
+    fe$fe_species_key %in%
+      queried |
+      fe$fe_genus_key %in% sub(" .*$", "", queried),
+    ,
+    drop = FALSE
+  ]
 
   species_agg <- fe_aggregate(
     fe[!is.na(fe$fe_species_key), , drop = FALSE],

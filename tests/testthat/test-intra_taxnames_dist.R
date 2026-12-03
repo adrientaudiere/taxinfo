@@ -34,3 +34,11 @@ test_that("intra_taxnames_dist distance values are valid", {
   # n_taxa should be integer values >= 1
   expect_true(all(intra_taxn_dist$n_taxa >= 1))
 })
+
+test_that("intra_taxnames_dist names a missing refseq slot", {
+  no_refseq <- phyloseq::phyloseq(
+    phyloseq::otu_table(data_fungi_mini),
+    phyloseq::tax_table(data_fungi_mini)
+  )
+  expect_error(intra_taxnames_dist(no_refseq), "refseq")
+})

@@ -25,11 +25,8 @@
 #'  Set include_unassigned = FALSE to force cluster to included all taxa with a
 #'  given taxnames but none of the unassigned ones.
 #'
-#'  If the maximum d is reached, keep the clustering at this d and print a warning.
-#'  If strict_sbc = TRUE, only taxa corresponding to strict SBC will be clustered
-#'  and return in the phyloseq object, in that cases, taxa whose taxnames is
-#'  clustered into multiple clusters or whose cluster contains multiple taxnames
-#'  will have NA as cluster_ID and will be removed from phyloseq object.
+#'  If the maximum d is reached, keep the clustering at this d and print a
+#'  warning: the taxa of this taxnames are then spread over several clusters.
 #'
 #'  The function returns a data.frame with the cluster assignments and
 #'  the optimal d value for each taxnames, as well as a modified phyloseq object
@@ -46,7 +43,7 @@
 #'  multiple taxnames (default: FALSE)
 #' @param regroup_cluster Logical. If TRUE, regroup taxa in the phyloseq object
 #'  based on their cluster_ID using [merge_taxa_vec()] (default: TRUE)
-#' @param tax_adjust Character vector. See ?[MiscMetabar::merge_taxa_vec()]
+#' @param tax_adjust (integer, default `1L`). See ?[MiscMetabar::merge_taxa_vec()]
 #'  0: no adjustment; 1: phyloseq-compatible adjustment; 2: conservative adjustment
 #' @param verbose Logical. Print progress messages (default: TRUE)
 #'
@@ -105,6 +102,15 @@ cluster_sbc <- function(
   tax_adjust = 1L,
   verbose = TRUE
 ) {
+  missing_ranks <- setdiff(taxonomic_rank, colnames(physeq@tax_table))
+  if (length(missing_ranks) > 0) {
+    cli::cli_abort(
+      "Column{?s} {.val {missing_ranks}} of {.arg taxonomic_rank} {?is/are} not in the {.field tax_table}."
+    )
+  }
+  if (!is.numeric(max_d) || length(max_d) != 1 || max_d < 1) {
+    cli::cli_abort("{.arg max_d} must be a number greater than or equal to 1.")
+  }
   taxnames <- apply(
     physeq@tax_table[, taxonomic_rank],
     1,
@@ -261,55 +267,42 @@ cluster_sbc <- function(
       }
     }
 
-    if (optimal_d < max_d) {
-      cl_id <- cluster_results$taxa_id %in% taxa_in_cluster
-      if (length(taxnames_in_cluster) == 1) {
-        final_tax <- swarm_results_list[[optimal_d]] |>
-          filter(type != "C") |>
-          filter(cluster %in% sbc_swarm_clusters)
+    cl_id <- cluster_results$taxa_id %in% taxa_in_cluster
+    final_tax <- swarm_results_list[[optimal_d]] |>
+      filter(type != "C") |>
+      filter(cluster %in% sbc_swarm_clusters)
 
-        cluster_results$cluster_ID[cl_id] <- paste(
-          final_tax$cluster,
-          optimal_d,
-          sep = "_"
-        )
-        cluster_results$optimal_d[cl_id] <- optimal_d
-        cluster_results$other_taxnames_in_cluster[cl_id] <- FALSE
-        cluster_results$unassigned_taxa_in_cluster[cl_id] <-
-          "unassigned" %in% taxnames_with_unassigned
-      } else {
-        final_tax <- swarm_results_list[[optimal_d]] |>
-          filter(type != "C") |>
-          filter(cluster %in% sbc_swarm_clusters)
-
-        cluster_results$cluster_ID[cl_id] <- paste(
-          final_tax$cluster,
-          optimal_d,
-          sep = "_"
-        )
-        cluster_results$optimal_d[cl_id] <- optimal_d
-        cluster_results$other_taxnames_in_cluster[cl_id] <- TRUE
-        cluster_results$unassigned_taxa_in_cluster[cl_id] <-
-          "unassigned" %in% taxnames_with_unassigned
-      }
-      d_per_taxnames <- rbind(
-        d_per_taxnames,
-        data.frame(
-          taxnames = taxn,
-          n_taxa = n_taxn_id,
-          optimal_d = optimal_d,
-          n_clusters = length(unique(final_tax$cluster)),
-          other_taxnames = paste(
-            taxnames_in_cluster[
-              !taxnames_in_cluster %in% c(taxn, "unassigned")
-            ],
-            collapse = ";"
-          ),
-          unassigned_taxa = "unassigned" %in% taxnames_with_unassigned,
-          stringsAsFactors = FALSE
-        )
+    # One cluster per taxon: several clusters remain when max_d is reached
+    cluster_results$cluster_ID[cl_id] <- paste(
+      final_tax$cluster[match(
+        cluster_results$taxa_id[cl_id],
+        final_tax$query_name
+      )],
+      optimal_d,
+      sep = "_"
+    )
+    cluster_results$optimal_d[cl_id] <- optimal_d
+    cluster_results$other_taxnames_in_cluster[cl_id] <-
+      length(taxnames_in_cluster) > 1
+    cluster_results$unassigned_taxa_in_cluster[cl_id] <-
+      "unassigned" %in% taxnames_with_unassigned
+    d_per_taxnames <- rbind(
+      d_per_taxnames,
+      data.frame(
+        taxnames = taxn,
+        n_taxa = n_taxn_id,
+        optimal_d = optimal_d,
+        n_clusters = length(unique(final_tax$cluster)),
+        other_taxnames = paste(
+          taxnames_in_cluster[
+            !taxnames_in_cluster %in% c(taxn, "unassigned")
+          ],
+          collapse = ";"
+        ),
+        unassigned_taxa = "unassigned" %in% taxnames_with_unassigned,
+        stringsAsFactors = FALSE
       )
-    }
+    )
   }
 
   # Add cluster information to phyloseq object
