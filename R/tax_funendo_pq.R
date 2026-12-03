@@ -117,6 +117,7 @@
 #' table(res@tax_table[, "fe_organs"], useNA = "ifany")
 #' }
 #' @export
+#' @inheritParams augment_tax_table
 tax_funendo_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -126,6 +127,7 @@ tax_funendo_pq <- function(
   max_levels = 30,
   collapse = " | ",
   col_prefix = "fe_",
+  overwrite = FALSE,
   add_to_phyloseq = NULL,
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
@@ -267,7 +269,8 @@ tax_funendo_pq <- function(
       physeq = physeq,
       info_tbl = info_tbl,
       taxonomic_rank = taxonomic_rank,
-      col_prefix = col_prefix
+      col_prefix = col_prefix,
+      overwrite = overwrite
     )
     if (add_to_phyloseq) {
       return(new_physeq)

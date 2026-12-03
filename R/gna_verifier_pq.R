@@ -163,9 +163,9 @@
 #'  set, or columns in `new_cols` when `col_prefix` is `NULL`) before
 #'  performing the verification. This is useful when re-running
 #'  `gna_verifier_pq()` on a phyloseq that already contains result
-#'  columns from a previous call. If `FALSE`, existing columns are left
-#'  in place, which can cause duplicate-column errors in
-#'  `tax_table()` on re-runs.
+#'  columns from a previous call. Same effect as `overwrite = TRUE`, kept
+#'  for backward compatibility. If both are `FALSE`, a second run on the
+#'  same phyloseq stops (see `overwrite`).
 #' @returns
 #'   Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object
 #'   with new columns (see param add_to_phyloseq) in the tax_table slot.
@@ -226,6 +226,7 @@
 #' @details
 #' This function is mainly a wrapper of the work of others.
 #'   Please cite `taxize` package.
+#' @inheritParams augment_tax_table
 gna_verifier_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -238,6 +239,7 @@ gna_verifier_pq <- function(
   verbose = TRUE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   genus_species_canonical_col = TRUE,
   year_col = TRUE,
   id_col = FALSE,
@@ -539,7 +541,7 @@ gna_verifier_pq <- function(
       taxonomic_rank = taxonomic_rank,
       info_key = "submittedName",
       col_prefix = col_prefix,
-      default_prefix = "gna_"
+      overwrite = overwrite
     )
 
     taxtab_new <- new_physeq@tax_table |>

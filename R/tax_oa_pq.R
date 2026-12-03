@@ -126,6 +126,7 @@
 #'     }
 #'   })
 #' }
+#' @inheritParams augment_tax_table
 tax_oa_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -134,6 +135,7 @@ tax_oa_pq <- function(
   return_raw_oa = FALSE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   type_works = c("article", "review", "book-chapter", "book", "letter"),
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
@@ -267,7 +269,7 @@ tax_oa_pq <- function(
       tib_publi,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "oa_"
+      overwrite = overwrite
     ))
   } else {
     return(tib_publi)

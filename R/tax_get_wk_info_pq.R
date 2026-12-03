@@ -93,12 +93,14 @@
 #'       Shape size is proportional to mean page lenght in wikipedia.") +
 #'   ylab("")
 #' }
+#' @inheritParams augment_tax_table
 tax_get_wk_info_pq <- function(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   verbose = TRUE,
   languages_pages = NULL,
   time_to_sleep = 0.3,
@@ -214,7 +216,7 @@ tax_get_wk_info_pq <- function(
       tib_info_wk,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "wk_"
+      overwrite = overwrite
     ))
   } else {
     return(tib_info_wk)

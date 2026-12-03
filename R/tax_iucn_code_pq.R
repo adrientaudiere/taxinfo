@@ -47,12 +47,14 @@
 #' # Using taxnames vector (returns a tibble)
 #' tax_iucn_code_pq(taxnames = c("Amanita muscaria", "Boletus edulis"))
 #' }
+#' @inheritParams augment_tax_table
 tax_iucn_code_pq <- function(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   checklist = "backbone",
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
@@ -96,7 +98,7 @@ tax_iucn_code_pq <- function(
       iucn_codes_df,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "iucn_"
+      overwrite = overwrite
     ))
   } else {
     return(iucn_codes_df)

@@ -100,6 +100,7 @@
 #' }
 #'
 #'
+#' @inheritParams augment_tax_table
 tax_spores_volume_pq <- function(
   physeq,
   spore_file = system.file(
@@ -125,6 +126,7 @@ tax_spores_volume_pq <- function(
     "Q_ratio"
   ),
   col_prefix = "spore_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   verbose = TRUE
 ) {
@@ -254,13 +256,12 @@ tax_spores_volume_pq <- function(
   )
 
   # Collision check ----------------------------------------------------------
-  clash <- intersect(colnames(new_df), tax_ranks)
-  if (length(clash) > 0) {
-    cli::cli_abort(c(
-      "New column{?s} {.val {clash}} already exist in the {.field tax_table}.",
-      "i" = "Pass a different {.arg col_prefix} to disambiguate."
-    ))
-  }
+  physeq <- drop_existing_tax_cols(
+    physeq,
+    colnames(new_df),
+    overwrite = overwrite
+  )
+  tax_df <- tax_df[, colnames(physeq@tax_table), drop = FALSE]
 
   if (add_to_phyloseq) {
     combined <- cbind(tax_df, new_df)

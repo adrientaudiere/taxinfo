@@ -88,6 +88,7 @@
 #'   (\(tab) tab[as.numeric(tab) > 1])()
 #' }
 #'
+#' @inheritParams augment_tax_table
 tax_photos_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -96,6 +97,7 @@ tax_photos_pq <- function(
   folder_name = "photos_physeq",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   checklist = "backbone",
   gallery = FALSE,
   overwrite_folder = FALSE,
@@ -132,21 +134,6 @@ tax_photos_pq <- function(
       expected_source = 207L,
       taxonomic_rank = taxonomic_rank
     )
-  }
-
-  # Check for column name collisions and handle col_prefix
-  if (!is.null(physeq) && add_to_phyloseq) {
-    final_col_name <- paste0(col_prefix, col_name_url)
-    if (
-      sum(colnames(physeq@tax_table) %in% final_col_name) > 0 &&
-        is.null(col_prefix)
-    ) {
-      cli::cli_warn(c(
-        "Column name already exists in tax_table: {.val {final_col_name}}",
-        "i" = "Adding prefix 'photo_' to avoid conflicts"
-      ))
-      col_prefix <- "photo_"
-    }
   }
 
   if (source == "gbif") {
@@ -268,7 +255,8 @@ tax_photos_pq <- function(
     new_physeq <- augment_tax_table(
       physeq,
       photo_url_tib,
-      taxonomic_rank = taxonomic_rank
+      taxonomic_rank = taxonomic_rank,
+      overwrite = overwrite
     )
   }
 

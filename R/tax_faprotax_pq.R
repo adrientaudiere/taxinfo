@@ -101,6 +101,7 @@
 #' # Return a tibble instead of a phyloseq object
 #' tib <- tax_faprotax_pq(gp, add_to_phyloseq = FALSE, verbose = FALSE)
 #' }
+#' @inheritParams augment_tax_table
 tax_faprotax_pq <- function(
   physeq,
   faprotax_file = system.file(
@@ -118,6 +119,7 @@ tax_faprotax_pq <- function(
     "Species"
   ),
   col_prefix = "faprotax_",
+  overwrite = FALSE,
   binary = FALSE,
   valid_word_symbols = "-",
   add_to_phyloseq = TRUE,
@@ -215,12 +217,10 @@ tax_faprotax_pq <- function(
     }
   }
 
-  # Suffix any column that already exists in the tax_table so that re-running
-  # the function (or an earlier annotation) never produces duplicate names.
-  colnames(new_cols) <- disambiguate_new_cols(
-    colnames(physeq@tax_table),
+  physeq <- drop_existing_tax_cols(
+    physeq,
     colnames(new_cols),
-    verbose = verbose
+    overwrite = overwrite
   )
   rownames(new_cols) <- taxa_names(physeq)
 

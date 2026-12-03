@@ -34,9 +34,9 @@
 #'  Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
 #'  Cannot be TRUE if `taxnames` is provided.
 #' @param col_prefix A character string to be added as a prefix to the new
-#' columns names added to the tax_table slot of the phyloseq object. Required
-#' when a column of the csv file already exists in the tax_table (e.g.
-#' `Phylum`): the function aborts otherwise.
+#' columns names added to the tax_table slot of the phyloseq object. When a
+#' column of the csv file already exists in the tax_table (e.g. `Phylum`),
+#' the function stops unless a `col_prefix` or `overwrite = TRUE` is given.
 #' @param use_duck_db (logical, default FALSE) If TRUE, use duckdb to read
 #'  only the rows of the csv file matching the taxonomic names, instead of
 #'  reading the whole file in memory. Useful for large csv files.
@@ -162,6 +162,7 @@
 #'   as.data.frame() |>
 #'   filter(!is.na(EPPO_qlistlabel))
 #' }
+#' @inheritParams augment_tax_table
 tax_info_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -170,6 +171,7 @@ tax_info_pq <- function(
   csv_taxonomic_rank = NULL,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   use_duck_db = FALSE,
   csv_cols_select = NULL,
   sep = ",",
@@ -288,7 +290,8 @@ tax_info_pq <- function(
       taxonomic_rank = taxonomic_rank,
       info_key = ".csv_key",
       col_prefix = col_prefix,
-      keep_key = FALSE
+      keep_key = FALSE,
+      overwrite = overwrite
     )
     if (add_to_phyloseq) {
       return(new_physeq)

@@ -35,15 +35,15 @@
 #' @param info_key (character, default `"taxa_name"`) The column of `info_tbl`
 #'  holding the submitted query name to join on.
 #' @param col_prefix (character, default `NULL`) Prefix added to every new
-#'  column. If `NULL` and a new column collides with an existing `tax_table`
-#'  column, `default_prefix` is used (with a warning). If supplied explicitly
-#'  and a collision remains, the function aborts.
-#' @param default_prefix (character, default `NULL`) Fallback prefix used on a
-#'  collision when `col_prefix` is `NULL`. When both are `NULL`, a collision is
-#'  a hard error.
+#'  column.
 #' @param keep_key (logical, default `TRUE`) If `TRUE`, retain the join key in
 #'  the result as a `taxa_name` column (overwriting any existing one); if
 #'  `FALSE`, drop it and leave any existing `taxa_name` column untouched.
+#' @param overwrite (logical, default `FALSE`) What to do when a new column
+#'  already exists in the `tax_table`, for instance when the function is run
+#'  a second time on its own result. If `FALSE`, the function stops; if
+#'  `TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+#'  columns under other names instead.
 #'
 #' @returns A phyloseq object whose `tax_table` carries the new columns, with
 #'  the original taxa order and `taxa_names()` preserved.
@@ -57,8 +57,8 @@ augment_tax_table <- function(
   taxonomic_rank,
   info_key = "taxa_name",
   col_prefix = NULL,
-  default_prefix = NULL,
-  keep_key = TRUE
+  keep_key = TRUE,
+  overwrite = FALSE
 ) {
   if (!info_key %in% colnames(info_tbl)) {
     cli::cli_abort(
@@ -68,29 +68,12 @@ augment_tax_table <- function(
 
   new_cols <- setdiff(colnames(info_tbl), info_key)
 
-  # Collision handling on the (possibly prefixed) new column names.
-  existing_cols <- colnames(physeq@tax_table)
-  common_cols <- intersect(paste0(col_prefix, new_cols), existing_cols)
-
-  if (length(common_cols) > 0) {
-    if (!is.null(col_prefix)) {
-      cli::cli_abort(c(
-        "Columns {.val {common_cols}} already exist in the {.field tax_table} even with {.arg col_prefix} = {.val {col_prefix}}.",
-        "i" = "Choose a different {.arg col_prefix}."
-      ))
-    } else if (!is.null(default_prefix)) {
-      cli::cli_warn(c(
-        "Column name{?s} already exist in tax_table: {.val {common_cols}}",
-        "i" = "Adding prefix {.val {default_prefix}} to avoid conflicts."
-      ))
-      col_prefix <- default_prefix
-    } else {
-      cli::cli_abort(c(
-        "New column{?s} {.val {common_cols}} already exist in the {.field tax_table}.",
-        "i" = "Pass {.arg col_prefix} to disambiguate."
-      ))
-    }
-  }
+  physeq <- drop_existing_tax_cols(
+    physeq,
+    paste0(col_prefix, new_cols),
+    overwrite = overwrite,
+    protected = taxonomic_rank
+  )
 
   if (!is.null(col_prefix)) {
     info_tbl <- info_tbl |>
@@ -130,4 +113,60 @@ augment_tax_table <- function(
   rownames(new_physeq@tax_table) <- phyloseq::taxa_names(physeq)
 
   new_physeq
+}
+
+#' Single rule for new `tax_table` columns that already exist
+#'
+#' Every function that adds columns to a `tax_table` goes through this check:
+#' it stops when a new column already exists, unless `overwrite = TRUE`, in
+#' which case the existing columns are dropped so that the new ones replace
+#' them.
+#'
+#' @param physeq A phyloseq object.
+#' @param new_cols (character) Names of the columns about to be added.
+#' @param overwrite (logical) Replace the existing columns instead of stopping.
+#' @param protected (character) Columns that are never replaced (the
+#'  `taxonomic_rank` used as join key).
+#' @param call Environment used in the error message.
+#'
+#' @returns `physeq`, without the columns of `new_cols` when `overwrite` is
+#'  `TRUE`.
+#'
+#' @author Adrien Taudiere
+#' @keywords internal
+drop_existing_tax_cols <- function(
+  physeq,
+  new_cols,
+  overwrite = FALSE,
+  protected = NULL,
+  call = parent.frame()
+) {
+  existing <- intersect(new_cols, colnames(physeq@tax_table))
+  if (length(existing) == 0) {
+    return(physeq)
+  }
+  if (!overwrite) {
+    cli::cli_abort(
+      c(
+        "Column{?s} {.val {existing}} already exist{?s/} in the {.field tax_table}.",
+        "i" = "Pass {.code overwrite = TRUE} to replace {cli::qty(length(existing))}{?it/them}, or a column prefix to add the new columns under other names."
+      ),
+      call = call
+    )
+  }
+  locked <- intersect(existing, protected)
+  if (length(locked) > 0) {
+    cli::cli_abort(
+      "Column{?s} {.val {locked}} {?is/are} used as {.arg taxonomic_rank} and cannot be replaced: pass a column prefix.",
+      call = call
+    )
+  }
+  cli::cli_alert_info(
+    "{.val {length(existing)}} existing column{?s} of the {.field tax_table} {?is/are} replaced."
+  )
+  physeq@tax_table <- physeq@tax_table[,
+    setdiff(colnames(physeq@tax_table), existing),
+    drop = FALSE
+  ]
+  physeq
 }

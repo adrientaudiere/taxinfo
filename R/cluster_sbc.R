@@ -92,6 +92,7 @@
 #'     fill = "Optimal d"
 #'   ) +
 #'   theme(axis.text.y = element_text(size = 10, face = "italic"))
+#' @inheritParams augment_tax_table
 cluster_sbc <- function(
   physeq,
   taxonomic_rank = c("Genus", "Species"),
@@ -100,7 +101,8 @@ cluster_sbc <- function(
   allow_multiple_taxa = FALSE,
   regroup_cluster = TRUE,
   tax_adjust = 1L,
-  verbose = TRUE
+  verbose = TRUE,
+  overwrite = FALSE
 ) {
   missing_ranks <- setdiff(taxonomic_rank, colnames(physeq@tax_table))
   if (length(missing_ranks) > 0) {
@@ -111,6 +113,17 @@ cluster_sbc <- function(
   if (!is.numeric(max_d) || length(max_d) != 1 || max_d < 1) {
     cli::cli_abort("{.arg max_d} must be a number greater than or equal to 1.")
   }
+  physeq <- drop_existing_tax_cols(
+    physeq,
+    c(
+      "cluster_ID",
+      "cluster_d",
+      "other_taxnames_in_cluster",
+      "unassigned_taxa_in_cluster"
+    ),
+    overwrite = overwrite,
+    protected = taxonomic_rank
+  )
   taxnames <- apply(
     physeq@tax_table[, taxonomic_rank],
     1,

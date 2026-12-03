@@ -123,6 +123,7 @@
 #'   sum()
 #'
 #' }
+#' @inheritParams augment_tax_table
 tax_retroblast_pq <- function(
   physeq,
   taxonomic_rank = "currentCanonicalSimple",
@@ -130,6 +131,7 @@ tax_retroblast_pq <- function(
   id_cut = 99,
   retmax = 500,
   add_to_phyloseq = TRUE,
+  overwrite = FALSE,
   verbose = TRUE,
   start_date = NULL,
   end_date = NULL,
@@ -383,7 +385,11 @@ tax_retroblast_pq <- function(
       mutate("alt_assign" = FALSE)
   }
   if (add_to_phyloseq) {
-    new_physeq <- physeq
+    new_physeq <- drop_existing_tax_cols(
+      physeq,
+      setdiff(colnames(tib_retroblast), "taxa_name"),
+      overwrite = overwrite
+    )
 
     tax_tab <- as.data.frame(new_physeq@tax_table)
     tax_tab$taxa_name <- taxa_names(physeq)

@@ -62,12 +62,14 @@
 #'   coord_flip() +
 #'   xlab("Number of occurrences (log10 scale) at global (grey) scale and in France (blue)")
 #' }
+#' @inheritParams augment_tax_table
 tax_gbif_occur_pq <- function(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   by_country = FALSE,
   by_years = FALSE,
   verbose = TRUE,
@@ -227,7 +229,7 @@ tax_gbif_occur_pq <- function(
       taxonomic_rank = taxonomic_rank,
       info_key = "query_name",
       col_prefix = col_prefix,
-      default_prefix = "gbif_"
+      overwrite = overwrite
     ))
   } else {
     return(tib_occur)

@@ -85,6 +85,7 @@
 #' tax_bar_pq(res_guild_2, "Height", "cons_trophicMode", add_ribbon=TRUE)
 #' }
 
+#' @inheritParams augment_tax_table
 fungal_traits_guilds <- function(
   physeq,
   fungal_traits_file = system.file(
@@ -131,6 +132,7 @@ fungal_traits_guilds <- function(
   add_consensus = TRUE,
   consensus_col_prefix = "cons_",
   add_to_phyloseq = TRUE,
+  overwrite = FALSE,
   gna_data_sources = 1,
   verbose = TRUE
 ) {
@@ -173,7 +175,8 @@ fungal_traits_guilds <- function(
     csv_cols_select = ft_csv_cols_select,
     sep = ft_sep,
     verbose = verbose,
-    discard_genus_alone = FALSE
+    discard_genus_alone = FALSE,
+    overwrite = overwrite
   )
 
   # Step 2: Add FUNGuild data --------------------------------------------------
@@ -246,6 +249,11 @@ fungal_traits_guilds <- function(
           colnames(fg_result) <- paste0(fg_col_prefix, colnames(fg_result))
         }
 
+        new_physeq <- drop_existing_tax_cols(
+          new_physeq,
+          colnames(fg_result),
+          overwrite = overwrite
+        )
         new_tax_tab <- cbind(
           as.data.frame(new_physeq@tax_table),
           fg_result

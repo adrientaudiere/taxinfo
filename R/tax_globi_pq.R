@@ -81,6 +81,7 @@
 #'
 #'  This function is mainly a wrapper of the work of others.
 #'  Please cite `rglobi` and `taxize` packages.
+#' @inheritParams augment_tax_table
 tax_globi_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -88,6 +89,7 @@ tax_globi_pq <- function(
   discard_synonym = TRUE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   interaction_types = NULL,
   valid_taxo_target_taxon = TRUE,
   add_target_canonical = TRUE,
@@ -261,7 +263,7 @@ tax_globi_pq <- function(
       tib_globi_all,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "globi_"
+      overwrite = overwrite
     ))
   } else {
     return(tib_globi_all |> relocate(taxa_name))

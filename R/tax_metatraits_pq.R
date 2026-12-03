@@ -84,6 +84,7 @@
 #' # Return a tibble instead of a phyloseq object
 #' tib <- tax_metatraits_pq(GlobalPatterns, level = "genus", add_to_phyloseq = FALSE)
 #' }
+#' @inheritParams augment_tax_table
 tax_metatraits_pq <- function(
   physeq,
   taxonomic_rank = c("Genus", "Species"),
@@ -94,6 +95,7 @@ tax_metatraits_pq <- function(
   taxonomy = "gtdb",
   no_predictions = FALSE,
   col_prefix = "mt_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   cache_dir = tools::R_user_dir("taxinfo", "cache"),
   refresh = FALSE,
@@ -221,12 +223,10 @@ tax_metatraits_pq <- function(
   }
   new_cols[[paste0(col_prefix, "trait_level")]] <- trait_level
 
-  # Suffix any column that already exists in the tax_table so that re-running
-  # the function (or an earlier annotation) never produces duplicate names.
-  colnames(new_cols) <- disambiguate_new_cols(
-    colnames(physeq@tax_table),
+  physeq <- drop_existing_tax_cols(
+    physeq,
     colnames(new_cols),
-    verbose = verbose
+    overwrite = overwrite
   )
   rownames(new_cols) <- taxa_names(physeq)
 
@@ -249,27 +249,6 @@ tax_metatraits_pq <- function(
 }
 
 # Internal helpers -------------------------------------------------------------
-
-#' Make new tax_table column names unique with respect to existing ones
-#'
-#' Shared by [tax_faprotax_pq()] and [tax_metatraits_pq()]. Any `new_names` that
-#' already appears in `existing` is suffixed (`_1`, `_2`, ...) so that
-#' re-running an annotation never yields duplicate `tax_table` column names.
-#' @noRd
-disambiguate_new_cols <- function(existing, new_names, verbose = TRUE) {
-  clashing <- intersect(new_names, existing)
-  if (length(clashing) == 0) {
-    return(new_names)
-  }
-  uniq <- make.unique(c(existing, new_names), sep = "_")
-  out <- uniq[-seq_along(existing)]
-  if (verbose) {
-    cli::cli_alert_info(
-      "{length(clashing)} column{?s} already present in the {.field tax_table} {?was/were} suffixed to avoid duplicates: {.val {clashing}}."
-    )
-  }
-  out
-}
 
 #' Clean a GTDB genus vector into metaTraits `taxon_name` keys
 #' @noRd

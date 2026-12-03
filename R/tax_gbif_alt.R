@@ -168,12 +168,14 @@
 #'   ) +
 #'   theme(legend.position = "bottom")
 #' }
+#' @inheritParams augment_tax_table
 tax_gbif_alt <- function(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   method = c("gbif", "elevatr"),
   elev_zoom = 5,
   n_coor_alt = NULL,
@@ -579,18 +581,13 @@ tax_gbif_alt <- function(
   # Get new column names (excluding canonicalName which is used for join)
   new_cols <- setdiff(colnames(tib_occur), "canonicalName")
 
-  # Check for column name collisions and handle col_prefix
   if (add_to_phyloseq) {
-    existing_cols <- colnames(physeq@tax_table)
-    common_cols <- intersect(paste0(col_prefix, new_cols), existing_cols)
-
-    if (length(common_cols) > 0 && is.null(col_prefix)) {
-      cli::cli_warn(c(
-        "Column names already exist in tax_table: {.val {common_cols}}",
-        "i" = "Adding prefix 'gbif_alt_' to avoid conflicts"
-      ))
-      col_prefix <- "gbif_alt_"
-    }
+    physeq <- drop_existing_tax_cols(
+      physeq,
+      paste0(col_prefix, new_cols),
+      overwrite = overwrite,
+      protected = taxonomic_rank
+    )
   }
 
   # Apply col_prefix to new columns

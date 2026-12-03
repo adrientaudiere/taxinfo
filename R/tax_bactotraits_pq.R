@@ -141,6 +141,7 @@
 #' res_raw <- tax_bactotraits_pq(GlobalPatterns, raw_cols = TRUE)
 #' }
 #' @export
+#' @inheritParams augment_tax_table
 tax_bactotraits_pq <- function(
   physeq,
   file_name_species = NULL,
@@ -165,6 +166,7 @@ tax_bactotraits_pq <- function(
   positive_modalities = c("yes", "positive", "present", "true"),
   raw_cols = FALSE,
   col_prefix = "bt_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   cache_dir = tools::R_user_dir("taxinfo", "cache"),
   refresh = FALSE,
@@ -364,7 +366,8 @@ tax_bactotraits_pq <- function(
     info_tbl = info_tbl,
     taxonomic_rank = taxonomic_rank,
     col_prefix = col_prefix,
-    keep_key = FALSE
+    keep_key = FALSE,
+    overwrite = overwrite
   )
 
   if (add_to_phyloseq) {

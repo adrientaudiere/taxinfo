@@ -119,14 +119,16 @@ test_that("tax_levels controls the matching scope", {
   expect_true(is.na(g_restr[1]))
 })
 
-test_that("re-running suffixes columns instead of duplicating them", {
+test_that("re-running stops unless overwrite = TRUE", {
   res1 <- tax_faprotax_pq(make_archaea_pq(), verbose = FALSE)
-  res2 <- tax_faprotax_pq(res1, verbose = FALSE)
-
-  cols <- colnames(res2@tax_table)
-  expect_false(any(duplicated(cols)))
-  expect_true("faprotax_groups" %in% cols)
-  expect_true("faprotax_groups_1" %in% cols)
+  expect_error(tax_faprotax_pq(res1, verbose = FALSE), "already exist")
+  res2 <- suppressMessages(tax_faprotax_pq(
+    res1,
+    verbose = FALSE,
+    overwrite = TRUE
+  ))
+  expect_setequal(colnames(res2@tax_table), colnames(res1@tax_table))
+  expect_false(any(duplicated(colnames(res2@tax_table))))
 })
 
 test_that("'_' is a word boundary, matching the official FAPROTAX tool", {

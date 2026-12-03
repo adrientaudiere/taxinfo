@@ -118,6 +118,7 @@
 #'   ) |>
 #'   ggstatsplot::ggbetweenstats(Time, spore_length)
 #' }
+#' @inheritParams augment_tax_table
 tax_spores_size_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -126,6 +127,7 @@ tax_spores_size_pq <- function(
   time_to_sleep = 0.5,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 ) {
@@ -213,7 +215,7 @@ tax_spores_size_pq <- function(
       spore_sizes_df,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "mycodb_"
+      overwrite = overwrite
     ))
   } else {
     return(spore_sizes_df)

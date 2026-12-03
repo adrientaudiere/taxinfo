@@ -95,6 +95,7 @@
 #'   summary_plot_pq()
 #' }
 #' @export
+#' @inheritParams augment_tax_table
 tax_occur_check_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -109,6 +110,7 @@ tax_occur_check_pq <- function(
   clean_coord_verbose = FALSE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
@@ -204,7 +206,7 @@ tax_occur_check_pq <- function(
       tax_range,
       taxonomic_rank = taxonomic_rank,
       col_prefix = col_prefix,
-      default_prefix = "occur_"
+      overwrite = overwrite
     ))
   } else {
     return(tax_range)

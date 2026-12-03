@@ -69,22 +69,37 @@ test_that("augment_tax_table honours info_key", {
   expect_false("my_query" %in% colnames(out@tax_table))
 })
 
-test_that("augment_tax_table collision: NULL prefix falls back to default", {
+test_that("augment_tax_table stops on an existing column unless overwrite = TRUE", {
   ps <- make_ps()
   info <- tibble::tibble(
     taxa_name = taxnames_from_rank(ps@tax_table, "Genus")[1],
     Order = "x"
   )
-  expect_warning(
+  expect_error(
+    augment_tax_table(ps, info, taxonomic_rank = "Genus"),
+    "overwrite = TRUE"
+  )
+  expect_message(
     out <- augment_tax_table(
       ps,
       info,
       taxonomic_rank = "Genus",
-      default_prefix = "z_"
+      overwrite = TRUE
     ),
-    "already exist"
+    "replaced"
   )
-  expect_true("z_Order" %in% colnames(out@tax_table))
+  expect_equal(sum(colnames(out@tax_table) == "Order"), 1)
+  expect_equal(sum(out@tax_table[, "Order"] == "x", na.rm = TRUE) > 0, TRUE)
+  expect_equal(ncol(out@tax_table), ncol(ps@tax_table) + 1)
+
+  key <- tibble::tibble(
+    taxa_name = taxnames_from_rank(ps@tax_table, "Genus")[1],
+    Genus = "x"
+  )
+  expect_error(
+    augment_tax_table(ps, key, taxonomic_rank = "Genus", overwrite = TRUE),
+    "cannot be replaced"
+  )
 })
 
 test_that("augment_tax_table collision: explicit prefix that still clashes aborts", {
@@ -100,7 +115,7 @@ test_that("augment_tax_table collision: explicit prefix that still clashes abort
       taxonomic_rank = "Genus",
       col_prefix = "Or"
     ),
-    "even with"
+    "already exist"
   )
 })
 
@@ -112,6 +127,6 @@ test_that("augment_tax_table collision with no prefix and no default aborts", {
   )
   expect_error(
     augment_tax_table(ps, info, taxonomic_rank = "Genus"),
-    "disambiguate"
+    "already exist"
   )
 })

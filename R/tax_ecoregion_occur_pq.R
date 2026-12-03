@@ -53,12 +53,14 @@
 #' )
 #' }
 #' @export
+#' @inheritParams augment_tax_table
 tax_ecoregion_occur_pq <- function(
   physeq = NULL,
   taxnames = NULL,
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   n_occur = 1000,
   min_nb_occur = 0,
   min_proportion = 0,
@@ -141,6 +143,7 @@ tax_ecoregion_occur_pq <- function(
     summary_tbl,
     taxonomic_rank = taxonomic_rank,
     info_key = "taxon_name",
-    keep_key = FALSE
+    keep_key = FALSE,
+    overwrite = overwrite
   )
 }

@@ -117,6 +117,7 @@
 #'   skip_name_verification = TRUE,
 #'   add_to_phyloseq = FALSE
 #' )
+#' @inheritParams augment_tax_table
 tax_bioshifts_pq <- function(
   physeq,
   taxonomic_rank = "currentCanonicalSimple",
@@ -128,6 +129,7 @@ tax_bioshifts_pq <- function(
   data_sources = 1,
   shifts_data = NULL,
   col_prefix = "bioshift_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   verbose = TRUE
 ) {
@@ -239,7 +241,15 @@ tax_bioshifts_pq <- function(
     )
   }
 
-  new_tax_df <- cbind(tax_df, result)
+  physeq <- drop_existing_tax_cols(
+    physeq,
+    colnames(result),
+    overwrite = overwrite
+  )
+  new_tax_df <- cbind(
+    tax_df[, colnames(physeq@tax_table), drop = FALSE],
+    result
+  )
 
   if (add_to_phyloseq) {
     # Note: a phyloseq `tax_table` is a character matrix, so the numeric
