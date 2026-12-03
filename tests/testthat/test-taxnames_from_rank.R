@@ -20,6 +20,14 @@ test_that("taxnames_from_rank cleans NA tokens when clean = TRUE", {
   out <- taxnames_from_rank(tt, c("Genus", "Species"))
   expect_equal(out, c("Amanita muscaria", "Russula", ""))
   expect_false(any(grepl(" NA", out)))
+  # A missing cell of a single-column rank is empty, not the string "NA"
+  expect_equal(taxnames_from_rank(tt, "Species"), c("muscaria", "", ""))
+  # Only whole cells are dropped, not an epithet starting with "NA"
+  tt[1, "Species"] <- "NAnus"
+  expect_equal(
+    taxnames_from_rank(tt, c("Genus", "Species"))[1],
+    "Amanita NAnus"
+  )
 })
 
 test_that("taxnames_from_rank keeps raw NA tokens when clean = FALSE", {

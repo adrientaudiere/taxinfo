@@ -87,7 +87,12 @@ tax_occur_multi_check_pq <- function(
 ) {
   method <- match.arg(method)
   if (is.null(longitudes) & !is.null(lon_column)) {
-    longitudes <- as.numeric(sample_data(physeq)[, lon_column])
+    if (!lon_column %in% colnames(physeq@sam_data)) {
+      cli::cli_abort(
+        "Column {.val {lon_column}} ({.arg lon_column}) not found in the sample data"
+      )
+    }
+    longitudes <- as.numeric(physeq@sam_data[[lon_column]])
   } else if (is.null(longitudes) & is.null(lon_column)) {
     cli::cli_abort(
       "Either {.arg longitudes} or {.arg lon_column} must be provided"
@@ -106,7 +111,12 @@ tax_occur_multi_check_pq <- function(
   }
 
   if (is.null(latitudes) & !is.null(lat_column)) {
-    latitudes <- as.numeric(sample_data(physeq)[, lat_column])
+    if (!lat_column %in% colnames(physeq@sam_data)) {
+      cli::cli_abort(
+        "Column {.val {lat_column}} ({.arg lat_column}) not found in the sample data"
+      )
+    }
+    latitudes <- as.numeric(physeq@sam_data[[lat_column]])
   } else if (is.null(latitudes) & is.null(lat_column)) {
     cli::cli_abort(
       "Either {.arg latitudes} or {.arg lat_column} must be provided"

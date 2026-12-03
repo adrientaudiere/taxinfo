@@ -115,6 +115,12 @@ tax_occur_check_pq <- function(
   ...
 ) {
   method <- match.arg(method)
+  if (length(longitude) > 1 || length(latitude) > 1) {
+    cli::cli_abort(c(
+      "{.arg longitude} and {.arg latitude} must each hold a single value.",
+      "i" = "Use {.fn tax_occur_multi_check_pq} to check several points."
+    ))
+  }
   resolved <- resolve_taxa_input(
     physeq = physeq,
     taxnames = taxnames,

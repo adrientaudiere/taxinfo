@@ -73,14 +73,18 @@ tax_iucn_code_pq <- function(
     taxonomic_rank = taxonomic_rank
   )
 
-  gbif_taxa <- gbif_backbone_checklist(taxnames, checklist = checklist) |>
-    filter(matchType %in% c("EXACT", "HIGHERRANK")) |>
-    distinct()
+  gbif_taxa <- gbif_match_taxa(taxnames, checklist = checklist)
 
   # Get IUCN Red List category for each taxon in the backbone
-  iucn_codes <- sapply(gbif_taxa$usageKey, function(x) {
-    gbif_name_usage(x, data = "iucnRedListCategory")$data$code
-  })
+  iucn_codes <- vapply(
+    gbif_taxa$usageKey,
+    function(x) {
+      gbif_name_usage(x, data = "iucnRedListCategory")$data$code %||%
+        NA_character_
+    },
+    character(1),
+    USE.NAMES = FALSE
+  )
   iucn_codes_df <- data.frame(
     "iucn_code" = iucn_codes,
     "taxa_name" = gbif_taxa$verbatim_name

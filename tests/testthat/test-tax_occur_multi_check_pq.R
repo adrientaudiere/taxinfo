@@ -168,3 +168,22 @@ test_that("tax_occur_multi_check_pq returns zero occurrences when no name matche
   expect_equal(sum(res$otu_matrix_occurence), 0)
   expect_s4_class(res$new_physeq, "phyloseq")
 })
+
+test_that("tax_occur_multi_check_pq reads the coordinates from sample data columns", {
+  local_gbif_no_match()
+  physeq <- no_match_physeq()
+  phyloseq::sample_data(physeq)$lon <- 2
+  phyloseq::sample_data(physeq)$lat <- 48
+  res <- suppressMessages(tax_occur_multi_check_pq(
+    physeq,
+    taxonomic_rank = "Genus_species",
+    lon_column = "lon",
+    lat_column = "lat",
+    verbose = FALSE
+  ))
+  expect_named(res, c("tax_range_list", "otu_matrix_occurence", "new_physeq"))
+  expect_error(
+    tax_occur_multi_check_pq(physeq, lon_column = "nope", lat_column = "lat"),
+    "not found"
+  )
+})

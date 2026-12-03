@@ -114,3 +114,14 @@ test_that("tax_occur_check_pq sends no download request when no name matches", {
   ))
   expect_s4_class(res, "phyloseq")
 })
+
+test_that("tax_occur_check_pq points to the multi-point function for several coordinates", {
+  expect_error(
+    tax_occur_check_pq(
+      taxnames = "Aaa bbb",
+      longitude = c(1, 2),
+      latitude = c(45, 46)
+    ),
+    "single value"
+  )
+})

@@ -318,3 +318,60 @@ test_that("gna_verifier_pq keeps the data source of each prefixed verification",
     "GBIF Backbone Taxonomy"
   )
 })
+
+test_that("gna_verifier_pq handles names without authorship, duplicates and NA", {
+  # The API drops NA and "Lost name"; name_parse() returns no authorship field
+  fake_gna <- function(names, ...) {
+    names <- setdiff(names[!is.na(names)], "Lost name")
+    data.frame(
+      submittedName = names,
+      currentName = names,
+      currentCanonicalSimple = names,
+      matchedCardinality = 1,
+      taxonomicStatus = "Accepted"
+    )
+  }
+  testthat::local_mocked_bindings(gna_verifier = fake_gna, .package = "taxize")
+  testthat::local_mocked_bindings(
+    name_parse = \(x) data.frame(scientificname = x),
+    .package = "rgbif"
+  )
+  res <- gna_verifier_pq(
+    taxnames = c("Russula", "Lost name", NA, "Amanita", "Russula"),
+    verbose = FALSE
+  )
+  expect_equal(res$submittedName, c("Russula", "Amanita"))
+  expect_equal(res$taxa_names_in_phyloseq, c("Russula", "Amanita"))
+  expect_true(all(is.na(res$scientificNameAuthorship)))
+  expect_true(all(is.na(res$namePublishedInYear)))
+  expect_error(
+    gna_verifier_pq(taxnames = NA_character_, verbose = FALSE),
+    "No taxonomic name"
+  )
+})
+
+test_that("gna_verifier_pq force_recompute replaces the year and authorship columns", {
+  fake_gna <- function(names, ...) {
+    data.frame(
+      submittedName = names,
+      currentName = names,
+      currentCanonicalSimple = names,
+      matchedCardinality = 1,
+      taxonomicStatus = "Accepted"
+    )
+  }
+  testthat::local_mocked_bindings(gna_verifier = fake_gna, .package = "taxize")
+  testthat::local_mocked_bindings(
+    name_parse = \(x) data.frame(scientificname = x),
+    .package = "rgbif"
+  )
+  physeq <- no_match_physeq()
+  once <- gna_verifier_pq(physeq, taxonomic_rank = "Genus", verbose = FALSE)
+  twice <- suppressMessages(gna_verifier_pq(
+    once,
+    taxonomic_rank = "Genus",
+    force_recompute = TRUE,
+    verbose = FALSE
+  ))
+  expect_setequal(colnames(twice@tax_table), colnames(once@tax_table))
+})

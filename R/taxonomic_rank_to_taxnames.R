@@ -5,7 +5,7 @@
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
 #'
 #'   Mainly a internal function for function [gna_verifier_pq()], [tax_oa_pq()],
-#'  [gbif_occur_pq()], [tax_iucn_code_pq()], [tax_globi_pq()],
+#'  [tax_gbif_occur_pq()], [tax_iucn_code_pq()], [tax_globi_pq()],
 #'  [plot_tax_gbif_pq()], ...
 #' @param physeq A phyloseq object
 #' @param taxonomic_rank (Character)
@@ -49,6 +49,11 @@ taxonomic_rank_to_taxnames <- function(
   discard_NA = TRUE,
   distinct_names = TRUE
 ) {
+  if (!inherits(physeq, "phyloseq")) {
+    cli::cli_abort(
+      "{.arg physeq} must be a phyloseq object, not {.obj_type_friendly {physeq}}."
+    )
+  }
   verify_pq(physeq)
 
   if (sum(!taxonomic_rank %in% colnames(physeq@tax_table)) != 0) {

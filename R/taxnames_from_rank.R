@@ -7,7 +7,7 @@
 #' Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
 #' side) and [augment_tax_table()] (the merge side). It pastes the
 #' `taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
-#' applies the same `"NA NA"` / `" NA"` cleanup, so that the names sent to an
+#' drops the missing cells in the same way, so that the names sent to an
 #' external database and the join key used to merge the results back are
 #' guaranteed to be identical.
 #'
@@ -30,11 +30,14 @@
 #' @seealso [taxonomic_rank_to_taxnames()], [augment_tax_table()]
 taxnames_from_rank <- function(tax_table, taxonomic_rank, clean = TRUE) {
   mat <- as.matrix(unclass(tax_table))[, taxonomic_rank, drop = FALSE]
-  key <- apply(mat, 1, paste0, collapse = " ")
+  key <- apply(mat, 1, function(x) {
+    if (clean) {
+      x <- x[!is.na(x) & x != "NA"]
+    }
+    paste0(x, collapse = " ")
+  })
 
   if (clean) {
-    key <- gsub("NA NA", "", key)
-    key <- gsub(" NA", "", key)
     key <- trimws(key)
   }
 

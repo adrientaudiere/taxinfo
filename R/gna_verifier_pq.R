@@ -149,10 +149,14 @@
 #'  cells in the `taxonomic_rank` columns that match `problematic_chars`
 #'  are replaced with `NA` (when `physeq` is provided) and matching names
 #'  are filtered out (when `taxnames` is provided) before verification.
-#'  If `FALSE` (the default), a warning is issued listing the problematic
-#'  names but they are sent as-is -- this will likely cause an error in
-#'  [taxize::gna_verifier()]. Set to `TRUE` to handle them automatically,
-#'  or clean the data upstream (e.g. with [MiscMetabar::simplify_taxo()]).
+#'  **With a phyloseq object, the original names are lost**: they are
+#'  replaced with `NA` in the returned `tax_table` too.
+#'  If `FALSE` (the default), a warning lists the problematic names and they
+#'  are sent as they are: the batch query can then fail, in which case the
+#'  names are verified one at a time (slower, with a second warning) and the
+#'  problematic ones get no match; the `tax_table` keeps its original names.
+#'  The data can also be cleaned upstream (e.g. with
+#'  [MiscMetabar::simplify_taxo()]).
 #' @param force_recompute (logical, default `FALSE`) If `TRUE`, remove
 #'  any existing columns in the `tax_table` that would be re-added by
 #'  this call (i.e. columns matching `col_prefix` when `col_prefix` is
@@ -265,6 +269,11 @@ gna_verifier_pq <- function(
   )
   taxnames <- resolved$taxnames
   add_to_phyloseq <- resolved$add_to_phyloseq
+  # The GNA Verifier returns one row per distinct non-NA name
+  taxnames <- taxnames[!is.na(taxnames) & !duplicated(taxnames)]
+  if (length(taxnames) == 0) {
+    cli::cli_abort("No taxonomic name to verify: all names are {.val NA}.")
+  }
 
   if (verbose) {
     check_data_sources_freshness(data_sources, max_age_days = max_age_days)
@@ -281,7 +290,8 @@ gna_verifier_pq <- function(
           "!" = "{n_problematic} taxonomic name(s) contain characters problematic for the GNA Verifier API.",
           "i" = "Pattern: {.val {problematic_chars}}",
           "i" = "Examples: {.val {examples}}",
-          "i" = "They will be replaced with NA before verification."
+          "i" = "They are replaced with {.val NA} before verification and get no match.",
+          "!" = "With a phyloseq object, the original names are also replaced with {.val NA} in the {.arg taxonomic_rank} column{?s} of the {.field tax_table}."
         ))
         if (!is.null(physeq)) {
           for (col in taxonomic_rank) {
@@ -305,8 +315,8 @@ gna_verifier_pq <- function(
           "!" = "{n_problematic} taxonomic name(s) contain characters problematic for the GNA Verifier API.",
           "i" = "Pattern: {.val {problematic_chars}}",
           "i" = "Examples: {.val {examples}}",
-          "i" = "Set {.code clean_problematic_chars = TRUE} to handle them automatically.",
-          "i" = "Proceeding as-is may cause an error in {.fn taxize::gna_verifier}."
+          "i" = "They are sent as they are: the batch query can fail, the names are then verified one at a time (slower) and these ones get no match.",
+          "i" = "{.code clean_problematic_chars = TRUE} avoids the failed query, but replaces these names with {.val NA} in the {.field tax_table}."
         ))
       }
     }
@@ -339,6 +349,17 @@ gna_verifier_pq <- function(
       "classificationPath",
       "classificationRanks",
       gna_classification_colnames(classification_ranks)
+    )
+  }
+  if (year_col) {
+    new_cols <- c(new_cols, "namePublishedInYear")
+  }
+  if (authorship_col) {
+    new_cols <- c(
+      new_cols,
+      "authorship",
+      "bracketauthorship",
+      "scientificNameAuthorship"
     )
   }
 
@@ -386,7 +407,9 @@ gna_verifier_pq <- function(
         # taxize::gna_verifier can fail when the API returns fewer records than
         # expected (mismatched names vector). Fall back to one-by-one queries.
         cli::cli_warn(c(
-          "!" = "Batch GNA query failed ({conditionMessage(e)}), retrying one name at a time."
+          "!" = "A batch query to the GNA Verifier failed: the names are verified one at a time.",
+          "i" = "Usual cause: a name with a character matching {.arg problematic_chars}, for which the API returns no row.",
+          "i" = "Original error: {conditionMessage(e)}"
         ))
         bind_rows(lapply(x, \(name) {
           tryCatch(.call_gna(name), error = \(e2) NULL)
@@ -486,20 +509,21 @@ gna_verifier_pq <- function(
       left_join(classif, by = "submittedName")
   }
 
+  if (year_col || authorship_col) {
+    # name_parse() omits a field (year, authorship...) that no name has
+    parsed <- rgbif::name_parse(res_verifier_clean$currentName)
+    parsed_field <- \(field) parsed[[field]] %||% NA_character_
+  }
+
   if (year_col) {
-    res_verifier_clean$namePublishedInYear <- rgbif::name_parse(
-      res_verifier_clean$currentName
-    )$year
+    res_verifier_clean$namePublishedInYear <- parsed_field("year")
   }
 
   if (authorship_col) {
     res_verifier_clean <- res_verifier_clean |>
       mutate(
-        authorship = rgbif::name_parse(currentName)$authorship,
-        bracketauthorship = rgbif::name_parse(
-          currentName
-        )$bracketauthorship %||%
-          NA,
+        authorship = parsed_field("authorship"),
+        bracketauthorship = parsed_field("bracketauthorship"),
         scientificNameAuthorship = ifelse(
           is.na(bracketauthorship),
           authorship,
@@ -604,13 +628,10 @@ gna_verifier_pq <- function(
         species_only_msg
       ))
     }
-    res_verifier_clean$taxa_names_in_phyloseq <- if (
-      !is.null(names(taxnames))
-    ) {
-      names(taxnames)
-    } else {
-      taxnames
-    }
+    # Align on the name, not the position: the API can return fewer rows
+    # than names submitted
+    res_verifier_clean$taxa_names_in_phyloseq <- (names(taxnames) %||%
+      taxnames)[match(res_verifier_clean$submittedName, taxnames)]
 
     # Apply col_prefix to returned tibble if specified
     if (!is.null(col_prefix)) {

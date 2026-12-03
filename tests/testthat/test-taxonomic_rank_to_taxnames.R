@@ -98,3 +98,10 @@ test_that("taxonomic_rank_to_taxnames with combined parameters", {
   expect_type(result, "character")
   expect_false(anyNA(result))
 })
+
+test_that("taxonomic_rank_to_taxnames rejects an object that is not a phyloseq", {
+  expect_error(
+    taxonomic_rank_to_taxnames(data.frame(Genus = "A"), "Genus"),
+    "phyloseq object"
+  )
+})

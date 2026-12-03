@@ -130,3 +130,26 @@ test_that("tax_crosscheck_gbif_pq summary counts add up to total", {
   count_fields <- c("match", "mismatch", "gna_only", "backbone_only", "both_na")
   expect_equal(sum(result$summary[count_fields]), result$summary[["total"]])
 })
+
+test_that("tax_crosscheck_gbif_pq handles names without any backbone match", {
+  local_mocked_bindings(
+    gna_verifier_pq = function(taxnames, ...) {
+      tibble::tibble(
+        submittedName = "Amanita muscaria",
+        currentCanonicalSimple = "Amanita muscaria"
+      )
+    },
+    gbif_backbone_checklist = function(name_data, ...) {
+      tibble::tibble(
+        matchType = "NONE",
+        verbatim_name = as.character(name_data)
+      )
+    }
+  )
+  res <- tax_crosscheck_gbif_pq(
+    taxnames = c("Ghost name", "Amanita muscaria"),
+    plot = FALSE,
+    verbose = FALSE
+  )
+  expect_equal(res$comparison$status, c("both_na", "gna_only"))
+})

@@ -32,3 +32,21 @@ test_that("tax_iucn_code_pq with taxnames returns tibble", {
   expect_equal(nrow(result), 2)
   expect_true("iucn_code" %in% colnames(result))
 })
+
+test_that("tax_iucn_code_pq returns NA for a taxon without IUCN category", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      tibble::tibble(
+        usageKey = c(1, 2),
+        canonicalName = name_data,
+        matchType = "EXACT",
+        verbatim_name = name_data
+      )
+    },
+    gbif_name_usage = function(key, ...) {
+      list(data = list(code = if (key == 1) "LC"))
+    }
+  )
+  res <- tax_iucn_code_pq(taxnames = c("Amanita muscaria", "Boletus edulis"))
+  expect_equal(res$iucn_code, c("LC", NA))
+})

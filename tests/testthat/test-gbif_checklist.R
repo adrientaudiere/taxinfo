@@ -288,3 +288,22 @@ test_that("attribute_gbif_records matches round double keys to integer keys", {
   expect_equal(nrow(res), 1)
   expect_equal(res$species, "A b")
 })
+
+test_that("gbif_match_taxa reports unmatched names and accepts an empty input", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      tibble::tibble(
+        usageKey = 1,
+        canonicalName = "Amanita muscaria",
+        matchType = c("EXACT", "NONE"),
+        verbatim_name = name_data
+      )
+    }
+  )
+  expect_message(
+    res <- gbif_match_taxa(c("Amanita muscaria", "Ghost name")),
+    "Ghost name"
+  )
+  expect_equal(res$verbatim_name, "Amanita muscaria")
+  expect_equal(nrow(suppressMessages(gbif_match_taxa(character(0)))), 0)
+})

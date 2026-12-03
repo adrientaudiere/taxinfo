@@ -227,7 +227,9 @@ gbif_backbone_checklist <- function(name_data, checklist = NULL, ...) {
 #' @author Adrien Taudiere
 #' @keywords internal
 gbif_match_taxa <- function(taxnames, checklist = NULL) {
-  res <- gbif_backbone_checklist(taxnames, checklist = checklist)
+  res <- if (length(taxnames) > 0) {
+    gbif_backbone_checklist(taxnames, checklist = checklist)
+  }
   if (all(c("usageKey", "canonicalName") %in% names(res))) {
     res <- res |>
       dplyr::filter(.data$matchType %in% c("EXACT", "HIGHERRANK")) |>
@@ -239,9 +241,14 @@ gbif_match_taxa <- function(taxnames, checklist = NULL) {
       verbatim_name = character()
     )
   }
+  unmatched <- setdiff(taxnames, res$verbatim_name)
   if (nrow(res) == 0) {
     cli::cli_alert_warning(
       "None of the {.val {length(taxnames)}} queried name{?s} matched a GBIF taxon."
+    )
+  } else if (length(unmatched) > 0) {
+    cli::cli_alert_warning(
+      "{.val {length(unmatched)}} of the {.val {length(taxnames)}} queried names matched no GBIF taxon and {cli::qty(length(unmatched))}{?is/are} left out: {.val {utils::head(unmatched, 5)}}{if (length(unmatched) > 5) ', ...'}"
     )
   }
   res
@@ -295,19 +302,24 @@ gbif_name_usage <- function(key, data = "all", ...) {
   }
   # The datasetKey pin silences the rgbif 3.9.0 deprecation warning; it is
   # only sent there, so requests stay identical to plain rgbif calls before.
-  if (
-    utils::packageVersion("rgbif") >= "3.9.0" &&
-      "datasetKey" %in% names(formals(rgbif::name_usage))
-  ) {
-    rgbif::name_usage(
-      key,
-      data = data,
-      datasetKey = GBIF_CHECKLIST_BACKBONE,
-      ...
-    )
-  } else {
-    rgbif::name_usage(key, data = data, ...)
-  }
+  # With a key, rgbif then warns that datasetKey is ignored: muffled, since
+  # the keys are checked to be Backbone keys above.
+  muffle_warning(
+    if (
+      utils::packageVersion("rgbif") >= "3.9.0" &&
+        "datasetKey" %in% names(formals(rgbif::name_usage))
+    ) {
+      rgbif::name_usage(
+        key,
+        data = data,
+        datasetKey = GBIF_CHECKLIST_BACKBONE,
+        ...
+      )
+    } else {
+      rgbif::name_usage(key, data = data, ...)
+    },
+    "datasetKey is ignored"
+  )
 }
 
 # Occurrence queries ---------------------------------------------------------

@@ -113,8 +113,16 @@ tax_crosscheck_gbif_pq <- function(
   backbone_res <- gbif_backbone_checklist(taxnames)
 
   # Extract canonical names for comparison
-  gna_names <- gna_res$currentCanonicalSimple
-  backbone_names <- backbone_res$species
+  # Aligned on the submitted names: neither result is guaranteed to hold one
+  # row per name, and GBIF returns no `species` column when nothing matches
+  gna_names <- gna_res$currentCanonicalSimple[match(
+    taxnames,
+    gna_res$submittedName
+  )]
+  backbone_names <- (backbone_res[["species"]] %||% NA_character_)[match(
+    taxnames,
+    backbone_res$verbatim_name
+  )]
 
   # Build comparison data.frame
   comparison <- data.frame(

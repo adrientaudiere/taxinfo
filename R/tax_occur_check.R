@@ -202,7 +202,7 @@ tax_occur_check <- function(
     check_package("CoordinateCleaner")
     n_occur_old <- nrow(occ_data)
     occ_data <-
-      CoordinateCleaner::clean_coordinates(
+      clean_coordinates_quiet(
         occ_data,
         lon = "decimalLongitude",
         lat = "decimalLatitude",
@@ -453,7 +453,7 @@ fetch_occur_for_taxa <- function(
 
   if (clean_coord) {
     check_package("CoordinateCleaner")
-    occ_data <- CoordinateCleaner::clean_coordinates(
+    occ_data <- clean_coordinates_quiet(
       occ_data,
       lon = "decimalLongitude",
       lat = "decimalLatitude",
