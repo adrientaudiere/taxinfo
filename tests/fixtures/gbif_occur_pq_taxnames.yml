@@ -1,53 +1,53 @@
 http_interactions:
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Amanita+muscaria
+    uri: https://api.gbif.org/v2/species/match?scientificName=Amanita+muscaria&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:24 GMT
+      date: Thu, 03 Dec 2026 09:19:38 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23976583661'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28499245016 28692976150
+      age: '23'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
+      content-length: '1084'
       connection: keep-alive
-      transfer-encoding: chunked
     body:
-      string: '{"usage":{"key":"8168319","name":"Amanita muscaria (L.) Lam.","canonicalName":"Amanita
+      string: '{"usage":{"key":"5TYZ9","name":"Amanita muscaria (L.) Lam.","canonicalName":"Amanita
         muscaria","authorship":"(L.) Lam.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Amanita","specificEpithet":"muscaria","type":"SCIENTIFIC","formattedName":"<i>Amanita</i>
-        <i>muscaria</i> (L.) Lam."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1499","name":"Agaricales","rank":"ORDER"},{"key":"4171","name":"Amanitaceae","rank":"FAMILY"},{"key":"6005964","name":"Amanita","rank":"GENUS"},{"key":"8168319","name":"Amanita
-        muscaria","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":11,"timings":{"nameNRank":0,"sciNameMatch":12,"nameParse":1,"luceneMatch":11}},"synonym":false,"left":33721,"right":33733}'
-  recorded_at: 2026-06-17 17:55:25
+        <i>muscaria</i> (L.) Lam."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"N8","name":"Agaricales","rank":"ORDER"},{"key":"68Y","name":"Amanitaceae","rank":"FAMILY"},{"key":"T7Z","name":"Amanita","rank":"GENUS"},{"key":"5TYZ9","name":"Amanita
+        muscaria","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":11,"nameParse":1,"luceneMatch":10}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:02
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Boletus+edulis
+    uri: https://api.gbif.org/v2/species/match?scientificName=Boletus+edulis&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:24 GMT
+      date: Thu, 03 Dec 2026 09:19:38 GMT
       cache-control: public, max-age=3601
-      x-varnish: '24005481374'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28706704272 28498720598
+      age: '23'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '1021'
+      content-length: '1080'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"5954958","name":"Boletus edulis Bull.","canonicalName":"Boletus
-        edulis","authorship":"Bull.","rank":"SPECIES","status":"ACCEPTED","genericName":"Boletus","specificEpithet":"edulis","type":"SCIENTIFIC","formattedName":"<i>Boletus</i>
-        <i>edulis</i> Bull."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1063","name":"Boletales","rank":"ORDER"},{"key":"8789","name":"Boletaceae","rank":"FAMILY"},{"key":"8287374","name":"Boletus","rank":"GENUS"},{"key":"5954958","name":"Boletus
-        edulis","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":13,"timings":{"nameNRank":0,"sciNameMatch":14,"nameParse":1,"luceneMatch":13}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"LEAST_CONCERN","statusCode":"LC","sourceId":"122090234"}],"synonym":false,"left":83630,"right":83631}'
-  recorded_at: 2026-06-17 17:55:25
+      string: '{"usage":{"key":"MCH9","name":"Boletus edulis Bull.","canonicalName":"Boletus
+        edulis","authorship":"Bull.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Boletus","specificEpithet":"edulis","type":"SCIENTIFIC","formattedName":"<i>Boletus</i>
+        <i>edulis</i> Bull."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"TS","name":"Boletales","rank":"ORDER"},{"key":"79Z","name":"Boletaceae","rank":"FAMILY"},{"key":"62HH2","name":"Boletus","rank":"GENUS"},{"key":"MCH9","name":"Boletus
+        edulis","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"LEAST_CONCERN","statusCode":"LC","sourceId":"122090234"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:02
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&taxonKey=8168319
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=5TYZ9
   response:
     status: 200
     headers:
@@ -59,22 +59,22 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:20:02 GMT
       x-varnish-rli: '17'
       x-varnish-rlg: '250'
       cache-control: public, max-age=600
-      x-varnish: '23995654841'
+      x-varnish: '28566506419'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
+      content-length: '83'
       connection: keep-alive
-      transfer-encoding: chunked
     body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":316020,"results":[],"facets":[]}'
-  recorded_at: 2026-06-17 17:55:25
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":349122,"results":[],"facets":[]}'
+  recorded_at: 2026-12-03 09:20:02
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&taxonKey=5954958
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=MCH9
   response:
     status: 200
     headers:
@@ -86,17 +86,17 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:20:02 GMT
       x-varnish-rli: '16'
       x-varnish-rlg: '250'
       cache-control: public, max-age=600
-      x-varnish: '24123901580'
+      x-varnish: '28515627226'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '82'
       connection: keep-alive
     body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":79350,"results":[],"facets":[]}'
-  recorded_at: 2026-06-17 17:55:25
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":84659,"results":[],"facets":[]}'
+  recorded_at: 2026-12-03 09:20:02
 recorded_with: VCR-vcr/2.1.0

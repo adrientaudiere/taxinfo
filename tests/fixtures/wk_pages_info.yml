@@ -5,6 +5,7 @@ http_interactions:
   response:
     status: 200
     headers:
+      accept-ranges: bytes
       age: '0'
       cache-control: private, must-revalidate, max-age=0
       content-disposition: inline; filename=api-result.json
@@ -12,37 +13,38 @@ http_interactions:
       content-length: '190'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:34 GMT
+      date: Wed, 02 Dec 2026 20:49:48 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-tdwsx
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      server: mw-api-ext.eqiad.main-857f5cdf4-l4t7w
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="0F6EF773943DD2DEB0886E0572DEB4BBA7E40BB6"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikidata.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikidata.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikidata.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikidata.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=Sj6zJxF-sCmFJdE8UUmLwAOCAAAAAFvdykeUfcqtL2lciOSutGAKLDSr7kBZvxDE;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=hfEt1RkyG0ubqFhhOOoC8wQqAAAAAFvdyuLfGDjYI-5guAQ5yZnqw3-VltaFsVEH;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6015 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6003 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: 9712a0b1-d5ea-471c-aa92-fc729fb685a5
+      x-request-id: 34bbfc01-e6b4-45ac-997a-c7c811d6f7df
     body:
       string: '{"entities":{"Q10723171":{"type":"item","id":"Q10723171","sitelinks":{"cebwiki":{"site":"cebwiki","title":"Xylobolus
         subpileatus","badges":[]},"commonswiki":{"site":"commonswiki","title":"Category:Xylobolus
         subpileatus","badges":[]},"enwiki":{"site":"enwiki","title":"Xylobolus subpileatus","badges":[]},"svwiki":{"site":"svwiki","title":"Xylobolus
         subpileatus","badges":[]},"szlwiki":{"site":"szlwiki","title":"Xylobolus subpileatus","badges":[]},"warwiki":{"site":"warwiki","title":"Xylobolus
         subpileatus","badges":[]}}}},"success":1}'
-  recorded_at: 2026-06-17 14:06:34
+  recorded_at: 2026-12-02 20:49:48
 - request:
     method: GET
     uri: https://ceb.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
@@ -50,41 +52,42 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '2'
       cache-control: private, must-revalidate, max-age=0
       content-disposition: inline; filename=api-result.json
       content-encoding: gzip
       content-length: '130'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:34 GMT
+      date: Wed, 02 Dec 2026 20:49:48 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.canary-7989f45b96-mdn88
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      server: mw-api-ext.eqiad.migration-d8945fdc8-x4n5s
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="63ADE97D5366757AF96E1B8F850D7E49900BD766"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikipedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikipedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=pzmEQesNo08KdI3kZCNkPQOCAAAAAFvdFavXBZkZMTMEBG1u9Lm2FWxZtU9unLxr;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=JCqc4W-lEoxvZqRZQqMP4wQqAAAAAFvd5zskgUjqmZu4C54Fdm857zlnP-4RKZiq;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6009 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6009 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: 7e182d40-e149-4235-804b-023d5edbd7fb
+      x-request-id: d178cd3b-bdce-41bb-9c04-fc8c40da3aba
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1784955":{"pageid":1784955,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":3588}]}}}}'
-  recorded_at: 2026-06-17 14:06:34
+  recorded_at: 2026-12-02 20:49:49
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ceb.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -104,7 +107,7 @@ http_interactions:
       content-length: '180'
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:35 GMT
+      date: Wed, 02 Dec 2026 20:49:49 GMT
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
@@ -112,26 +115,27 @@ http_interactions:
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       server: main-tls
-      server-timing: cache;desc="miss", host;desc="cp6009"
+      server-timing: cache;desc="miss", host;desc="cp6013",co_id;desc="902A72A5708D27DA219CBB8164B1078865F386CB"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikimedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikimedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikimedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikimedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding
-      x-cache: cp6012 miss, cp6009 miss
+      x-analytics: ''
+      x-cache: cp6012 miss, cp6013 miss
       x-cache-status: miss
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: SAMEORIGIN
-      x-request-id: 76b00f70-2a05-4bac-bd1c-f436938e3529
+      x-request-id: bddf46de-8a7b-467f-a80f-8f924336840e
       x-xss-protection: 1; mode=block
     body:
       string: '{"items":[{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":1}]}'
-  recorded_at: 2026-06-17 14:06:35
+  recorded_at: 2026-12-02 20:49:49
 - request:
     method: GET
     uri: https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
@@ -146,36 +150,35 @@ http_interactions:
       content-length: '131'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:35 GMT
+      date: Wed, 02 Dec 2026 20:49:49 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-gj9n2
-      server-timing:
-      - cache;desc="pass", host;desc="cp6009"
-      - WMF-Uniq;desc="we-1-8-account-creation-form-v2=treatment;"
+      server: mw-api-ext.eqiad.main-857f5cdf4-flrb6
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="ADD7DAB38BB11CB69BF4B1FB49AE648B2CB8A8E4"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikipedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikipedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=YzdDtUhJZ7KGW-UUZ4F03QOCAAAAAFvdMm8uo_w993SyZu35AiksLBQ0Vvwca42V;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=rXRdJB48FtthnTFLzYPg5QQqAAAAAFvdbbwdMUkvaSAOnEyn1YORApIxMk7yp8vf;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6009 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6009 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: 5ab4fbb2-1860-4a72-940d-85ee17634d7f
+      x-request-id: 81513c6a-8628-4775-b7f5-93c93ad1486f
     body:
       string: '{"batchcomplete":"","query":{"pages":{"44125632":{"pageid":44125632,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":7137}]}}}}'
-  recorded_at: 2026-06-17 14:06:35
+  recorded_at: 2026-12-02 20:49:49
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -186,7 +189,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -202,20 +205,20 @@ http_interactions:
       age: '0'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6011 miss, cp6009 miss
+      x-cache: cp6011 miss, cp6013 miss
       x-cache-status: miss
-      server-timing: cache;desc="miss", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      content-length: '281'
-      x-request-id: 536308a3-284e-44e4-9764-5329b2381951
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
+      x-request-id: 69980243-3c8f-4ed2-b6fd-12d6039a9e87
+      x-analytics: ''
+      server-timing: cache;desc="miss", host;desc="cp6013",co_id;desc="08136A0443D00AE5BD198FC9ECC1107BBF497ECA"
     body:
       string: '{"items":[{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":18},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":7},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":2}]}'
-  recorded_at: 2026-06-17 14:06:36
+  recorded_at: 2026-12-02 20:49:50
 - request:
     method: GET
     uri: https://sv.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
@@ -230,34 +233,35 @@ http_interactions:
       content-length: '130'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-csg7q
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      server: mw-api-ext.eqiad.main-857f5cdf4-czdp7
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="C80EBBF64C7E1A51B041FAB1ABAB5C1D60B30AC3"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikipedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikipedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=mGXLcfmF62B3yd6qPpNDcwOCAAAAAFvdBLJhj9GRPvGm6QcOeBzVFKpF6Uz35dlY;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=S1VE7to7vFJ5_x4yxToS0wQqAAAAAFvdv3QEq2WaQswXvnkGOhk-DCk7XcZ0yuDv;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6009 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6009 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: a174b5d0-e73b-4ada-b1b2-369bb2331404
+      x-request-id: 645e79ca-3d92-4b66-b469-961115c882ae
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1772104":{"pageid":1772104,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":2831}]}}}}'
-  recorded_at: 2026-06-17 14:06:36
+  recorded_at: 2026-12-02 20:49:50
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/sv.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -268,7 +272,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -284,20 +288,21 @@ http_interactions:
       age: '0'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6009 miss, cp6009 miss
+      x-cache: cp6009 miss, cp6013 miss
       x-cache-status: miss
-      server-timing: cache;desc="miss", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '271'
-      x-request-id: 31161dc9-30a8-4b3c-b8df-b87388aaba57
+      x-request-id: d1525d9f-9548-4f88-9fe4-2fd1c1a35963
+      x-analytics: ''
+      server-timing: cache;desc="miss", host;desc="cp6013",co_id;desc="9A930299FB4CB9B1AC96EDD1F601EA6B9C95C76E"
     body:
       string: '{"items":[{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":4},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012100","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":4},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1}]}'
-  recorded_at: 2026-06-17 14:06:37
+  recorded_at: 2026-12-02 20:49:50
 - request:
     method: GET
     uri: https://szl.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
@@ -305,41 +310,42 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '1'
       cache-control: private, must-revalidate, max-age=0
       content-disposition: inline; filename=api-result.json
       content-encoding: gzip
       content-length: '129'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:37 GMT
+      date: Wed, 02 Dec 2026 20:49:51 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-fhpb9
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      server: mw-api-ext.eqiad.migration-d8945fdc8-6p2nd
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="94880646C5A2D00F0270E74381B12E171AC9E253"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikipedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikipedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=v0ncTYjC3CmUkUMOnXzltAOCAAAAAFvdHZ68LrxH3_pfnRz063drw8uC_1hR258M;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=lJ8iKVH3kuJYwaMeb--6VgQqAAAAAFvd2_xJ9icZDzbb7ZisNpnJ63jigj0sbo3p;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6009 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6009 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: fc27b70a-f84e-44f0-ac6e-980af6826a93
+      x-request-id: 26f2a28c-b000-401c-b3bf-144c75ef1a13
     body:
       string: '{"batchcomplete":"","query":{"pages":{"60553":{"pageid":60553,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":2746}]}}}}'
-  recorded_at: 2026-06-17 14:06:37
+  recorded_at: 2026-12-02 20:49:51
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/szl.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -350,7 +356,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:37 GMT
+      date: Wed, 02 Dec 2026 20:49:51 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -366,20 +372,21 @@ http_interactions:
       age: '0'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6016 miss, cp6009 miss
+      x-cache: cp6016 miss, cp6013 miss
       x-cache-status: miss
-      server-timing: cache;desc="miss", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '226'
-      x-request-id: 91564fd6-0b63-4683-839c-75e61636e024
+      x-request-id: 69ca6169-a85e-4ec4-9d77-a2ec70539449
+      x-analytics: ''
+      server-timing: cache;desc="miss", host;desc="cp6013",co_id;desc="2416508835E9E56B5E1119A758844B20F642BFB8"
     body:
       string: '{"items":[{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012100","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":2}]}'
-  recorded_at: 2026-06-17 14:06:37
+  recorded_at: 2026-12-02 20:49:51
 - request:
     method: GET
     uri: https://war.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
@@ -394,40 +401,47 @@ http_interactions:
       content-length: '130'
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:37 GMT
+      date: Wed, 02 Dec 2026 20:49:51 GMT
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-f8vgt
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      server: mw-api-ext.eqiad.main-857f5cdf4-6h24r
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="812B68888AFC247FA70788182D28482396B9789D"
       set-cookie:
-      - WMF-Last-Access=17-Jun-2026;Path=/;HttpOnly;secure;Expires=Sun, 19 Jul 2026
+      - WMF-Last-Access=02-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 03 Jan 2027
         12:00:00 GMT
-      - WMF-Last-Access-Global=17-Jun-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
-        19 Jul 2026 12:00:00 GMT
-      - GeoIP=FR:OCC:Ribaute-les-Tavernes:44.03:4.08:v4; Path=/; secure; Domain=.wikipedia.org
+      - WMF-Last-Access-Global=02-Dec-2026;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Sun,
+        03 Jan 2027 12:00:00 GMT
+      - GeoIP=FR:OCC:Al__s:44.13:4.07:v4; Path=/; secure; Domain=.wikipedia.org
       - NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600
-      - WMF-Uniq=vxkWfIgGxcxSJHzB0tr8MAOCAAAAAFvd6CF3f0F2yIpKvE27e_kCb4IYAliRxuui;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      - WMF-Uniq=Qvw0AHKezgQbvrJB7GmguAQqAAAAAFvdT61GlU8SE8W00RwrNsfbRiXLJCZaZKmo;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6009 miss, cp6009 pass
+      x-analytics: ''
+      x-cache: cp6009 miss, cp6013 pass
       x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       x-content-type-options: nosniff
       x-frame-options: DENY
-      x-request-id: 5a77d85b-1b77-4aaf-a436-623f4bda8287
+      x-request-id: a22d1463-d13d-4f3c-9573-463b7714a23c
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1920188":{"pageid":1920188,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":4078}]}}}}'
-  recorded_at: 2026-06-17 14:06:38
+  recorded_at: 2026-12-02 20:49:51
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/war.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
   response:
-    status: 429
+    status: 200
     headers:
+      cache-control: s-maxage=14400, max-age=14400
+      content-security-policy: default-src 'none'; frame-ancestors 'none'
+      content-type: application/json; charset=utf-8
+      etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      date: Wed, 02 Dec 2026 20:49:52 GMT
+      server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
       access-control-allow-headers: accept, content-type, content-length, cache-control,
@@ -438,38 +452,33 @@ http_interactions:
       x-frame-options: SAMEORIGIN
       referrer-policy: origin-when-cross-origin
       x-xss-protection: 1; mode=block
-      content-security-policy: default-src 'none'; frame-ancestors 'none'
-      x-envoy-ratelimited: 'true'
-      content-length: '228'
-      retry-after: '22'
-      content-type: text/plain
-      date: Wed, 17 Jun 2026 14:06:38 GMT
-      server: envoy
+      content-encoding: gzip
       age: '0'
-      x-cache: cp6014 miss, cp6009 pass
-      x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      accept-ranges: bytes
+      vary: Accept-Encoding
+      x-cache: cp6014 miss, cp6013 miss
+      x-cache-status: miss
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      x-request-id: 6263bcb9-c994-4953-b1bf-bce9f04d7696
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
+      content-length: '249'
+      x-request-id: af4c7be4-1d51-419c-a826-03f5fe86fea4
+      x-analytics: ''
+      server-timing: cache;desc="miss", host;desc="cp6013",co_id;desc="E1D5ADDA164D5A1CEB38F23BAE114D3E95D0B6F7"
     body:
-      string: |-
-        You are making too many requests to the API.
-        Please follow the best practices at <https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits>.
-        If you are unsure how to get the access you need, contact <bot-traffic@wikimedia.org>.
-  recorded_at: 2026-06-17 14:06:38
+      string: '{"items":[{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":3},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":1}]}'
+  recorded_at: 2026-12-02 20:49:52
 - request:
     method: GET
     uri: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q10723171&format=json&props=sitelinks
   response:
     status: 200
     headers:
-      date: Wed, 17 Jun 2026 14:06:38 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-vlfnm
+      date: Wed, 02 Dec 2026 20:49:52 GMT
+      server: mw-api-ext.eqiad.migration-d8945fdc8-kcxbk
       x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       x-frame-options: DENY
@@ -477,64 +486,64 @@ http_interactions:
       cache-control: private, must-revalidate, max-age=0
       content-type: application/json; charset=utf-8
       content-encoding: gzip
-      age: '2'
-      x-cache: cp6013 miss, cp6009 pass
+      age: '0'
+      x-cache: cp6010 miss, cp6013 pass
       x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      set-cookie: WMF-Uniq=Sj6zJxF-sCmFJdE8UUmLwAOCAAEBAFvdP0L-3MpKWTGEKOmeDI9DpSRMvLhyqat5;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      set-cookie: WMF-Uniq=hfEt1RkyG0ubqFhhOOoC8wQqAAEBAFvdf_HJiRwzTi0yqQhRk6YWBiXtNHPdotvd;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       content-length: '190'
-      x-request-id: dd8870be-b674-434c-b1ab-37e0812c3910
+      x-request-id: 39937866-0848-4599-bb6f-f0fdb1ec4683
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="09B27D30198F4E49405ED8661C03EEF07B522CFA"
     body:
       string: '{"entities":{"Q10723171":{"type":"item","id":"Q10723171","sitelinks":{"cebwiki":{"site":"cebwiki","title":"Xylobolus
         subpileatus","badges":[]},"commonswiki":{"site":"commonswiki","title":"Category:Xylobolus
         subpileatus","badges":[]},"enwiki":{"site":"enwiki","title":"Xylobolus subpileatus","badges":[]},"svwiki":{"site":"svwiki","title":"Xylobolus
         subpileatus","badges":[]},"szlwiki":{"site":"szlwiki","title":"Xylobolus subpileatus","badges":[]},"warwiki":{"site":"warwiki","title":"Xylobolus
         subpileatus","badges":[]}}}},"success":1}'
-  recorded_at: 2026-06-17 14:06:39
+  recorded_at: 2026-12-02 20:49:52
 - request:
     method: GET
     uri: https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
   response:
     status: 200
     headers:
-      age: '0'
-      cache-control: private, must-revalidate, max-age=0
-      content-disposition: inline; filename=api-result.json
-      content-encoding: gzip
-      content-length: '131'
+      date: Wed, 02 Dec 2026 20:49:53 GMT
+      server: mw-api-ext.eqiad.main-857f5cdf4-v956d
+      x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
+      x-frame-options: DENY
+      content-disposition: inline; filename=api-result.json
+      cache-control: private, must-revalidate, max-age=0
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:39 GMT
-      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
-        "success_fraction": 0.0}'
+      content-encoding: gzip
+      age: '1'
+      x-cache: cp6010 miss, cp6013 pass
+      x-cache-status: pass
+      strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-bdb98
-      server-timing:
-      - cache;desc="pass", host;desc="cp6009"
-      - WMF-Uniq;desc="we-1-8-account-creation-form-v2=treatment;"
-      set-cookie: WMF-Uniq=YzdDtUhJZ7KGW-UUZ4F03QOCAAEBAFvdDoVuJTpcnhebur9emA0M3QAdjrnBgYY9;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
-      strict-transport-security: max-age=106384710; includeSubDomains; preload
+      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
+        "success_fraction": 0.0}'
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6014 miss, cp6009 pass
-      x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      x-content-type-options: nosniff
-      x-frame-options: DENY
-      x-request-id: b583ad91-4ae0-4ff5-a244-eee7a1e39d77
+      set-cookie: WMF-Uniq=rXRdJB48FtthnTFLzYPg5QQqAAEBAFvdwK2VI7-K3D_d7IV33_xS_lPVWDY_APQA;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
+      content-length: '131'
+      x-request-id: 3d0cd604-0fed-4200-bed6-ff7a78cc8b82
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="E2762A893F88CC165BFAE1A93D3916A8B75B45C3"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"44125632":{"pageid":44125632,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":7137}]}}}}'
-  recorded_at: 2026-06-17 14:06:39
+  recorded_at: 2026-12-02 20:49:53
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -545,7 +554,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -561,63 +570,29 @@ http_interactions:
       age: '3'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6011 miss, cp6009 hit/1
+      x-cache: cp6011 miss, cp6013 hit/1
       x-cache-status: hit-front
-      server-timing: cache;desc="hit-front", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '281'
-      x-request-id: c1c3da43-14e5-42e4-be84-fa2f8fe806cf
+      x-request-id: ea084667-cec6-4f9a-a321-0ca429b68c16
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="EF03112C4AF11DDF1F870001C03F0E7D4405E103"
     body:
       string: '{"items":[{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":18},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":7},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":2}]}'
-  recorded_at: 2026-06-17 14:06:39
+  recorded_at: 2026-12-02 20:49:53
 - request:
     method: GET
     uri: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q10723171&format=json&props=sitelinks
   response:
     status: 200
     headers:
-      date: Wed, 17 Jun 2026 14:06:40 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-vgvvq
-      x-content-type-options: nosniff
-      content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
-      x-frame-options: DENY
-      content-disposition: inline; filename=api-result.json
-      cache-control: private, must-revalidate, max-age=0
-      content-type: application/json; charset=utf-8
-      content-encoding: gzip
-      age: '1'
-      x-cache: cp6009 miss, cp6009 pass
-      x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
-      strict-transport-security: max-age=106384710; includeSubDomains; preload
-      report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
-        }] }'
-      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
-        "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      content-length: '190'
-      x-request-id: af7a9bab-99f3-4881-a524-1ead200d1fe5
-    body:
-      string: '{"entities":{"Q10723171":{"type":"item","id":"Q10723171","sitelinks":{"cebwiki":{"site":"cebwiki","title":"Xylobolus
-        subpileatus","badges":[]},"commonswiki":{"site":"commonswiki","title":"Category:Xylobolus
-        subpileatus","badges":[]},"enwiki":{"site":"enwiki","title":"Xylobolus subpileatus","badges":[]},"svwiki":{"site":"svwiki","title":"Xylobolus
-        subpileatus","badges":[]},"szlwiki":{"site":"szlwiki","title":"Xylobolus subpileatus","badges":[]},"warwiki":{"site":"warwiki","title":"Xylobolus
-        subpileatus","badges":[]}}}},"success":1}'
-  recorded_at: 2026-06-17 14:06:40
-- request:
-    method: GET
-    uri: https://ceb.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
-  response:
-    status: 200
-    headers:
-      date: Wed, 17 Jun 2026 14:06:40 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-lsts5
+      date: Wed, 02 Dec 2026 20:49:53 GMT
+      server: mw-api-ext.eqiad.main-857f5cdf4-hjnlv
       x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       x-frame-options: DENY
@@ -626,24 +601,61 @@ http_interactions:
       content-type: application/json; charset=utf-8
       content-encoding: gzip
       age: '0'
-      x-cache: cp6009 miss, cp6009 pass
+      x-cache: cp6010 miss, cp6013 pass
       x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      set-cookie: WMF-Uniq=pzmEQesNo08KdI3kZCNkPQOCAAEBAFvd6iQHbWENCB4qFJG_pXz1_w2s54ZEmpbD;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      content-length: '190'
+      x-request-id: d337f238-fcf3-4181-a50f-226416aeb0cf
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="6391A1F3F4D31CDA277E6100BE78EB902F471DCC"
+    body:
+      string: '{"entities":{"Q10723171":{"type":"item","id":"Q10723171","sitelinks":{"cebwiki":{"site":"cebwiki","title":"Xylobolus
+        subpileatus","badges":[]},"commonswiki":{"site":"commonswiki","title":"Category:Xylobolus
+        subpileatus","badges":[]},"enwiki":{"site":"enwiki","title":"Xylobolus subpileatus","badges":[]},"svwiki":{"site":"svwiki","title":"Xylobolus
+        subpileatus","badges":[]},"szlwiki":{"site":"szlwiki","title":"Xylobolus subpileatus","badges":[]},"warwiki":{"site":"warwiki","title":"Xylobolus
+        subpileatus","badges":[]}}}},"success":1}'
+  recorded_at: 2026-12-02 20:49:53
+- request:
+    method: GET
+    uri: https://ceb.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
+  response:
+    status: 200
+    headers:
+      date: Wed, 02 Dec 2026 20:49:54 GMT
+      server: mw-api-ext.eqiad.migration-d8945fdc8-zhws9
+      x-content-type-options: nosniff
+      content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
+      x-frame-options: DENY
+      content-disposition: inline; filename=api-result.json
+      cache-control: private, must-revalidate, max-age=0
+      content-type: application/json; charset=utf-8
+      content-encoding: gzip
+      age: '1'
+      x-cache: cp6016 miss, cp6013 pass
+      x-cache-status: pass
+      strict-transport-security: max-age=106384710; includeSubDomains; preload
+      report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
+        }] }'
+      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
+        "success_fraction": 0.0}'
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
+      vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
+      set-cookie: WMF-Uniq=JCqc4W-lEoxvZqRZQqMP4wQqAAEBAFvdBjaLRwUSUE0lNMbdeVoKGsLVr_F8I4y3;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       content-length: '130'
-      x-request-id: 47861308-5d93-4b2f-a4c9-c63295d4447d
+      x-request-id: 17a55271-5bf3-484d-9075-207e9f1f7aad
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="F7D6CF85CCF45ABDE0F5973D10DCBEBA420461D8"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1784955":{"pageid":1784955,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":3588}]}}}}'
-  recorded_at: 2026-06-17 14:06:40
+  recorded_at: 2026-12-02 20:49:54
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ceb.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -654,7 +666,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:35 GMT
+      date: Wed, 02 Dec 2026 20:49:49 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -667,57 +679,57 @@ http_interactions:
       referrer-policy: origin-when-cross-origin
       x-xss-protection: 1; mode=block
       content-encoding: gzip
-      age: '5'
+      age: '4'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6012 miss, cp6009 hit/1
+      x-cache: cp6012 miss, cp6013 hit/1
       x-cache-status: hit-front
-      server-timing: cache;desc="hit-front", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '180'
-      x-request-id: c41fe2aa-b849-4c70-b189-429292c0bb69
+      x-request-id: a7803464-af6b-4ea0-adbd-b07c0619a328
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="5F7AD1A7A308B2897D64B0654274932A707382B1"
     body:
       string: '{"items":[{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":1},{"project":"ceb.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":1}]}'
-  recorded_at: 2026-06-17 14:06:40
+  recorded_at: 2026-12-02 20:49:54
 - request:
     method: GET
     uri: https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
   response:
     status: 200
     headers:
-      age: '0'
-      cache-control: private, must-revalidate, max-age=0
-      content-disposition: inline; filename=api-result.json
-      content-encoding: gzip
-      content-length: '131'
+      date: Wed, 02 Dec 2026 20:49:54 GMT
+      server: mw-api-ext.eqiad.migration-d8945fdc8-pmdkn
+      x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
+      x-frame-options: DENY
+      content-disposition: inline; filename=api-result.json
+      cache-control: private, must-revalidate, max-age=0
       content-type: application/json; charset=utf-8
-      date: Wed, 17 Jun 2026 14:06:40 GMT
-      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
-        "success_fraction": 0.0}'
+      content-encoding: gzip
+      age: '0'
+      x-cache: cp6014 miss, cp6013 pass
+      x-cache-status: pass
+      strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
-      server: mw-api-ext.eqiad.main-86d4bf5895-9hjjl
-      server-timing:
-      - cache;desc="pass", host;desc="cp6009"
-      - WMF-Uniq;desc="we-1-8-account-creation-form-v2=treatment;"
-      strict-transport-security: max-age=106384710; includeSubDomains; preload
+      nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
+        "success_fraction": 0.0}'
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      x-cache: cp6015 miss, cp6009 pass
-      x-cache-status: pass
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      x-content-type-options: nosniff
-      x-frame-options: DENY
-      x-request-id: 2bae652f-561c-444f-a496-a0880ce9b48e
+      content-length: '131'
+      x-request-id: 9be16a5f-2b86-4c62-8fad-abd5d46368d1
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="9D7DB99CF4E08459FF9E836112827A0BED4537F0"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"44125632":{"pageid":44125632,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":7137}]}}}}'
-  recorded_at: 2026-06-17 14:06:40
+  recorded_at: 2026-12-02 20:49:54
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -728,7 +740,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -744,28 +756,29 @@ http_interactions:
       age: '4'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6011 miss, cp6009 hit/2
+      x-cache: cp6011 miss, cp6013 hit/2
       x-cache-status: hit-front
-      server-timing: cache;desc="hit-front", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '281'
-      x-request-id: bb296548-9bd4-4179-94a0-e156d6bc2746
+      x-request-id: 32732286-19d3-4a8d-ac16-59f85763088d
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="BEA4555E26A53314EC19A9BAE03368E59FA4BC33"
     body:
       string: '{"items":[{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":18},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":7},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":2},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":4},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":5},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":3},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1},{"project":"en.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":2}]}'
-  recorded_at: 2026-06-17 14:06:41
+  recorded_at: 2026-12-02 20:49:54
 - request:
     method: GET
     uri: https://sv.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
   response:
     status: 200
     headers:
-      date: Wed, 17 Jun 2026 14:06:41 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-lxmt7
+      date: Wed, 02 Dec 2026 20:49:55 GMT
+      server: mw-api-ext.eqiad.main-857f5cdf4-h6jsx
       x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       x-frame-options: DENY
@@ -774,24 +787,25 @@ http_interactions:
       content-type: application/json; charset=utf-8
       content-encoding: gzip
       age: '0'
-      x-cache: cp6009 miss, cp6009 pass
+      x-cache: cp6003 miss, cp6013 pass
       x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      set-cookie: WMF-Uniq=mGXLcfmF62B3yd6qPpNDcwOCAAEBAFvd6eu83N0VPG83CV0jTwNicPvqVKPVATOQ;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      set-cookie: WMF-Uniq=S1VE7to7vFJ5_x4yxToS0wQqAAEBAFvdhZu0mnKHMlBqdifIbxyRCzXQGOihSpMn;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       content-length: '130'
-      x-request-id: b97ef1e5-994c-4eb6-92d8-cb705cb5bc5c
+      x-request-id: 56697394-bfbc-4c76-b724-9fdb9fe8b444
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="7A46EFBB7AA02C141F51CA15E682DE0C50DF1C8B"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1772104":{"pageid":1772104,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":2831}]}}}}'
-  recorded_at: 2026-06-17 14:06:41
+  recorded_at: 2026-12-02 20:49:55
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/sv.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -802,7 +816,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:36 GMT
+      date: Wed, 02 Dec 2026 20:49:50 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -818,28 +832,29 @@ http_interactions:
       age: '4'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6009 miss, cp6009 hit/1
+      x-cache: cp6009 miss, cp6013 hit/1
       x-cache-status: hit-front
-      server-timing: cache;desc="hit-front", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '271'
-      x-request-id: fe1ce281-65b5-4da2-bc6d-7c9550b56523
+      x-request-id: fdec4359-5d02-4723-a68d-18a2100b397e
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="92DC2283A973AA468213880B9BB399B8E5A2A980"
     body:
       string: '{"items":[{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":4},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012100","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":4},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":2},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":3},{"project":"sv.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1}]}'
-  recorded_at: 2026-06-17 14:06:41
+  recorded_at: 2026-12-02 20:49:55
 - request:
     method: GET
     uri: https://szl.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
   response:
     status: 200
     headers:
-      date: Wed, 17 Jun 2026 14:06:41 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-8rltk
+      date: Wed, 02 Dec 2026 20:49:55 GMT
+      server: mw-api-ext.eqiad.main-857f5cdf4-4qzl9
       x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       x-frame-options: DENY
@@ -847,25 +862,26 @@ http_interactions:
       cache-control: private, must-revalidate, max-age=0
       content-type: application/json; charset=utf-8
       content-encoding: gzip
-      age: '2'
-      x-cache: cp6012 miss, cp6009 pass
+      age: '0'
+      x-cache: cp6015 miss, cp6013 pass
       x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      set-cookie: WMF-Uniq=v0ncTYjC3CmUkUMOnXzltAOCAAEBAFvdjuZjtHNOc8GUaWrKj8BwVHOKeA-3dDwV;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      set-cookie: WMF-Uniq=lJ8iKVH3kuJYwaMeb--6VgQqAAEBAFvdQCxOGhiy9hT2dGRGzsVdavbV2yK1UWg4;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       content-length: '129'
-      x-request-id: 57808ef8-3ae5-4630-a8cd-a2c33e99ef35
+      x-request-id: 396c3469-d1ee-4fdc-b7ac-350bfff99deb
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="C0158A51EF79FE0857123E43EE4A5760AC021271"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"60553":{"pageid":60553,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":2746}]}}}}'
-  recorded_at: 2026-06-17 14:06:42
+  recorded_at: 2026-12-02 20:49:55
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/szl.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
@@ -876,7 +892,7 @@ http_interactions:
       content-security-policy: default-src 'none'; frame-ancestors 'none'
       content-type: application/json; charset=utf-8
       etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-      date: Wed, 17 Jun 2026 14:06:37 GMT
+      date: Wed, 02 Dec 2026 20:49:51 GMT
       server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
@@ -892,28 +908,29 @@ http_interactions:
       age: '4'
       accept-ranges: bytes
       vary: Accept-Encoding
-      x-cache: cp6016 miss, cp6009 hit/1
+      x-cache: cp6016 miss, cp6013 hit/1
       x-cache-status: hit-front
-      server-timing: cache;desc="hit-front", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       content-length: '226'
-      x-request-id: df74e8c3-2a64-4a53-99d3-321ace0dc590
+      x-request-id: b0b416db-eae1-4478-97d1-770aa7124bab
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="299051FB2681EBB6262724CEA142052FF1CEE2BC"
     body:
       string: '{"items":[{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010400","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010800","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011500","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011800","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012100","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012700","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012900","access":"all-access","agent":"all-agents","views":1},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":2},{"project":"szl.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":2}]}'
-  recorded_at: 2026-06-17 14:06:42
+  recorded_at: 2026-12-02 20:49:56
 - request:
     method: GET
     uri: https://war.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=size&titles=Xylobolus+subpileatus
   response:
     status: 200
     headers:
-      date: Wed, 17 Jun 2026 14:06:42 GMT
-      server: mw-api-ext.eqiad.main-86d4bf5895-2b2hj
+      date: Wed, 02 Dec 2026 20:49:56 GMT
+      server: mw-api-ext.eqiad.migration-d8945fdc8-7lzdk
       x-content-type-options: nosniff
       content-security-policy: default-src 'self'; script-src 'none'; object-src 'none'
       x-frame-options: DENY
@@ -922,30 +939,37 @@ http_interactions:
       content-type: application/json; charset=utf-8
       content-encoding: gzip
       age: '0'
-      x-cache: cp6009 miss, cp6009 pass
+      x-cache: cp6011 miss, cp6013 pass
       x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
       vary: Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent
-      set-cookie: WMF-Uniq=vxkWfIgGxcxSJHzB0tr8MAOCAAEBAFvdIhmBsV3H9JKw5liXLGRd-QdQgwk-9WqO;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
-        17 Jun 2027 00:00:00 GMT
+      set-cookie: WMF-Uniq=Qvw0AHKezgQbvrJB7GmguAQqAAEBAFvd0p0ewd4JZNdwSEykx0JyPRxNhWL-SDw7;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu,
+        02 Dec 2027 00:00:00 GMT
       content-length: '130'
-      x-request-id: c0328da3-f12a-4576-b118-ee3630aeb2fa
+      x-request-id: 1c4d48ff-2bef-4bb4-b338-8bacdf95590b
+      x-analytics: ''
+      server-timing: cache;desc="pass", host;desc="cp6013",co_id;desc="3AF8B9FF512F83D212918FEDC04B156984756B04"
     body:
       string: '{"batchcomplete":"","query":{"pages":{"1920188":{"pageid":1920188,"ns":0,"title":"Xylobolus
         subpileatus","revisions":[{"size":4078}]}}}}'
-  recorded_at: 2026-06-17 14:06:42
+  recorded_at: 2026-12-02 20:49:56
 - request:
     method: GET
     uri: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/war.wikipedia/all-access/all-agents/Xylobolus%20subpileatus/daily/20240101/20240131
   response:
-    status: 429
+    status: 200
     headers:
+      cache-control: s-maxage=14400, max-age=14400
+      content-security-policy: default-src 'none'; frame-ancestors 'none'
+      content-type: application/json; charset=utf-8
+      etag: W/"20-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      date: Wed, 02 Dec 2026 20:49:52 GMT
+      server: main-tls
       access-control-allow-origin: '*'
       access-control-allow-methods: GET,HEAD
       access-control-allow-headers: accept, content-type, content-length, cache-control,
@@ -956,28 +980,23 @@ http_interactions:
       x-frame-options: SAMEORIGIN
       referrer-policy: origin-when-cross-origin
       x-xss-protection: 1; mode=block
-      content-security-policy: default-src 'none'; frame-ancestors 'none'
-      x-envoy-ratelimited: 'true'
-      content-length: '228'
-      retry-after: '18'
-      content-type: text/plain
-      date: Wed, 17 Jun 2026 14:06:42 GMT
-      server: envoy
-      age: '2'
-      x-cache: cp6009 miss, cp6009 pass
-      x-cache-status: pass
-      server-timing: cache;desc="pass", host;desc="cp6009"
+      content-encoding: gzip
+      age: '4'
+      accept-ranges: bytes
+      vary: Accept-Encoding
+      x-cache: cp6014 miss, cp6013 hit/1
+      x-cache-status: hit-front
       strict-transport-security: max-age=106384710; includeSubDomains; preload
       report-to: '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
         }] }'
       nel: '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05,
         "success_fraction": 0.0}'
-      x-client-ip: 2a01:cb1d:8205:8e00:da6d:722f:c14f:fbf4
-      x-request-id: b57b3364-ab23-4e45-9c40-dd8ac8dc781f
+      x-client-ip: 2a01:cb1d:951b:5600:8d8a:e365:e1a4:5411
+      content-length: '249'
+      x-request-id: 7db8f692-fefa-4033-8c98-129b628c46b7
+      x-analytics: ''
+      server-timing: cache;desc="hit-front", host;desc="cp6013",co_id;desc="52AA8D6A2664E9D395D0BD6B0DC5E748599EFEE6"
     body:
-      string: |-
-        You are making too many requests to the API.
-        Please follow the best practices at <https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits>.
-        If you are unsure how to get the access you need, contact <bot-traffic@wikimedia.org>.
-  recorded_at: 2026-06-17 14:06:43
+      string: '{"items":[{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010100","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010300","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010500","access":"all-access","agent":"all-agents","views":3},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010600","access":"all-access","agent":"all-agents","views":3},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010700","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024010900","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011000","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011100","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011300","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011400","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011600","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011700","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024011900","access":"all-access","agent":"all-agents","views":2},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012000","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012200","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012300","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012400","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012500","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012600","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024012800","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013000","access":"all-access","agent":"all-agents","views":1},{"project":"war.wikipedia","article":"Xylobolus_subpileatus","granularity":"daily","timestamp":"2024013100","access":"all-access","agent":"all-agents","views":1}]}'
+  recorded_at: 2026-12-02 20:49:56
 recorded_with: VCR-vcr/2.1.0

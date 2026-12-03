@@ -1,147 +1,147 @@
 http_interactions:
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Basidiodendron+eyrei
+    uri: https://api.gbif.org/v2/species/match?scientificName=Basidiodendron+eyrei&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:55 GMT
+      date: Thu, 03 Dec 2026 09:09:50 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23805296821'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28707162709 28602154358
+      age: '897'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
+      content-length: '1020'
       connection: keep-alive
-      transfer-encoding: chunked
     body:
       string: '{"usage":{"key":"2553838","name":"Basidiodendron eyrei (Wakef.) Luck-Allen","canonicalName":"Basidiodendron
         eyrei","authorship":"(Wakef.) Luck-Allen","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Basidiodendron","specificEpithet":"eyrei","type":"SCIENTIFIC","formattedName":"<i>Basidiodendron</i>
         <i>eyrei</i> (Wakef.) Luck-Allen"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1062","name":"Auriculariales","rank":"ORDER"},{"key":"7668534","name":"Basidiodendron","rank":"GENUS"},{"key":"2553838","name":"Basidiodendron
-        eyrei","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":9,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":9}},"synonym":false,"left":81861,"right":81864}'
-  recorded_at: 2026-06-17 13:45:55
+        eyrei","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":9,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":9}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Fomes+fomentarius
+    uri: https://api.gbif.org/v2/species/match?scientificName=Fomes+fomentarius&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:55 GMT
+      date: Thu, 03 Dec 2026 09:24:48 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23768926338'
+      x-varnish: '28698350355'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '878'
+      content-length: '1013'
       connection: keep-alive
     body:
       string: '{"usage":{"key":"8068867","name":"Fomes fomentarius (L.) Fr.","canonicalName":"Fomes
         fomentarius","authorship":"(L.) Fr.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Fomes","specificEpithet":"fomentarius","type":"SCIENTIFIC","formattedName":"<i>Fomes</i>
         <i>fomentarius</i> (L.) Fr."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1145","name":"Polyporales","rank":"ORDER"},{"key":"3286","name":"Polyporaceae","rank":"FAMILY"},{"key":"2518074","name":"Fomes","rank":"GENUS"},{"key":"8068867","name":"Fomes
-        fomentarius","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":98,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":8,"nameParse":1,"luceneMatch":7}},"synonym":false,"left":109161,"right":109161}'
-  recorded_at: 2026-06-17 13:45:56
+        fomentarius","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":98,"timeTaken":6,"timings":{"nameNRank":0,"sciNameMatch":7,"nameParse":0,"luceneMatch":7}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Mycena+renati
+    uri: https://api.gbif.org/v2/species/match?scientificName=Mycena+renati&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:55 GMT
+      date: Thu, 03 Dec 2026 09:24:48 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23786488569'
+      x-varnish: '28725608771'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '832'
+      content-length: '985'
       connection: keep-alive
     body:
       string: '{"usage":{"key":"4911813","name":"Mycena renati Quél.","canonicalName":"Mycena
-        renati","authorship":"Quél.","rank":"SPECIES","status":"ACCEPTED","genericName":"Mycena","specificEpithet":"renati","type":"SCIENTIFIC","formattedName":"<i>Mycena</i>
+        renati","authorship":"Quél.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Mycena","specificEpithet":"renati","type":"SCIENTIFIC","formattedName":"<i>Mycena</i>
         <i>renati</i> Quél."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1499","name":"Agaricales","rank":"ORDER"},{"key":"4180","name":"Mycenaceae","rank":"FAMILY"},{"key":"5955261","name":"Mycena","rank":"GENUS"},{"key":"4911813","name":"Mycena
-        renati","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":13,"timings":{"nameNRank":0,"sciNameMatch":14,"nameParse":1,"luceneMatch":13}},"synonym":false,"left":64888,"right":64889}'
-  recorded_at: 2026-06-17 13:45:56
+        renati","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":1,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Xylodon+flaviporus
+    uri: https://api.gbif.org/v2/species/match?scientificName=Xylodon+flaviporus&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:55 GMT
+      date: Thu, 03 Dec 2026 09:09:50 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23461207378'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28660831852 28695760078
+      age: '898'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '1011'
+      content-length: '1146'
       connection: keep-alive
     body:
       string: '{"usage":{"key":"9366699","name":"Xylodon flaviporus (Berk. & M.A.Curtis
         ex Cooke) Riebesehl & Langer","canonicalName":"Xylodon flaviporus","authorship":"(Berk.
         & M.A.Curtis ex Cooke) Riebesehl & Langer","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Xylodon","specificEpithet":"flaviporus","type":"SCIENTIFIC","formattedName":"<i>Xylodon</i>
         <i>flaviporus</i> (Berk. & M.A.Curtis ex Cooke) Riebesehl & Langer"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1304","name":"Hymenochaetales","rank":"ORDER"},{"key":"3298","name":"Schizoporaceae","rank":"FAMILY"},{"key":"2519089","name":"Xylodon","rank":"GENUS"},{"key":"9366699","name":"Xylodon
-        flaviporus","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":9,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":1,"luceneMatch":8}},"synonym":false,"left":102669,"right":102674}'
-  recorded_at: 2026-06-17 13:45:56
+        flaviporus","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":9,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":9}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Stypella+subgelatinosa
+    uri: https://api.gbif.org/v2/species/match?scientificName=Stypella+subgelatinosa&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:55 GMT
+      date: Thu, 03 Dec 2026 09:24:48 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23812571337'
+      x-varnish: '28651362849'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
+      content-length: '1030'
       connection: keep-alive
-      transfer-encoding: chunked
     body:
       string: '{"usage":{"key":"2553772","name":"Stypella subgelatinosa (P.Karst.)
         P.Roberts","canonicalName":"Stypella subgelatinosa","authorship":"(P.Karst.)
         P.Roberts","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Stypella","specificEpithet":"subgelatinosa","type":"SCIENTIFIC","formattedName":"<i>Stypella</i>
         <i>subgelatinosa</i> (P.Karst.) P.Roberts"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1062","name":"Auriculariales","rank":"ORDER"},{"key":"8616703","name":"Stypella","rank":"GENUS"},{"key":"2553772","name":"Stypella
-        subgelatinosa","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":11,"timings":{"nameNRank":0,"sciNameMatch":11,"nameParse":0,"luceneMatch":11}},"synonym":false,"left":82237,"right":82239}'
-  recorded_at: 2026-06-17 13:45:56
+        subgelatinosa","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":10,"nameParse":0,"luceneMatch":10}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Sistotrema+raduloides
+    uri: https://api.gbif.org/v2/species/match?scientificName=Sistotrema+raduloides&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:48 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23809753257'
+      x-varnish: '28651362854'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '926'
+      content-length: '1063'
       connection: keep-alive
     body:
       string: '{"usage":{"key":"5249676","name":"Sistotrema raduloides (P.Karst.)
         Donk","canonicalName":"Sistotrema raduloides","authorship":"(P.Karst.) Donk","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Sistotrema","specificEpithet":"raduloides","type":"SCIENTIFIC","formattedName":"<i>Sistotrema</i>
         <i>raduloides</i> (P.Karst.) Donk"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1300","name":"Cantharellales","rank":"ORDER"},{"key":"8460","name":"Hydnaceae","rank":"FAMILY"},{"key":"10494302","name":"Sistotrema","rank":"GENUS"},{"key":"5249676","name":"Sistotrema
-        raduloides","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":13,"timings":{"nameNRank":0,"sciNameMatch":13,"nameParse":1,"luceneMatch":12}},"synonym":false,"left":93960,"right":93961}'
-  recorded_at: 2026-06-17 13:45:56
+        raduloides","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":12,"timings":{"nameNRank":0,"sciNameMatch":12,"nameParse":0,"luceneMatch":12}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-03 09:24:49
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/species/2553838/iucnRedListCategory?offset=0&limit=100
+    uri: https://api.gbif.org/v1/species/2553838/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
@@ -153,21 +153,21 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:49 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23689239030'
+      x-varnish: '28712206771'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '129'
       connection: keep-alive
     body:
       string: '{"category":"NOT_EVALUATED","scientificName":"Basidiodendron eyrei
         (Wakef.) Luck-Allen","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:56
+  recorded_at: 2026-12-03 09:24:49
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/species/8068867/iucnRedListCategory?offset=0&limit=100
+    uri: https://api.gbif.org/v1/species/8068867/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
@@ -179,46 +179,21 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:49 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23534736589'
+      x-varnish: '28628591661'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
-      accept-ranges: bytes
-      content-length: '115'
-      connection: keep-alive
-    body:
-      string: '{"category":"NOT_EVALUATED","scientificName":"Fomes fomentarius (L.)
-        Fr.","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:56
-- request:
-    method: GET
-    uri: https://api.gbif.org/v1/species/4911813/iucnRedListCategory?offset=0&limit=100
-  response:
-    status: 200
-    headers:
-      status: HTTP/1.1 200 OK
-      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
-      x-content-type-options: nosniff
-      x-xss-protection: '0'
-      pragma: no-cache
-      expires: '0'
-      x-frame-options: DENY
-      content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
-      cache-control: public, max-age=3601
-      x-varnish: '23578251357'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       connection: keep-alive
       transfer-encoding: chunked
     body:
-      string: '{"category":"NOT_EVALUATED","scientificName":"Mycena renati Quél.","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:56
+      string: '{"category":"NOT_EVALUATED","scientificName":"Fomes fomentarius (L.)
+        Fr.","taxonomicStatus":"ACCEPTED","code":"NE"}'
+  recorded_at: 2026-12-03 09:24:49
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/species/9366699/iucnRedListCategory?offset=0&limit=100
+    uri: https://api.gbif.org/v1/species/4911813/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
@@ -230,21 +205,46 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:49 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23811064044'
+      x-varnish: '28620467318'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
+      accept-ranges: bytes
+      content-length: '109'
+      connection: keep-alive
+    body:
+      string: '{"category":"NOT_EVALUATED","scientificName":"Mycena renati Quél.","taxonomicStatus":"ACCEPTED","code":"NE"}'
+  recorded_at: 2026-12-03 09:24:49
+- request:
+    method: GET
+    uri: https://api.gbif.org/v1/species/9366699/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
+  response:
+    status: 200
+    headers:
+      status: HTTP/1.1 200 OK
+      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      pragma: no-cache
+      expires: '0'
+      x-frame-options: DENY
+      content-type: application/json
+      date: Thu, 03 Dec 2026 09:24:49 GMT
+      cache-control: public, max-age=3601
+      x-varnish: '28726132832'
+      age: '0'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '156'
       connection: keep-alive
     body:
       string: '{"category":"NOT_EVALUATED","scientificName":"Xylodon flaviporus (Berk.
         & M.A.Curtis ex Cooke) Riebesehl & Langer","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:56
+  recorded_at: 2026-12-03 09:24:49
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/species/2553772/iucnRedListCategory?offset=0&limit=100
+    uri: https://api.gbif.org/v1/species/2553772/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
@@ -256,21 +256,21 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:49 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23758834335'
+      x-varnish: '28707425071'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '132'
       connection: keep-alive
     body:
       string: '{"category":"NOT_EVALUATED","scientificName":"Stypella subgelatinosa
         (P.Karst.) P.Roberts","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:56
+  recorded_at: 2026-12-03 09:24:49
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/species/5249676/iucnRedListCategory?offset=0&limit=100
+    uri: https://api.gbif.org/v1/species/5249676/iucnRedListCategory?offset=0&limit=100&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
@@ -282,16 +282,16 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 13:45:56 GMT
+      date: Thu, 03 Dec 2026 09:24:49 GMT
       cache-control: public, max-age=3601
-      x-varnish: '23451611522'
+      x-varnish: '28705164737'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '126'
       connection: keep-alive
     body:
       string: '{"category":"NOT_EVALUATED","scientificName":"Sistotrema raduloides
         (P.Karst.) Donk","taxonomicStatus":"ACCEPTED","code":"NE"}'
-  recorded_at: 2026-06-17 13:45:57
+  recorded_at: 2026-12-03 09:24:49
 recorded_with: VCR-vcr/2.1.0

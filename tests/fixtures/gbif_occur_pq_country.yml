@@ -1,147 +1,147 @@
 http_interactions:
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Basidiodendron+eyrei
+    uri: https://api.gbif.org/v2/species/match?scientificName=Basidiodendron+eyrei&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:24 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 23988639176 23835851154
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28710535593 28696383276
+      age: '619'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '886'
+      content-length: '1096'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"2553838","name":"Basidiodendron eyrei (Wakef.) Luck-Allen","canonicalName":"Basidiodendron
+      string: '{"usage":{"key":"68CV8","name":"Basidiodendron eyrei (Wakef.) Luck-Allen","canonicalName":"Basidiodendron
         eyrei","authorship":"(Wakef.) Luck-Allen","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Basidiodendron","specificEpithet":"eyrei","type":"SCIENTIFIC","formattedName":"<i>Basidiodendron</i>
-        <i>eyrei</i> (Wakef.) Luck-Allen"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1062","name":"Auriculariales","rank":"ORDER"},{"key":"7668534","name":"Basidiodendron","rank":"GENUS"},{"key":"2553838","name":"Basidiodendron
-        eyrei","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":12,"timings":{"nameNRank":0,"sciNameMatch":12,"nameParse":0,"luceneMatch":12}},"synonym":false,"left":81861,"right":81864}'
-  recorded_at: 2026-06-17 17:55:28
+        <i>eyrei</i> (Wakef.) Luck-Allen"},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"62295","name":"Auriculariales","rank":"ORDER"},{"key":"38DM","name":"Basidiodendron","rank":"GENUS"},{"key":"68CV8","name":"Basidiodendron
+        eyrei","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":9,"timings":{"nameNRank":0,"sciNameMatch":10,"nameParse":1,"luceneMatch":9}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:05
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Fomes+fomentarius
+    uri: https://api.gbif.org/v2/species/match?scientificName=Fomes+fomentarius&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:24 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 23913384166 23666316323
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28692616958 28703984337
+      age: '619'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '880'
+      content-length: '1087'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"8068867","name":"Fomes fomentarius (L.) Fr.","canonicalName":"Fomes
+      string: '{"usage":{"key":"6JCQK","name":"Fomes fomentarius (L.) Fr.","canonicalName":"Fomes
         fomentarius","authorship":"(L.) Fr.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Fomes","specificEpithet":"fomentarius","type":"SCIENTIFIC","formattedName":"<i>Fomes</i>
-        <i>fomentarius</i> (L.) Fr."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1145","name":"Polyporales","rank":"ORDER"},{"key":"3286","name":"Polyporaceae","rank":"FAMILY"},{"key":"2518074","name":"Fomes","rank":"GENUS"},{"key":"8068867","name":"Fomes
-        fomentarius","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":98,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":11,"nameParse":2,"luceneMatch":9}},"synonym":false,"left":109161,"right":109161}'
-  recorded_at: 2026-06-17 17:55:28
+        <i>fomentarius</i> (L.) Fr."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"3VM","name":"Polyporales","rank":"ORDER"},{"key":"627LB","name":"Polyporaceae","rank":"FAMILY"},{"key":"4KNT","name":"Fomes","rank":"GENUS"},{"key":"6JCQK","name":"Fomes
+        fomentarius","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":7,"timings":{"nameNRank":0,"sciNameMatch":8,"nameParse":0,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:06
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Mycena+renati
+    uri: https://api.gbif.org/v2/species/match?scientificName=Mycena+renati&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 24133698820 23907808689
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28654576483 28703884684
+      age: '619'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '832'
+      content-length: '1056'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"4911813","name":"Mycena renati Quél.","canonicalName":"Mycena
-        renati","authorship":"Quél.","rank":"SPECIES","status":"ACCEPTED","genericName":"Mycena","specificEpithet":"renati","type":"SCIENTIFIC","formattedName":"<i>Mycena</i>
-        <i>renati</i> Quél."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1499","name":"Agaricales","rank":"ORDER"},{"key":"4180","name":"Mycenaceae","rank":"FAMILY"},{"key":"5955261","name":"Mycena","rank":"GENUS"},{"key":"4911813","name":"Mycena
-        renati","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":15,"timings":{"nameNRank":0,"sciNameMatch":15,"nameParse":1,"luceneMatch":14}},"synonym":false,"left":64888,"right":64889}'
-  recorded_at: 2026-06-17 17:55:28
+      string: '{"usage":{"key":"44TRQ","name":"Mycena renati Quél.","canonicalName":"Mycena
+        renati","authorship":"Quél.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Mycena","specificEpithet":"renati","type":"SCIENTIFIC","formattedName":"<i>Mycena</i>
+        <i>renati</i> Quél."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"N8","name":"Agaricales","rank":"ORDER"},{"key":"D22","name":"Mycenaceae","rank":"FAMILY"},{"key":"5W27","name":"Mycena","rank":"GENUS"},{"key":"44TRQ","name":"Mycena
+        renati","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":9}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:06
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Xylodon+flaviporus
+    uri: https://api.gbif.org/v2/species/match?scientificName=Xylodon+flaviporus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 24069246539 23679655821
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28612605188 28703917680
+      age: '620'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '1014'
+      content-length: '1222'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"9366699","name":"Xylodon flaviporus (Berk. & M.A.Curtis
+      string: '{"usage":{"key":"5CL86","name":"Xylodon flaviporus (Berk. & M.A. Curtis
         ex Cooke) Riebesehl & Langer","canonicalName":"Xylodon flaviporus","authorship":"(Berk.
-        & M.A.Curtis ex Cooke) Riebesehl & Langer","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Xylodon","specificEpithet":"flaviporus","type":"SCIENTIFIC","formattedName":"<i>Xylodon</i>
-        <i>flaviporus</i> (Berk. & M.A.Curtis ex Cooke) Riebesehl & Langer"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1304","name":"Hymenochaetales","rank":"ORDER"},{"key":"3298","name":"Schizoporaceae","rank":"FAMILY"},{"key":"2519089","name":"Xylodon","rank":"GENUS"},{"key":"9366699","name":"Xylodon
-        flaviporus","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":11,"nameParse":1,"luceneMatch":10}},"synonym":false,"left":102669,"right":102674}'
-  recorded_at: 2026-06-17 17:55:28
+        & M.A. Curtis ex Cooke) Riebesehl & Langer","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Xylodon","specificEpithet":"flaviporus","type":"SCIENTIFIC","formattedName":"<i>Xylodon</i>
+        <i>flaviporus</i> (Berk. & M.A. Curtis ex Cooke) Riebesehl & Langer"},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"3D7","name":"Hymenochaetales","rank":"ORDER"},{"key":"G3D","name":"Schizoporaceae","rank":"FAMILY"},{"key":"649C8","name":"Xylodon","rank":"GENUS"},{"key":"5CL86","name":"Xylodon
+        flaviporus","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":8,"nameParse":0,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:06
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Stypella+subgelatinosa
+    uri: https://api.gbif.org/v2/species/match?scientificName=Stypella+subgelatinosa&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 23688472553 24068034782
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28697924372 28707390498
+      age: '620'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '893'
+      content-length: '1164'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"2553772","name":"Stypella subgelatinosa (P.Karst.)
-        P.Roberts","canonicalName":"Stypella subgelatinosa","authorship":"(P.Karst.)
-        P.Roberts","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Stypella","specificEpithet":"subgelatinosa","type":"SCIENTIFIC","formattedName":"<i>Stypella</i>
-        <i>subgelatinosa</i> (P.Karst.) P.Roberts"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1062","name":"Auriculariales","rank":"ORDER"},{"key":"8616703","name":"Stypella","rank":"GENUS"},{"key":"2553772","name":"Stypella
-        subgelatinosa","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":12,"timings":{"nameNRank":0,"sciNameMatch":13,"nameParse":0,"luceneMatch":12}},"synonym":false,"left":82237,"right":82239}'
-  recorded_at: 2026-06-17 17:55:28
+      string: '{"usage":{"key":"7B2F2","name":"Stypella subgelatinosa (P. Karst.)
+        P. Roberts","canonicalName":"Stypella subgelatinosa","authorship":"(P. Karst.)
+        P. Roberts","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Stypella","specificEpithet":"subgelatinosa","type":"SCIENTIFIC","formattedName":"<i>Stypella</i>
+        <i>subgelatinosa</i> (P. Karst.) P. Roberts"},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"62295","name":"Auriculariales","rank":"ORDER"},{"key":"B7H","name":"Hyaloriaceae","rank":"FAMILY"},{"key":"645QT","name":"Stypella","rank":"GENUS"},{"key":"7B2F2","name":"Stypella
+        subgelatinosa","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":12,"timings":{"nameNRank":0,"sciNameMatch":13,"nameParse":1,"luceneMatch":12}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:06
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Sistotrema+raduloides
+    uri: https://api.gbif.org/v2/species/match?scientificName=Sistotrema+raduloides&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:25 GMT
+      date: Thu, 03 Dec 2026 09:09:46 GMT
       cache-control: public, max-age=3601
-      x-varnish: 24098704578 23977369467
-      age: '2'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      x-varnish: 28698644668 28667681617
+      age: '620'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '926'
+      content-length: '1139'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"5249676","name":"Sistotrema raduloides (P.Karst.)
-        Donk","canonicalName":"Sistotrema raduloides","authorship":"(P.Karst.) Donk","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Sistotrema","specificEpithet":"raduloides","type":"SCIENTIFIC","formattedName":"<i>Sistotrema</i>
-        <i>raduloides</i> (P.Karst.) Donk"},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1300","name":"Cantharellales","rank":"ORDER"},{"key":"8460","name":"Hydnaceae","rank":"FAMILY"},{"key":"10494302","name":"Sistotrema","rank":"GENUS"},{"key":"5249676","name":"Sistotrema
-        raduloides","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":11,"timings":{"nameNRank":0,"sciNameMatch":12,"nameParse":1,"luceneMatch":11}},"synonym":false,"left":93960,"right":93961}'
-  recorded_at: 2026-06-17 17:55:28
+      string: '{"usage":{"key":"4XRPW","name":"Sistotrema raduloides (P. Karst.) Donk","canonicalName":"Sistotrema
+        raduloides","authorship":"(P. Karst.) Donk","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Sistotrema","specificEpithet":"raduloides","type":"SCIENTIFIC","formattedName":"<i>Sistotrema</i>
+        <i>raduloides</i> (P. Karst.) Donk"},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"VD","name":"Cantharellales","rank":"ORDER"},{"key":"9XBLB","name":"Hydnaceae","rank":"FAMILY"},{"key":"644CJ","name":"Sistotrema","rank":"GENUS"},{"key":"4XRPW","name":"Sistotrema
+        raduloides","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":99,"timeTaken":14,"timings":{"nameNRank":0,"sciNameMatch":15,"nameParse":1,"luceneMatch":14}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
+  recorded_at: 2026-12-03 09:20:06
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=2553838
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=68CV8
   response:
     status: 200
     headers:
@@ -153,103 +153,103 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
+      date: Thu, 03 Dec 2026 09:20:06 GMT
+      x-varnish-rli: '14'
+      x-varnish-rlg: '250'
+      cache-control: public, max-age=600
+      x-varnish: '28622303056'
+      age: '0'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
+      accept-ranges: bytes
+      connection: keep-alive
+      transfer-encoding: chunked
+    body:
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":1194,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"GB","count":163},{"name":"CA","count":145},{"name":"CH","count":140},{"name":"DK","count":140},{"name":"FR","count":98},{"name":"FI","count":95},{"name":"US","count":79},{"name":"SE","count":53},{"name":"RU","count":42},{"name":"ES","count":37}]}]}'
+  recorded_at: 2026-12-03 09:20:06
+- request:
+    method: GET
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=6JCQK
+  response:
+    status: 200
+    headers:
+      status: HTTP/1.1 200 OK
+      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      pragma: no-cache
+      expires: '0'
+      x-frame-options: DENY
+      content-type: application/json
+      date: Thu, 03 Dec 2026 09:20:06 GMT
+      x-varnish-rli: '13'
+      x-varnish-rlg: '250'
+      cache-control: public, max-age=600
+      x-varnish: '28685671571'
+      age: '0'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
+      accept-ranges: bytes
+      content-length: '389'
+      connection: keep-alive
+    body:
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":188095,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"NL","count":57579},{"name":"SE","count":27163},{"name":"DE","count":16879},{"name":"DK","count":13212},{"name":"FI","count":10520},{"name":"RU","count":10286},{"name":"US","count":7957},{"name":"NO","count":7134},{"name":"GB","count":7043},{"name":"FR","count":5091}]}]}'
+  recorded_at: 2026-12-03 09:20:06
+- request:
+    method: GET
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=44TRQ
+  response:
+    status: 200
+    headers:
+      status: HTTP/1.1 200 OK
+      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      pragma: no-cache
+      expires: '0'
+      x-frame-options: DENY
+      content-type: application/json
+      date: Thu, 03 Dec 2026 09:20:06 GMT
+      x-varnish-rli: '12'
+      x-varnish-rlg: '250'
+      cache-control: public, max-age=600
+      x-varnish: '28493445217'
+      age: '0'
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
+      accept-ranges: bytes
+      connection: keep-alive
+      transfer-encoding: chunked
+    body:
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":6166,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"CH","count":1504},{"name":"SE","count":795},{"name":"AT","count":726},{"name":"FR","count":659},{"name":"NO","count":489},{"name":"ES","count":437},{"name":"DK","count":305},{"name":"DE","count":294},{"name":"HU","count":121},{"name":"RS","count":102}]}]}'
+  recorded_at: 2026-12-03 09:20:06
+- request:
+    method: GET
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=5CL86
+  response:
+    status: 200
+    headers:
+      status: HTTP/1.1 200 OK
+      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      pragma: no-cache
+      expires: '0'
+      x-frame-options: DENY
+      content-type: application/json
+      date: Thu, 03 Dec 2026 09:20:07 GMT
       x-varnish-rli: '11'
       x-varnish-rlg: '250'
       cache-control: public, max-age=600
-      x-varnish: '24064955317'
+      x-varnish: '28701952883'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
-      accept-ranges: bytes
-      content-length: '365'
-      connection: keep-alive
-    body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":1165,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"CA","count":145},{"name":"CH","count":140},{"name":"DK","count":140},{"name":"GB","count":127},{"name":"FR","count":97},{"name":"FI","count":90},{"name":"US","count":79},{"name":"SE","count":56},{"name":"RU","count":42},{"name":"ES","count":37}]}]}'
-  recorded_at: 2026-06-17 17:55:29
-- request:
-    method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=8068867
-  response:
-    status: 200
-    headers:
-      status: HTTP/1.1 200 OK
-      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
-      x-content-type-options: nosniff
-      x-xss-protection: '0'
-      pragma: no-cache
-      expires: '0'
-      x-frame-options: DENY
-      content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
-      x-varnish-rli: '10'
-      x-varnish-rlg: '250'
-      cache-control: public, max-age=600
-      x-varnish: '23905219986'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
-      accept-ranges: bytes
-      content-length: '387'
-      connection: keep-alive
-    body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":172799,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"NL","count":55871},{"name":"SE","count":26259},{"name":"DE","count":15017},{"name":"FI","count":10079},{"name":"RU","count":9532},{"name":"DK","count":9316},{"name":"US","count":7175},{"name":"NO","count":6852},{"name":"GB","count":6236},{"name":"FR","count":4992}]}]}'
-  recorded_at: 2026-06-17 17:55:29
-- request:
-    method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=4911813
-  response:
-    status: 200
-    headers:
-      status: HTTP/1.1 200 OK
-      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
-      x-content-type-options: nosniff
-      x-xss-protection: '0'
-      pragma: no-cache
-      expires: '0'
-      x-frame-options: DENY
-      content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
-      x-varnish-rli: '9'
-      x-varnish-rlg: '250'
-      cache-control: public, max-age=600
-      x-varnish: '24078913514'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
-      accept-ranges: bytes
-      content-length: '370'
-      connection: keep-alive
-    body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":5785,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"CH","count":1488},{"name":"SE","count":757},{"name":"AT","count":714},{"name":"FR","count":635},{"name":"NO","count":470},{"name":"ES","count":421},{"name":"DK","count":271},{"name":"DE","count":242},{"name":"RS","count":95},{"name":"HU","count":93}]}]}'
-  recorded_at: 2026-06-17 17:55:29
-- request:
-    method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=9366699
-  response:
-    status: 200
-    headers:
-      status: HTTP/1.1 200 OK
-      vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
-      x-content-type-options: nosniff
-      x-xss-protection: '0'
-      pragma: no-cache
-      expires: '0'
-      x-frame-options: DENY
-      content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
-      x-varnish-rli: '8'
-      x-varnish-rlg: '250'
-      cache-control: public, max-age=600
-      x-varnish: '24078913516'
-      age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       connection: keep-alive
       transfer-encoding: chunked
     body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":4951,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"BE","count":1061},{"name":"AT","count":546},{"name":"BR","count":383},{"name":"DE","count":290},{"name":"CH","count":267},{"name":"FR","count":242},{"name":"DK","count":216},{"name":"AU","count":172},{"name":"RU","count":166},{"name":"GB","count":155}]}]}'
-  recorded_at: 2026-06-17 17:55:29
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":5139,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"BE","count":1072},{"name":"AT","count":546},{"name":"BR","count":387},{"name":"DE","count":291},{"name":"CH","count":269},{"name":"FR","count":242},{"name":"DK","count":220},{"name":"GB","count":202},{"name":"AU","count":176},{"name":"RU","count":168}]}]}'
+  recorded_at: 2026-12-03 09:20:07
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=2553772
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=7B2F2
   response:
     status: 200
     headers:
@@ -261,22 +261,22 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
-      x-varnish-rli: '7'
+      date: Thu, 03 Dec 2026 09:20:07 GMT
+      x-varnish-rli: '12'
       x-varnish-rlg: '250'
       cache-control: public, max-age=600
-      x-varnish: '24060989206'
+      x-varnish: '28621876981'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
+      content-length: '360'
       connection: keep-alive
-      transfer-encoding: chunked
     body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":374,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"DK","count":88},{"name":"SE","count":46},{"name":"GB","count":36},{"name":"NO","count":29},{"name":"US","count":26},{"name":"CH","count":25},{"name":"FI","count":25},{"name":"FR","count":25},{"name":"CA","count":21},{"name":"BE","count":20}]}]}'
-  recorded_at: 2026-06-17 17:55:29
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":375,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"DK","count":88},{"name":"SE","count":47},{"name":"GB","count":33},{"name":"NO","count":29},{"name":"US","count":26},{"name":"CH","count":25},{"name":"FR","count":25},{"name":"FI","count":23},{"name":"BE","count":21},{"name":"CA","count":21}]}]}'
+  recorded_at: 2026-12-03 09:20:07
 - request:
     method: GET
-    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&facet=country&taxonKey=5249676
+    uri: https://api.gbif.org/v1/occurrence/search?occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&facet=country&taxonKey=4XRPW
   response:
     status: 200
     headers:
@@ -288,17 +288,17 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Wed, 17 Jun 2026 17:55:29 GMT
-      x-varnish-rli: '6'
+      date: Thu, 03 Dec 2026 09:20:07 GMT
+      x-varnish-rli: '11'
       x-varnish-rlg: '250'
       cache-control: public, max-age=600
-      x-varnish: '24102308229'
+      x-varnish: '28677872508'
       age: '0'
-      via: 1.1 prodapicache2-vh.gbif.org (Varnish/9.0)
+      via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
       content-length: '367'
       connection: keep-alive
     body:
-      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":1864,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"FI","count":693},{"name":"SE","count":345},{"name":"NO","count":206},{"name":"AU","count":145},{"name":"CA","count":123},{"name":"EE","count":110},{"name":"US","count":98},{"name":"RU","count":50},{"name":"FR","count":24},{"name":"DK","count":16}]}]}'
-  recorded_at: 2026-06-17 17:55:29
+      string: '{"offset":0,"limit":0,"endOfRecords":false,"count":1865,"results":[],"facets":[{"field":"COUNTRY","counts":[{"name":"FI","count":703},{"name":"SE","count":383},{"name":"NO","count":209},{"name":"CA","count":124},{"name":"EE","count":111},{"name":"US","count":101},{"name":"AU","count":73},{"name":"RU","count":54},{"name":"FR","count":24},{"name":"BY","count":17}]}]}'
+  recorded_at: 2026-12-03 09:20:07
 recorded_with: VCR-vcr/2.1.0
