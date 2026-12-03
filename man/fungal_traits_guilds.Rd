@@ -26,6 +26,7 @@ fungal_traits_guilds(
   add_consensus = TRUE,
   consensus_col_prefix = "cons_",
   add_to_phyloseq = TRUE,
+  overwrite = FALSE,
   gna_data_sources = 1,
   verbose = TRUE
 )
@@ -42,7 +43,7 @@ Defaults to the simplified version bundled with the package.}
 \item{ft_csv_rank}{(Character, default `"GENUS"`) Column in the FungalTraits
 CSV file that contains genus names.}
 
-\item{ft_sep}{(Character, default `";"`) Field separator of the FungalTraits
+\item{ft_sep}{(Character, default `"\t"`, a tabulation) Field separator of the FungalTraits
 CSV file. See [utils::read.csv()].}
 
 \item{ft_col_prefix}{(Character, default `"ft_"`) Prefix applied to all
@@ -68,6 +69,12 @@ consensus columns.}
 
 \item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an
 updated phyloseq object. If `FALSE`, return a tibble of the tax_table.}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{gna_data_sources}{(integer, default `1`, Catalogue of Life) GNA data
 source passed to [gna_verifier_pq()] when taxonomic names need to be

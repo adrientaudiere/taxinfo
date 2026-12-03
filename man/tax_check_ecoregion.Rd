@@ -20,6 +20,9 @@ tax_check_ecoregion(
   batch_size = 250,
   min_points = 100,
   patience = 2,
+  method = c("search", "download", "download_sql"),
+  sampling = c("points", "first"),
+  country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 )
@@ -86,6 +89,37 @@ fetched per taxon before the saturation rule is allowed to fire.}
 \item{patience}{(numeric, default `2`). Number of consecutive batches
 without a new ecoregion tolerated before fetching stops.}
 
+\item{method}{(character, default `"search"`). How GBIF occurrences are
+fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
+no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
+GBIF credentials are available**: a single download request for all taxa
+is much lighter for the GBIF infrastructure than repeated searches, and
+`n_occur` is then a random sample of all the records.
+With `"search"`, the `n_occur` records are the first ones returned by GBIF,
+**not a random sample**: they can come from a few datasets and countries
+(e.g. the first 300 records of *Amanita muscaria* are from the United
+States, New Zealand and Portugal), so an ecoregion where a widespread
+taxon does occur can be missing from the result.}
+
+\item{sampling}{(character, default `"points"`). Which occurrences are
+fetched when `method = "search"`; not used with the download methods.
+- `"points"`: one request per taxon and per distinct ecoregion of the test
+  points, restricted to the bounding box of that ecoregion. `n_occur` is
+  shared equally between these ecoregions. The number of requests does
+  not depend on the number of GBIF records of the taxon, and
+  `taxon_ecoregions` only describes the occurrences fetched around the
+  ecoregions of the points, not the whole range of the taxon. A bounding
+  box is larger than its ecoregion: when a request reaches its limit
+  without any record inside the ecoregion, the absence is not certain and
+  a warning says so.
+- `"first"`: the first `n_occur` records returned by GBIF for the taxon,
+  wherever they are (see [tax_ecoregion_occur()]). Not a random sample: an
+  ecoregion where a widespread taxon does occur can be missing.}
+
+\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.}
+
 \item{discard_genus_alone}{(logical, default `TRUE` when
 `taxonomic_rank == "currentCanonicalSimple"`). Passed to
 [taxonomic_rank_to_taxnames()].}
@@ -96,8 +130,9 @@ without a new ecoregion tolerated before fetching stops.}
 \value{
 A list with four elements:
 - `taxon_ecoregions`: the long tibble produced by [tax_ecoregion_occur()].
-  When `saturation = TRUE`, `attr(result$taxon_ecoregions, "saturation")`
-  holds the per-taxon fetch summary.
+  When `saturation = TRUE` (which needs `sampling = "first"`),
+  `attr(result$taxon_ecoregions, "saturation")` holds the per-taxon fetch
+  summary.
 - `points_ecoregion`: the tibble produced by [points_to_ecoregions()].
 - `is_in_ecoregion`: a logical matrix with rownames = taxon names and
   colnames = `"point_<i>"`, shape `n_taxa x n_points`. `TRUE` means the
@@ -112,9 +147,14 @@ A list with four elements:
 
 For each name in `taxnames` (or for each taxon of a `physeq` object), checks
 whether a set of test GPS points lie within a WWF/TNC terrestrial ecoregion
-that is present in the taxon's GBIF range. The function is a thin
-comparison wrapper around [tax_ecoregion_occur()] (for the taxa) and
-[points_to_ecoregions()] (for the test points).
+that is present in the taxon's GBIF range. The test points are mapped to
+ecoregions with [points_to_ecoregions()]; the GBIF occurrences of the taxa
+are fetched as set by `method` and `sampling`.
+
+**Prefer `method = "download"` whenever GBIF credentials are available**
+(see [check_gbif_credentials()]): a single download request for all taxa
+is much lighter for the GBIF infrastructure than repeated searches, and
+the answer rests on a random sample of all the records of each taxon.
 }
 \details{
 The previous positional signature `tax_check_ecoregion(taxa_name, lon, lat)`

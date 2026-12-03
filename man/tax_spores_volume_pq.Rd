@@ -15,6 +15,7 @@ tax_spores_volume_pq(
     "Multinucleate asexual spores"),
   metrics = c("SporeVolume", "spore_length", "spore_width", "SporeArea", "Q_ratio"),
   col_prefix = "spore_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   verbose = TRUE
 )
@@ -50,6 +51,12 @@ type. Defaults to `"SporeVolume"`, `"spore_length"`, `"spore_width"`,
 columns added to the `tax_table`. New columns are named
 `<col_prefix><spore_type>_<metric>` (e.g. `spore_mitospores_volume`) plus
 one `<col_prefix><spore_type>_matching_level` column per spore type.}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an updated
 phyloseq object. If `FALSE`, return a tibble with one row per taxon.}

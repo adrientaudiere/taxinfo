@@ -12,6 +12,7 @@ tax_photos_pq(
   folder_name = "photos_physeq",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   checklist = "backbone",
   gallery = FALSE,
   overwrite_folder = FALSE,
@@ -49,6 +50,12 @@ Cannot be TRUE if `taxnames` is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{checklist}{(Character, default `"backbone"`) The GBIF checklist used
 to resolve names: `"backbone"` (legacy GBIF Backbone Taxonomy),

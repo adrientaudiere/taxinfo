@@ -4,7 +4,15 @@
 \alias{gbif_occ_search_page}
 \title{Default `fetch_page`: one `occ_search` page for a single taxon key}
 \usage{
-gbif_occ_search_page(taxon_key, limit, start, time_to_sleep = 0.3)
+gbif_occ_search_page(
+  taxon_key,
+  limit,
+  start,
+  time_to_sleep = 0.3,
+  country = NULL,
+  geometry = NULL,
+  cols = c("decimalLongitude", "decimalLatitude", "countryCode", "year", "gbifID")
+)
 }
 \arguments{
 \item{taxon_key}{A GBIF usage key.}
@@ -15,6 +23,14 @@ gbif_occ_search_page(taxon_key, limit, start, time_to_sleep = 0.3)
 
 \item{time_to_sleep}{(numeric) Seconds to sleep before the call (GBIF
 rate-limiting courtesy delay).}
+
+\item{country}{(character or `NULL`) ISO 3166-1 alpha-2 country codes used
+as a server-side filter.}
+
+\item{geometry}{(character or `NULL`) WKT polygon used as a server-side
+spatial filter.}
+
+\item{cols}{(character) Occurrence columns to keep, when available.}
 }
 \value{
 A tibble with `decimalLongitude`, `decimalLatitude` and, when

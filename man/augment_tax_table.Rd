@@ -10,8 +10,8 @@ augment_tax_table(
   taxonomic_rank,
   info_key = "taxa_name",
   col_prefix = NULL,
-  default_prefix = NULL,
-  keep_key = TRUE
+  keep_key = TRUE,
+  overwrite = FALSE
 )
 }
 \arguments{
@@ -27,17 +27,17 @@ pasted value (via [taxnames_from_rank()]) forms the join key.}
 holding the submitted query name to join on.}
 
 \item{col_prefix}{(character, default `NULL`) Prefix added to every new
-column. If `NULL` and a new column collides with an existing `tax_table`
-column, `default_prefix` is used (with a warning). If supplied explicitly
-and a collision remains, the function aborts.}
-
-\item{default_prefix}{(character, default `NULL`) Fallback prefix used on a
-collision when `col_prefix` is `NULL`. When both are `NULL`, a collision is
-a hard error.}
+column.}
 
 \item{keep_key}{(logical, default `TRUE`) If `TRUE`, retain the join key in
 the result as a `taxa_name` column (overwriting any existing one); if
 `FALSE`, drop it and leave any existing `taxa_name` column untouched.}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 }
 \value{
 A phyloseq object whose `tax_table` carries the new columns, with

@@ -14,6 +14,7 @@ tax_bactotraits_pq(
   positive_modalities = c("yes", "positive", "present", "true"),
   raw_cols = FALSE,
   col_prefix = "bt_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   cache_dir = tools::R_user_dir("taxinfo", "cache"),
   refresh = FALSE,
@@ -66,6 +67,12 @@ the merged columns when `merge_modalities = TRUE`) every raw
 
 \item{col_prefix}{(Character, default `"bt_"`) Prefix added to every new
 column of the `tax_table`.}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return a new
 phyloseq object with new columns in the `tax_table` slot. If `FALSE`,

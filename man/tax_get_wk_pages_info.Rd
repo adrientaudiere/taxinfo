@@ -18,7 +18,7 @@ tax_get_wk_pages_info(
 )
 }
 \arguments{
-\item{taxon_id}{(Character string, required) The Wikidata taxon identifier (e.g. "Q10723171" for Xylobolus subpileatus)}
+\item{taxon_id}{(Character string) The Wikidata taxon identifier; either `taxon_id` or `tib_list` must be given (e.g. "Q10723171" for Xylobolus subpileatus)}
 
 \item{tib_list}{A tibble as returned by [tax_get_wk_lang()] with columns
 "title", "site" and "lang".}
@@ -55,6 +55,7 @@ the end date is set to yesterday's date.}
 A list with two elements:
  - `page_length`: Mean length of the wikipedia pages (in characters)
  - `page_views`: Total number of page views over the last 'n_days' days
+   (`NA` when a page-view request fails, e.g. when the API throttles it)
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">

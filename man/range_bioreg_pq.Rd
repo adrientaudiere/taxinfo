@@ -32,14 +32,22 @@ The column(s) present in the @tax_table slot of the phyloseq object. Can
 be a vector of two columns (e.g. c("Genus", "Species")).}
 
 \item{occ_samp}{(Numeric, default 5000) Number of occurrences to sample from GBIF.
-See [gbif.range::get_gbif()] for more details.}
+See [gbif.range::get_gbif()] for more details. It does not bound the
+run time: above 10,000 GBIF records, [gbif.range::get_gbif()] splits the
+extent into tiles, counts the records of each tile and applies
+`occ_samp` to each of them, which takes several minutes per taxon. With
+`verbose = TRUE`, the number of GBIF records of each taxon is given
+before the fetch.}
 
-\item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
+\item{verbose}{(logical, default TRUE) If TRUE, prompt some messages. The
+ecoregion layer is downloaded once and kept in the folder given by
+`getOption("gbif.range.save_dir")`, by default the per-user cache of
+taxinfo (`tools::R_user_dir("taxinfo", "cache")`).}
 
-\item{verbose_gbif_range}{(logical, default TRUE) If TRUE, prompt some
+\item{verbose_gbif_range}{(logical, default FALSE) If TRUE, prompt some
 messages from gbif.range functions.}
 
-\item{make_plot}{(logical, default TRUE) If TRUE, return a list of ggplot objects. Else return a list of range outputs from [gbif.range::get_range()].}
+\item{make_plot}{(logical, default FALSE; TRUE in [plot_range_bioreg_pq()]) If TRUE, return a list of ggplot objects. Else return a list of range outputs from [gbif.range::get_range()].}
 
 \item{crop_plot}{(logical, default TRUE) If TRUE, crop the plot to the extent of the bioregion.}
 
@@ -55,8 +63,8 @@ messages from gbif.range functions.}
 \item{...}{Additional arguments to pass to [gbif.range::get_gbif()].}
 }
 \value{
-If make_plot = TRUE (default), a list of ggplot objects, one for each taxon.
-If make_plot = FALSE, a list of range outputs from [gbif.range::get_range()].
+If make_plot = TRUE, a list of ggplot objects, one for each taxon.
+If make_plot = FALSE (default), a list of range outputs from [gbif.range::get_range()].
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">

@@ -15,7 +15,8 @@ ecoregion_saturation_fetch(
   time_to_sleep = 0.3,
   verbose = TRUE,
   fetch_page = NULL,
-  key_fun = NULL
+  key_fun = NULL,
+  country = NULL
 )
 }
 \arguments{
@@ -52,6 +53,9 @@ returning one page of occurrences. Defaults to [gbif_occ_search_page()].}
 \item{key_fun}{(function or `NULL`) `function(batch)` returning the
 grouping keys (ecoregion names) of one batch of points. Defaults to a
 WWF/TNC lookup through [points_to_ecoregions()].}
+
+\item{country}{(character or `NULL`) ISO 3166-1 alpha-2 country codes used
+as a server-side filter by the default `fetch_page`.}
 }
 \value{
 A tibble of occurrences with `taxon_name` and `usageKey`, with

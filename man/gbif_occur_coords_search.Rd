@@ -8,6 +8,7 @@ gbif_occur_coords_search(
   gbif_taxa,
   n_occur,
   keep_cols,
+  country = NULL,
   verbose = TRUE,
   time_to_sleep = 0.3
 )
@@ -22,6 +23,10 @@ the download methods it is applied as a local sample after import (a warning
 is issued when a taxon exceeded `n_occur`).}
 
 \item{keep_cols}{(character) Occurrence columns to retain.}
+
+\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.}
 
 \item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
 

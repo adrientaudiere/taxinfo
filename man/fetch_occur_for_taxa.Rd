@@ -18,7 +18,12 @@ fetch_occur_for_taxa(
 \item{gbif_taxa}{(tibble) Resolved taxa with `usageKey`, `canonicalName` and
 (for `method = "search"`) the bounding-box constraint applied per taxon.}
 
-\item{method}{(character, default `"download"`). How occurrences are fetched:
+\item{method}{(character, default `"download"`). How occurrences are
+fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+a single asynchronous request for all taxa is much lighter for the GBIF
+infrastructure than repeated [rgbif::occ_search()] calls, it is not
+capped, it mints a citable DOI and `n_occur` is then a random sample of
+all the records. Keep `"search"` for quick looks at a few taxa.
 - `"download"`: a single [rgbif::occ_download()] request for all taxa at
   once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
   credentials** (see [check_gbif_credentials()]).
@@ -29,7 +34,8 @@ fetch_occur_for_taxa(
   under-return records for names matched at a higher rank (`HIGHERRANK`); use
   `"download"` if you need full hierarchical coverage.
 - `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-  at 100,000 records, no credentials).}
+  at 100,000 records, no credentials). The `n_occur` records are the first
+  ones returned by GBIF, **not a random sample**.}
 
 \item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
 keep per taxon. With `method = "search"` this is a server-side limit; with

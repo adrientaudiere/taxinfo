@@ -27,7 +27,7 @@ An unnamed character vector with one element per taxon.
 Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
 side) and [augment_tax_table()] (the merge side). It pastes the
 `taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
-applies the same `"NA NA"` / `" NA"` cleanup, so that the names sent to an
+drops the missing cells in the same way, so that the names sent to an
 external database and the join key used to merge the results back are
 guaranteed to be identical.
 

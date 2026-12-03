@@ -16,6 +16,7 @@ gna_verifier_pq(
   verbose = TRUE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   genus_species_canonical_col = TRUE,
   year_col = TRUE,
   id_col = FALSE,
@@ -115,6 +116,12 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).}
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
+
 \item{genus_species_canonical_col}{(logical, default TRUE) If TRUE
 three new columns are added along with "currentCanonicalSimple":
 "genusEpithet", "specificEpithet" and "genusSpeciesEpithet".
@@ -185,10 +192,14 @@ Set to `NULL` to disable detection. Default: `"[?\\\\#|&]"`.}
 cells in the `taxonomic_rank` columns that match `problematic_chars`
 are replaced with `NA` (when `physeq` is provided) and matching names
 are filtered out (when `taxnames` is provided) before verification.
-If `FALSE` (the default), a warning is issued listing the problematic
-names but they are sent as-is -- this will likely cause an error in
-[taxize::gna_verifier()]. Set to `TRUE` to handle them automatically,
-or clean the data upstream (e.g. with [MiscMetabar::simplify_taxo()]).}
+**With a phyloseq object, the original names are lost**: they are
+replaced with `NA` in the returned `tax_table` too.
+If `FALSE` (the default), a warning lists the problematic names and they
+are sent as they are: the batch query can then fail, in which case the
+names are verified one at a time (slower, with a second warning) and the
+problematic ones get no match; the `tax_table` keeps its original names.
+The data can also be cleaned upstream (e.g. with
+[MiscMetabar::simplify_taxo()]).}
 
 \item{force_recompute}{(logical, default `FALSE`) If `TRUE`, remove
 any existing columns in the `tax_table` that would be re-added by
@@ -196,9 +207,9 @@ this call (i.e. columns matching `col_prefix` when `col_prefix` is
 set, or columns in `new_cols` when `col_prefix` is `NULL`) before
 performing the verification. This is useful when re-running
 `gna_verifier_pq()` on a phyloseq that already contains result
-columns from a previous call. If `FALSE`, existing columns are left
-in place, which can cause duplicate-column errors in
-`tax_table()` on re-runs.}
+columns from a previous call. Same effect as `overwrite = TRUE`, kept
+for backward compatibility. If both are `FALSE`, a second run on the
+same phyloseq stops (see `overwrite`).}
 
 \item{species_only}{(logical, default TRUE) If TRUE, `currentCanonicalSimple`
 (and `recordId` / `currentRecordId` when `id_col = TRUE`)

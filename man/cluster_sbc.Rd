@@ -12,7 +12,8 @@ cluster_sbc(
   allow_multiple_taxa = FALSE,
   regroup_cluster = TRUE,
   tax_adjust = 1L,
-  verbose = TRUE
+  verbose = TRUE,
+  overwrite = FALSE
 )
 }
 \arguments{
@@ -33,10 +34,16 @@ multiple taxnames (default: FALSE)}
 \item{regroup_cluster}{Logical. If TRUE, regroup taxa in the phyloseq object
 based on their cluster_ID using [merge_taxa_vec()] (default: TRUE)}
 
-\item{tax_adjust}{Character vector. See ?[MiscMetabar::merge_taxa_vec()]
+\item{tax_adjust}{(integer, default `1L`). See ?[MiscMetabar::merge_taxa_vec()]
 0: no adjustment; 1: phyloseq-compatible adjustment; 2: conservative adjustment}
 
 \item{verbose}{Logical. Print progress messages (default: TRUE)}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 }
 \value{
 A list containing:
@@ -82,11 +89,8 @@ Run swarm with d=1 to d=max_d, then for each taxnames (e.g. Species binomial nam
  Set include_unassigned = FALSE to force cluster to included all taxa with a
  given taxnames but none of the unassigned ones.
 
- If the maximum d is reached, keep the clustering at this d and print a warning.
- If strict_sbc = TRUE, only taxa corresponding to strict SBC will be clustered
- and return in the phyloseq object, in that cases, taxa whose taxnames is
- clustered into multiple clusters or whose cluster contains multiple taxnames
- will have NA as cluster_ID and will be removed from phyloseq object.
+ If the maximum d is reached, keep the clustering at this d and print a
+ warning: the taxa of this taxnames are then spread over several clusters.
 
  The function returns a data.frame with the cluster assignments and
  the optimal d value for each taxnames, as well as a modified phyloseq object

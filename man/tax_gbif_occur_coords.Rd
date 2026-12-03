@@ -25,7 +25,12 @@ keep per taxon. With `method = "search"` this is a server-side limit; with
 the download methods it is applied as a local sample after import (a warning
 is issued when a taxon exceeded `n_occur`).}
 
-\item{method}{(character, default `"download"`). How occurrences are fetched:
+\item{method}{(character, default `"download"`). How occurrences are
+fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+a single asynchronous request for all taxa is much lighter for the GBIF
+infrastructure than repeated [rgbif::occ_search()] calls, it is not
+capped, it mints a citable DOI and `n_occur` is then a random sample of
+all the records. Keep `"search"` for quick looks at a few taxa.
 - `"download"`: a single [rgbif::occ_download()] request for all taxa at
   once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
   credentials** (see [check_gbif_credentials()]).
@@ -36,10 +41,12 @@ is issued when a taxon exceeded `n_occur`).}
   under-return records for names matched at a higher rank (`HIGHERRANK`); use
   `"download"` if you need full hierarchical coverage.
 - `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-  at 100,000 records, no credentials).}
+  at 100,000 records, no credentials). The `n_occur` records are the first
+  ones returned by GBIF, **not a random sample**.}
 
-\item{country}{(character, default `NULL`). Optional ISO2 country code used as
-a server-side filter for the download methods (e.g. `"FR"`).}
+\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.}
 
 \item{year_gte, year_lte}{(numeric, default `NULL`). Optional inclusive year
 bounds used as server-side filters for the download methods.}

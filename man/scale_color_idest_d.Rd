@@ -22,7 +22,7 @@ The available palette are c("all_color_idest", "ligth_color_idest",
 \item{override_order}{Logical (default FALSE),
 whether to override the order of the palette.}
 
-\item{...}{Additional arguments passed to [ggplot2::scale_color_gradientn()].}
+\item{...}{Additional arguments passed to [ggplot2::discrete_scale()].}
 }
 \value{
 A ggplot2 scale object.

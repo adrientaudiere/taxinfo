@@ -16,7 +16,8 @@ tax_ecoregion_occur(
   saturation = FALSE,
   batch_size = 250,
   min_points = 100,
-  patience = 2
+  patience = 2,
+  country = NULL
 )
 }
 \arguments{
@@ -28,9 +29,16 @@ the download methods it is applied as a local sample after import (a warning
 is issued when a taxon exceeded `n_occur`).}
 
 \item{method}{(character, default `"search"`). How GBIF occurrences are
-fetched, passed to [tax_gbif_occur_coords()]. Ecoregion profiling defaults to
-the credential-free, per-taxon-capped `"search"` path; set `"download"` (or
-`"download_sql"`) to use the Download API (**requires GBIF credentials**).}
+fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
+no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
+GBIF credentials are available**: a single download request for all taxa
+is much lighter for the GBIF infrastructure than repeated searches, and
+`n_occur` is then a random sample of all the records.
+With `"search"`, the `n_occur` records are the first ones returned by GBIF,
+**not a random sample**: they can come from a few datasets and countries
+(e.g. the first 300 records of *Amanita muscaria* are from the United
+States, New Zealand and Portugal), so an ecoregion where a widespread
+taxon does occur can be missing from the result.}
 
 \item{min_nb_occur}{(numeric, default `0`). Keep only (taxon, ecoregion)
 pairs with at least this many occurrences.}
@@ -74,6 +82,10 @@ fetched per taxon before the saturation rule is allowed to fire.}
 
 \item{patience}{(numeric, default `2`). Number of consecutive batches
 without a new ecoregion tolerated before fetching stops.}
+
+\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.}
 }
 \value{
 A tibble with columns `taxon_name`, `ECO_NAME`, `biome`, `realm`,

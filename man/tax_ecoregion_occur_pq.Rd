@@ -10,6 +10,7 @@ tax_ecoregion_occur_pq(
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   n_occur = 1000,
   min_nb_occur = 0,
   min_proportion = 0,
@@ -20,6 +21,8 @@ tax_ecoregion_occur_pq(
   batch_size = 250,
   min_points = 100,
   patience = 2,
+  method = "search",
+  country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 )
@@ -43,6 +46,12 @@ updated phyloseq object. If `FALSE`, return the long tibble from
 \item{col_prefix}{(character, default `NULL`). Prefix for the new tax_table
 columns. Defaults to `"ecoregion_"` if `NULL` (yielding
 `ecoregion_top` / `ecoregion_n` / `ecoregion_list`).}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
 keep per taxon. With `method = "search"` this is a server-side limit; with
@@ -91,6 +100,22 @@ fetched per taxon before the saturation rule is allowed to fire.}
 
 \item{patience}{(numeric, default `2`). Number of consecutive batches
 without a new ecoregion tolerated before fetching stops.}
+
+\item{method}{(character, default `"search"`). How GBIF occurrences are
+fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
+no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
+GBIF credentials are available**: a single download request for all taxa
+is much lighter for the GBIF infrastructure than repeated searches, and
+`n_occur` is then a random sample of all the records.
+With `"search"`, the `n_occur` records are the first ones returned by GBIF,
+**not a random sample**: they can come from a few datasets and countries
+(e.g. the first 300 records of *Amanita muscaria* are from the United
+States, New Zealand and Portugal), so an ecoregion where a widespread
+taxon does occur can be missing from the result.}
+
+\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.}
 
 \item{discard_genus_alone}{(logical, default `TRUE` when
 `taxonomic_rank == "currentCanonicalSimple"`). Passed to

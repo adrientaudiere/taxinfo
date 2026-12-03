@@ -10,6 +10,7 @@ tax_get_wk_info_pq(
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   verbose = TRUE,
   languages_pages = NULL,
   time_to_sleep = 0.3,
@@ -38,6 +39,12 @@ Cannot be TRUE if `taxnames` is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
+
+\item{overwrite}{(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
@@ -84,6 +91,7 @@ The tibble contains the following columns:
   - `lang`: Number of languages in which the taxon has a wikipedia page
   - `page_length`: Mean length of the wikipedia pages (in characters)
   - `page_views`: Total number of page views over the last 'n_days' days
+    (`NA` when a page-view request fails, e.g. when the API throttles it)
   - `taxon_id`: Wikidata taxon identifier (e.g. "Q10723171" for Stereum ostrea)
   - `taxa_name`: Taxonomic name used to query wikipedia
 }
