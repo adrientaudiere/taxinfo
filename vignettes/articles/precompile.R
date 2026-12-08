@@ -39,13 +39,26 @@ script_dir <- if (length(file_arg) == 1) {
 old_wd <- setwd(script_dir)
 on.exit(setwd(old_wd), add = TRUE)
 
-# `fig.path = "figures/"` (set in ../includes/_styles.Rmd) resolves to
-# vignettes/articles/figures/ because we knit from this directory; the
-# `child = "../includes/_styles.Rmd"` reference resolves the same way.
-knitr::knit(
-  input = "external-information.Rmd.orig",
-  output = "external-information.Rmd"
+# `fig.path` resolves to vignettes/articles/figures/ because we knit from this
+# directory; `child = "../includes/_styles.Rmd"` resolves the same way.
+# The file prefix keeps these figures apart from the vignettes' ones: pkgdown
+# copies both sets to docs/articles/figures/.
+# Figure size: pkgdown's article defaults (700 px wide, retina 2), as in
+# ../precompile.R.
+knitr::opts_chunk$set(
+  fig.path = "figures/external-information-",
+  fig.width = 700 / 96,
+  fig.asp = 1 / 1.618,
+  dpi = 192,
+  error = FALSE
 )
+# `error = FALSE` stops at the first failing chunk (knitr's default writes the
+# error message in the article and goes on). knit() writes its output even
+# then, truncated: knit to a temporary file and replace the `.Rmd` only on
+# success.
+tmp <- tempfile(fileext = ".Rmd")
+knitr::knit(input = "external-information.Rmd.orig", output = tmp)
+file.copy(tmp, "external-information.Rmd", overwrite = TRUE)
 
 message(
   "Precompute done. Commit external-information.Rmd and the figures/ directory."

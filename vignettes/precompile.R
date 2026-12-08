@@ -38,9 +38,8 @@ script_dir <- if (length(file_arg) == 1) {
   normalizePath("vignettes")
 }
 
-# Knit from vignettes/ so that `child = "includes/_styles.Rmd"` and
-# `fig.path = "figures/"` (set in includes/_styles.Rmd) resolve to
-# vignettes/figures/, exactly as they do during a normal vignette build.
+# Knit from vignettes/ so that `child = "includes/_styles.Rmd"` and the
+# per-vignette `fig.path` set in the loop below resolve against vignettes/.
 old_wd <- setwd(script_dir)
 on.exit(setwd(old_wd), add = TRUE)
 
@@ -58,7 +57,24 @@ for (v in vignettes) {
     next
   }
   message("Knitting ", src, " -> ", out)
-  knitr::knit(input = src, output = out)
+  # One figure prefix per vignette: with a shared `figures/unnamed-chunk-N-1.png`
+  # the vignettes overwrite each other's figures.
+  # Figure size: pkgdown's article defaults (700 px wide, retina 2). knitr's own
+  # defaults give 504 px figures, blurry once stretched to the page width.
+  knitr::opts_chunk$set(
+    fig.path = paste0("figures/", v, "-"),
+    fig.width = 700 / 96,
+    fig.asp = 1 / 1.618,
+    dpi = 192,
+    error = FALSE
+  )
+  # `error = FALSE` stops at the first failing chunk (knitr's default writes
+  # the error message in the vignette and goes on). knit() writes its output
+  # even then, truncated: knit to a temporary file and replace the `.Rmd` only
+  # on success.
+  tmp <- tempfile(fileext = ".Rmd")
+  knitr::knit(input = src, output = tmp)
+  file.copy(tmp, out, overwrite = TRUE)
 }
 
 message(

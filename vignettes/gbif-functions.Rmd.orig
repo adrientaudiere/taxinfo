@@ -124,12 +124,12 @@ gbif_years <- tax_gbif_occur_pq(data_clean,
   by_years = TRUE,
   add_to_phyloseq = FALSE
 ) |>
-  tidyr::pivot_longer(cols = -canonicalName, names_to = "year", values_to = "count") |>
+  tidyr::pivot_longer(cols = -query_name, names_to = "year", values_to = "count") |>
   mutate(year = as.numeric(year))
 
 # Visualize temporal trends for the occurences of taxa
 gbif_years |>
-  ggplot(aes(x = year, y = log10(count + 1), color = canonicalName)) +
+  ggplot(aes(x = year, y = log10(count + 1), color = query_name)) +
   geom_line() +
   geom_line(data = filter(gbif_years, !is.na(count)), linetype = "dotted") +
   geom_point() +
@@ -140,8 +140,8 @@ gbif_years |>
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(
-    data = summarise(group_by(arrange(filter(gbif_years, !is.na(count)), desc(year)), canonicalName), count = first(count), year = first(year)),
-    aes(label = canonicalName, x = as.numeric(year)), hjust = 0,
+    data = summarise(group_by(arrange(filter(gbif_years, !is.na(count)), desc(year)), query_name), count = first(count), year = first(year)),
+    aes(label = query_name, x = as.numeric(year)), hjust = 0,
     direction = "y", size = 3
   ) +
   xlim(2010, 2026) +
@@ -152,12 +152,12 @@ gbif_years |>
 gbif_years_cumsum <- gbif_years |>
   mutate(year = as.numeric(year)) |>
   arrange(year) |>
-  group_by(canonicalName) |>
+  group_by(query_name) |>
   mutate(year = as.numeric(year)) |>
   mutate(cum_count = cumsum(tidyr::replace_na(count, 0)))
 ggplot(gbif_years_cumsum, aes(
   x = year, y = log10(cum_count + 1),
-  color = canonicalName
+  color = query_name
 )) +
   geom_line() +
   geom_point() +
@@ -171,13 +171,13 @@ ggplot(gbif_years_cumsum, aes(
     data = summarise(
       group_by(
         arrange(gbif_years_cumsum, desc(year)),
-        canonicalName
+        query_name
       ),
       cum_count = first(cum_count),
       year = first(year)
     ),
     aes(
-      label = canonicalName,
+      label = query_name,
       x = as.numeric(year)
     ),
     hjust = 0, direction = "y", size = 3

@@ -24,6 +24,7 @@ editor_options:
 
 ```{r setup}
 library(taxinfo)
+library(purrr)
 ```
 
 ## Overview
@@ -117,7 +118,7 @@ print(paste("The enriched taxonomic table now has the following new columns: ", 
 psm <- psmelt(data_enriched) |>
   mutate(nb_num = map_dbl(nb, ~ sum(as.numeric(unlist(strsplit(.x, "; "))), na.rm = TRUE))) |>
   mutate(Quercus_interaction = map_dbl(target_taxon_name, ~ grepl("Quercus", .x))) |>
-  filter(!is.na(taxa_name) & taxa_name != "NA") |>
+  filter(!is.na(taxa_name) & !taxa_name %in% c("", "NA")) |>
   group_by(taxa_name) |>
   summarise(
     Abundance = sum(Abundance),

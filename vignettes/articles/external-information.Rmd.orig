@@ -383,6 +383,7 @@ Here's an example of fungal livestyle distribution
 
 ```{r echo=FALSE, fig.alt="Horizontal bar chart showing fungal lifestyle distribution. Bars are colored by Guild (e.g., saprotroph, plant pathogen) and ordered by occurrence (number of samples). Text labels show molecular abundance for each taxon.", out.width="100%"}
 psmelt(data_clean_ft) |>
+  filter(!is.na(currentCanonicalSimple)) |>
   group_by(currentCanonicalSimple) |>
   summarise(
     lifestyle = unique(ft_primary_lifestyle),
