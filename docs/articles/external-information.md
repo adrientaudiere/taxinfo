@@ -145,42 +145,42 @@ information on sociocultural groups.
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum ostrea
 #> 
-#> ■■■■■■■                           20% | ETA: 27s
+#> ■■■■■■■                           20% | ETA: 22s
 #> 
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■                           20% | ETA: 27s
-#> ■■■■■■■■■■                        30% | ETA: 22s
+#> ■■■■■■■                           20% | ETA: 22s
+#> ■■■■■■■■■■                        30% | ETA: 18s
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■■■■■                        30% | ETA: 22s
-#> ■■■■■■■■■■■■■                     40% | ETA: 38s
+#> ■■■■■■■■■■                        30% | ETA: 18s
+#> ■■■■■■■■■■■■■                     40% | ETA: 32s
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
-#> ■■■■■■■■■■■■■                     40% | ETA: 38s
-#> ■■■■■■■■■■■■■■■■                  50% | ETA: 27s
+#> ■■■■■■■■■■■■■                     40% | ETA: 32s
+#> ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
 #> 
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■■■■■■■■■■                  50% | ETA: 27s
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 21s
+#> ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
+#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
 #> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 21s
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #> 
 #> ℹ Getting page views from Wikipedia for Mycena renatii
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #> ℹ Getting page views from Wikipedia for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #> ℹ Getting page views from Wikipedia for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Getting page views from Wikipedia for Hypochnicium analogum
@@ -241,8 +241,6 @@ sized by page length and colored by Order. Text labels show the number
 of languages in which each species has a Wikipedia
 page.](figures/external-information-unnamed-chunk-3-1.png)
 
-plot of chunk unnamed-chunk-3
-
 ### Multilingual Wikipedia Analysis
 
 Analyze Wikipedia coverage across languages:
@@ -263,23 +261,23 @@ Analyze Wikipedia coverage across languages:
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum ostrea
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> 
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
 #> 
-#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■                           20% | ETA:  6s
 #> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
 #> 
 #> ℹ Getting page views from Wikipedia for Mycena renatii
@@ -317,17 +315,28 @@ ggplot(wiki_analysis, aes(
   size = page_length
 )) +
   geom_point(alpha = 0.6, color = "steelblue") +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.2))) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
   labs(
     title = "Species salience in public knowledge",
-    subtitle = "Page views in 4 different countries : en, fr, de and es",
+    subtitle = "Page views in 4 Wikipedia languages: en, fr, de and es",
     x = "Number of Wikipedia languages",
     y = "Page views (log10 scale)",
-    size = "Mean page length"
+    size = "Mean page length",
+    caption = paste(
+      sum(wiki_analysis$lang == 0),
+      "taxa without a page in these languages share the point at the origin"
+    )
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(aes(label = currentCanonicalSimple),
+    data = \(d) filter(d, lang > 0),
     size = 3,
     max.overlaps = 10,
+    fontface = "italic",
+    box.padding = 0.6,
+    point.padding = 0.8,
+    seed = 1
   )
 ```
 
@@ -335,8 +344,6 @@ ggplot(wiki_analysis, aes(
 Wikipedia language versions for taxa across four languages (en, fr, de,
 es). Points are sized by mean page length and labeled with taxonomic
 names.](figures/external-information-unnamed-chunk-4-1.png)
-
-plot of chunk unnamed-chunk-4
 
 ## Species Interactions with GLOBI
 
@@ -420,8 +427,6 @@ molecular abundance (log scale). Text labels show the count of pathogen
 and parasite host
 relationships.](figures/external-information-unnamed-chunk-6-1.png)
 
-plot of chunk unnamed-chunk-6
-
 ### Detailed Interaction Analysis
 
 Get detailed interaction data for further analysis:
@@ -475,8 +480,6 @@ target taxa by interaction type (hasHost, parasiteOf, other). Each
 violin is filled by interaction
 type.](figures/external-information-unnamed-chunk-7-1.png)
 
-plot of chunk unnamed-chunk-7
-
 ``` r
 ggplot(
   interaction_summary,
@@ -498,10 +501,11 @@ ggplot(
   theme_minimal() +
   theme(
     axis.title = element_blank(),
-    axis.text.y = element_blank(),
+    axis.text = element_blank(),
     axis.ticks = element_blank(),
     panel.grid = element_blank(),
-    legend.position = "bottom"
+    legend.position = "bottom",
+    legend.box = "vertical"
   ) +
   coord_flip() +
   labs(title = "Fungal-Plant Interaction Network")
@@ -512,8 +516,6 @@ connecting fungal taxa (darkred points at bottom) to plant target taxa
 (darkgreen points at top). Segments are colored by interaction type and
 sized by number of
 interactions.](figures/external-information-unnamed-chunk-8-1.png)
-
-plot of chunk unnamed-chunk-8
 
 ``` r
 library(ggraph)
@@ -536,10 +538,13 @@ graph <- igraph::graph_from_data_frame(edges, directed = FALSE, vertices = nodes
 ggraph(graph, layout = "fr") +
   geom_edge_link(aes(width = weight, color = type), alpha = 0.6) +
   geom_node_point(aes(fill = node_type), size = 5, shape = 21, color = "black") +
-  geom_node_text(aes(label = ifelse(node_type == "Fungal", name, "")), repel = TRUE, size = 3) +
+  geom_node_label(
+    aes(filter = node_type == "Fungal", label = name),
+    repel = TRUE, size = 3, fontface = "italic", fill = alpha("white", 0.8), label.size = 0
+  ) +
   scale_edge_width_continuous(range = c(0.5, 3), name = "Number of interactions") +
-  scale_edge_color_manual(values = c("grey60", "purple", "cyan", "green")) +
-  scale_fill_manual(values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
+  scale_edge_color_manual(name = "Interaction type", values = c("grey60", "purple", "cyan", "green")) +
+  scale_fill_manual(name = "Node", values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
   theme_idest(grid = FALSE, axis_text_size = 0) +
   labs(
     title = "Fungal-Plant Interaction Network",
@@ -553,8 +558,6 @@ interaction network. Fungal nodes are shown in orange and plant nodes in
 light green. Edges are colored by interaction type and sized by number
 of interactions. Only fungal taxa names are
 labeled.](figures/external-information-unnamed-chunk-9-1.png)
-
-plot of chunk unnamed-chunk-9
 
 ## Scientific Literature with OpenAlex
 
@@ -571,29 +574,30 @@ wikipedia-enhanced dataset:
 
 ``` popup-pre
 #> ℹ Fetching OpenAlex works for taxon: Stereum ostrea
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 30s
+#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
 #> ℹ Fetching OpenAlex works for taxon: Ossicaulis lachnopus
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 30s
+#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
 ℹ Fetching OpenAlex works for taxon: Stereum hirsutum
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 30s
-Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 38s
+#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
+Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37s
 #> ℹ Fetching OpenAlex works for taxon: Basidiodendron eyrei
-#> Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 38s
+#> Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37s
 Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
 #> ℹ Fetching OpenAlex works for taxon: Sistotrema oblongisporum
 #> Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
-ℹ Fetching OpenAlex works for taxon: Fomes fomentarius
-#> Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
+Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19s
+#> ℹ Fetching OpenAlex works for taxon: Fomes fomentarius
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19s
 Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
 #> ℹ Fetching OpenAlex works for taxon: Mycena renatii
 #> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
 #> ℹ Fetching OpenAlex works for taxon: Cerocorticium molare
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
 #> ℹ Fetching OpenAlex works for taxon: Aporpium canescens
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
-Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
-#> ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
 ```
 
 ×
@@ -611,35 +615,21 @@ data_clean_oa <- tax_oa_pq(data_clean_wk)
 
 ``` r
 
+# The column `list_doi` (all the DOIs of a taxon) is too long to print
 head(data_clean_oa@tax_table[, c(
   "n_doi",
-  "list_doi",
   "taxa_name"
 )])
 ```
 
-    #> Taxonomy Table:     [6 taxa by 3 taxonomic ranks]:
-    #>       n_doi
-    #> ASV7  NA   
-    #> ASV8  " 34"
-    #> ASV12 NA   
-    #> ASV18 " 34"
-    #> ASV25 "  4"
-    #> ASV26 "251"
-    #>       list_doi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
-    #> ASV7  NA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
-    #> ASV8  "https://doi.org/10.1155/2014/815495; https://doi.org/10.4489/myco.2007.35.4.210; https://doi.org/10.1038/ja.2006.61; https://doi.org/10.4061/2011/749518; https://doi.org/10.1021/ol2019778; https://doi.org/10.1007/s13205-015-0301-x; https://doi.org/10.1016/j.phytochem.2012.04.009; https://doi.org/10.4014/jmb.1112.12011; https://doi.org/10.1021/acs.jnatprod.6b00647; https://doi.org/10.1007/s13205-019-1955-6; https://doi.org/10.1201/b19978-17; https://doi.org/10.1080/10889868.2022.2029823; https://doi.org/10.1002/slct.202505744; https://doi.org/10.1186/s11671-026-04461-5; https://doi.org/10.1080/00275514.1971.12019168; https://doi.org/10.1016/s0254-6299(15)30824-3; https://doi.org/10.5962/p.384963; https://doi.org/10.1111/j.1748-5967.2011.00438.x; https://doi.org/10.5941/myco.2012.40.2.134; https://doi.org/10.1007/s10267-004-0215-7; https://doi.org/10.23880/ipcm-16000169; https://doi.org/10.1016/j.funeco.2023.101314; https://doi.org/10.13057/biodiv/d180213; https://doi.org/10.4489/kjm.2014.42.4.322; https://doi.org/10.4489/myco.2008.36.2.114; https://doi.org/10.1615/intjmedmushrooms.v7.i3.230; https://doi.org/10.22271/27889289.2024.v4.i1c.131; https://doi.org/10.30550/j.lil/1807; https://doi.org/10.1007/978-4-431-67008-7_12; https://doi.org/10.7747/jfes.2016.32.2.158; https://doi.org/10.3852/09-008; https://doi.org/10.21472/bjbs.v11n25-008; https://doi.org/10.17306/j.afw.2023.3.1; https://doi.org/10.5281/zenodo.22115099"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
-    #> ASV12 NA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
-    #> ASV18 "https://doi.org/10.1155/2014/815495; https://doi.org/10.4489/myco.2007.35.4.210; https://doi.org/10.1038/ja.2006.61; https://doi.org/10.4061/2011/749518; https://doi.org/10.1021/ol2019778; https://doi.org/10.1007/s13205-015-0301-x; https://doi.org/10.1016/j.phytochem.2012.04.009; https://doi.org/10.4014/jmb.1112.12011; https://doi.org/10.1021/acs.jnatprod.6b00647; https://doi.org/10.1007/s13205-019-1955-6; https://doi.org/10.1201/b19978-17; https://doi.org/10.1080/10889868.2022.2029823; https://doi.org/10.1002/slct.202505744; https://doi.org/10.1186/s11671-026-04461-5; https://doi.org/10.1080/00275514.1971.12019168; https://doi.org/10.1016/s0254-6299(15)30824-3; https://doi.org/10.5962/p.384963; https://doi.org/10.1111/j.1748-5967.2011.00438.x; https://doi.org/10.5941/myco.2012.40.2.134; https://doi.org/10.1007/s10267-004-0215-7; https://doi.org/10.23880/ipcm-16000169; https://doi.org/10.1016/j.funeco.2023.101314; https://doi.org/10.13057/biodiv/d180213; https://doi.org/10.4489/kjm.2014.42.4.322; https://doi.org/10.4489/myco.2008.36.2.114; https://doi.org/10.1615/intjmedmushrooms.v7.i3.230; https://doi.org/10.22271/27889289.2024.v4.i1c.131; https://doi.org/10.30550/j.lil/1807; https://doi.org/10.1007/978-4-431-67008-7_12; https://doi.org/10.7747/jfes.2016.32.2.158; https://doi.org/10.3852/09-008; https://doi.org/10.21472/bjbs.v11n25-008; https://doi.org/10.17306/j.afw.2023.3.1; https://doi.org/10.5281/zenodo.22115099"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
-    #> ASV25 "https://doi.org/10.1007/s11557-012-0866-2; https://doi.org/10.1016/j.myc.2017.07.008; https://doi.org/10.1134/s2079086425600961; https://doi.org/10.7868/s3034542125010058"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
-    #> ASV26 "https://doi.org/10.1016/s0031-9422(99)00565-8; https://doi.org/10.1016/s0007-1536(85)80118-2; https://doi.org/10.1016/j.bmcl.2007.08.072; https://doi.org/10.1098/rstb.1897.0013; https://doi.org/10.1016/j.phytol.2019.02.007; https://doi.org/10.1098/rspl.1897.0109; https://doi.org/10.1016/s0007-1536(81)80007-1; https://doi.org/10.1371/journal.pone.0255899; https://doi.org/10.1007/978-3-031-23031-8_125; https://doi.org/10.7164/antibiotics.55.208; https://doi.org/10.1080/03639040500530026; https://doi.org/10.1055/s-0034-1382828; https://doi.org/10.1111/j.1469-8137.1985.tb03674.x; https://doi.org/10.1016/j.bioorg.2020.103760; https://doi.org/10.1016/j.enconman.2017.03.021; https://doi.org/10.1155/2015/789089; https://doi.org/10.1038/ja.2006.16; https://doi.org/10.1016/s0007-1536(75)80146-x; https://doi.org/10.1016/j.biortech.2012.03.047; https://doi.org/10.1016/s0007-1536(75)80145-8; https://doi.org/10.22092/ari.2019.126283.1340; https://doi.org/10.1099/00221287-89-2-229; https://doi.org/10.7164/antibiotics.54.521; https://doi.org/10.1080/10286020.2014.959439; https://doi.org/10.5109/20309; https://doi.org/10.1021/acs.orglett.5b01356; https://doi.org/10.1248/bpb.28.201; https://doi.org/10.1016/s0007-1536(77)80183-6; https://doi.org/10.1016/0038-0717(78)90031-7; https://doi.org/10.1016/s0953-7562(09)80110-x; https://doi.org/10.1016/s2707-3688(23)00041-9; https://doi.org/10.2478/johr-2022-0003; https://doi.org/10.1080/14786419.2022.2047046; https://doi.org/10.1016/s0007-1536(85)80070-x; https://doi.org/10.37489/0235-2990-2025-70-7-8-10-18; https://doi.org/10.1128/spectrum.02624-22; https://doi.org/10.4014/jmb.1210.10060; https://doi.org/10.1016/j.phytochem.2021.112852; https://doi.org/10.1016/s1130-1406(07)70059-1; https://doi.org/10.1002/cbdv.202100409; https://doi.org/10.32859/era.34.44.1-21; https://doi.org/10.1080/10412905.2010.9700277; https://doi.org/10.1016/j.fitote.2018.05.026; https://doi.org/10.1021/ol502441n; https://doi.org/10.1016/j.phytochem.2022.113227; https://doi.org/10.1080/14786419.2020.1779266; https://doi.org/10.1099/00221287-131-1-207; https://doi.org/10.1007/s00253-010-2668-2; https://doi.org/10.1007/s13659-025-00505-y; https://doi.org/10.5941/myco.2015.43.3.297; https://doi.org/10.5530/jam.2.6.6; https://doi.org/10.1099/00221287-89-2-235; https://doi.org/10.1016/s0007-1536(85)80015-2; https://doi.org/10.1111/j.1469-8137.1989.tb00362.x; https://doi.org/10.1016/j.phytochem.2024.114253; https://doi.org/10.1016/j.foodchem.2013.07.124; https://doi.org/10.1080/03601230600616072; https://doi.org/10.1186/s40643-025-00842-3; https://doi.org/10.1128/aem.00036-18; https://doi.org/10.1016/j.lwt.2022.113179; https://doi.org/10.1007/s11306-007-0100-4; https://doi.org/10.3390/foods11111587; https://doi.org/10.1111/j.1469-8137.1990.tb00929.x; https://doi.org/10.3390/jof12010041; https://doi.org/10.1016/j.fct.2017.05.036; https://doi.org/10.15407/biotech6.03.116; https://doi.org/10.4067/s0717-97072016000400015; https://doi.org/10.1080/00021369.1976.10862288; https://doi.org/10.2298/gsf0591179m; https://doi.org/10.1042/bj0252023; https://doi.org/10.1016/j.bse.2026.105268; https://doi.org/10.1016/j.ijbiomac.2020.01.097; https://doi.org/10.4067/s0717-97072026000206569; https://doi.org/10.3390/foods12132507; https://doi.org/10.1080/02772249909358816; https://doi.org/10.1016/j.jafr.2025.102101; https://doi.org/10.1515/pjen-2016-0026; https://doi.org/10.5962/p.416934; https://doi.org/10.1080/14786419.2019.1687478; https://doi.org/10.1021/np010602b; https://doi.org/10.33585/cmy.18303; https://doi.org/10.1080/00275514.1971.12019168; https://doi.org/10.1002/(sici)1522-2675(19990908)82:9<1418::aid-hlca1418>3.0.co;2-o; https://doi.org/10.1007/bf02814716; https://doi.org/10.4102/abc.v6i2.1692; https://doi.org/10.1016/s0254-6299(15)30824-3; https://doi.org/10.1099/00221287-138-6-1147; https://doi.org/10.1016/j.cropro.2016.07.014; https://doi.org/10.36460/kavaka/60/sp/2024/119-124; https://doi.org/10.1016/s0007-1536(82)80155-1; https://doi.org/10.1007/bf02906805; https://doi.org/10.1016/s0040-4020(01)92573-6; https://doi.org/10.15835/buasvmcn-agr:11146; https://doi.org/10.1007/bf00167925; https://doi.org/10.1080/00275514.1994.12026373; https://doi.org/10.5281/zenodo.21160565; https://doi.org/10.1007/bf01086322; https://doi.org/10.1007/bf02826566; https://doi.org/10.14601/phytopathol_mediterr-1848; https://doi.org/10.1023/a:1008638409410; https://doi.org/10.1127/nova.hedwigia/18/1969/183; https://doi.org/10.1016/j.tetlet.2005.11.150; https://doi.org/10.1111/j.1574-6968.2002.tb11245.x; https://doi.org/10.1111/j.1574-6968.1992.tb05493.x; https://doi.org/10.1016/j.eti.2019.100369; https://doi.org/10.1080/02772249509358218; https://doi.org/10.1016/s0045-6535(97)00363-9; https://doi.org/10.22370/bolmicol.1998.13.0.962; https://doi.org/10.1039/c0jm01144d; https://doi.org/10.5586/am.1999.022; https://doi.org/10.1400/14576; https://doi.org/10.14601/phytopathol_mediterr-1621; https://doi.org/10.1007/s00248-004-0240-2; https://doi.org/10.1002/cbic.201300349; https://doi.org/10.1111/j.1748-5967.2011.00438.x; https://doi.org/10.1016/j.biortech.2004.01.007; https://doi.org/10.36253/phyto-4846; https://doi.org/10.5281/zenodo.2547731; https://doi.org/10.1007/bf02628843; https://doi.org/10.1016/s0168-1656(00)00264-9; https://doi.org/10.1400/57803; https://doi.org/10.1038/211868a0; https://doi.org/10.33585/cmy.78201; https://doi.org/10.33585/cmy.38303; https://doi.org/10.1080/11263506509430811; https://doi.org/10.5281/zenodo.21160603; https://doi.org/10.1080/01811789.1980.10826458; https://doi.org/10.1007/s00253-023-12621-1; https://doi.org/10.1016/j.ygeno.2019.04.012; https://doi.org/10.1016/0047-7206(76)90001-7; https://doi.org/10.1016/j.ibiod.2008.03.010; https://doi.org/10.1038/hdy.1977.87; https://doi.org/10.14601/phytopathol_mediterr-1531; https://doi.org/10.36253/phyto-4911; https://doi.org/10.1017/s0953756200003579; https://doi.org/10.1263/jbb.106.162; https://doi.org/10.1016/j.ecoenv.2012.01.013; https://doi.org/10.2202/1542-6580.1935; https://doi.org/10.33064/iycuaa2013574011; https://doi.org/10.1080/03650340.2016.1155699; https://doi.org/10.14601/phytopathol_mediterr-16293; https://doi.org/10.1080/00021369.1976.10862080; https://doi.org/10.5281/zenodo.21160619; https://doi.org/10.4028/www.scientific.net/amr.778.818; https://doi.org/10.4067/s0718-16202008000200005; https://doi.org/10.5424/sjar/2008064-357; https://doi.org/10.1093/oxfordjournals.aob.a087760; https://doi.org/10.2323/jgam.59.279; https://doi.org/10.1560/ijps.56.4.349; https://doi.org/10.1016/s0007-1536(84)80078-9; https://doi.org/10.1111/j.1469-8137.1985.tb02825.x; https://doi.org/10.4155/bfs.11.129; https://doi.org/10.4102/abc.v10i4.1557; https://doi.org/10.1016/s0953-7562(09)81261-6; https://doi.org/10.2298/gsf0591031m; https://doi.org/10.1007/s12649-010-9052-4; https://doi.org/10.1007/bf02872917; https://doi.org/10.51258/rjh.2021.18; https://doi.org/10.1007/bf02617665; https://doi.org/10.5281/zenodo.21160633; https://doi.org/10.1007/978-94-007-5634-2_167; https://doi.org/10.1007/s11270-014-1872-6; https://doi.org/10.65999/macrofungi.2025.1; https://doi.org/10.3390/f14102029; https://doi.org/10.4067/s0718-221x2014005000012; https://doi.org/10.1016/j.heliyon.2024.e28709; https://doi.org/10.51419/202134415.; https://doi.org/10.1400/68063; https://doi.org/10.1080/10934529.2012.672317; https://doi.org/10.34101/actaagrar/72/1602; https://doi.org/10.1080/09593330.2012.760654; https://doi.org/10.1111/j.1469-8137.1990.tb00930.x; https://doi.org/10.1007/s00248-004-0075-x; https://doi.org/10.1111/j.1469-8137.1979.tb02677.x; https://doi.org/10.3390/app16063031; https://doi.org/10.1400/57806; https://doi.org/10.1080/10826068.2022.2109048; https://doi.org/10.1111/j.1365-3059.2008.01898.x; https://doi.org/10.1016/j.apsb.2017.03.001; https://doi.org/10.1007/s40974-019-00123-8; https://doi.org/10.3390/jof10080557; https://doi.org/10.1016/j.funbio.2025.101667; https://doi.org/10.1007/s13659-016-0096-4; https://doi.org/10.3390/pathogens11091006; https://doi.org/10.3390/ijms20235990; https://doi.org/10.14601/phytopathol_mediterr-1552; https://doi.org/10.36490/agri.v4i2.169; https://doi.org/10.5658/wood.2013.41.1.19; https://doi.org/10.1007/s10532-023-10045-2; https://doi.org/10.1016/s0953-7562(09)80755-7; https://doi.org/10.32516/2303-9922.2021.38.4; https://doi.org/10.24127/edubiolock.v4i3.4399; https://doi.org/10.1016/s0960-8524(99)00040-1; https://doi.org/10.1007/s11676-018-0612-y; https://doi.org/10.2524/jtappij.46.426; https://doi.org/10.5281/zenodo.21160583; https://doi.org/10.3390/genes17030296; https://doi.org/10.1016/s0269-915x(99)80044-5; https://doi.org/10.54026/aart/1044; https://doi.org/10.7905/bbmspu.v3i3.727; https://doi.org/10.3161/15052249pje2020.68.1.002; https://doi.org/10.1016/j.fbio.2025.106963; https://doi.org/10.1111/efp.12499; https://doi.org/10.5937/sustfor2490119v; https://doi.org/10.3390/ijms24032318; https://doi.org/10.18470/1992-1098-2020-4-75-98; https://doi.org/10.1007/978-981-97-7110-3_21; https://doi.org/10.15177/seefor.20-17; https://doi.org/10.13287/j.1001-9332.202001.037; https://doi.org/10.35414/akufemubid.871487; https://doi.org/10.1111/j.1469-8137.1985.tb02823.x; https://doi.org/10.1080/02827589809383004; https://doi.org/10.1080/10934529.2015.1030294; https://doi.org/10.1016/j.micres.2025.128374; https://doi.org/10.1098/rspl.1897.0141; https://doi.org/10.1128/aem.00409-19; https://doi.org/10.3390/agronomy15081851; https://doi.org/10.5281/zenodo.21160684; https://doi.org/10.71024/ecobios/2024/v1i1/15; https://doi.org/10.1111/icad.12055; https://doi.org/10.1128/aem.00159-18; https://doi.org/10.1007/s00226-006-0087-4; https://doi.org/10.3390/f15050850; https://doi.org/10.1016/j.funbio.2025.101661; https://doi.org/10.7747/jfes.2016.32.2.158; https://doi.org/10.32782/2226-0099.2026.149.2.8; https://doi.org/10.3989/ajbm.2292; https://doi.org/10.2478/eces-2025-0020; https://doi.org/10.3390/antibiotics11050622; https://doi.org/10.1086/328091; https://doi.org/10.51826/piper.v13i25.99; https://doi.org/10.1007/s11274-025-04293-y; https://doi.org/10.3389/fpls.2026.1924430; https://doi.org/10.1016/j.ibiod.2026.106528; https://doi.org/10.22055/ppr.2016.11974; https://doi.org/10.34736/fnc.2025.129.2.001.08-17; https://doi.org/10.1111/efp.12634; https://doi.org/10.3390/plants12132553; https://doi.org/10.3389/fmicb.2026.1669303; https://doi.org/10.3389/fmicb.2023.1148750; https://doi.org/10.21266/2079-4304.2025.254.256-278; https://doi.org/10.2478/ffp-2020-0009; https://doi.org/10.15421/40270608; https://doi.org/10.1016/j.foreco.2012.11.010; https://doi.org/10.1016/j.mycres.2005.12.004; https://doi.org/10.25560/11146; https://doi.org/10.5731/pdajpst.2022.012769; https://doi.org/10.1016/b978-0-443-30086-8.00003-6; https://doi.org/10.32782/agrobio.2024.1.3; https://doi.org/10.2298/zmspn1324367m; https://doi.org/10.1094/pd-90-0835a"
-    #>       taxa_name             
-    #> ASV7  ""                    
-    #> ASV8  "Stereum ostrea"      
-    #> ASV12 ""                    
-    #> ASV18 "Stereum ostrea"      
-    #> ASV25 "Ossicaulis lachnopus"
-    #> ASV26 "Stereum hirsutum"
+    #> Taxonomy Table:     [6 taxa by 2 taxonomic ranks]:
+    #>       n_doi taxa_name             
+    #> ASV7  NA    ""                    
+    #> ASV8  " 34" "Stereum ostrea"      
+    #> ASV12 NA    ""                    
+    #> ASV18 " 34" "Stereum ostrea"      
+    #> ASV25 "  4" "Ossicaulis lachnopus"
+    #> ASV26 "251" "Stereum hirsutum"
 
 ### Research Interest Analysis
 
@@ -665,13 +655,13 @@ Analyze research patterns:
 #> This warning is displayed once per session.
 #> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #> generated.
-#> Warning: Removed 2 rows containing non-finite outside the scale range
+#> Warning: Removed 1 row containing non-finite outside the scale range
 #> (`stat_smooth()`).
-#> Warning: Removed 2 rows containing non-finite outside the scale range
+#> Warning: Removed 1 row containing non-finite outside the scale range
 #> (`stat_poly_eq()`).
-#> Warning: Removed 4 rows containing missing values or values outside the scale range
+#> Warning: Removed 3 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
-#> Warning: Removed 2 rows containing missing values or values outside the scale range
+#> Warning: Removed 1 row containing missing values or values outside the scale range
 #> (`geom_text_repel()`).
 ```
 
@@ -698,7 +688,8 @@ data_clean_oa@tax_table |>
     title = "Scientific Interest vs Public Interest",
     x = "Number of Publications (log10)",
     y = "Wikipedia Page Views (log10)",
-    size = "Mean nb of citation"
+    size = "Mean nb of citation",
+    color = "Wikipedia languages"
   ) +
   ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, color = "black", fontface = "italic") +
   theme_idest() +
@@ -715,8 +706,6 @@ are sized by mean citations per publication and colored by number of
 Wikipedia languages. A linear regression line with equation and
 R-squared value is shown. Taxonomic names are
 labeled.](figures/external-information-unnamed-chunk-11-1.png)
-
-plot of chunk unnamed-chunk-11
 
 ## Custom Database Integration
 
@@ -804,8 +793,6 @@ Here’s an example of fungal livestyle distribution
 colored by Guild (e.g., saprotroph, plant pathogen) and ordered by
 occurrence (number of samples). Text labels show molecular abundance for
 each taxon.](figures/external-information-unnamed-chunk-13-1.png)
-
-plot of chunk unnamed-chunk-13
 
 ### TAXREF Integration
 
@@ -897,8 +884,6 @@ colored by Order. Taxa known in France (i.e. present in TAXREF) are
 shown in bold. French vernacular names are shown as text
 labels.](figures/external-information-unnamed-chunk-15-1.png)
 
-plot of chunk unnamed-chunk-15
-
 ## Comprehensive Data Integration
 
 ### Multi-Source Enrichment
@@ -944,60 +929,62 @@ Combine multiple data sources for comprehensive profiles:
 #> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-#> ■■■■■■                            16% | ETA:  5s
+#> ■■■■■■                            16% | ETA:  7s
 #> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA:  5s
+#> ■■■■■■                            16% | ETA:  7s
+#> ■■■■■■■                           21% | ETA:  6s
+#> 
 #> ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> 
-#> ■■■■■■                            16% | ETA:  5s
+#> ■■■■■■■                           21% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> 
-#> ■■■■■■                            16% | ETA:  5s
-#> ■■■■■■■■■■                        32% | ETA:  5s
-#> 
+#> ■■■■■■■                           21% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■                           21% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Mycena renati
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■                           21% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■                           21% | ETA:  6s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> 
 #> ℹ Processing GBIF occurrences for Aporpium canescens
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Hypochnicium analogum
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Trametes versicolor
 #> 
-#> ■■■■■■■■■■                        32% | ETA:  5s
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
-#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Peniophora versiformis
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#> 
 #> ℹ Processing GBIF occurrences for Exidia glandulosa
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
 #> ℹ Processing GBIF occurrences for Peniophorella pubera
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
 #> ℹ Processing GBIF occurrences for Auricularia mesenterica
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
 #> ℹ Processing GBIF occurrences for Hericium coralloides
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Processing GBIF occurrences for Xylodon flaviporus
@@ -1011,24 +998,24 @@ Combine multiple data sources for comprehensive profiles:
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum ostrea
 #> 
-#> ■■■■                              11% | ETA: 46s
+#> ■■■■                              11% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
-#> ■■■■                              11% | ETA: 46s
-#> ■■■■■■                            16% | ETA: 42s
+#> ■■■■                              11% | ETA:  1m
+#> ■■■■■■                            16% | ETA: 48s
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA: 42s
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■                            16% | ETA: 48s
+#> ■■■■■■■                           21% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■                           21% | ETA:  1m
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■                           21% | ETA:  1m
 #> ■■■■■■■■■■                        32% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
@@ -1051,41 +1038,41 @@ Combine multiple data sources for comprehensive profiles:
 #> ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
 #> 
 #> ■■■■■■■■■■■■                      37% | ETA:  2m
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 45s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
 #> 
 #> ℹ Getting page views from Wikipedia for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 45s
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 38s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
 #> 
 #> ℹ Getting page views from Wikipedia for Trametes versicolor
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 38s
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 44s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 30s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophora versiformis
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 44s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 36s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 30s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 23s
 #> 
 #> ℹ Getting page views from Wikipedia for Exidia glandulosa
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 36s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 23s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 18s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophorella pubera
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 28s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 18s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 18s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 12s
 #> 
 #> ℹ Getting page views from Wikipedia for Auricularia mesenterica
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 18s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  9s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 12s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  6s
 #> 
 #> ℹ Getting page views from Wikipedia for Hericium coralloides
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  9s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  6s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Getting page views from Wikipedia for Xylodon flaviporus
@@ -1213,15 +1200,18 @@ data_fungi_full@tax_table[1:3, ]
 Assess information completeness across sources:
 
 ``` r
+# A count of 0 (no occurrence, no Wikipedia page, no publication) is not data
+has_data <- \(x) !is.na(x) & as.numeric(x) > 0
+
 # Calculate information completeness
 completeness_analysis <- data_fungi_full@tax_table |>
   as.data.frame() |>
   summarise(
-    gbif = 100 * mean(!is.na(Global_occurences)),
-    wikipedia = 100 * mean(!is.na(lang)),
+    gbif = 100 * mean(has_data(Global_occurences)),
+    wikipedia = 100 * mean(has_data(lang)),
     globi = 100 * mean(!is.na(nb)),
     taxref = 100 * mean(!is.na(taxref_CD_NOM)),
-    openalex = 100 * mean(!is.na(n_doi))
+    openalex = 100 * mean(has_data(n_doi))
   ) |>
   tidyr::pivot_longer(everything(), names_to = "data_source", values_to = "completeness")
 ```
@@ -1253,8 +1243,6 @@ OpenAlex). Each bar shows the percentage of taxa with available data
 from that source, with percentage labels in the middle of each
 bar.](figures/external-information-unnamed-chunk-18-1.png)
 
-plot of chunk unnamed-chunk-18
-
 ### Integration Visualization
 
 Create comprehensive visualization of integrated data:
@@ -1270,9 +1258,9 @@ Create comprehensive visualization of integrated data:
 #> ℹ In argument: `globi_nb_interactions = as.numeric(nb)`.
 #> Caused by warning:
 #> ! NAs introduits lors de la conversion automatique
-#> Warning: Removed 4 rows containing missing values or values outside the scale range
+#> Warning: Removed 1 row containing missing values or values outside the scale range
 #> (`geom_point()`).
-#> Warning: Removed 4 rows containing missing values or values outside the scale range
+#> Warning: Removed 1 row containing missing values or values outside the scale range
 #> (`geom_text_repel()`).
 ```
 
@@ -1314,10 +1302,19 @@ ggplot(viz_data, aes(
     subtitle = "GBIF occurrences, Wikipedia popularity, interactions, and traits",
     x = "GBIF Occurrences (log10)",
     y = "Wikipedia Page Views (log10)",
-    size = "n_doi (log10)"
+    size = "Publications (log10)"
   ) +
-  ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, fontface = "italic") +
-  theme_idest()
+  ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, fontface = "italic", box.padding = 0.4, min.segment.length = 0, force = 3, seed = 1, max.overlaps = Inf) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+  scale_y_continuous(expand = expansion(mult = c(0.15, 0.12))) +
+  guides(color = guide_legend(override.aes = list(size = 3))) +
+  theme_idest() +
+  theme(
+    legend.title = element_text(size = 9),
+    legend.text = element_text(size = 8),
+    legend.key.size = unit(0.9, "line"),
+    legend.spacing.y = unit(0.2, "line")
+  )
 ```
 
 ![Scatter plot showing GBIF occurrences (x-axis, log scale) versus
@@ -1325,8 +1322,6 @@ Wikipedia page views (y-axis, log scale). Points are colored by Order,
 shaped by presence in France (TAXREF), and sized by number of
 publications (log
 scale).](figures/external-information-unnamed-chunk-19-1.png)
-
-plot of chunk unnamed-chunk-19
 
 ### Knowledge Gap Identification
 
@@ -1338,9 +1333,9 @@ knowledge_gaps <- data_fungi_full@tax_table |>
   as.data.frame() |>
   select(Global_occurences, lang, nb, taxref_CD_NOM, n_doi, currentCanonicalSimple) |>
   mutate(
-    gbif_info = !is.na(Global_occurences),
-    wk_info = !is.na(lang),
-    oa_info = !is.na(n_doi),
+    gbif_info = has_data(Global_occurences),
+    wk_info = has_data(lang),
+    oa_info = has_data(n_doi),
     taxref_info = (!is.na(taxref_CD_NOM) | taxref_CD_NOM == "NA"),
     globi_info = (!is.na(nb))
   ) |>
@@ -1357,8 +1352,8 @@ knowledge_gaps |>
 ```
 
     #> 
-    #>  0  4  5 
-    #> 17 17 11
+    #>  0  2  3  4  5 
+    #> 17  2  2 14 10
 
 ``` r
 
@@ -1371,8 +1366,8 @@ knowledge_gaps |>
 ```
 
     #> 
-    #>  0  4  5 
-    #>  1 12  7
+    #> 0 2 3 4 5 
+    #> 1 2 2 9 6
 
 ``` r
 
@@ -1383,7 +1378,7 @@ knowledge_gaps |>
   pull(currentCanonicalSimple)
 ```
 
-    #> [1] NA
+    #> [1] NA                     "Mycena renatii"       "Cerocorticium molare"
 
 ``` r
 knowledge_gaps |>
@@ -1405,8 +1400,6 @@ information sources (GBIF, Wikipedia, OpenAlex, TAXREF, GLOBI).
 Horizontal bars show the size of each data source, and vertical bars
 show the size of unique combinations of sources for different
 taxa.](figures/external-information-unnamed-chunk-21-1.png)
-
-plot of chunk unnamed-chunk-21
 
 ## Best Practices
 

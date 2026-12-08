@@ -392,20 +392,37 @@ similarity threshold can vary between these clusters”.</p>
 <span>  <span class="st">"SBC"</span> <span class="op">=</span> <span class="va">sbc_clusters</span><span class="op">$</span><span class="va">physeq_SBC</span></span>
 <span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>&lt;!-- KNITR_ASIS_OUTPUT_TOKEN --&gt;
-
-|              | nb_sequences| nb_clusters| nb_samples|
-|:-------------|------------:|-----------:|----------:|
-|Raw physeq    |      1839124|        1420|        185|
-|Abundant taxa |      1660524|         420|        185|
-|SBC           |      1492265|         298|        185|
-
-&lt;!-- KNITR_ASIS_OUTPUT_TOKEN --&gt;```
-
-
-``` r
-
-sbc_clusters$summary</code></pre>
+<table class="table">
+<thead><tr class="header">
+<th align="left"></th>
+<th align="right">nb_sequences</th>
+<th align="right">nb_clusters</th>
+<th align="right">nb_samples</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Raw physeq</td>
+<td align="right">1839124</td>
+<td align="right">1420</td>
+<td align="right">185</td>
+</tr>
+<tr class="even">
+<td align="left">Abundant taxa</td>
+<td align="right">1660524</td>
+<td align="right">420</td>
+<td align="right">185</td>
+</tr>
+<tr class="odd">
+<td align="left">SBC</td>
+<td align="right">1492265</td>
+<td align="right">298</td>
+<td align="right">185</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">sbc_clusters</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;   n_taxnames n_taxa n_unassigned n_already_SBC n_taxa_to_cluster</span></span>
 <span><span class="co">#&gt; 1        252   1334          720           138               476</span></span>
 <span><span class="co">#&gt;   avg_cluster_size avg_cluster_size_excluding_singleton n_new_SBC n_SBC mean_d</span></span>
@@ -441,7 +458,7 @@ sbc_clusters$summary</code></pre>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">intra_taxn_dist</span>, <span class="va">sbc_clusters</span><span class="op">$</span><span class="va">d_per_taxnames</span>, by <span class="op">=</span> <span class="st">"taxnames"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">optimal_d</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">optimal_d</span>, y <span class="op">=</span> <span class="va">mean_dist</span>, size <span class="op">=</span> <span class="va">n_taxa.x</span>, label <span class="op">=</span> <span class="va">taxnames</span>, color <span class="op">=</span> <span class="va">other_taxnames</span> <span class="op">==</span> <span class="st">""</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">optimal_d</span>, y <span class="op">=</span> <span class="va">mean_dist</span>, size <span class="op">=</span> <span class="va">n_taxa.x</span>, label <span class="op">=</span> <span class="va">taxnames</span>, color <span class="op">=</span> <span class="va">other_taxnames</span> <span class="op">!=</span> <span class="st">""</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggrepel</span><span class="fu">::</span><span class="fu"><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">geom_text_repel</a></span><span class="op">(</span></span>
 <span>    size <span class="op">=</span> <span class="fl">2</span>,</span>
@@ -451,11 +468,15 @@ sbc_clusters$summary</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_size.html" class="external-link">scale_size_continuous</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Number of taxa"</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="co"># geom_hline(yintercept = 0.03, linetype = "dashed") +</span></span>
 <span>  <span class="co"># annotate("label", label= "3%", x=5, y=0.03) +</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TRUE"</span> <span class="op">=</span> <span class="st">"gray40"</span>, <span class="st">"FALSE"</span> <span class="op">=</span> <span class="st">"seagreen4"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggrepel</span><span class="fu">::</span><span class="fu"><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">geom_label_repel</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">other_taxnames</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_color_manual</a></span><span class="op">(</span></span>
+<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FALSE"</span> <span class="op">=</span> <span class="st">"gray40"</span>, <span class="st">"TRUE"</span> <span class="op">=</span> <span class="st">"seagreen4"</span><span class="op">)</span>,</span>
+<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"FALSE"</span> <span class="op">=</span> <span class="st">"No"</span>, <span class="st">"TRUE"</span> <span class="op">=</span> <span class="st">"Yes"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggrepel</span><span class="fu">::</span><span class="fu"><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">geom_label_repel</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_trunc.html" class="external-link">str_trunc</a></span><span class="op">(</span><span class="va">other_taxnames</span>, <span class="fl">40</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    size <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>    hjust <span class="op">=</span> <span class="fl">1.4</span>,</span>
-<span>    fontface <span class="op">=</span> <span class="st">"italic"</span></span>
+<span>    fontface <span class="op">=</span> <span class="st">"italic"</span>,</span>
+<span>    show.legend <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="st">"Optimal clustering swarm parameter d"</span>,</span>
@@ -494,6 +515,11 @@ sbc_clusters$summary</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0.03</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"Mean intra-taxonomic names distance"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Optimal d is missing"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Optimal d"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <img src="sbc_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Violin plot with jittered points showing the distribution of mean intra-taxonomic distance (x-axis) grouped by whether optimal d is NA (y-axis). Points are colored by optimal d value. A red vertical line marks the threshold at 0.03." width="100%">
 </div>

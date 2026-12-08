@@ -180,7 +180,7 @@ res_guild_2 <- fungal_traits_guilds(data_fungi_mini, gna_data_sources = 210)
 #> • Accepted names: 21 (including 6 uninomial)
 #> ℹ 6 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #>   (`species_only` = TRUE)
-#> ✔ Information from /tmp/RtmplQItQD/temp_libpath1a25305e26b667/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 21 taxonomic names.
+#> ✔ Information from /tmp/Rtmp5lJZXF/temp_libpath1b11f6b84e854/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 21 taxonomic names.
 #> Warning: Some `fg_tax_levels` not found in tax_table: "Kingdom".
 #> ✔ Added 11 FUNGuild columns to tax_table.
 #> ✔ Added 2 consensus columns:

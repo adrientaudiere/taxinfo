@@ -242,32 +242,31 @@
 <span><span class="co"># Step 2: Add GBIF occurrence data (add_to_phyloseq defaults to TRUE)</span></span>
 <span><span class="va">data_with_gbif</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_gbif_occur_pq.html">tax_gbif_occur_pq</a></span><span class="op">(</span><span class="va">data_fungi_clean</span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone</span></span>
-<span><span class="co">#&gt;   than the one queried here (GNA data source 11):</span></span>
+<span><span class="co">#&gt;   than the one queried here (GNA data sources 13 and 1):</span></span>
 <span><span class="co">#&gt; • TAXREF (id 210): 36 taxa</span></span>
 <span><span class="co">#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.</span></span>
-<span><span class="co">#&gt;   `gna_verifier_pq(data_sources = 11)`.</span></span>
+<span><span class="co">#&gt;   `gna_verifier_pq(data_sources = 13)`.</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Stereum ostrea</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6s</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  9s</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Stereum hirsutum</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Basidiodendron eyrei</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6sℹ Processing GBIF occurrences for Sistotrema oblongisporum</span></span>
-<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  6s■■■■■■■■■■■                       33% | ETA:  5s</span></span>
-<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Fomes fomentarius</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Cerocorticium molare</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5sℹ Processing GBIF occurrences for Aporpium canescens</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■                       33% | ETA:  5s■■■■■■■■■■■■■■■■                  50% | ETA:  6s</span></span>
-<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6sℹ Processing GBIF occurrences for Peniophora versiformis</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s</span></span>
-<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Exidia glandulosa</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Peniophorella pubera</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Auricularia mesenterica</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2sℹ Processing GBIF occurrences for Hericium coralloides</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Basidiodendron eyrei</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Sistotrema oblongisporum</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Fomes fomentarius</span></span>
+<span><span class="co">#&gt; ■■■■■■                            17% | ETA:  9s■■■■■■■■■■■■■                     39% | ETA:  6s</span></span>
+<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Cerocorticium molare</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Aporpium canescens</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hypochnicium analogum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■                     39% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3s</span></span>
+<span><span class="co">#&gt; ℹ Processing GBIF occurrences for Peniophora versiformis</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Exidia glandulosa</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Peniophorella pubera</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Auricularia mesenterica</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Hericium coralloides</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s</span></span>
 <span><span class="co">#&gt; ℹ Processing GBIF occurrences for Xylodon flaviporus</span></span>
 <span></span>
 <span><span class="co"># Step 3: Add trait information</span></span>
@@ -279,7 +278,7 @@
 <span>  col_prefix <span class="op">=</span> <span class="st">"ft_"</span>,</span>
 <span>  sep <span class="op">=</span> <span class="st">"\t"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Information from '/tmp/RtmpmaCW9H/temp_libpath21d4f7f60162c/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.</span></span>
+<span><span class="co">#&gt; ✔ Information from '/tmp/RtmpYbRw13/temp_libpath26194824f61f82/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.</span></span>
 <span></span>
 <span><span class="co"># Step 4: Add Wikipedia information (add_to_phyloseq defaults to TRUE)</span></span>
 <span><span class="va">data_final</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_get_wk_info_pq.html">tax_get_wk_info_pq</a></span><span class="op">(</span><span class="va">data_with_traits</span><span class="op">)</span></span>
@@ -297,11 +296,11 @@
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ■■■■                              11% | ETA:  1m</span></span>
-<span><span class="co">#&gt; ■■■■■■                            16% | ETA: 49s</span></span>
+<span><span class="co">#&gt; ■■■■■■                            16% | ETA:  1m</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ■■■■■■                            16% | ETA: 49s</span></span>
+<span><span class="co">#&gt; ■■■■■■                            16% | ETA:  1m</span></span>
 <span><span class="co">#&gt; ■■■■■■■                           21% | ETA:  2m</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei</span></span>
@@ -334,21 +333,21 @@
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ■■■■■■■■■■■■                      37% | ETA:  2m</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 36s</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Hyphoderma setigerum</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 37s</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 36s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 30s</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Trametes versicolor</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 31s</span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 30s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 32s</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Peniophora versiformis</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 33s</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 32s</span></span>
 <span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Getting page views from Wikipedia for Exidia glandulosa</span></span>
@@ -427,11 +426,11 @@
 <span><span class="co">#&gt; ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         </span></span>
 <span><span class="co">#&gt;       scientificNameAuthorship Global_occurences ft_GENUS     ft_jrk_template</span></span>
 <span><span class="co">#&gt; ASV7  NA                       NA                NA           NA             </span></span>
-<span><span class="co">#&gt; ASV8  "(Blume &amp; T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt; ASV8  "(Blume &amp; T.Nees) Fr."   " 12121"          "Stereum"    "jrk08394"     </span></span>
 <span><span class="co">#&gt; ASV12 "(Pers.) Gray"           NA                "Xylodon"    "jrk09485"     </span></span>
-<span><span class="co">#&gt; ASV18 "(Blume &amp; T.Nees) Fr."   " 12127"          "Stereum"    "jrk08394"     </span></span>
-<span><span class="co">#&gt; ASV25 "(Fr.) Contu"            "   237"          "Ossicaulis" "jrk05975"     </span></span>
-<span><span class="co">#&gt; ASV26 "(Willd.) Pers."         "125662"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt; ASV18 "(Blume &amp; T.Nees) Fr."   " 12121"          "Stereum"    "jrk08394"     </span></span>
+<span><span class="co">#&gt; ASV25 "(Fr.) Contu"            "   236"          "Ossicaulis" "jrk05975"     </span></span>
+<span><span class="co">#&gt; ASV26 "(Willd.) Pers."         "125670"          "Stereum"    "jrk08394"     </span></span>
 <span><span class="co">#&gt;       ft_Phylum       ft_Class         ft_Order          ft_Family       </span></span>
 <span><span class="co">#&gt; ASV7  NA              NA               NA                NA              </span></span>
 <span><span class="co">#&gt; ASV8  "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    </span></span>
@@ -504,9 +503,9 @@
 <span><span class="co">#&gt; ASV26 ""                                 ""                   </span></span>
 <span><span class="co">#&gt;       ft_secondary_photobiont ft_X lang page_length page_views taxon_id   </span></span>
 <span><span class="co">#&gt; ASV7  NA                      NA   NA   NA          NA         NA         </span></span>
-<span><span class="co">#&gt; ASV8  ""                      ""   "10" "5771.200"  "1391"     "Q2710042" </span></span>
+<span><span class="co">#&gt; ASV8  ""                      ""   "10" "6048.500"  "1391"     "Q2710042" </span></span>
 <span><span class="co">#&gt; ASV12 ""                      ""   NA   NA          NA         NA         </span></span>
-<span><span class="co">#&gt; ASV18 ""                      ""   "10" "5771.200"  "1391"     "Q2710042" </span></span>
+<span><span class="co">#&gt; ASV18 ""                      ""   "10" "6048.500"  "1391"     "Q2710042" </span></span>
 <span><span class="co">#&gt; ASV25 ""                      ""   " 4" "2337.667"  "   0"     "Q10613125"</span></span>
 <span><span class="co">#&gt; ASV26 ""                      ""   "25" "4714.667"  "   0"     "Q557377"  </span></span>
 <span><span class="co">#&gt;       taxa_name             </span></span>
@@ -531,8 +530,8 @@
 <span><span class="co">#&gt; # Groups:   query_name [2]</span></span>
 <span><span class="co">#&gt;   query_name      NL    US    DE    GB    CA    DK    SE    RU    AT    AU    NO</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Amanita mu… 136077 34855 32126 28672 11912 10302 10237  9989  8407  8369    NA</span></span>
-<span><span class="co">#&gt; 2 Boletus ed…   6888  6657  5826 11147    NA  6379 13646  4653  4032    NA  4825</span></span>
+<span><span class="co">#&gt; 1 Amanita mu… 136077 34852 32126 28672 11912 10302 10238  9998  8407  8369    NA</span></span>
+<span><span class="co">#&gt; 2 Boletus ed…   6869  5801  5731 11092    NA  6361 13615  4635  4021    NA  4755</span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: CH &lt;int&gt;</span></span></code></pre></div>
 </div>
 </div>

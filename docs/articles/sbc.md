@@ -115,20 +115,16 @@ track_wkflow(list(
   knitr::kable()
 ```
 
-    <!-- KNITR_ASIS_OUTPUT_TOKEN -->
+|               | nb_sequences | nb_clusters | nb_samples |
+|:--------------|-------------:|------------:|-----------:|
+| Raw physeq    |      1839124 |        1420 |        185 |
+| Abundant taxa |      1660524 |         420 |        185 |
+| SBC           |      1492265 |         298 |        185 |
 
-    |              | nb_sequences| nb_clusters| nb_samples|
-    |:-------------|------------:|-----------:|----------:|
-    |Raw physeq    |      1839124|        1420|        185|
-    |Abundant taxa |      1660524|         420|        185|
-    |SBC           |      1492265|         298|        185|
+``` r
 
-    <!-- KNITR_ASIS_OUTPUT_TOKEN -->```
-
-
-    ``` r
-
-    sbc_clusters$summary
+sbc_clusters$summary
+```
 
     #>   n_taxnames n_taxa n_unassigned n_already_SBC n_taxa_to_cluster
     #> 1        252   1334          720           138               476
@@ -165,7 +161,7 @@ metrics.](sbc_files/figure-html/unnamed-chunk-5-1.png)
 ``` r
 left_join(intra_taxn_dist, sbc_clusters$d_per_taxnames, by = "taxnames") |>
   filter(!is.na(optimal_d)) |>
-  ggplot(aes(x = optimal_d, y = mean_dist, size = n_taxa.x, label = taxnames, color = other_taxnames == "")) +
+  ggplot(aes(x = optimal_d, y = mean_dist, size = n_taxa.x, label = taxnames, color = other_taxnames != "")) +
   geom_point() +
   ggrepel::geom_text_repel(
     size = 2,
@@ -175,11 +171,15 @@ left_join(intra_taxn_dist, sbc_clusters$d_per_taxnames, by = "taxnames") |>
   scale_size_continuous(name = "Number of taxa", range = c(2, 4)) +
   # geom_hline(yintercept = 0.03, linetype = "dashed") +
   # annotate("label", label= "3%", x=5, y=0.03) +
-  scale_color_manual(values = c("TRUE" = "gray40", "FALSE" = "seagreen4")) +
-  ggrepel::geom_label_repel(aes(label = other_taxnames),
+  scale_color_manual(
+    values = c("FALSE" = "gray40", "TRUE" = "seagreen4"),
+    labels = c("FALSE" = "No", "TRUE" = "Yes")
+  ) +
+  ggrepel::geom_label_repel(
+    aes(label = stringr::str_trunc(other_taxnames, 40)),
     size = 2,
-    hjust = 1.4,
-    fontface = "italic"
+    fontface = "italic",
+    show.legend = FALSE
   ) +
   labs(
     x = "Optimal clustering swarm parameter d",
@@ -220,6 +220,11 @@ left_join(intra_taxn_dist, sbc_clusters$d_per_taxnames, by = "taxnames") |>
   geom_violin() +
   geom_jitter() +
   geom_vline(xintercept = 0.03, color = "red") +
+  labs(
+    x = "Mean intra-taxonomic names distance",
+    y = "Optimal d is missing",
+    color = "Optimal d"
+  ) +
   theme_idest()
 ```
 

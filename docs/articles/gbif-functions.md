@@ -99,31 +99,31 @@ data_clean <- prune_taxa(taxa = taxa_names(data_fungi_mini)[1:20], data_fungi_mi
 #> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Mycena renati
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
+#> 
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■                        30% | ETA:  2s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
-#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
 #> ℹ Processing GBIF occurrences for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Processing GBIF occurrences for Hypochnicium analogum
@@ -142,8 +142,6 @@ like:
 on a log scale. Bars are colored by taxonomic Order and arranged by
 occurrence count from lowest to highest. Taxon names are displayed on
 the y-axis.](figures/gbif-functions-unnamed-chunk-4-1.png)
-
-plot of chunk unnamed-chunk-4
 
 ### Occurrence Counts by Country
 
@@ -165,36 +163,33 @@ Analyze geographic distribution patterns:
 #> • Mycena renatii → Mycena renati
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> 
-#> ■■■■■■■                           20% | ETA: 12s
-#> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■                           20% | ETA: 12s
+#> ■■■■■■■■■■                        30% | ETA:  3s
+#> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> 
-#> ■■■■■■■                           20% | ETA: 12s
-#> ■■■■■■■■■■■■■                     40% | ETA:  8s
-#> 
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> 
-#> ■■■■■■■■■■■■■                     40% | ETA:  8s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■■■■■■■                     40% | ETA:  8s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■■■■                     40% | ETA:  8s
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
-#> 
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Mycena renati
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#> ■■■■■■■■■■                        30% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
+#> 
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
 #> ℹ Processing GBIF occurrences for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Processing GBIF occurrences for Hypochnicium analogum
@@ -242,8 +237,6 @@ different country (US, FR, DE, GB, ES, MX) with sample sizes shown above
 each violin. Violins are colored by
 country.](figures/gbif-functions-unnamed-chunk-5-1.png)
 
-plot of chunk unnamed-chunk-5
-
 ### Temporal Patterns
 
 Examine occurrence trends over time. Here we don’t use `add_to_phyloseq`
@@ -265,34 +258,33 @@ since the data frame output is sufficient.
 #> • Mycena renatii → Mycena renati
 #> ℹ Processing GBIF occurrences for Stereum ostrea
 #> 
-#> ■■■■■■■                           20% | ETA:  4s
-#> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■                           20% | ETA:  4s
+#> ■■■■■■■■■■                        30% | ETA:  3s
+#> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> 
-#> ■■■■■■■                           20% | ETA:  4s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           20% | ETA:  4s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           20% | ETA:  4s
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
-#> 
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Mycena renati
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#> ■■■■■■■■■■                        30% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
+#> 
 #> ℹ Processing GBIF occurrences for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Processing GBIF occurrences for Hypochnicium analogum
@@ -331,15 +323,15 @@ gbif_years |>
   labs(
     title = "GBIF Occurrences Over Time",
     x = "Year",
-    y = "Number of GBIF occurrences"
+    y = "Number of GBIF occurrences (log10)"
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(
     data = summarise(group_by(arrange(filter(gbif_years, !is.na(count)), desc(year)), query_name), count = first(count), year = first(year)),
     aes(label = query_name, x = as.numeric(year)), hjust = 0,
-    direction = "y", size = 3
+    direction = "y", size = 3, nudge_x = 1, fontface = "italic", segment.color = "grey70"
   ) +
-  xlim(2010, 2026) +
+  scale_x_continuous(limits = c(2010, 2033), breaks = seq(2010, 2025, 5)) +
   theme(legend.position = "none")
 ```
 
@@ -348,8 +340,6 @@ Each taxon is represented by a colored line with points. Dotted lines
 link points with NA in the temporal timeline. Taxon names are shown as
 text labels on the right side of the plot. The y-axis shows occurrence
 counts on a log scale.](figures/gbif-functions-unnamed-chunk-6-1.png)
-
-plot of chunk unnamed-chunk-6
 
 ⚠
 
@@ -380,7 +370,7 @@ ggplot(gbif_years_cumsum, aes(
   labs(
     title = "GBIF Cumulative Occurrences Over Time",
     x = "Year",
-    y = "Number of GBIF occurrences"
+    y = "Cumulative GBIF occurrences (log10)"
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(
@@ -396,9 +386,9 @@ ggplot(gbif_years_cumsum, aes(
       label = query_name,
       x = as.numeric(year)
     ),
-    hjust = 0, direction = "y", size = 3
+    hjust = 0, direction = "y", size = 3, nudge_x = 1, fontface = "italic", segment.color = "grey70"
   ) +
-  xlim(2008, 2026) +
+  scale_x_continuous(limits = c(2008, 2033), breaks = seq(2010, 2025, 5)) +
   theme(legend.position = "none")
 ```
 
@@ -407,8 +397,6 @@ ggplot(gbif_years_cumsum, aes(
 line with points showing cumulative growth. Taxon names are labeled on
 the right side of the plot in italic
 font.](figures/gbif-functions-unnamed-chunk-7-1.png)
-
-plot of chunk unnamed-chunk-7
 
 ## Visualization and Mapping
 
@@ -452,8 +440,6 @@ psmelt(data_clean_gbif) |>
 GBIF occurrence counts (y-axis, log scale) for each taxon. Taxon names
 are shown in italic font near each
 point.](figures/gbif-functions-unnamed-chunk-8-1.png)
-
-plot of chunk unnamed-chunk-8
 
 ### Interactive Distribution Maps
 
@@ -530,8 +516,6 @@ Points on the map represent up to 1000 occurrence locations for each
 species. Color indicates the type of record (e.g. human observation or
 material sample).](figures/gbif-functions-unnamed-chunk-10-1.png)
 
-plot of chunk unnamed-chunk-10
-
 ``` r
 distribution_maps[[2]]
 ```
@@ -541,8 +525,6 @@ occurrence records for Ossicaulis lachnopus and Basidiodendron eyrei.
 Points on the map represent up to 1000 occurrence locations for each
 species. Color indicates the type of record (e.g. human observation or
 material sample).](figures/gbif-functions-unnamed-chunk-10-2.png)
-
-plot of chunk unnamed-chunk-10
 
 ## Biogeographic Analysis
 
@@ -662,8 +644,6 @@ data_clean_range[[2]]
 ![Biogeographic range analysis plot showing the distribution of
 occurrence records across different biogeographic regions for
 Basidiodendron eyrei.](figures/gbif-functions-unnamed-chunk-12-1.png)
-
-plot of chunk unnamed-chunk-12
 
 ### Ecoregion Validation
 
