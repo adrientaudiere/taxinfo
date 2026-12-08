@@ -29,11 +29,8 @@ to force cluster to included all taxa with a given taxnames but none of
 the unassigned ones.
 
 If the maximum d is reached, keep the clustering at this d and print a
-warning. If strict_sbc = TRUE, only taxa corresponding to strict SBC
-will be clustered and return in the phyloseq object, in that cases, taxa
-whose taxnames is clustered into multiple clusters or whose cluster
-contains multiple taxnames will have NA as cluster_ID and will be
-removed from phyloseq object.
+warning: the taxa of this taxnames are then spread over several
+clusters.
 
 The function returns a data.frame with the cluster assignments and the
 optimal d value for each taxnames, as well as a modified phyloseq object
@@ -47,10 +44,10 @@ cluster_sbc(
   taxonomic_rank = c("Genus", "Species"),
   max_d = 20,
   include_unassigned = TRUE,
-  allow_multiple_taxa = FALSE,
   regroup_cluster = TRUE,
   tax_adjust = 1L,
-  verbose = TRUE
+  verbose = TRUE,
+  overwrite = FALSE
 )
 ```
 
@@ -74,41 +71,51 @@ cluster_sbc(
 
   Logical. Whether to cluster unassigned taxa separately (default: TRUE)
 
-- allow_multiple_taxa:
-
-  Logical. If TRUE, allow clusters to contain multiple taxnames
-  (default: FALSE)
-
 - regroup_cluster:
 
   Logical. If TRUE, regroup taxa in the phyloseq object based on their
-  cluster_ID using \[merge_taxa_vec()\] (default: TRUE)
+  cluster_ID using \[MiscMetabar::merge_taxa_vec()\] (default: TRUE)
 
 - tax_adjust:
 
-  Character vector. See ?\[MiscMetabar::merge_taxa_vec()\] 0: no
-  adjustment; 1: phyloseq-compatible adjustment; 2: conservative
+  (integer, default \`1L\`). See ?\[MiscMetabar::merge_taxa_vec()\] 0:
+  no adjustment; 1: phyloseq-compatible adjustment; 2: conservative
   adjustment
 
 - verbose:
 
   Logical. Print progress messages (default: TRUE)
 
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
+
 ## Value
 
 A list containing: - clusters: data.frame with taxa_id, taxnames,
-cluster_ID, optimal_d - summary: data.frame with summary statistics -
-n_taxa: total number of taxa - n_unassigned: number of unassigned taxa -
-n_taxa: number of unique taxnames - n_already_SBC: number of taxnames
-already represented by a single taxa - n_taxa_to_cluster: number of
-taxnames with multiple taxa to cluster - n_SBC: number of SBC clusters
-created - d_per_taxnames: data.frame with taxnames, n_taxa, optimal_d,
-n_clusters, other_taxnames, unassigned_taxa - physeq_with_info: modified
-phyloseq object with cluster info added to tax_table - cluster_ID: The
-id of the SBC cluster - cluster_d: The optimal d value used to create
-the SBC cluster - other_taxnames_in_cluster (logical) -
-unassigned_taxa_in_cluster (logical) - physeq_SBC: modified phyloseq
-object with cluster info added to tax_table
+cluster_ID, optimal_d, other_taxnames_in_cluster and
+unassigned_taxa_in_cluster - summary: data.frame of one row with summary
+statistics - n_taxnames: number of unique taxnames - n_taxa: total
+number of taxa - n_unassigned: number of unassigned taxa -
+n_already_SBC: number of taxnames already represented by a single taxa -
+n_taxa_to_cluster: number of taxa of the taxnames represented by several
+taxa (\`n_taxa - n_unassigned - n_already_SBC\`) - avg_cluster_size:
+mean number of assigned taxa per SBC -
+avg_cluster_size_excluding_singleton: mean number of taxa per new SBC -
+n_new_SBC: number of SBC clusters created - n_SBC: total number of SBC
+(\`n_new_SBC + n_already_SBC\`) - mean_d, median_d: mean and median of
+the optimal d values - d_per_taxnames: data.frame with taxnames, n_taxa,
+optimal_d, n_clusters, other_taxnames, unassigned_taxa -
+physeq_with_info: modified phyloseq object with cluster info added to
+tax_table - cluster_ID: The id of the SBC cluster - cluster_d: The
+optimal d value used to create the SBC cluster -
+other_taxnames_in_cluster (logical) - unassigned_taxa_in_cluster
+(logical) - physeq_SBC: modified phyloseq object with cluster info added
+to tax_table
 
 ## See also
 
@@ -157,7 +164,7 @@ res <- cluster_sbc(data_fungi_mini)
 #> ✔ === Clustering complete ===
 #> ℹ Total taxa: 45
 #> ℹ Unassigned taxa: 10
-#> ℹ Unique taxonomic names: 45
+#> ℹ Unique taxonomic names: 24
 #> ℹ Already single-taxa taxnames: 19
 #> ℹ Multiple-taxa taxnames clustered: 16
 #> ℹ Mean swarm d: 4.4

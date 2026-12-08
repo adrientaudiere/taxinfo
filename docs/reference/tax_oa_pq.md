@@ -21,6 +21,7 @@ tax_oa_pq(
   return_raw_oa = FALSE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   type_works = c("article", "review", "book-chapter", "book", "letter"),
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
@@ -75,6 +76,14 @@ tax_oa_pq(
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object (default: NULL).
 
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
+
 - type_works:
 
   (A list of type to select) See Open Alex
@@ -106,7 +115,9 @@ tax_oa_pq(
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
 if add_to_phyloseq = TRUE, with 1 (\`n_doi\`) or 4 (\`n_doi\`,
 \`list_doi\`, \`n_citation\` and \`list_keywords\` if \`count_only\` is
-FALSE) new column(s) in the tax_table.
+FALSE) new column(s) in the tax_table. With \`return_raw_oa = TRUE\`, a
+list named by taxonomic name holding, for each name, the raw result of
+\[openalexR::oa_fetch()\].
 
 \- n_doi: number of publications citing this taxa in title or abstract -
 list_doi: list of DOIs separate by ";" - n_citation: total number of

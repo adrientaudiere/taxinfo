@@ -33,7 +33,7 @@ list of taxonomic names (taxnames is not a parameter of the function).'><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,6 +95,7 @@ list of taxonomic names (taxnames is not a parameter of the function).</p>
 <span>  id_cut <span class="op">=</span> <span class="fl">99</span>,</span>
 <span>  retmax <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  start_date <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  end_date <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -102,6 +103,7 @@ list of taxonomic names (taxnames is not a parameter of the function).</p>
 <span>  max_length <span class="op">=</span> <span class="fl">4000</span>,</span>
 <span>  refseq_only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  sup_params <span class="op">=</span> <span class="st">"NOT uncultured[Title] NOT clone[Title]"</span>,</span>
+<span>  min_cover_cut <span class="op">=</span> <span class="fl">50</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
 <span>  discard_NA <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -146,6 +148,14 @@ from NCBI nucleotide database for each taxon name.</p></dd>
 is returned with new columns in the tax_table.</p></dd>
 
 
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
+
+
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>(logical, default TRUE) If TRUE, prompt some messages.</p></dd>
 
@@ -157,18 +167,20 @@ the search is not limited by date. The date must be in the format
 
 
 <dt id="arg-end-date">end_date<a class="anchor" aria-label="anchor" href="#arg-end-date"></a></dt>
-<dd><p>() The end date for the search. If NULL (default), the search
+<dd><p>The end date for the search. If NULL (default), the search
 is not limited by date. If start_date is not NULL and end_date is NULL,
 the end_date is set to today's date. The date must be in the format
 "YYYY-MM-DD".</p></dd>
 
 
 <dt id="arg-min-length">min_length<a class="anchor" aria-label="anchor" href="#arg-min-length"></a></dt>
-<dd><p>(int) Minimum sequence length to consider in the search.</p></dd>
+<dd><p>(int, default 300) Minimum sequence length to consider
+in the search.</p></dd>
 
 
 <dt id="arg-max-length">max_length<a class="anchor" aria-label="anchor" href="#arg-max-length"></a></dt>
-<dd><p>(int) Maximum sequence length to consider in the search.</p></dd>
+<dd><p>(int, default 4000) Maximum sequence length to consider
+in the search.</p></dd>
 
 
 <dt id="arg-refseq-only">refseq_only<a class="anchor" aria-label="anchor" href="#arg-refseq-only"></a></dt>
@@ -183,6 +195,13 @@ lead to no sequence retrieved for some taxon names.</p></dd>
 <dd><p>(char) Additional parameters to be added to the search term.
 By default set to ("NOT uncultured[Title] NOT clone[Title]") to exclude
 uncultured and clone sequences.</p></dd>
+
+
+<dt id="arg-min-cover-cut">min_cover_cut<a class="anchor" aria-label="anchor" href="#arg-min-cover-cut"></a></dt>
+<dd><p>(default: 50) minimum percentage of the ASV/OTU
+sequence covered by the alignment. The cover is computed on the ASV/OTU
+sequence, not on the NCBI one, which is usually much longer than a
+metabarcoding amplicon.</p></dd>
 
 
 <dt id="arg-discard-genus-alone">discard_genus_alone<a class="anchor" aria-label="anchor" href="#arg-discard-genus-alone"></a></dt>
@@ -209,16 +228,20 @@ object, if add_to_phyloseq = TRUE, with new columns based on the
  `tib_retroblast` tibble describe below:</p>
 <p>The list is composed of two elements:
   1. `tib_retroblast`: A tibble with one row for each taxa of the phyloseq object:
-     - `blast_queried`: (logical) queried names for sequences
-     - `blast_result`: (logical) Number of queried names with at least one
+     - `taxa_name`: Name of the taxa (ASV/OTU) in the phyloseq object
+     - `taxnames_species`: Taxonomic name of the taxa, used to query NCBI
+     nucleotide database
+     - `blast_queried`: (logical) TRUE if the taxonomic name was queried
+     for sequences
+     - `blast_result`: (logical) TRUE if the queried name has at least one
       blast result
-     - `good_assign`: (logical) Number of good assignation (best blast
+     - `good_assign`: (logical) TRUE for a good assignation (best blast
      hit with <!-- %identity &gt;= id_cut corresponding to the same taxon name -->
      as the one assigned to the ASV/OTU)
-     - `alt_assign`: Number of alternative assignation proposed
+     - `alt_assign`: (character) The alternative assignation proposed
      (best blast hit with <!-- %identity &gt;= id_cut and taxon name present in -->
-      the phyloseq object)
-     - `taxa_name`: Taxonomic name used to query NCBI nucleotide database</p>
+      the phyloseq object), `NA` for a taxa without alternative. The
+      column is `FALSE` when no taxa has an alternative.</p>
 <p>2. `entrez_search`: A list of the rentrez::entrez_search results
   for each taxon name</p>
     </div>
@@ -236,7 +259,7 @@ object, if add_to_phyloseq = TRUE, with new columns based on the
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">data_fungi_mini_cleanNames</span> <span class="op">&lt;-</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="gna_verifier_pq.html">gna_verifier_pq</a></span><span class="op">(</span><span class="va">data_fungi_mini</span>,</span></span>
-<span class="r-in"><span>    data_source <span class="op">=</span> <span class="fl">210</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    data_sources <span class="op">=</span> <span class="fl">210</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">res_retro</span> <span class="op">&lt;-</span> <span class="fu">tax_retroblast_pq</span><span class="op">(</span><span class="va">data_fungi_mini_cleanNames</span>,</span></span>
 <span class="r-in"><span>  marker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ITS"</span>, <span class="st">"internal transcribed spacer"</span><span class="op">)</span>,</span></span>
@@ -255,7 +278,8 @@ object, if add_to_phyloseq = TRUE, with new columns based on the
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">res_retro_100</span> <span class="op">&lt;-</span> <span class="fu">tax_retroblast_pq</span><span class="op">(</span><span class="va">data_fungi_mini_cleanNames</span>,</span></span>
 <span class="r-in"><span>  marker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ITS"</span>, <span class="st">"internal transcribed spacer"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  retmax <span class="op">=</span> <span class="fl">100</span>, id_cut <span class="op">=</span> <span class="fl">100</span></span></span>
+<span class="r-in"><span>  retmax <span class="op">=</span> <span class="fl">100</span>, id_cut <span class="op">=</span> <span class="fl">100</span>,</span></span>
+<span class="r-in"><span>  add_to_phyloseq <span class="op">=</span> <span class="cn">FALSE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># nb of queried names for sequences (id=100%)</span></span></span>

@@ -17,7 +17,7 @@ A wrapper of [openalexR::oa_fetch()] function to get the number of
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,6 +72,7 @@ A wrapper of [openalexR::oa_fetch()] function to get the number of
 <span>  return_raw_oa <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  type_works <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"article"</span>, <span class="st">"review"</span>, <span class="st">"book-chapter"</span>, <span class="st">"book"</span>, <span class="st">"letter"</span><span class="op">)</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
@@ -128,6 +129,14 @@ Cannot be TRUE if `taxnames` is provided.</p></dd>
 columns names added to the tax_table slot of the phyloseq object (default: NULL).</p></dd>
 
 
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
+
+
 <dt id="arg-type-works">type_works<a class="anchor" aria-label="anchor" href="#arg-type-works"></a></dt>
 <dd><p>(A list of type to select)
 See Open Alex [documentation](https://docs.openalex.org/api-entities/works/work-object#type).
@@ -159,7 +168,9 @@ Only used if count_only is set to FALSE Default is c("article", "review",
     <p>Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
  object, if add_to_phyloseq = TRUE, with 1 (`n_doi`) or 4 (`n_doi`,
  `list_doi`, `n_citation` and `list_keywords`
- if `count_only` is FALSE) new column(s) in the tax_table.</p>
+ if `count_only` is FALSE) new column(s) in the tax_table. With
+ `return_raw_oa = TRUE`, a list named by taxonomic name holding, for each
+ name, the raw result of [openalexR::oa_fetch()].</p>
 <p>- n_doi: number of publications citing this taxa in title or abstract
  - list_doi: list of DOIs separate by ";"
  - n_citation: total number of citations for all publications citing this taxa

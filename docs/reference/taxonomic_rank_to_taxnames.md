@@ -6,7 +6,7 @@ href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle
 alt="lifecycle-experimental"\>\</a\>
 
 Mainly a internal function for function \[gna_verifier_pq()\],
-\[tax_oa_pq()\], \[gbif_occur_pq()\], \[tax_iucn_code_pq()\],
+\[tax_oa_pq()\], \[tax_gbif_occur_pq()\], \[tax_iucn_code_pq()\],
 \[tax_globi_pq()\], \[plot_tax_gbif_pq()\], ...
 
 ## Usage
@@ -124,7 +124,6 @@ taxonomic_rank_to_taxnames(gna_verifier_pq(data_fungi_mini), taxonomic_rank="gen
 } # }
 taxonomic_rank_to_taxnames(data_fungi_mini, taxonomic_rank="Class")
 #> [1] "Agaricomycetes"     "Atractiellomycetes" "Tremellomycetes"   
-#> [4] "NA"                
 taxonomic_rank_to_taxnames(data_fungi_mini, taxonomic_rank="Class",
  distinct_names = FALSE,
  discard_NA = TRUE
@@ -142,6 +141,6 @@ taxonomic_rank_to_taxnames(data_fungi_mini, taxonomic_rank="Class",
 #> [31] "Agaricomycetes"     "Agaricomycetes"     "Agaricomycetes"    
 #> [34] "Tremellomycetes"    "Agaricomycetes"     "Agaricomycetes"    
 #> [37] "Agaricomycetes"     "Agaricomycetes"     "Agaricomycetes"    
-#> [40] "NA"                 "Agaricomycetes"     "Agaricomycetes"    
-#> [43] "Agaricomycetes"     "Agaricomycetes"     "Agaricomycetes"    
+#> [40] "Agaricomycetes"     "Agaricomycetes"     "Agaricomycetes"    
+#> [43] "Agaricomycetes"     "Agaricomycetes"    
 ```

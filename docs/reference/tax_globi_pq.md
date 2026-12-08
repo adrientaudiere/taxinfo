@@ -18,6 +18,7 @@ tax_globi_pq(
   discard_synonym = TRUE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   interaction_types = NULL,
   valid_taxo_target_taxon = TRUE,
   add_target_canonical = TRUE,
@@ -67,6 +68,14 @@ tax_globi_pq(
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object (default: NULL).
 
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
+
 - interaction_types:
 
   A character vector of interaction types to query. See
@@ -81,10 +90,11 @@ tax_globi_pq(
 
 - add_target_canonical:
 
-  (logical, default TRUE) If TRUE, add a column
-  \`target_taxon_Canonical\` with the current accepted name (resolve the
-  synonymie) of the target_taxon_name using \[taxize::gna_verifier()\]
-  function.
+  (logical, default TRUE) Only used if \`valid_taxo_target_taxon\` is
+  TRUE. If TRUE, the interaction columns hold the current accepted name
+  (resolve the synonymie) of the target taxa, given by
+  \[taxize::gna_verifier()\]. If FALSE, they hold the verified names as
+  GloBI returns them.
 
 - data_sources:
 
@@ -113,7 +123,7 @@ tax_globi_pq(
 
 - batch_size_gna_verifier:
 
-  (numeric, default 100) The number of names to verify at once with'
+  (numeric, default 50) The number of names to verify at once with'
   \[taxize::gna_verifier()\] function. Its a hack because gna_verifier
   seems to fail when too many names are sent at once including strange
   ones such as what is obtain with rglobi. Only used if
@@ -133,7 +143,9 @@ tax_globi_pq(
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
-if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+if add_to_phyloseq = TRUE, with new column(s) in the tax_table. When no
+interaction is found for any taxon, \`NULL\` (if add_to_phyloseq =
+FALSE) or the unchanged phyloseq object.
 
 ## Details
 

@@ -168,7 +168,10 @@ theme_idest(
 
 - axis_title_just:
 
-  Justification for axis titles (default is "c" for center).
+  Justification for axis titles (default is "c" for center): one letter
+  for both axes, or two letters, the first for the x axis and the second
+  for the y axis, among "l" or "b" (start), "c" or "m" (center) and "r"
+  or "t" (end).
 
 - plot_margin:
 

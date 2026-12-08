@@ -4,7 +4,8 @@
 Compares name-verification results from two independent sources:
 GNA Verifier (via [taxize::gna_verifier()]) with
     `data_sources = 11` (GBIF Backbone Taxonomy)
-rgbif backbone (via [rgbif::name_backbone_checklist()])
+rgbif backbone (via [rgbif::name_backbone_checklist()],
+    on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 
 
 Because the two services use different matching algorithms and update
@@ -14,7 +15,8 @@ A Venn-style summary shows the overlap in matched canonical names.'><meta proper
 Compares name-verification results from two independent sources:
 GNA Verifier (via [taxize::gna_verifier()]) with
     `data_sources = 11` (GBIF Backbone Taxonomy)
-rgbif backbone (via [rgbif::name_backbone_checklist()])
+rgbif backbone (via [rgbif::name_backbone_checklist()],
+    on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 
 
 Because the two services use different matching algorithms and update
@@ -27,7 +29,7 @@ A Venn-style summary shows the overlap in matched canonical names.'><meta proper
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +70,8 @@ A Venn-style summary shows the overlap in matched canonical names.'><meta proper
 &lt;img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"&gt;&lt;/a&gt;</p>
 <p>Compares name-verification results from two independent sources:</p><ul><li><p><strong>GNA Verifier</strong> (via [taxize::gna_verifier()]) with
     `data_sources = 11` (GBIF Backbone Taxonomy)</p></li>
-<li><p><strong>rgbif backbone</strong> (via [rgbif::name_backbone_checklist()])</p></li>
+<li><p><strong>rgbif backbone</strong> (via [rgbif::name_backbone_checklist()],
+    on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)</p></li>
 </ul><p>Because the two services use different matching algorithms and update
 schedules, discrepancies highlight taxa that may need manual review.
 A Venn-style summary shows the overlap in matched canonical names.</p>
@@ -160,7 +163,7 @@ of matched canonical names is included in the returned list.</p></dd>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">res</span><span class="op">$</span><span class="va">venn_plot</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">res_taxref</span> <span class="op">&lt;-</span> <span class="fu">tax_crosscheck_gbif_pq</span><span class="op">(</span><span class="va">data_fungi</span>, data_sources <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">res_taxref</span> <span class="op">&lt;-</span> <span class="fu">tax_crosscheck_gbif_pq</span><span class="op">(</span><span class="va">data_fungi</span>, data_sources <span class="op">=</span> <span class="fl">210</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Cross-check a vector of names</span></span></span>
 <span class="r-in"><span><span class="va">res2</span> <span class="op">&lt;-</span> <span class="fu">tax_crosscheck_gbif_pq</span><span class="op">(</span>taxnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>

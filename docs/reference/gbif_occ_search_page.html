@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,15 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gbif_occ_search_page</span><span class="op">(</span><span class="va">taxon_key</span>, <span class="va">limit</span>, <span class="va">start</span>, time_to_sleep <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gbif_occ_search_page</span><span class="op">(</span></span>
+<span>  <span class="va">taxon_key</span>,</span>
+<span>  <span class="va">limit</span>,</span>
+<span>  <span class="va">start</span>,</span>
+<span>  time_to_sleep <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  geometry <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"decimalLongitude"</span>, <span class="st">"decimalLatitude"</span>, <span class="st">"countryCode"</span>, <span class="st">"year"</span>, <span class="st">"gbifID"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -71,6 +79,20 @@
 <dt id="arg-time-to-sleep">time_to_sleep<a class="anchor" aria-label="anchor" href="#arg-time-to-sleep"></a></dt>
 <dd><p>(numeric) Seconds to sleep before the call (GBIF
 rate-limiting courtesy delay).</p></dd>
+
+
+<dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
+<dd><p>(character or `NULL`) ISO 3166-1 alpha-2 country codes used
+as a server-side filter.</p></dd>
+
+
+<dt id="arg-geometry">geometry<a class="anchor" aria-label="anchor" href="#arg-geometry"></a></dt>
+<dd><p>(character or `NULL`) WKT polygon used as a server-side
+spatial filter.</p></dd>
+
+
+<dt id="arg-cols">cols<a class="anchor" aria-label="anchor" href="#arg-cols"></a></dt>
+<dd><p>(character) Occurrence columns to keep, when available.</p></dd>
 
 </dl></div>
     <div class="section level2">

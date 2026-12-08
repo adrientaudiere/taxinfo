@@ -4,7 +4,7 @@
 Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
 side) and [augment_tax_table()] (the merge side). It pastes the
 `taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
-applies the same `"NA NA"` / `" NA"` cleanup, so that the names sent to an
+drops the missing cells in the same way, so that the names sent to an
 external database and the join key used to merge the results back are
 guaranteed to be identical.
 Unlike [taxonomic_rank_to_taxnames()], this helper never discards or
@@ -14,7 +14,7 @@ aligned to `rownames(tax_table)`.'><meta property="og:description" content='&amp
 Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
 side) and [augment_tax_table()] (the merge side). It pastes the
 `taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
-applies the same `"NA NA"` / `" NA"` cleanup, so that the names sent to an
+drops the missing cells in the same way, so that the names sent to an
 external database and the join key used to merge the results back are
 guaranteed to be identical.
 Unlike [taxonomic_rank_to_taxnames()], this helper never discards or
@@ -27,7 +27,7 @@ aligned to `rownames(tax_table)`.'><meta property="og:image" content="https://ad
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@ aligned to `rownames(tax_table)`.'><meta property="og:image" content="https://ad
 <p>Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
 side) and [augment_tax_table()] (the merge side). It pastes the
 `taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
-applies the same `"NA NA"` / `" NA"` cleanup, so that the names sent to an
+drops the missing cells in the same way, so that the names sent to an
 external database and the join key used to merge the results back are
 guaranteed to be identical.</p>
 <p>Unlike [taxonomic_rank_to_taxnames()], this helper never discards or

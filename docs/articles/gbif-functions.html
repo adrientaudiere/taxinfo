@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -321,13 +321,26 @@ are automatically added to the tax_table. When using
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ✔ GNA verification summary:
+<pre class="popup-pre">#&gt; ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
+#&gt;   recent taxa:
+#&gt;   TAXREF (id 210): last updated 2025-04-02
+#&gt; ℹ Compare update dates at &lt;https://verifier.globalnames.org/data_sources&gt;.
+#&gt; ✔ GNA verification summary:
+#&gt; 
 #&gt; • Total taxa in phyloseq: 20
+#&gt; 
 #&gt; • Taxa submitted for verification: 19
+#&gt; 
 #&gt; • Genus-level only taxa: 2
+#&gt; 
 #&gt; • Total matches found: 15
-#&gt; • Synonyms: 4 (including 4 at genus level)
-#&gt; • Accepted names: 11 (including 6 at genus level)
+#&gt; 
+#&gt; • Synonyms: 4 (including 0 uninomial)
+#&gt; 
+#&gt; • Accepted names: 11 (including 5 uninomial)
+#&gt; 
+#&gt; ℹ 5 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
+#&gt;   (`species_only` = TRUE)
 </pre>
 </div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -353,38 +366,45 @@ are automatically added to the tax_table. When using
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
+<pre class="popup-pre">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#&gt;   than the one queried here (GNA data sources 13 and 1):
+#&gt; • TAXREF (id 210): 18 taxa
+#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#&gt;   `gna_verifier_pq(data_sources = 13)`.
+#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; • Mycena renatii → Mycena renati
+#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #&gt; 
-■■■■■■■■■■■                       33% | ETA:  2s [K
-
- [Kℹ Processing GBIF occurrences for Stereum hirsutum
-#&gt; ■■■■■■■■■■■                       33% | ETA:  2s
-
-■■■■■■■■■■■■■■                    44% | ETA:  2s [K
-
- [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
-#&gt; ■■■■■■■■■■■■■■                    44% | ETA:  2s
-
- [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#&gt; ■■■■■■■■■■■■■■                    44% | ETA:  2s
-
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s [K
-
- [Kℹ Processing GBIF occurrences for Fomes fomentarius
-#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s
-
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s [K
-
- [Kℹ Processing GBIF occurrences for Cerocorticium molare
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s
-
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s [K
-
- [Kℹ Processing GBIF occurrences for Aporpium canescens
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s
-
- [Kℹ Processing GBIF occurrences for Hypochnicium analogum
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Mycena renati
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
+#&gt; 
+#&gt; ■■■■■■■■■■                        30% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Aporpium canescens
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
 </pre>
 </div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -396,28 +416,10 @@ are automatically added to the tax_table. When using
 </h3>
 <p>Here’s an example of what GBIF occurrence data visualization can look
 like:</p>
-<div class="chunk-with-popups" style="position: relative; margin: 0; padding: 0;">
-<div class="popup-icons" style="position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;">
-<span class="popup-toggle" data-target="warn-popup-unnamed-chunk-4" title="Warnings" aria-haspopup="true" aria-expanded="false">⚠</span>
-</div>
-<div id="warn-popup-unnamed-chunk-4" class="popup" role="dialog" aria-hidden="true" onclick="event.stopPropagation();">
-<button class="popup-close" aria-label="Close">
-×
-</button>
-<div class="popup-header">
-<strong>Warnings</strong>
-</div>
-<pre class="popup-pre">#&gt; Warning: `theme_idest()` was deprecated in taxinfo 0.2.0.
-#&gt; ℹ Please use `ggplotpq::theme_idest()` instead.
-#&gt; This warning is displayed once per session.
-#&gt; Call `lifecycle::last_lifecycle_warnings()` to see where this warning was generated.
-</pre>
-</div>
 <div class="figure">
-<img src="figures/unnamed-chunk-4-1.png" alt="Horizontal bar chart showing GBIF occurrence counts for different taxa on a log scale. Bars are colored by taxonomic Order and arranged by occurrence count from lowest to highest. Taxon names are displayed on the y-axis." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-4-1.png" alt="Horizontal bar chart showing GBIF occurrence counts for different taxa on a log scale. Bars are colored by taxonomic Order and arranged by occurrence count from lowest to highest. Taxon names are displayed on the y-axis." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-4
 </p>
-</div>
 </div>
 </div>
 <div class="section level3">
@@ -435,44 +437,48 @@ plot of chunk unnamed-chunk-4
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
+<pre class="popup-pre">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#&gt;   than the one queried here (GNA data sources 13 and 1):
+#&gt; • TAXREF (id 210): 18 taxa
+#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#&gt;   `gna_verifier_pq(data_sources = 13)`.
+#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; • Mycena renatii → Mycena renati
+#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
 #&gt; 
-■■■■■■■■                          22% | ETA: 39s [K
-
- [Kℹ Processing GBIF occurrences for Ossicaulis lachnopus
-#&gt; ■■■■■■■■                          22% | ETA: 39s
-
-■■■■■■■■■■■                       33% | ETA: 32s [K
-
- [Kℹ Processing GBIF occurrences for Stereum hirsutum
-#&gt; ■■■■■■■■■■■                       33% | ETA: 32s
-
-■■■■■■■■■■■■■■                    44% | ETA: 23s [K
-
- [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
-#&gt; ■■■■■■■■■■■■■■                    44% | ETA: 23s
-
-■■■■■■■■■■■■■■■■■■                56% | ETA: 15s [K
-
- [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#&gt; ■■■■■■■■■■■■■■■■■■                56% | ETA: 15s
-
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 10s [K
-
- [Kℹ Processing GBIF occurrences for Fomes fomentarius
-#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 10s
-
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  6s [K
-
- [Kℹ Processing GBIF occurrences for Cerocorticium molare
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  6s
-
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  3s [K
-
- [Kℹ Processing GBIF occurrences for Aporpium canescens
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  3s
-
- [Kℹ Processing GBIF occurrences for Hypochnicium analogum
+#&gt; ■■■■■■■                           20% | ETA: 12s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA: 12s
+#&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA: 12s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  8s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
+#&gt; 
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  8s
+#&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#&gt; 
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  8s
+#&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
+#&gt; 
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  8s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Mycena renati
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#&gt; ℹ Processing GBIF occurrences for Aporpium canescens
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
 </pre>
 </div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -508,7 +514,7 @@ plot of chunk unnamed-chunk-4
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-5-1.png" alt="Violin plot with overlaid jittered points showing the distribution of GBIF occurrence counts (log scale) by country. Each violin represents a different country (US, FR, DE, GB, ES, MX) with sample sizes shown above each violin. Violins are colored by country." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-5-1.png" alt="Violin plot with overlaid jittered points showing the distribution of GBIF occurrence counts (log scale) by country. Each violin represents a different country (US, FR, DE, GB, ES, MX) with sample sizes shown above each violin. Violins are colored by country." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-5
 </p>
 </div>
@@ -531,40 +537,46 @@ sufficient.</p>
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
+<pre class="popup-pre">#&gt; ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#&gt;   than the one queried here (GNA data sources 13 and 1):
+#&gt; • TAXREF (id 210): 18 taxa
+#&gt; ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#&gt;   `gna_verifier_pq(data_sources = 13)`.
+#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; • Mycena renatii → Mycena renati
+#&gt; ℹ Processing GBIF occurrences for Stereum ostrea
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA:  4s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #&gt; 
-■■■■■■■■■■■                       33% | ETA:  2s [K
-
- [Kℹ Processing GBIF occurrences for Stereum hirsutum
-#&gt; ■■■■■■■■■■■                       33% | ETA:  2s
-
-■■■■■■■■■■■■■■                    44% | ETA:  2s [K
-
- [Kℹ Processing GBIF occurrences for Basidiodendron eyrei
-#&gt; ■■■■■■■■■■■■■■                    44% | ETA:  2s
-
-■■■■■■■■■■■■■■■■■■                56% | ETA:  2s [K
-
- [Kℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#&gt; ■■■■■■■■■■■■■■■■■■                56% | ETA:  2s
-
-■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s [K
-
- [Kℹ Processing GBIF occurrences for Fomes fomentarius
-#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  1s
-
-■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s [K
-
- [Kℹ Processing GBIF occurrences for Cerocorticium molare
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  1s
-
-■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s [K
-
- [Kℹ Processing GBIF occurrences for Aporpium canescens
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  0s
-
- [Kℹ Processing GBIF occurrences for Hypochnicium analogum
+#&gt; ■■■■■■■                           20% | ETA:  4s
+#&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA:  4s
+#&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA:  4s
+#&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#&gt; 
+#&gt; ■■■■■■■                           20% | ETA:  4s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Mycena renati
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; ℹ Processing GBIF occurrences for Aporpium canescens
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#&gt; 
+#&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
 </pre>
 </div>
 <div id="warn-popup-unnamed-chunk-6" class="popup" role="dialog" aria-hidden="true" onclick="event.stopPropagation();">
@@ -574,11 +586,11 @@ sufficient.</p>
 <div class="popup-header">
 <strong>Warnings</strong>
 </div>
-<pre class="popup-pre">#&gt; Warning: Removed 218 rows containing missing values or values outside the scale
-#&gt; range (`geom_line()`).
-#&gt; Warning: Removed 22 rows containing missing values or values outside the scale
-#&gt; range (`geom_line()`).
-#&gt; Warning: Removed 247 rows containing missing values or values outside the scale range
+<pre class="popup-pre">#&gt; Warning: Removed 267 rows containing missing values or values outside the scale range
+#&gt; (`geom_line()`).
+#&gt; Warning: Removed 25 rows containing missing values or values outside the scale range
+#&gt; (`geom_line()`).
+#&gt; Warning: Removed 305 rows containing missing values or values outside the scale range
 #&gt; (`geom_point()`).
 </pre>
 </div>
@@ -587,13 +599,13 @@ sufficient.</p>
 <span>  by_years <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="op">-</span><span class="va">canonicalName</span>, names_to <span class="op">=</span> <span class="st">"year"</span>, values_to <span class="op">=</span> <span class="st">"count"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="op">-</span><span class="va">query_name</span>, names_to <span class="op">=</span> <span class="st">"year"</span>, values_to <span class="op">=</span> <span class="st">"count"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="co"># Visualize temporal trends for the occurrences of taxa</span></span>
+<span><span class="co"># Visualize temporal trends for the occurences of taxa</span></span>
 <span><span class="va">gbif_years</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">count</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span>, color <span class="op">=</span> <span class="va">canonicalName</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">count</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span>, color <span class="op">=</span> <span class="va">query_name</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">gbif_years</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span><span class="op">)</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -604,14 +616,14 @@ sufficient.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggrepel</span><span class="fu">::</span><span class="fu"><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">geom_text_repel</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">gbif_years</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>, <span class="va">canonicalName</span><span class="op">)</span>, count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span>, year <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">canonicalName</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>, hjust <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>    data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">gbif_years</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>, <span class="va">query_name</span><span class="op">)</span>, count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span>, year <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">query_name</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>, hjust <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>    direction <span class="op">=</span> <span class="st">"y"</span>, size <span class="op">=</span> <span class="fl">3</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html" class="external-link">xlim</a></span><span class="op">(</span><span class="fl">2010</span>, <span class="fl">2026</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-6-1.png" alt="Line plot showing GBIF occurrence counts over time for multiple taxa. Each taxon is represented by a colored line with points. Dotted lines link points with NA in the temporal timeline. Taxon names are shown as text labels on the right side of the plot. The y-axis shows occurrence counts on a log scale." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-6-1.png" alt="Line plot showing GBIF occurrence counts over time for multiple taxa. Each taxon is represented by a colored line with points. Dotted lines link points with NA in the temporal timeline. Taxon names are shown as text labels on the right side of the plot. The y-axis shows occurrence counts on a log scale." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-6
 </p>
 </div>
@@ -627,9 +639,9 @@ plot of chunk unnamed-chunk-6
 <div class="popup-header">
 <strong>Warnings</strong>
 </div>
-<pre class="popup-pre">#&gt; Warning: Removed 144 rows containing missing values or values outside the scale
-#&gt; range (`geom_line()`).
-#&gt; Warning: Removed 144 rows containing missing values or values outside the scale range
+<pre class="popup-pre">#&gt; Warning: Removed 190 rows containing missing values or values outside the scale range
+#&gt; (`geom_line()`).
+#&gt; Warning: Removed 190 rows containing missing values or values outside the scale range
 #&gt; (`geom_point()`).
 </pre>
 </div>
@@ -637,12 +649,12 @@ plot of chunk unnamed-chunk-6
 <code class="sourceCode R"><span><span class="va">gbif_years_cumsum</span> <span class="op">&lt;-</span> <span class="va">gbif_years</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">canonicalName</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">query_name</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>cum_count <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/replace_na.html" class="external-link">replace_na</a></span><span class="op">(</span><span class="va">count</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">gbif_years_cumsum</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">cum_count</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  color <span class="op">=</span> <span class="va">canonicalName</span></span>
+<span>  color <span class="op">=</span> <span class="va">query_name</span></span>
 <span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -656,13 +668,13 @@ plot of chunk unnamed-chunk-6
 <span>    data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
 <span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span></span>
 <span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">gbif_years_cumsum</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>        <span class="va">canonicalName</span></span>
+<span>        <span class="va">query_name</span></span>
 <span>      <span class="op">)</span>,</span>
 <span>      cum_count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">cum_count</span><span class="op">)</span>,</span>
 <span>      year <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html" class="external-link">first</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span></span>
-<span>      label <span class="op">=</span> <span class="va">canonicalName</span>,</span>
+<span>      label <span class="op">=</span> <span class="va">query_name</span>,</span>
 <span>      x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    hjust <span class="op">=</span> <span class="fl">0</span>, direction <span class="op">=</span> <span class="st">"y"</span>, size <span class="op">=</span> <span class="fl">3</span></span>
@@ -670,7 +682,7 @@ plot of chunk unnamed-chunk-6
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html" class="external-link">xlim</a></span><span class="op">(</span><span class="fl">2008</span>, <span class="fl">2026</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-7-1.png" alt="Line plot showing cumulative GBIF occurrence counts over time (2008-2026) for multiple taxa. Each taxon is represented by a colored line with points showing cumulative growth. Taxon names are labeled on the right side of the plot in italic font." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-7-1.png" alt="Line plot showing cumulative GBIF occurrence counts over time (2008-2026) for multiple taxa. Each taxon is represented by a colored line with points showing cumulative growth. Taxon names are labeled on the right side of the plot in italic font." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-7
 </p>
 </div>
@@ -715,7 +727,7 @@ plot of chunk unnamed-chunk-7
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-8-1.png" alt="Scatter plot comparing the number of sequences (x-axis, log scale) to GBIF occurrence counts (y-axis, log scale) for each taxon. Taxon names are shown in italic font near each point." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-8-1.png" alt="Scatter plot comparing the number of sequences (x-axis, log scale) to GBIF occurrence counts (y-axis, log scale) for each taxon. Taxon names are shown in italic font near each point." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-8
 </p>
 </div>
@@ -740,6 +752,8 @@ plot of chunk unnamed-chunk-8
 #&gt; Number of filtered-out ASV 18
 #&gt; Number of kept ASV 2
 #&gt; Number of kept samples 137
+#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; •  →
 #&gt; ℹ Start the computation of Ossicaulis lachnopus
 </pre>
 </div>
@@ -762,31 +776,6 @@ plot of chunk unnamed-chunk-8
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_tax_gbif_pq.html">plot_tax_gbif_pq</a></span><span class="op">(</span><span class="fu"><a href="../reference/select_taxa_pq.html">select_taxa_pq</a></span><span class="op">(</span><span class="va">data_clean</span>, taxnames <span class="op">=</span> <span class="st">"Ossicaulis lachnopus"</span><span class="op">)</span>,</span>
 <span>  interactive_plot <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; |--------------------------------------------|
-#&gt; | Total number (all records)    :        227 |
-#&gt; | Kept records                  :        206 |
-#&gt; |--------------------------------------------|
-#&gt; | Kept records according to parameters:
-#&gt; | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download starting...
-#&gt; 
-------------- #1 (100%...) [K
-#&gt; ...Records (XY) filtering summary:
-#&gt; ----------------------------------------------
-#&gt;                     step removed remaining
-#&gt;          Grain filtering       3       203
-#&gt;       Duplicated records      73       130
-#&gt;          Absence records       0       130
-#&gt;          Basis selection      49        81
-#&gt;  Establishment selection       0        81
-#&gt;               Time frame       0        81
-#&gt;        Identical records       0        81
-#&gt;         Raster centroids       0        81
-#&gt; 
-#&gt; Initial records         : 206
-#&gt; Total removed           : 125
-#&gt; Final records (XY)      : 81
-#&gt; ----------------------------------------------
-#&gt; Final records (no XY)   : 0</code></pre>
 <pre><code><span><span class="co">#&gt; [[1]]</span></span></code></pre>
 </div>
 </div>
@@ -804,76 +793,29 @@ plot of chunk unnamed-chunk-8
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ℹ Start the computation of Ossicaulis lachnopus
+<pre class="popup-pre">#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; •  →
+#&gt; ℹ Start the computation of Ossicaulis lachnopus
+#&gt; 
 #&gt; ℹ Start the computation of Basidiodendron eyrei
 </pre>
 </div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">distribution_maps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_tax_gbif_pq.html">plot_tax_gbif_pq</a></span><span class="op">(</span></span>
 <span>  taxnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Ossicaulis lachnopus"</span>, <span class="st">"Basidiodendron eyrei"</span><span class="op">)</span>,</span>
 <span>  n_occur <span class="op">=</span> <span class="fl">1000</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; |--------------------------------------------|
-#&gt; | Total number (all records)    :        227 |
-#&gt; | Kept records                  :        206 |
-#&gt; |--------------------------------------------|
-#&gt; | Kept records according to parameters:
-#&gt; | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download starting...
-#&gt; 
-------------- #1 (100%...) [K
-#&gt; ...Records (XY) filtering summary:
-#&gt; ----------------------------------------------
-#&gt;                     step removed remaining
-#&gt;          Grain filtering       3       203
-#&gt;       Duplicated records      73       130
-#&gt;          Absence records       0       130
-#&gt;          Basis selection      49        81
-#&gt;  Establishment selection       0        81
-#&gt;               Time frame       0        81
-#&gt;        Identical records       0        81
-#&gt;         Raster centroids       0        81
-#&gt; 
-#&gt; Initial records         : 206
-#&gt; Total removed           : 125
-#&gt; Final records (XY)      : 81
-#&gt; ----------------------------------------------
-#&gt; Final records (no XY)   : 0</code></pre>
-<pre><code>#&gt; |--------------------------------------------|
-#&gt; | Total number (all records)    :       1165 |
-#&gt; | Kept records                  :        857 |
-#&gt; |--------------------------------------------|
-#&gt; | Kept records according to parameters:
-#&gt; | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Basidiodendron eyrei: download starting...
-#&gt; 
-------------- #1 (100%...) [K
-#&gt; ...Records (XY) filtering summary:
-#&gt; ----------------------------------------------
-#&gt;                     step removed remaining
-#&gt;          Grain filtering      27       830
-#&gt;       Duplicated records     295       535
-#&gt;          Absence records       0       535
-#&gt;          Basis selection     286       249
-#&gt;  Establishment selection       0       249
-#&gt;               Time frame       0       249
-#&gt;        Identical records       0       249
-#&gt;         Raster centroids       0       249
-#&gt; 
-#&gt; Initial records         : 857
-#&gt; Total removed           : 608
-#&gt; Final records (XY)      : 249
-#&gt; ----------------------------------------------
-#&gt; Final records (no XY)   : 0</code></pre>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">distribution_maps</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-10-1.png" alt="Static world map showing the geographic distribution of GBIF occurrence records for Ossicaulis lachnopus and Basidiodendron eyrei. Points on the map represent up to 1000 occurrence locations for each species. Color indicates the type of record (e.g. human observation or material sample)." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-10-1.png" alt="Static world map showing the geographic distribution of GBIF occurrence records for Ossicaulis lachnopus and Basidiodendron eyrei. Points on the map represent up to 1000 occurrence locations for each species. Color indicates the type of record (e.g. human observation or material sample)." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-10
 </p>
 </div>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">distribution_maps</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
 <div class="figure">
-<img src="figures/unnamed-chunk-10-2.png" alt="Static world map showing the geographic distribution of GBIF occurrence records for Ossicaulis lachnopus and Basidiodendron eyrei. Points on the map represent up to 1000 occurrence locations for each species. Color indicates the type of record (e.g. human observation or material sample)." width="100%"><p class="caption">
+<img src="figures/gbif-functions-unnamed-chunk-10-2.png" alt="Static world map showing the geographic distribution of GBIF occurrence records for Ossicaulis lachnopus and Basidiodendron eyrei. Points on the map represent up to 1000 occurrence locations for each species. Color indicates the type of record (e.g. human observation or material sample)." width="100%"><p class="caption">
 plot of chunk unnamed-chunk-10
 </p>
 </div>
@@ -902,14 +844,51 @@ plot of chunk unnamed-chunk-10
 #&gt; Number of filtered-out ASV 17
 #&gt; Number of kept ASV 3
 #&gt; Number of kept samples 137
+#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; •  →
 #&gt; ℹ Finding GBIF occurrence for Ossicaulis lachnopus
+#&gt; 
+#&gt; ℹ Ossicaulis lachnopus has 216 georeferenced GBIF records.
+#&gt; 
+#&gt; |--------------------------------------------|
+#&gt; | Total number (all records)    :        237 |
+#&gt; | Kept records                  :        216 |
+#&gt; |--------------------------------------------|
+#&gt; 
+#&gt; | Kept records according to parameters:
+#&gt; 
+#&gt; | spatial_issue = FALSE, has_xy = TRUE
+#&gt; 
+#&gt; ...GBIF records of Ossicaulis lachnopus: download of sample starting...
+#&gt; 
+#&gt; ...Records (XY) filtering summary:
+#&gt; ----------------------------------------------
+#&gt; 
+#&gt; Initial records         : 216
+#&gt; Total removed           : 125
+#&gt; Final records (XY)      : 91
+#&gt; ----------------------------------------------
+#&gt; Final records (no XY)   : 0
 #&gt; ℹ Starting range computation for Ossicaulis lachnopus
-#&gt; ! Not enough occurrence data for Ossicaulis lachnopus
-#&gt; ! Not enough occurrence data to plot Ossicaulis lachnopus
 #&gt; ℹ Finding GBIF occurrence for Basidiodendron eyrei
+#&gt; ℹ Basidiodendron eyrei has 891 georeferenced GBIF records.
+#&gt; |--------------------------------------------|
+#&gt; | Total number (all records)    :       1197 |
+#&gt; | Kept records                  :        890 |
+#&gt; |--------------------------------------------|
+#&gt; | Kept records according to parameters:
+#&gt; | spatial_issue = FALSE, has_xy = TRUE
+#&gt; ...GBIF records of Basidiodendron eyrei: download of sample starting...
+#&gt; 
+#&gt; ...Records (XY) filtering summary:
+#&gt; ----------------------------------------------
+#&gt; 
+#&gt; Initial records         : 890
+#&gt; Total removed           : 611
+#&gt; Final records (XY)      : 279
+#&gt; ----------------------------------------------
+#&gt; Final records (no XY)   : 0
 #&gt; ℹ Starting range computation for Basidiodendron eyrei
-#&gt; ! Not enough occurrence data for Basidiodendron eyrei
-#&gt; ! Not enough occurrence data to plot Basidiodendron eyrei
 </pre>
 </div>
 <div id="warn-popup-unnamed-chunk-11" class="popup" role="dialog" aria-hidden="true" onclick="event.stopPropagation();">
@@ -927,67 +906,43 @@ plot of chunk unnamed-chunk-10
 #&gt; metadata columns contains NA.
 </pre>
 </div>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_clean_range</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/range_bioreg_pq.html">range_bioreg_pq</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/select_taxa_pq.html">select_taxa_pq</a></span><span class="op">(</span><span class="va">data_clean</span>,</span>
 <span>    taxnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Ossicaulis lachnopus"</span>, <span class="st">"Basidiodendron eyrei"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  make_plot <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; |--------------------------------------------|
-#&gt; | Total number (all records)    :        227 |
-#&gt; | Kept records                  :        206 |
-#&gt; |--------------------------------------------|
-#&gt; | Kept records according to parameters:
-#&gt; | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Ossicaulis lachnopus: download of sample starting...
-#&gt; 
-------------- #1 (100%...) [K
-#&gt; ...Records (XY) filtering summary:
-#&gt; ----------------------------------------------
-#&gt;                     step removed remaining
-#&gt;          Grain filtering       3       203
-#&gt;       Duplicated records      73       130
-#&gt;          Absence records       0       130
-#&gt;          Basis selection      49        81
-#&gt;  Establishment selection       0        81
-#&gt;               Time frame       0        81
-#&gt;        Identical records       0        81
-#&gt;         Raster centroids       0        81
-#&gt; 
-#&gt; Initial records         : 206
-#&gt; Total removed           : 125
-#&gt; Final records (XY)      : 81
-#&gt; ----------------------------------------------
-#&gt; Final records (no XY)   : 0</code></pre>
-<pre><code>#&gt; |--------------------------------------------|
-#&gt; | Total number (all records)    :       1165 |
-#&gt; | Kept records                  :        857 |
-#&gt; |--------------------------------------------|
-#&gt; | Kept records according to parameters:
-#&gt; | spatial_issue = FALSE, has_xy = TRUE...GBIF records of Basidiodendron eyrei: download of sample starting...
-#&gt; 
-------------- #1 (100%...) [K
-#&gt; ...Records (XY) filtering summary:
-#&gt; ----------------------------------------------
-#&gt;                     step removed remaining
-#&gt;          Grain filtering      27       830
-#&gt;       Duplicated records     295       535
-#&gt;          Absence records       0       535
-#&gt;          Basis selection     286       249
-#&gt;  Establishment selection       0       249
-#&gt;               Time frame       0       249
-#&gt;        Identical records       0       249
-#&gt;         Raster centroids       0       249
-#&gt; 
-#&gt; Initial records         : 857
-#&gt; Total removed           : 608
-#&gt; Final records (XY)      : 249
-#&gt; ----------------------------------------------
-#&gt; Final records (no XY)   : 0</code></pre>
+<pre><code>#&gt; 
+------------- #1 (100%..)</code></pre>
+<pre><code><span><span class="co">#&gt;                     step removed remaining</span></span>
+<span><span class="co">#&gt;          Grain filtering       3       213</span></span>
+<span><span class="co">#&gt;       Duplicated records      73       140</span></span>
+<span><span class="co">#&gt;          Absence records       0       140</span></span>
+<span><span class="co">#&gt;          Basis selection      49        91</span></span>
+<span><span class="co">#&gt;  Establishment selection       0        91</span></span>
+<span><span class="co">#&gt;               Time frame       0        91</span></span>
+<span><span class="co">#&gt;        Identical records       0        91</span></span>
+<span><span class="co">#&gt;         Raster centroids       0        91</span></span></code></pre>
+<pre><code>#&gt; 
+------------- #1 (100%..)</code></pre>
+<pre><code><span><span class="co">#&gt;                     step removed remaining</span></span>
+<span><span class="co">#&gt;          Grain filtering      27       863</span></span>
+<span><span class="co">#&gt;       Duplicated records     291       572</span></span>
+<span><span class="co">#&gt;          Absence records       0       572</span></span>
+<span><span class="co">#&gt;          Basis selection     293       279</span></span>
+<span><span class="co">#&gt;  Establishment selection       0       279</span></span>
+<span><span class="co">#&gt;               Time frame       0       279</span></span>
+<span><span class="co">#&gt;        Identical records       0       279</span></span>
+<span><span class="co">#&gt;         Raster centroids       0       279</span></span></code></pre>
 </div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_clean_range</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt; NULL</span></span></code></pre>
+<div class="figure">
+<img src="figures/gbif-functions-unnamed-chunk-12-1.png" alt="Biogeographic range analysis plot showing the distribution of occurrence records across different biogeographic regions for Basidiodendron eyrei." width="100%"><p class="caption">
+plot of chunk unnamed-chunk-12
+</p>
+</div>
 </div>
 <div class="section level3">
 <h3 id="ecoregion-validation">Ecoregion Validation<a class="anchor" aria-label="anchor" href="#ecoregion-validation"></a>
@@ -1004,49 +959,26 @@ plot of chunk unnamed-chunk-10
 <div class="popup-header">
 <strong>Messages</strong>
 </div>
-<pre class="popup-pre">#&gt; ℹ Ecoregion layer "eco_terra" is not bundled with taxinfo.
-#&gt;   Downloading it once (~50 MB) to '/home/adrien/.cache/R/taxinfo'.
-#&gt; eco_terra directory does not exist or contains no .shp files. 
-#&gt;             
-#&gt;  [/home/adrien/.cache/R/taxinfo/eco_terra/eco_terra] will be created and data will be downloaded.
-#&gt;             
-#&gt;  Downloading data...
-#&gt; 
-#&gt; Preparing to download ecoregion eco_terra 
-#&gt;  data file to: /home/adrien/.cache/R/taxinfo
-#&gt; 
-#&gt; Downloaded: eco_terra
-#&gt; 
-#&gt; Description: Terrestrial Ecoregions of the World
-#&gt; 
-#&gt; Unzipped: eco_terra 
-#&gt;  saved to: /home/adrien/.cache/R/taxinfo/eco_terra 
-#&gt;  removed:  eco_terra.zip
-#&gt; 
-#&gt; ℹ Fetching GBIF occurrences for Xylobolus subpileatus
+<pre class="popup-pre">#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#&gt; •  →
 </pre>
 </div>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/tax_check_ecoregion.html">tax_check_ecoregion</a></span><span class="op">(</span></span>
 <span>  taxnames <span class="op">=</span> <span class="st">"Xylobolus subpileatus"</span>,</span>
 <span>  longitudes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.3522</span>, <span class="fl">4.2</span><span class="op">)</span>,</span>
 <span>  latitudes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">48.8566</span>, <span class="fl">33</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; $taxon_ecoregions</span></span>
-<span><span class="co">#&gt; # A tibble: 91 × 6</span></span>
-<span><span class="co">#&gt;    taxon_name            ECO_NAME                 biome realm n_occur prop_occur</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;                 &lt;chr&gt;                    &lt;chr&gt; &lt;chr&gt;   &lt;int&gt;      &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 Xylobolus subpileatus Lower New England / Nor… Temp… Near…     124      0.124</span></span>
-<span><span class="co">#&gt;  2 Xylobolus subpileatus Pannonian Mixed Forests  Temp… Pale…      65      0.065</span></span>
-<span><span class="co">#&gt;  3 Xylobolus subpileatus Isthmian-Pacific Moist … Trop… Neot…      56      0.056</span></span>
-<span><span class="co">#&gt;  4 Xylobolus subpileatus Florida Peninsula        Temp… Near…      53      0.053</span></span>
-<span><span class="co">#&gt;  5 Xylobolus subpileatus Piedmont                 Temp… Near…      53      0.053</span></span>
-<span><span class="co">#&gt;  6 Xylobolus subpileatus North Atlantic Coast     Temp… Near…      46      0.046</span></span>
-<span><span class="co">#&gt;  7 Xylobolus subpileatus East Gulf Coastal Plain  Temp… Near…      43      0.043</span></span>
-<span><span class="co">#&gt;  8 Xylobolus subpileatus Cumberlands And Souther… Temp… Near…      38      0.038</span></span>
-<span><span class="co">#&gt;  9 Xylobolus subpileatus Upper East Gulf Coastal… Temp… Near…      34      0.034</span></span>
-<span><span class="co">#&gt; 10 Xylobolus subpileatus Trans-Mexican Volcanic … Trop… Neot…      27      0.027</span></span>
-<span><span class="co">#&gt; # ℹ 81 more rows</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 6</span></span>
+<span><span class="co">#&gt;   taxon_name            ECO_NAME                  biome realm n_occur prop_occur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                 &lt;chr&gt;                     &lt;chr&gt; &lt;chr&gt;   &lt;int&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Xylobolus subpileatus Canary Islands Dry Woodl… Medi… Pale…       2      0.222</span></span>
+<span><span class="co">#&gt; 2 Xylobolus subpileatus English Lowlands Beech F… Temp… Pale…       2      0.222</span></span>
+<span><span class="co">#&gt; 3 Xylobolus subpileatus Po Basin Mixed Forests    Temp… Pale…       2      0.222</span></span>
+<span><span class="co">#&gt; 4 Xylobolus subpileatus Alps Conifer And Mixed F… Temp… Pale…       1      0.111</span></span>
+<span><span class="co">#&gt; 5 Xylobolus subpileatus Italian Sclerophyllous A… Medi… Pale…       1      0.111</span></span>
+<span><span class="co">#&gt; 6 Xylobolus subpileatus Western European Broadle… Temp… Pale…       1      0.111</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $points_ecoregion</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
@@ -1061,197 +993,27 @@ plot of chunk unnamed-chunk-10
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $ecoregion</span></span>
 <span><span class="co">#&gt; $ecoregion$`Xylobolus subpileatus`</span></span>
-<span><span class="co">#&gt;                            Lower New England / Northern Piedmont </span></span>
-<span><span class="co">#&gt;                                                              124 </span></span>
-<span><span class="co">#&gt;                                          Pannonian Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                               65 </span></span>
-<span><span class="co">#&gt;                                   Isthmian-Pacific Moist Forests </span></span>
-<span><span class="co">#&gt;                                                               56 </span></span>
-<span><span class="co">#&gt;                                                Florida Peninsula </span></span>
-<span><span class="co">#&gt;                                                               53 </span></span>
-<span><span class="co">#&gt;                                                         Piedmont </span></span>
-<span><span class="co">#&gt;                                                               53 </span></span>
-<span><span class="co">#&gt;                                             North Atlantic Coast </span></span>
-<span><span class="co">#&gt;                                                               46 </span></span>
-<span><span class="co">#&gt;                                          East Gulf Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               43 </span></span>
-<span><span class="co">#&gt;                        Cumberlands And Southern Ridge And Valley </span></span>
-<span><span class="co">#&gt;                                                               38 </span></span>
-<span><span class="co">#&gt;                                    Upper East Gulf Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               34 </span></span>
-<span><span class="co">#&gt;                     Trans-Mexican Volcanic Belt Pine-Oak Forests </span></span>
-<span><span class="co">#&gt;                                                               27 </span></span>
-<span><span class="co">#&gt;                                    Upper West Gulf Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               26 </span></span>
-<span><span class="co">#&gt;                                  Gulf Coast Prairies And Marshes </span></span>
-<span><span class="co">#&gt;                                                               25 </span></span>
-<span><span class="co">#&gt;                                 Mississippi River Alluvial Plain </span></span>
-<span><span class="co">#&gt;                                                               25 </span></span>
-<span><span class="co">#&gt;                                              Southern Blue Ridge </span></span>
-<span><span class="co">#&gt;                                                               25 </span></span>
-<span><span class="co">#&gt;                                                      Great Lakes </span></span>
-<span><span class="co">#&gt;                                                               22 </span></span>
-<span><span class="co">#&gt;                                          North Central Tillplain </span></span>
-<span><span class="co">#&gt;                                                               22 </span></span>
-<span><span class="co">#&gt;                                       Talamancan Montane Forests </span></span>
-<span><span class="co">#&gt;                                                               18 </span></span>
-<span><span class="co">#&gt;                     Corsican Montane Broadleaf And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                               17 </span></span>
-<span><span class="co">#&gt;                                                           Ozarks </span></span>
-<span><span class="co">#&gt;                                                               17 </span></span>
-<span><span class="co">#&gt;                                          Chesapeake Bay Lowlands </span></span>
-<span><span class="co">#&gt;                                                               14 </span></span>
-<span><span class="co">#&gt;                                          West Gulf Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               14 </span></span>
-<span><span class="co">#&gt;                                     South Atlantic Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               13 </span></span>
-<span><span class="co">#&gt;                                        Central Tallgrass Prairie </span></span>
-<span><span class="co">#&gt;                                                               12 </span></span>
-<span><span class="co">#&gt;                                       Mid-Atlantic Coastal Plain </span></span>
-<span><span class="co">#&gt;                                                               12 </span></span>
-<span><span class="co">#&gt;                            Sierra Madre De Chiapas Moist Forests </span></span>
-<span><span class="co">#&gt;                                                               12 </span></span>
-<span><span class="co">#&gt;                              Western Himalayan Broadleaf Forests </span></span>
-<span><span class="co">#&gt;                                                               12 </span></span>
-<span><span class="co">#&gt;                                             Interior Low Plateau </span></span>
-<span><span class="co">#&gt;                                                               11 </span></span>
-<span><span class="co">#&gt;                      Crosstimbers And Southern Tallgrass Prairie </span></span>
-<span><span class="co">#&gt;                                                                8 </span></span>
-<span><span class="co">#&gt;                Italian Sclerophyllous And Semi-Deciduous Forests </span></span>
-<span><span class="co">#&gt;                                                                8 </span></span>
-<span><span class="co">#&gt;                               Costa Rican Seasonal Moist Forests </span></span>
-<span><span class="co">#&gt;                                                                7 </span></span>
-<span><span class="co">#&gt;                                        Western Allegheny Plateau </span></span>
-<span><span class="co">#&gt;                                                                7 </span></span>
-<span><span class="co">#&gt;                                       Central Appalachian Forest </span></span>
-<span><span class="co">#&gt;                                                                6 </span></span>
-<span><span class="co">#&gt;                               Himalayan Subtropical Pine Forests </span></span>
-<span><span class="co">#&gt;                                                                6 </span></span>
-<span><span class="co">#&gt;                                          Oaxacan Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                6 </span></span>
-<span><span class="co">#&gt;                                     Central American Dry Forests </span></span>
-<span><span class="co">#&gt;                                                                5 </span></span>
-<span><span class="co">#&gt;                             Eastern Australian Temperate Forests </span></span>
-<span><span class="co">#&gt;                                                                5 </span></span>
-<span><span class="co">#&gt;                                 Osage Plains/Flint Hills Prairie </span></span>
-<span><span class="co">#&gt;                                                                5 </span></span>
-<span><span class="co">#&gt;             Tyrrhenian-Adriatic Sclerophyllous And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                5 </span></span>
-<span><span class="co">#&gt;                                               Ouachita Mountains </span></span>
-<span><span class="co">#&gt;                                                                4 </span></span>
-<span><span class="co">#&gt;                           Sierra Madre Oriental Pine-Oak Forests </span></span>
-<span><span class="co">#&gt;                                                                4 </span></span>
-<span><span class="co">#&gt; Southwest Iberian Mediterranean Sclerophyllous And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                4 </span></span>
-<span><span class="co">#&gt;                                             Balkan Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                                           High Allegheny Plateau </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                                  Isthmian-Atlantic Moist Forests </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                                              Jalisco Dry Forests </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                                 Northwestern Thorn Scrub Forests </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                            Sierra Madre Del Sur Pine-Oak Forests </span></span>
-<span><span class="co">#&gt;                                                                3 </span></span>
-<span><span class="co">#&gt;                                                Bajío Dry Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                         Canary Islands Dry Woodlands And Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                          Chiapas Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                  Dinaric Mountains Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                   East African Montane Moorlands </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                Iberian Sclerophyllous And Semi-Deciduous Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                 Kayah-Karen Montane Rain Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                             Kazakh Forest Steppe </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                 Magdalena Valley Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                  Northwestern Himalayan Alpine Shrub And Meadows </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                           Po Basin Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                     Southern Pacific Dry Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                       Taiheiyo Evergreen Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                      Western Himalayan Subalpine Conifer Forests </span></span>
-<span><span class="co">#&gt;                                                                2 </span></span>
-<span><span class="co">#&gt;                                   Albertine Rift Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                   Alps Conifer And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                               Balsas Dry Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                         Cantabrian Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                     Cauca Valley Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                Central American Pine-Oak Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                   Central European Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                         Central Mexican Matorral </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                                 Columbia Plateau </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                      Crete Mediterranean Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                   English Lowlands Beech Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                        Ethiopian Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                       Ethiopian Montane Grasslands And Woodlands </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                     Huang He Plain Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                   Northern Appalachian / Acadian </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                Northern Zanzibar-Inhambane Coastal Forest Mosaic </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                           Northwest Russian-Novaya Zemlya Tundra </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                              Northwestern Andean Montane Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;          Nujiang Langcang Gorge Alpine Conifer And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                   Pindus Mountains Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                            Prairie-Forest Border </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                               Pyrenees Conifer And Mixed Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                 Queensland Tropical Rain Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                         Sierra Madre Occidental Pine-Oak Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                                   Sonoran Desert </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                            Superior Mixed Forest </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                           Tamaulipan Thorn Scrub </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                    Upper Gangetic Plains Moist Deciduous Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                               Western European Broadleaf Forests </span></span>
-<span><span class="co">#&gt;                                                                1 </span></span>
-<span><span class="co">#&gt;                                  Western Guinean Lowland Forests </span></span>
-<span><span class="co">#&gt;                                                                1</span></span></code></pre>
+<span><span class="co">#&gt;          Canary Islands Dry Woodlands And Forests </span></span>
+<span><span class="co">#&gt;                                                 2 </span></span>
+<span><span class="co">#&gt;                    English Lowlands Beech Forests </span></span>
+<span><span class="co">#&gt;                                                 2 </span></span>
+<span><span class="co">#&gt;                            Po Basin Mixed Forests </span></span>
+<span><span class="co">#&gt;                                                 2 </span></span>
+<span><span class="co">#&gt;                    Alps Conifer And Mixed Forests </span></span>
+<span><span class="co">#&gt;                                                 1 </span></span>
+<span><span class="co">#&gt; Italian Sclerophyllous And Semi-Deciduous Forests </span></span>
+<span><span class="co">#&gt;                                                 1 </span></span>
+<span><span class="co">#&gt;                Western European Broadleaf Forests </span></span>
+<span><span class="co">#&gt;                                                 1</span></span></code></pre>
 </div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="session-information">Session information<a class="anchor" aria-label="anchor" href="#session-information"></a>
 </h2>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt; R version 4.6.0 (2026-04-24)</span></span>
+<pre><code><span><span class="co">#&gt; R version 4.6.1 (2026-06-24)</span></span>
 <span><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
 <span><span class="co">#&gt; Running under: Pop!_OS 24.04 LTS</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1260,12 +1022,12 @@ plot of chunk unnamed-chunk-10
 <span><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; locale:</span></span>
-<span><span class="co">#&gt;  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              </span></span>
-<span><span class="co">#&gt;  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    </span></span>
-<span><span class="co">#&gt;  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   </span></span>
-<span><span class="co">#&gt;  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 </span></span>
+<span><span class="co">#&gt;  [1] LC_CTYPE=fr_FR.UTF-8       LC_NUMERIC=C              </span></span>
+<span><span class="co">#&gt;  [3] LC_TIME=fr_FR.UTF-8        LC_COLLATE=fr_FR.UTF-8    </span></span>
+<span><span class="co">#&gt;  [5] LC_MONETARY=fr_FR.UTF-8    LC_MESSAGES=fr_FR.UTF-8   </span></span>
+<span><span class="co">#&gt;  [7] LC_PAPER=fr_FR.UTF-8       LC_NAME=C                 </span></span>
 <span><span class="co">#&gt;  [9] LC_ADDRESS=C               LC_TELEPHONE=C            </span></span>
-<span><span class="co">#&gt; [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       </span></span>
+<span><span class="co">#&gt; [11] LC_MEASUREMENT=fr_FR.UTF-8 LC_IDENTIFICATION=C       </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; time zone: Europe/Paris</span></span>
 <span><span class="co">#&gt; tzcode source: system (glibc)</span></span>
@@ -1274,56 +1036,57 @@ plot of chunk unnamed-chunk-10
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] taxinfo_0.1.2      MiscMetabar_0.16.8 dplyr_1.2.1        ggplot2_4.0.3     </span></span>
-<span><span class="co">#&gt; [5] phyloseq_1.56.0   </span></span>
+<span><span class="co">#&gt; [1] purrr_1.2.2             taxinfo_0.5.0.9000      MiscMetabar_0.19.0.9000</span></span>
+<span><span class="co">#&gt; [4] dplyr_1.2.1             ggplot2_4.0.4           phyloseq_1.56.0        </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;   [1] RColorBrewer_1.1-3      wk_0.9.5                jsonlite_2.0.0         </span></span>
-<span><span class="co">#&gt;   [4] magrittr_2.0.5          farver_2.1.2            CoordinateCleaner_3.0.1</span></span>
-<span><span class="co">#&gt;   [7] vctrs_0.7.3             multtest_2.68.0         RCurl_1.98-1.19        </span></span>
-<span><span class="co">#&gt;  [10] base64enc_0.1-6         terra_1.9-27            htmltools_0.5.9        </span></span>
-<span><span class="co">#&gt;  [13] forcats_1.0.1           curl_7.1.0              s2_1.1.11              </span></span>
-<span><span class="co">#&gt;  [16] raster_3.6-32           divent_0.5-4            KernSmooth_2.23-26     </span></span>
-<span><span class="co">#&gt;  [19] htmlwidgets_1.6.4       plyr_1.8.9              zoo_1.8-15             </span></span>
-<span><span class="co">#&gt;  [22] uuid_1.2-2              whisker_0.4.1           igraph_2.3.2           </span></span>
+<span><span class="co">#&gt;   [4] magrittr_2.0.5          CoordinateCleaner_3.0.1 farver_2.1.2           </span></span>
+<span><span class="co">#&gt;   [7] vctrs_0.7.3             multtest_2.68.0         RCurl_1.98-1.20        </span></span>
+<span><span class="co">#&gt;  [10] base64enc_0.1-6         terra_1.9-60            htmltools_0.5.9        </span></span>
+<span><span class="co">#&gt;  [13] forcats_1.0.1           curl_8.2.0              s2_1.1.13              </span></span>
+<span><span class="co">#&gt;  [16] raster_3.6-32           divent_0.6-0            KernSmooth_2.23-27     </span></span>
+<span><span class="co">#&gt;  [19] htmlwidgets_1.6.4       plyr_1.8.9              zoo_1.9-1              </span></span>
+<span><span class="co">#&gt;  [22] uuid_1.2-2              whisker_0.4.1           igraph_2.3.4           </span></span>
 <span><span class="co">#&gt;  [25] lifecycle_1.0.5         iterators_1.0.14        pkgconfig_2.0.3        </span></span>
-<span><span class="co">#&gt;  [28] Matrix_1.7-5            R6_2.6.1                fastmap_1.2.0          </span></span>
-<span><span class="co">#&gt;  [31] rbibutils_2.4.1         digest_0.6.39           mapview_2.11.4         </span></span>
-<span><span class="co">#&gt;  [34] S4Vectors_0.50.1        leafem_0.2.5            textshaping_1.0.5      </span></span>
-<span><span class="co">#&gt;  [37] crosstalk_1.2.2         vegan_2.7-5             labeling_0.4.3         </span></span>
-<span><span class="co">#&gt;  [40] urltools_1.7.3.1        httr_1.4.8              NMOF_2.11-0            </span></span>
-<span><span class="co">#&gt;  [43] mgcv_1.9-4              compiler_4.6.0          proxy_0.4-29           </span></span>
-<span><span class="co">#&gt;  [46] bit64_4.8.2             withr_3.0.2             brew_1.0-10            </span></span>
-<span><span class="co">#&gt;  [49] S7_0.2.2                DBI_1.3.0               maps_3.4.3             </span></span>
-<span><span class="co">#&gt;  [52] MASS_7.3-65             gbif.range_1.6.0        leaflet_2.2.3          </span></span>
-<span><span class="co">#&gt;  [55] classInt_0.4-11         biomformat_1.40.0       permute_0.9-10         </span></span>
-<span><span class="co">#&gt;  [58] oai_0.4.0               tools_4.6.0             units_1.0-1            </span></span>
-<span><span class="co">#&gt;  [61] otel_0.2.0              ape_5.8-1               zip_3.0.0              </span></span>
-<span><span class="co">#&gt;  [64] rgbif_3.8.5             satellite_1.0.6         glue_1.8.1             </span></span>
-<span><span class="co">#&gt;  [67] nlme_3.1-169            grid_4.6.0              sf_1.1-1               </span></span>
-<span><span class="co">#&gt;  [70] cluster_2.1.8.2         reshape2_1.4.5          ade4_1.7-24            </span></span>
-<span><span class="co">#&gt;  [73] generics_0.1.4          leaflet.providers_3.0.0 gtable_0.3.6           </span></span>
-<span><span class="co">#&gt;  [76] tzdb_0.5.0              class_7.3-23            tidyr_1.3.2            </span></span>
-<span><span class="co">#&gt;  [79] data.table_1.18.4       hms_1.1.4               sp_2.2-1               </span></span>
-<span><span class="co">#&gt;  [82] xml2_1.5.2              utf8_1.2.6              XVector_0.52.0         </span></span>
-<span><span class="co">#&gt;  [85] BiocGenerics_0.58.1     ggrepel_0.9.8           foreach_1.5.2          </span></span>
-<span><span class="co">#&gt;  [88] pillar_1.11.1           stringr_1.6.0           vroom_1.7.1            </span></span>
-<span><span class="co">#&gt;  [91] rglobi_0.3.4            splines_4.6.0           lattice_0.22-9         </span></span>
-<span><span class="co">#&gt;  [94] survival_3.8-6          FNN_1.1.4.1             gmp_0.7-5.1            </span></span>
-<span><span class="co">#&gt;  [97] bit_4.6.0               tidyselect_1.2.1        Biostrings_2.80.1      </span></span>
-<span><span class="co">#&gt; [100] knitr_1.51              IRanges_2.46.0          Seqinfo_1.2.0          </span></span>
-<span><span class="co">#&gt; [103] svglite_2.2.2           crul_1.6.0              stats4_4.6.0           </span></span>
-<span><span class="co">#&gt; [106] xfun_0.58               wikitaxa_0.5.0          Biobase_2.72.0         </span></span>
-<span><span class="co">#&gt; [109] taxize_0.10.1           leafpop_0.1.0           stringi_1.8.7          </span></span>
-<span><span class="co">#&gt; [112] lazyeval_0.2.3          evaluate_1.0.5          codetools_0.2-20       </span></span>
-<span><span class="co">#&gt; [115] httpcode_0.3.0          tibble_3.3.1            cli_3.6.6              </span></span>
-<span><span class="co">#&gt; [118] RcppParallel_5.1.11-2   systemfonts_1.3.2       Rdpack_2.6.6           </span></span>
-<span><span class="co">#&gt; [121] jquerylib_0.1.4         Rcpp_1.1.1-1.1          rnaturalearth_1.2.0    </span></span>
-<span><span class="co">#&gt; [124] triebeard_0.4.1         png_0.1-9               parallel_4.6.0         </span></span>
-<span><span class="co">#&gt; [127] readr_2.2.0             openalexR_3.0.1         mclust_6.1.2           </span></span>
-<span><span class="co">#&gt; [130] ClusterR_1.3.6          WikipediR_1.7.1         bitops_1.0-9           </span></span>
-<span><span class="co">#&gt; [133] scales_1.4.0            e1071_1.7-17            purrr_1.2.2            </span></span>
-<span><span class="co">#&gt; [136] crayon_1.5.3            geosphere_1.6-8         rlang_1.2.0</span></span></code></pre>
+<span><span class="co">#&gt;  [28] Matrix_1.7-6            R6_2.6.1                fastmap_1.2.0          </span></span>
+<span><span class="co">#&gt;  [31] magic_1.6-1-1           rbibutils_2.4.1         digest_0.6.39          </span></span>
+<span><span class="co">#&gt;  [34] mapview_2.11.4          S4Vectors_0.50.3        leafem_0.2.5           </span></span>
+<span><span class="co">#&gt;  [37] textshaping_1.1.0       crosstalk_1.2.2         vegan_2.7-8            </span></span>
+<span><span class="co">#&gt;  [40] labeling_0.4.3          urltools_1.7.3.1        abind_1.4-8            </span></span>
+<span><span class="co">#&gt;  [43] NMOF_2.12-0             httr_1.4.9              mgcv_1.9-5             </span></span>
+<span><span class="co">#&gt;  [46] compiler_4.6.1          proxy_0.4-29            bit64_4.8.6            </span></span>
+<span><span class="co">#&gt;  [49] withr_3.0.3             brew_1.0-10             S7_1.0.0               </span></span>
+<span><span class="co">#&gt;  [52] DBI_1.4.0               maps_3.4.4              MASS_7.3-66            </span></span>
+<span><span class="co">#&gt;  [55] gbif.range_1.9.2        leaflet_2.2.3           classInt_0.4-11        </span></span>
+<span><span class="co">#&gt;  [58] biomformat_1.40.0       permute_0.10-1          oai_0.4.0              </span></span>
+<span><span class="co">#&gt;  [61] tools_4.6.1             units_1.0-1             otel_0.3.0             </span></span>
+<span><span class="co">#&gt;  [64] ape_5.8-1               rgbif_3.9.0             glue_1.8.1             </span></span>
+<span><span class="co">#&gt;  [67] satellite_1.0.6         nlme_3.1-172            grid_4.6.1             </span></span>
+<span><span class="co">#&gt;  [70] sf_1.1-3                cluster_2.1.8.3         reshape2_1.4.5         </span></span>
+<span><span class="co">#&gt;  [73] ade4_1.7-24             generics_0.1.4          leaflet.providers_3.0.0</span></span>
+<span><span class="co">#&gt;  [76] gtable_0.3.6            tzdb_0.5.0              class_7.3-24           </span></span>
+<span><span class="co">#&gt;  [79] tidyr_1.3.2             data.table_1.18.6.1     hms_1.1.4              </span></span>
+<span><span class="co">#&gt;  [82] sp_2.2-4                xml2_1.6.0              utf8_1.2.6             </span></span>
+<span><span class="co">#&gt;  [85] XVector_0.52.0          BiocGenerics_0.58.1     ggrepel_0.9.8          </span></span>
+<span><span class="co">#&gt;  [88] foreach_1.5.2           pillar_1.11.1           stringr_1.6.0          </span></span>
+<span><span class="co">#&gt;  [91] vroom_1.7.1             rglobi_0.3.6            splines_4.6.1          </span></span>
+<span><span class="co">#&gt;  [94] lattice_0.23-1          FNN_1.1.4.1             gmp_0.7-5.1            </span></span>
+<span><span class="co">#&gt;  [97] survival_3.8-13         bit_4.6.0               tidyselect_1.2.1       </span></span>
+<span><span class="co">#&gt; [100] Biostrings_2.80.2       knitr_1.52              IRanges_2.46.0         </span></span>
+<span><span class="co">#&gt; [103] Seqinfo_1.2.0           svglite_2.2.2           crul_1.6.0             </span></span>
+<span><span class="co">#&gt; [106] stats4_4.6.1            xfun_0.63               wikitaxa_0.5.0         </span></span>
+<span><span class="co">#&gt; [109] Biobase_2.72.0          taxize_0.10.1           leafpop_0.1.0          </span></span>
+<span><span class="co">#&gt; [112] stringi_1.8.9           lazyeval_0.2.3          evaluate_1.0.5         </span></span>
+<span><span class="co">#&gt; [115] codetools_0.2-20        httpcode_0.3.0          tibble_3.3.1           </span></span>
+<span><span class="co">#&gt; [118] cli_3.6.6               RcppParallel_6.2.1      geometry_0.5.2         </span></span>
+<span><span class="co">#&gt; [121] systemfonts_1.3.4       Rdpack_2.6.6            jquerylib_0.1.4        </span></span>
+<span><span class="co">#&gt; [124] Rcpp_1.1.2              rnaturalearth_1.2.0     triebeard_0.4.1        </span></span>
+<span><span class="co">#&gt; [127] png_0.1-9               parallel_4.6.1          readr_2.2.0            </span></span>
+<span><span class="co">#&gt; [130] openalexR_3.1.2         mclust_6.1.4            ClusterR_1.3.7         </span></span>
+<span><span class="co">#&gt; [133] WikipediR_1.7.1         bitops_1.1-0            scales_1.4.0           </span></span>
+<span><span class="co">#&gt; [136] e1071_1.7-17            crayon_1.5.3            geosphere_1.6-8        </span></span>
+<span><span class="co">#&gt; [139] rlang_1.3.0</span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

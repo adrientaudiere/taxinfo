@@ -14,6 +14,7 @@ tax_get_wk_info_pq(
   taxonomic_rank = "currentCanonicalSimple",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   verbose = TRUE,
   languages_pages = NULL,
   time_to_sleep = 0.3,
@@ -56,6 +57,14 @@ tax_get_wk_info_pq(
 
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object (default: NULL).
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - verbose:
 
@@ -121,7 +130,8 @@ if add_to_phyloseq = TRUE, with new column(s) in the tax_table. The
 tibble contains the following columns: - \`lang\`: Number of languages
 in which the taxon has a wikipedia page - \`page_length\`: Mean length
 of the wikipedia pages (in characters) - \`page_views\`: Total number of
-page views over the last 'n_days' days - \`taxon_id\`: Wikidata taxon
+page views over the last 'n_days' days (\`NA\` when a page-view request
+fails, e.g. when the API throttles it) - \`taxon_id\`: Wikidata taxon
 identifier (e.g. "Q10723171" for Stereum ostrea) - \`taxa_name\`:
 Taxonomic name used to query wikipedia
 
@@ -133,13 +143,13 @@ for a review of the concept). Taxa with only genus name are discarded.
 
 ## See also
 
-\[tax_get_wk_lang()\], \[tax_get_wk_pages_info()\], \[tax_photo_pq()\]
+\[tax_get_wk_lang()\], \[tax_get_wk_pages_info()\], \[tax_photos_pq()\]
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 
 wk_info <- tax_get_wk_info_pq(subset_taxa_pq(
   data_fungi_mini_cleanNames,

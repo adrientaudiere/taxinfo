@@ -21,7 +21,7 @@ proportion of occurrences per (taxon, ecoregion). Use
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,10 @@ proportion of occurrences per (taxon, ecoregion). Use
 <span>  saturation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  batch_size <span class="op">=</span> <span class="fl">250</span>,</span>
 <span>  min_points <span class="op">=</span> <span class="fl">100</span>,</span>
-<span>  patience <span class="op">=</span> <span class="fl">2</span></span>
+<span>  patience <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  gbif_higherrank <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  gbif_kingdom <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -103,9 +106,16 @@ is issued when a taxon exceeded `n_occur`).</p></dd>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>(character, default `"search"`). How GBIF occurrences are
-fetched, passed to [tax_gbif_occur_coords()]. Ecoregion profiling defaults to
-the credential-free, per-taxon-capped `"search"` path; set `"download"` (or
-`"download_sql"`) to use the Download API (**requires GBIF credentials**).</p></dd>
+fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
+no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
+GBIF credentials are available**: a single download request for all taxa
+is much lighter for the GBIF infrastructure than repeated searches, and
+`n_occur` is then a random sample of all the records.
+With `"search"`, the `n_occur` records are the first ones returned by GBIF,
+**not a random sample**: they can come from a few datasets and countries
+(e.g. the first 300 records of *Amanita muscaria* are from the United
+States, New Zealand and Portugal), so an ecoregion where a widespread
+taxon does occur can be missing from the result.</p></dd>
 
 
 <dt id="arg-min-nb-occur">min_nb_occur<a class="anchor" aria-label="anchor" href="#arg-min-nb-occur"></a></dt>
@@ -168,6 +178,33 @@ fetched per taxon before the saturation rule is allowed to fire.</p></dd>
 <dd><p>(numeric, default `2`). Number of consecutive batches
 without a new ecoregion tolerated before fetching stops.</p></dd>
 
+
+<dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
+<dd><p>(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.</p></dd>
+
+
+<dt id="arg-gbif-higherrank">gbif_higherrank<a class="anchor" aria-label="anchor" href="#arg-gbif-higherrank"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).</p></dd>
+
+
+<dt id="arg-gbif-kingdom">gbif_kingdom<a class="anchor" aria-label="anchor" href="#arg-gbif-kingdom"></a></dt>
+<dd><p>(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -177,6 +214,22 @@ without a new ecoregion tolerated before fetching stops.</p></dd>
  joins do not silently drop them. When the saturation early-stop ran,
  `attr(result, "saturation")` holds one row per fetched taxon
  (`taxon_name`, `n_points`, `n_ecoregions`, `n_batches`, `status`).</p>
+    </div>
+    <div class="section level2">
+    <h2 id="coordinate-cleaning">Coordinate cleaning<a class="anchor" aria-label="anchor" href="#coordinate-cleaning"></a></h2>
+
+
+<p>With `clean_coord = TRUE`, the occurrences are converted to a plain data
+frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+Given a tibble that holds several species, the outlier test of
+CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
+species, then removes the flagged row numbers from the whole table. The
+outliers of one species are thus removed from another one: the result
+depends on the order of the rows, and a taxon with few records can lose all
+of them when it is queried along with a taxon with many records. Results
+obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+affected, e.g. a number of occurrences that decreases when the search
+radius increases.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

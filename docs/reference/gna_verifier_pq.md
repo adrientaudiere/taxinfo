@@ -22,6 +22,7 @@ gna_verifier_pq(
   verbose = TRUE,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   genus_species_canonical_col = TRUE,
   year_col = TRUE,
   id_col = FALSE,
@@ -31,7 +32,7 @@ gna_verifier_pq(
   authorship_col = TRUE,
   discard_NA = TRUE,
   problematic_chars = "[?\\\\#|&]",
-  clean_problematic_chars = FALSE,
+  clean_problematic_chars = TRUE,
   force_recompute = FALSE,
   species_only = TRUE,
   max_age_days = 365
@@ -62,7 +63,9 @@ gna_verifier_pq(
   For example, 1=Catalogue of Life, 3=ITIS, 4=NCBI, 5=Index Fungorum,
   11=GBIF backbone, 13=Catalogue of Life XR and 210=TaxRef. The
   \`vignette("data-sources")\` article lists the data source matching
-  each function of taxinfo.
+  each function of taxinfo. The function stops for an id that is not in
+  \[taxize::gna_data_sources()\] (the check is skipped when this list
+  cannot be fetched).
 
   \*\*Use a single data source.\*\* With several ids, such as \`c(1,
   12)\`, the GNA Verifier picks the best match of each name from
@@ -126,9 +129,9 @@ gna_verifier_pq(
   \`genusEpithet\`/\`specificEpithet\` when
   \`genus_species_canonical_col = TRUE\`, \`namePublishedInYear\` when
   \`year_col = TRUE\`, authorship columns when \`authorship_col =
-  TRUE\`), plus a column \`taxa_names_in_phyloseq\` with the original
-  taxon name from the phyloseq object (or \`NULL\` when \`taxnames\` is
-  provided directly).
+  TRUE\`), plus a column \`taxa_names_in_phyloseq\`, identical to
+  \`submittedName\` unless \`taxnames\` is a named vector: it then holds
+  the names of the vector.
 
   \- If TRUE return a phyloseq object with amended slot \`@taxtable\`.
   Cannot be TRUE if \`taxnames\` is provided. At least three new columns
@@ -143,12 +146,20 @@ gna_verifier_pq(
   Other columns can be added depending on the parameters:
   \`genus_species_canonical_col\` (adds "genusEpithet",
   "specificEpithet", and "genusSpeciesEpithet"), \`year_col\`,
-  \`id_col\`, \`data_source_col\`, \`authorship\`.
+  \`id_col\`, \`data_source_col\`, \`authorship_col\`.
 
 - col_prefix:
 
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object (default: NULL).
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - genus_species_canonical_col:
 
@@ -237,14 +248,14 @@ gna_verifier_pq(
 
 - clean_problematic_chars:
 
-  (logical, default \`FALSE\`) If \`TRUE\`, cells in the
-  \`taxonomic_rank\` columns that match \`problematic_chars\` are
-  replaced with \`NA\` (when \`physeq\` is provided) and matching names
-  are filtered out (when \`taxnames\` is provided) before verification.
-  If \`FALSE\` (the default), a warning is issued listing the
-  problematic names but they are sent as-is – this will likely cause an
-  error in \[taxize::gna_verifier()\]. Set to \`TRUE\` to handle them
-  automatically, or clean the data upstream (e.g. with
+  (logical, default \`TRUE\`) If \`TRUE\` (the default), the names that
+  match \`problematic_chars\` are not sent to the GNA Verifier: a
+  warning lists them and they get \`NA\` in the new columns. The
+  \`tax_table\` keeps its original names. If \`FALSE\`, a warning lists
+  the problematic names and they are sent as they are: the batch query
+  can then fail, in which case the names are verified one at a time
+  (slower, with a second warning) and the problematic ones get no match.
+  The data can also be cleaned upstream (e.g. with
   \[MiscMetabar::simplify_taxo()\]).
 
 - force_recompute:
@@ -255,8 +266,9 @@ gna_verifier_pq(
   \`new_cols\` when \`col_prefix\` is \`NULL\`) before performing the
   verification. This is useful when re-running \`gna_verifier_pq()\` on
   a phyloseq that already contains result columns from a previous call.
-  If \`FALSE\`, existing columns are left in place, which can cause
-  duplicate-column errors in \`tax_table()\` on re-runs.
+  Same effect as \`overwrite = TRUE\`, kept for backward compatibility.
+  If both are \`FALSE\`, a second run on the same phyloseq stops (see
+  \`overwrite\`).
 
 - species_only:
 
@@ -279,7 +291,10 @@ gna_verifier_pq(
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object
-with new columns (see param add_to_phyloseq) in the tax_table slot.
+with new columns (see param add_to_phyloseq) in the tax_table slot. The
+tibble holds one row per distinct submitted name, in the order of
+submission: a name for which the GNA Verifier returns nothing (or that
+\`clean_problematic_chars\` removed) gets a row of \`NA\`.
 
 ## Details
 

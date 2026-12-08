@@ -8,9 +8,9 @@ alt="lifecycle-experimental"\>\</a\>
 Internal key-builder shared by \[taxonomic_rank_to_taxnames()\] (the
 query side) and \[augment_tax_table()\] (the merge side). It pastes the
 \`taxonomic_rank\` column(s) of a \`tax_table\` into a single name per
-taxon and applies the same \`"NA NA"\` / \`" NA"\` cleanup, so that the
-names sent to an external database and the join key used to merge the
-results back are guaranteed to be identical.
+taxon and drops the missing cells in the same way, so that the names
+sent to an external database and the join key used to merge the results
+back are guaranteed to be identical.
 
 Unlike \[taxonomic_rank_to_taxnames()\], this helper never discards or
 de-duplicates rows: it returns exactly one (possibly empty) string per

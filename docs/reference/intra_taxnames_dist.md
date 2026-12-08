@@ -39,7 +39,9 @@ intra_taxnames_dist(
 
   Character. Name of the taxonomy column(s) containing taxonomic
   assignments to compute intra-taxa distances. Can be a vector of two
-  columns (e.g. c("Genus", "Species"), the default).
+  columns (e.g. c("Genus", "Species"), the default). Names without a
+  space (e.g. a genus alone) are discarded: a single column of uninomial
+  names such as \`"Genus"\` gives an empty table.
 
 - verbose:
 
@@ -69,7 +71,8 @@ intra_taxnames_dist(
 
 - ...:
 
-  Additional arguments to pass to \`DECIPHER::AlignSeqs()\`
+  Additional arguments to pass to \[MiscMetabar::align_pq()\], which
+  sends them to the aligner (\`DECIPHER::AlignSeqs()\` or MAFFT).
 
 ## Value
 

@@ -30,9 +30,14 @@ fetch_occur_for_taxa(
 
 - method:
 
-  (character, default \`"download"\`). How occurrences are fetched: -
-  \`"download"\`: a single \[rgbif::occ_download()\] request for all
-  taxa at once (no 100,000-record cap, mints a citable DOI).
+  (character, default \`"download"\`). How occurrences are fetched.
+  \*\*Prefer \`"download"\` whenever GBIF credentials are available\*\*:
+  a single asynchronous request for all taxa is much lighter for the
+  GBIF infrastructure than repeated \[rgbif::occ_search()\] calls, it is
+  not capped, it mints a citable DOI and \`n_occur\` is then a random
+  sample of all the records. Keep \`"search"\` for quick looks at a few
+  taxa. - \`"download"\`: a single \[rgbif::occ_download()\] request for
+  all taxa at once (no 100,000-record cap, mints a citable DOI).
   \*\*Requires GBIF credentials\*\* (see
   \[check_gbif_credentials()\]). - \`"download_sql"\`:
   \[rgbif::occ_download_sql()\] with server-side column selection and
@@ -43,7 +48,8 @@ fetch_occur_for_taxa(
   rank (\`HIGHERRANK\`); use \`"download"\` if you need full
   hierarchical coverage. - \`"search"\`: the legacy per-taxon
   \[rgbif::occ_search()\] loop (fast, capped at 100,000 records, no
-  credentials).
+  credentials). The \`n_occur\` records are the first ones returned by
+  GBIF, \*\*not a random sample\*\*.
 
 - n_occur:
 

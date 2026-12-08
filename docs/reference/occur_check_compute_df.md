@@ -26,7 +26,8 @@ occur_check_compute_df(
 
 - gbif_taxa:
 
-  (tibble) Resolved taxa with \`usageKey\` and \`canonicalName\`.
+  (tibble) Resolved taxa with \`usageKey\` and \`verbatim_name\` (the
+  submitted name, which keys the result: see \[augment_tax_table()\]).
 
 - world_counts:
 

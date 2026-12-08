@@ -47,7 +47,7 @@ receive `NA` (not found in the database) rather than `FALSE` (a real
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -114,6 +114,7 @@ receive `NA` (not found in the database) rather than `FALSE` (a real
 <span>  faprotax_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"FAPROTAX.txt"</span>, package <span class="op">=</span> <span class="st">"taxinfo"</span><span class="op">)</span>,</span>
 <span>  tax_levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Kingdom"</span>, <span class="st">"Phylum"</span>, <span class="st">"Class"</span>, <span class="st">"Order"</span>, <span class="st">"Family"</span>, <span class="st">"Genus"</span>, <span class="st">"Species"</span><span class="op">)</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="st">"faprotax_"</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  binary <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  valid_word_symbols <span class="op">=</span> <span class="st">"-"</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -145,6 +146,14 @@ skipped.</p></dd>
 <dt id="arg-col-prefix">col_prefix<a class="anchor" aria-label="anchor" href="#arg-col-prefix"></a></dt>
 <dd><p>(Character, default `"faprotax_"`) Prefix applied to all
 columns added to the `tax_table`.</p></dd>
+
+
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
 
 
 <dt id="arg-binary">binary<a class="anchor" aria-label="anchor" href="#arg-binary"></a></dt>

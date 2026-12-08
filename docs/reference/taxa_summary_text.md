@@ -30,7 +30,7 @@ taxa_summary_text(
 
 - taxnames:
 
-  (optional) A character vector of taxonomic names.
+  (required) A character vector of taxonomic names.
 
 - taxonomic_rank:
 
@@ -44,13 +44,14 @@ taxa_summary_text(
 
 - min_nb_seq:
 
-  minimum number of sequences by OTUs by samples to take into count this
-  OTUs in this sample. For example, if min_nb_seq=2,each value of 2 or
-  less in the OTU table will not count in the venn diagram
+  (numeric, default 0) Minimum number of sequences by OTUs by samples to
+  take into count this OTUs in this sample. For example, if
+  min_nb_seq=2, each value below 2 in the OTU table is set to 0 before
+  the summary.
 
 - ...:
 
-  Additional arguments to pass to \[subset_taxa_pq()\].
+  Additional arguments to pass to \[MiscMetabar::subset_taxa_pq()\].
 
 ## Value
 

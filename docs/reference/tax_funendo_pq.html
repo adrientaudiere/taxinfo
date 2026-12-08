@@ -41,7 +41,7 @@ names) fall back to all the FunEndo records of their genus. The column
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,6 +109,7 @@ names) fall back to all the FunEndo records of their genus. The column
 <span>  max_levels <span class="op">=</span> <span class="fl">30</span>,</span>
 <span>  collapse <span class="op">=</span> <span class="st">" | "</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="st">"fe_"</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
@@ -164,6 +165,14 @@ distinct values of a multi-valued field into one string.</p></dd>
 <dt id="arg-col-prefix">col_prefix<a class="anchor" aria-label="anchor" href="#arg-col-prefix"></a></dt>
 <dd><p>(Character, default `"fe_"`) Prefix added to every new
 column of the `tax_table`.</p></dd>
+
+
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
 
 
 <dt id="arg-add-to-phyloseq">add_to_phyloseq<a class="anchor" aria-label="anchor" href="#arg-add-to-phyloseq"></a></dt>

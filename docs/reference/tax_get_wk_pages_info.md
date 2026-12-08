@@ -29,8 +29,9 @@ tax_get_wk_pages_info(
 
 - taxon_id:
 
-  (Character string, required) The Wikidata taxon identifier (e.g.
-  "Q10723171" for Xylobolus subpileatus)
+  (Character string) The Wikidata taxon identifier; either \`taxon_id\`
+  or \`tib_list\` must be given (e.g. "Q10723171" for Xylobolus
+  subpileatus)
 
 - tib_list:
 
@@ -75,17 +76,21 @@ tax_get_wk_pages_info(
 
 - verbose:
 
-  (logical, default TRUE) If TRUE, prompt some messages.
+  (logical, default FALSE) If TRUE, prompt some messages.
 
 ## Value
 
 A list with two elements: - \`page_length\`: Mean length of the
 wikipedia pages (in characters) - \`page_views\`: Total number of page
-views over the last 'n_days' days
+views over the last 'n_days' days (\`NA\` when a page-view request
+fails, e.g. when the API throttles it)
+
+Both are \`0\` when the taxon has no page. \`NA\` is returned instead of
+the list when the computation fails.
 
 ## See also
 
-\[tax_get_wk_lang()\], \[tax_get_wk_info_pq()\], \[tax_photo_pq()\]
+\[tax_get_wk_lang()\], \[tax_get_wk_info_pq()\], \[tax_photos_pq()\]
 
 ## Author
 

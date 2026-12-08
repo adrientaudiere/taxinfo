@@ -64,16 +64,16 @@ intra_taxn_dist |>
 ```
 
     #>                            n_taxa mean_dist    min_dist  max_dist
-    #> Hyperphyscia adglutinata       15 0.1853030 0.003300330 0.3940397
-    #> Dacrymyces stenosporus         14 0.2673166 0.003278689 0.4824281
-    #> Eutypa spinosa                 13 0.1797748 0.006389776 0.3079470
-    #> Stereum ostrea                 13 0.1636422 0.005602241 0.4068966
-    #> Scytalidium lignicola          13 0.2563321 0.003205128 0.4700315
-    #> Penicillium brevicompactum     13 0.2586561 0.003257329 0.4899329
-    #> Scheffersomyces lignosus       11 0.2536107 0.005882353 0.4980843
+    #> Hyperphyscia adglutinata       15 0.1854036 0.003300330 0.3940397
+    #> Dacrymyces stenosporus         14 0.2672569 0.003278689 0.4856230
+    #> Eutypa spinosa                 13 0.2081162 0.006389776 0.3400000
+    #> Stereum ostrea                 13 0.1567858 0.005602241 0.4027778
+    #> Scytalidium lignicola          13 0.2581816 0.003205128 0.4579125
+    #> Penicillium brevicompactum     13 0.2573195 0.003257329 0.4899329
+    #> Scheffersomyces lignosus       11 0.2978331 0.005882353 0.4851190
     #> Angustimassarina acerina       10 0.2943042 0.003389831 0.4691358
     #> Xylodon raduloides              9 0.2416071 0.003030303 0.3971631
-    #> Pertusaria leioplaca            9 0.3217032 0.005602241 0.4166667
+    #> Pertusaria leioplaca            9 0.3204756 0.005602241 0.4487952
 
 ## Cluster taxa into SBC
 
@@ -121,7 +121,7 @@ track_wkflow(list(
     |:-------------|------------:|-----------:|----------:|
     |Raw physeq    |      1839124|        1420|        185|
     |Abundant taxa |      1660524|         420|        185|
-    |SBC           |       345218|         135|        178|
+    |SBC           |      1492265|         298|        185|
 
     <!-- KNITR_ASIS_OUTPUT_TOKEN -->```
 
@@ -131,11 +131,11 @@ track_wkflow(list(
     sbc_clusters$summary
 
     #>   n_taxnames n_taxa n_unassigned n_already_SBC n_taxa_to_cluster
-    #> 1        252   1334          720           147               467
+    #> 1        252   1334          720           138               476
     #>   avg_cluster_size avg_cluster_size_excluding_singleton n_new_SBC n_SBC mean_d
-    #> 1         2.177305                             3.459259       135   282    3.2
+    #> 1         1.408257                             1.597315       298   436   17.6
     #>   median_d
-    #> 1        3
+    #> 1       20
 
 ``` r
 summary_plot_pq(sbc_clusters$physeq_SBC)
@@ -143,7 +143,8 @@ summary_plot_pq(sbc_clusters$physeq_SBC)
 
 ![Summary visualization showing the distribution and characteristics of
 Species Bound Clusters (SBC) in the phyloseq object, including number of
-taxa, samples, and other key metrics.](figures/unnamed-chunk-5-1.png)
+taxa, samples, and other key
+metrics.](sbc_files/figure-html/unnamed-chunk-5-1.png)
 
 ## Visualize results
 
@@ -194,7 +195,7 @@ left_join(intra_taxn_dist, sbc_clusters$d_per_taxnames, by = "taxnames") |>
 parameter d (x-axis) and mean intra-taxonomic names distance (y-axis).
 Points are sized by number of taxa and colored by whether other
 taxonomic names are present in the
-cluster.](figures/unnamed-chunk-6-1.png)
+cluster.](sbc_files/figure-html/unnamed-chunk-6-1.png)
 
 ⚠
 
@@ -225,7 +226,8 @@ left_join(intra_taxn_dist, sbc_clusters$d_per_taxnames, by = "taxnames") |>
 ![Violin plot with jittered points showing the distribution of mean
 intra-taxonomic distance (x-axis) grouped by whether optimal d is NA
 (y-axis). Points are colored by optimal d value. A red vertical line
-marks the threshold at 0.03.](figures/unnamed-chunk-7-1.png)
+marks the threshold at
+0.03.](sbc_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Session information
 
@@ -242,12 +244,12 @@ sessionInfo()
     #> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
     #> 
     #> locale:
-    #>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
-    #>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
-    #>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
-    #>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+    #>  [1] LC_CTYPE=fr_FR.UTF-8       LC_NUMERIC=C              
+    #>  [3] LC_TIME=fr_FR.UTF-8        LC_COLLATE=fr_FR.UTF-8    
+    #>  [5] LC_MONETARY=fr_FR.UTF-8    LC_MESSAGES=fr_FR.UTF-8   
+    #>  [7] LC_PAPER=fr_FR.UTF-8       LC_NAME=C                 
     #>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
-    #> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+    #> [11] LC_MEASUREMENT=fr_FR.UTF-8 LC_IDENTIFICATION=C       
     #> 
     #> time zone: Europe/Paris
     #> tzcode source: system (glibc)
@@ -256,37 +258,37 @@ sessionInfo()
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] taxinfo_0.2.0.9000      MiscMetabar_0.17.0.9000 dplyr_1.2.1            
-    #> [4] ggplot2_4.0.3           phyloseq_1.56.0        
+    #> [1] taxinfo_0.5.0.9000      MiscMetabar_0.19.0.9000 dplyr_1.2.1            
+    #> [4] ggplot2_4.0.4           phyloseq_1.56.0        
     #> 
     #> loaded via a namespace (and not attached):
-    #>  [1] ade4_1.7-24           tidyselect_1.2.1      farver_2.1.2         
-    #>  [4] Biostrings_2.80.1     S7_0.2.2              bitops_1.0-9         
-    #>  [7] divent_0.5-4          fastmap_1.2.0         RCurl_1.98-1.19      
-    #> [10] digest_0.6.39         lifecycle_1.0.5       cluster_2.1.8.2      
-    #> [13] survival_3.8-6        magrittr_2.0.5        compiler_4.6.1       
-    #> [16] rlang_1.2.0           sass_0.4.10           tools_4.6.1          
-    #> [19] igraph_2.3.3          yaml_2.3.12           data.table_1.18.4    
-    #> [22] knitr_1.51            labeling_0.4.3        htmlwidgets_1.6.4    
-    #> [25] plyr_1.8.9            RColorBrewer_1.1-3    withr_3.0.3          
-    #> [28] purrr_1.2.2           BiocGenerics_0.58.1   desc_1.4.3           
-    #> [31] grid_4.6.1            stats4_4.6.1          multtest_2.68.0      
-    #> [34] biomformat_1.40.0     scales_1.4.0          iterators_1.0.14     
-    #> [37] MASS_7.3-65           cli_3.6.6             rmarkdown_2.31       
-    #> [40] vegan_2.7-5           crayon_1.5.3          ragg_1.5.2           
-    #> [43] generics_0.1.4        otel_0.2.0            RcppParallel_5.1.11-2
-    #> [46] reshape2_1.4.5        pbapply_1.7-4         DBI_1.3.0            
-    #> [49] ape_5.8-1             cachem_1.1.0          stringr_1.6.0        
-    #> [52] splines_4.6.1         parallel_4.6.1        XVector_0.52.0       
-    #> [55] vctrs_0.7.3           Matrix_1.7-5          jsonlite_2.0.0       
-    #> [58] IRanges_2.46.0        S4Vectors_0.50.1      ggrepel_0.9.8        
-    #> [61] systemfonts_1.3.2     foreach_1.5.2         rglobi_0.3.4         
-    #> [64] jquerylib_0.1.4       tidyr_1.3.2           glue_1.8.1           
-    #> [67] pkgdown_2.2.0         codetools_0.2-20      stringi_1.8.7        
-    #> [70] gtable_0.3.6          tibble_3.3.1          pillar_1.11.1        
-    #> [73] htmltools_0.5.9       Seqinfo_1.2.0         R6_2.6.1             
-    #> [76] textshaping_1.0.5     Rdpack_2.6.6          evaluate_1.0.5       
-    #> [79] lattice_0.22-9        Biobase_2.72.0        rbibutils_2.4.1      
-    #> [82] DECIPHER_3.8.0        bslib_0.11.0          Rcpp_1.1.1-1.1       
-    #> [85] nlme_3.1-169          permute_0.9-10        mgcv_1.9-4           
-    #> [88] xfun_0.58             fs_2.1.0              pkgconfig_2.0.3
+    #>  [1] ade4_1.7-24         tidyselect_1.2.1    farver_2.1.2       
+    #>  [4] Biostrings_2.80.2   S7_1.0.0            bitops_1.1-0       
+    #>  [7] divent_0.6-0        fastmap_1.2.0       RCurl_1.98-1.20    
+    #> [10] digest_0.6.39       lifecycle_1.0.5     cluster_2.1.8.3    
+    #> [13] survival_3.8-13     magrittr_2.0.5      compiler_4.6.1     
+    #> [16] rlang_1.3.0         sass_0.5.0          tools_4.6.1        
+    #> [19] igraph_2.3.4        yaml_2.3.12         data.table_1.18.6.1
+    #> [22] knitr_1.52          labeling_0.4.3      htmlwidgets_1.6.4  
+    #> [25] plyr_1.8.9          RColorBrewer_1.1-3  withr_3.0.3        
+    #> [28] purrr_1.2.2         BiocGenerics_0.58.1 desc_1.4.3         
+    #> [31] grid_4.6.1          stats4_4.6.1        multtest_2.68.0    
+    #> [34] biomformat_1.40.0   scales_1.4.0        iterators_1.0.14   
+    #> [37] MASS_7.3-66         cli_3.6.6           rmarkdown_2.32     
+    #> [40] vegan_2.7-8         crayon_1.5.3        ragg_1.5.2         
+    #> [43] generics_0.1.4      otel_0.3.0          RcppParallel_6.2.1 
+    #> [46] reshape2_1.4.5      pbapply_1.7-5       DBI_1.4.0          
+    #> [49] ape_5.8-1           cachem_1.1.0        stringr_1.6.0      
+    #> [52] splines_4.6.1       parallel_4.6.1      XVector_0.52.0     
+    #> [55] vctrs_0.7.3         Matrix_1.7-6        jsonlite_2.0.0     
+    #> [58] IRanges_2.46.0      S4Vectors_0.50.3    ggrepel_0.9.8      
+    #> [61] systemfonts_1.3.4   foreach_1.5.2       rglobi_0.3.6       
+    #> [64] jquerylib_0.1.4     tidyr_1.3.2         glue_1.8.1         
+    #> [67] pkgdown_2.2.1       codetools_0.2-20    stringi_1.8.9      
+    #> [70] gtable_0.3.6        tibble_3.3.1        pillar_1.11.1      
+    #> [73] htmltools_0.5.9     Seqinfo_1.2.0       R6_2.6.1           
+    #> [76] textshaping_1.1.0   Rdpack_2.6.6        evaluate_1.0.5     
+    #> [79] lattice_0.23-1      Biobase_2.72.0      rbibutils_2.4.1    
+    #> [82] DECIPHER_3.8.1      bslib_0.12.0        Rcpp_1.1.2         
+    #> [85] nlme_3.1-172        permute_0.10-1      mgcv_1.9-5         
+    #> [88] xfun_0.63           fs_2.1.0            pkgconfig_2.0.3

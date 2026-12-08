@@ -10,7 +10,8 @@ Compares name-verification results from two independent sources:
 - **GNA Verifier** (via \[taxize::gna_verifier()\]) with \`data_sources
   = 11\` (GBIF Backbone Taxonomy)
 
-- **rgbif backbone** (via \[rgbif::name_backbone_checklist()\])
+- **rgbif backbone** (via \[rgbif::name_backbone_checklist()\], on the
+  GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 
 Because the two services use different matching algorithms and update
 schedules, discrepancies highlight taxa that may need manual review. A
@@ -105,7 +106,7 @@ res$comparison |> filter(status == "mismatch")
 
 res$venn_plot
 
-res_taxref <- tax_crosscheck_gbif_pq(data_fungi, data_sources = 12)
+res_taxref <- tax_crosscheck_gbif_pq(data_fungi, data_sources = 210)
 
 # Cross-check a vector of names
 res2 <- tax_crosscheck_gbif_pq(taxnames = c(

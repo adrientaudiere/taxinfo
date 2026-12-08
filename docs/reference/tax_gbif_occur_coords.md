@@ -7,9 +7,10 @@ alt="lifecycle-experimental"\>\</a\>
 
 Retrieves georeferenced GBIF occurrences for each name in \`taxnames\`
 and returns them as a long tibble. Taxa are resolved to GBIF usage keys
-once via \[rgbif::name_backbone_checklist()\] (filtering on \`matchType
-with one of three methods (see \`method\`). Rows with missing
-coordinates are dropped.
+once via \[rgbif::name_backbone_checklist()\] (keeping the \`"EXACT"\`
+matches, and the \`"HIGHERRANK"\` ones with \`gbif_higherrank = TRUE\`),
+then occurrences are fetched with one of three methods (see \`method\`).
+Rows with missing coordinates are dropped.
 
 ## Usage
 
@@ -24,7 +25,9 @@ tax_gbif_occur_coords(
   geometry = NULL,
   clean_coord = FALSE,
   verbose = TRUE,
-  time_to_sleep = 0.3
+  time_to_sleep = 0.3,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 ```
 
@@ -43,9 +46,14 @@ tax_gbif_occur_coords(
 
 - method:
 
-  (character, default \`"download"\`). How occurrences are fetched: -
-  \`"download"\`: a single \[rgbif::occ_download()\] request for all
-  taxa at once (no 100,000-record cap, mints a citable DOI).
+  (character, default \`"download"\`). How occurrences are fetched.
+  \*\*Prefer \`"download"\` whenever GBIF credentials are available\*\*:
+  a single asynchronous request for all taxa is much lighter for the
+  GBIF infrastructure than repeated \[rgbif::occ_search()\] calls, it is
+  not capped, it mints a citable DOI and \`n_occur\` is then a random
+  sample of all the records. Keep \`"search"\` for quick looks at a few
+  taxa. - \`"download"\`: a single \[rgbif::occ_download()\] request for
+  all taxa at once (no 100,000-record cap, mints a citable DOI).
   \*\*Requires GBIF credentials\*\* (see
   \[check_gbif_credentials()\]). - \`"download_sql"\`:
   \[rgbif::occ_download_sql()\] with server-side column selection and
@@ -56,12 +64,14 @@ tax_gbif_occur_coords(
   rank (\`HIGHERRANK\`); use \`"download"\` if you need full
   hierarchical coverage. - \`"search"\`: the legacy per-taxon
   \[rgbif::occ_search()\] loop (fast, capped at 100,000 records, no
-  credentials).
+  credentials). The \`n_occur\` records are the first ones returned by
+  GBIF, \*\*not a random sample\*\*.
 
 - country:
 
-  (character, default \`NULL\`). Optional ISO2 country code used as a
-  server-side filter for the download methods (e.g. \`"FR"\`).
+  (character vector, default \`NULL\`). Optional ISO 3166-1 alpha-2
+  country codes (e.g. \`"FR"\` or \`c("FR", "CH")\`) used as a
+  server-side filter by the three methods.
 
 - year_gte, year_lte:
 
@@ -91,12 +101,49 @@ tax_gbif_occur_coords(
   \[rgbif::occ_search()\] calls to avoid GBIF rate-limiting. Only used
   when \`method = "search"\`.
 
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
+
 ## Value
 
 A tibble with columns \`taxon_name\`, \`usageKey\`,
 \`decimalLongitude\`, \`decimalLatitude\`, \`countryCode\`, \`year\`,
 \`gbifID\`. Taxa with zero valid occurrences are listed in
 \`attr(result, "missing_taxa")\`.
+
+## Coordinate cleaning
+
+With \`clean_coord = TRUE\`, the occurrences are converted to a plain
+data frame before they are passed to
+\[CoordinateCleaner::clean_coordinates()\]. Given a tibble that holds
+several species, the outlier test of CoordinateCleaner (seen in version
+3.0.1) numbers the rows within each species, then removes the flagged
+row numbers from the whole table. The outliers of one species are thus
+removed from another one: the result depends on the order of the rows,
+and a taxon with few records can lose all of them when it is queried
+along with a taxon with many records. Results obtained with
+\`clean_coord = TRUE\` and an earlier version of taxinfo may be
+affected, e.g. a number of occurrences that decreases when the search
+radius increases.
 
 ## See also
 

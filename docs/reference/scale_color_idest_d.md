@@ -35,7 +35,7 @@ scale_color_idest_d(
 
 - ...:
 
-  Additional arguments passed to \[ggplot2::scale_color_gradientn()\].
+  Additional arguments passed to \[ggplot2::discrete_scale()\].
 
 ## Value
 

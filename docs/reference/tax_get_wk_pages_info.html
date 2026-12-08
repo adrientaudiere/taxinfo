@@ -13,7 +13,7 @@ returned by [tax_get_wk_lang()].'><meta property="og:image" content="https://adr
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ returned by [tax_get_wk_lang()].</p>
 
 
 <dl><dt id="arg-taxon-id">taxon_id<a class="anchor" aria-label="anchor" href="#arg-taxon-id"></a></dt>
-<dd><p>(Character string, required) The Wikidata taxon identifier (e.g. "Q10723171" for Xylobolus subpileatus)</p></dd>
+<dd><p>(Character string) The Wikidata taxon identifier; either `taxon_id` or `tib_list` must be given (e.g. "Q10723171" for Xylobolus subpileatus)</p></dd>
 
 
 <dt id="arg-tib-list">tib_list<a class="anchor" aria-label="anchor" href="#arg-tib-list"></a></dt>
@@ -126,18 +126,21 @@ the end date is set to yesterday's date.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>(logical, default TRUE) If TRUE, prompt some messages.</p></dd>
+<dd><p>(logical, default FALSE) If TRUE, prompt some messages.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list with two elements:
  - `page_length`: Mean length of the wikipedia pages (in characters)
- - `page_views`: Total number of page views over the last 'n_days' days</p>
+ - `page_views`: Total number of page views over the last 'n_days' days
+   (`NA` when a page-view request fails, e.g. when the API throttles it)</p>
+<p>Both are `0` when the taxon has no page. `NA` is returned instead of the
+ list when the computation fails.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>[tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photo_pq()]</p></div>
+    <div class="dont-index"><p>[tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photos_pq()]</p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

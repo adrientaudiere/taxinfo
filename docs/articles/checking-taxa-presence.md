@@ -40,30 +40,29 @@ The main functions for checking taxa presence are:
 How many *Quercus robur* occurrences have been reported within 100km of
 Paris, France?
 
-🛈⚠
+🛈
 
 ×
 
 **Messages**
 
 ``` popup-pre
+#> ℹ Download key: 0007693-261203113834103
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> status: succeeded
+#> download is done, status: succeeded
+#> ✔ Download complete. Importing data...
+#> Download file size: 5.78 MB
+#> On disk at ./0007693-261203113834103.zip
 #> Reading 'ne_50m_land.zip' from naturalearth...
 #> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 955 occurrences remain(s)
+#> - 988 occurrences remain(s)
 #> - Total original: 1000
-#> - Retention rate: 95.5%
+#> - Retention rate: 98.8%
 #> 
-#> ✔ Found 755 occurrences for species Quercus robur:
+#> ✔ Found 864 occurrences for species Quercus robur:
 #> 
-#> • Closest occurrence: 7.82 km
-```
-
-×
-
-**Warnings**
-
-``` popup-pre
-#> Warning: [vect] guessed crs
+#> • Closest occurrence: 8.67 km
 ```
 
 ``` r
@@ -74,32 +73,31 @@ Q_rob_in_Paris <- tax_occur_check("Quercus robur", 2.3522, 48.8566, 100)
 Q_rob_in_Paris$count_in_radius
 ```
 
-    #> [1] 755
+    #> [1] 864
 
-🛈⚠
+🛈
 
 ×
 
 **Messages**
 
 ``` popup-pre
+#> ℹ Download key: 0007711-261203113834103
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> status: succeeded
+#> download is done, status: succeeded
+#> ✔ Download complete. Importing data...
+#> Download file size: 9.08 MB
+#> On disk at ./0007711-261203113834103.zip
 #> Reading 'ne_50m_land.zip' from naturalearth...
 #> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 870 occurrences remain(s)
+#> - 978 occurrences remain(s)
 #> - Total original: 1000
-#> - Retention rate: 87%
+#> - Retention rate: 97.8%
 #> 
-#> ✔ Found 667 occurrences for species Fagus sylvatica:
+#> ✔ Found 804 occurrences for species Fagus sylvatica:
 #> 
-#> • Closest occurrence: 8.3 km
-```
-
-×
-
-**Warnings**
-
-``` popup-pre
-#> Warning: [vect] guessed crs
+#> • Closest occurrence: 10.25 km
 ```
 
 ``` r
@@ -135,8 +133,13 @@ leaflet() |>
   leaflet::addCircleMarkers(2.3522, 48.8566, color = "orange", radius = 2, opacity = 1)
 ```
 
-    #> Error in `loadNamespace()`:
-    #> ! there is no package called 'webshot'
+![Interactive leaflet map centered on Paris showing GBIF occurrence
+points for Fagus sylvatica. Blue circles represent occurrence locations
+within a 50km radius, and an orange marker shows the center point at
+Paris coordinates (2.3522E,
+48.8566N).](figures/checking-taxa-presence-unnamed-chunk-3-1.png)
+
+plot of chunk unnamed-chunk-3
 
 ## Basic Occurrence Checking fo phyloseq object
 
@@ -149,13 +152,26 @@ leaflet() |>
 **Messages**
 
 ``` popup-pre
+#> ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
+#>   recent taxa:
+#>   TAXREF (id 210): last updated 2025-04-02
+#> ℹ Compare update dates at <https://verifier.globalnames.org/data_sources>.
 #> ✔ GNA verification summary:
+#> 
 #> • Total taxa in phyloseq: 20
+#> 
 #> • Taxa submitted for verification: 19
+#> 
 #> • Genus-level only taxa: 2
+#> 
 #> • Total matches found: 15
-#> • Synonyms: 4 (including 4 at genus level)
-#> • Accepted names: 11 (including 6 at genus level)
+#> 
+#> • Synonyms: 4 (including 0 uninomial)
+#> 
+#> • Accepted names: 11 (including 5 uninomial)
+#> 
+#> ℹ 5 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
+#>   (`species_only` = TRUE)
 #> Cleaning suppress 0 taxa and 6 samples.
 ```
 
@@ -173,7 +189,8 @@ data_clean <- prune_taxa(taxa = taxa_names(data_fungi_mini)[1:20], data_fungi_mi
 summary_plot_pq(data_clean)
 ```
 
-![Summary of a phyloseq object](figures/unnamed-chunk-4-1.png)
+![Summary of a phyloseq
+object](figures/checking-taxa-presence-unnamed-chunk-4-1.png)
 
 plot of chunk unnamed-chunk-4
 
@@ -185,7 +202,7 @@ head(data_clean@tax_table[, c("Genus", "Species", "currentCanonicalSimple")])
     #>       Genus        Species      currentCanonicalSimple
     #> ASV7  NA           NA           NA                    
     #> ASV8  "Stereum"    "ostrea"     "Stereum ostrea"      
-    #> ASV12 "Xylodon"    "raduloides" "Xylodon"             
+    #> ASV12 "Xylodon"    "raduloides" NA                    
     #> ASV18 "Stereum"    "ostrea"     "Stereum ostrea"      
     #> ASV25 "Ossicaulis" "lachnopus"  "Ossicaulis lachnopus"
     #> ASV26 "Stereum"    "hirsutum"   "Stereum hirsutum"
@@ -195,102 +212,35 @@ head(data_clean@tax_table[, c("Genus", "Species", "currentCanonicalSimple")])
 Check if taxa in your phyloseq object have been reported within a
 specific radius of your sampling location:
 
-🛈⚠
+🛈
 
 ×
 
 **Messages**
 
 ``` popup-pre
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007733-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.08 MB
+#> 
+#> On disk at ./0007733-261203113834103.zip
+#> 
 #> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 1 occurrences for species Stereum ostrea:
-#> 
-#> • Closest occurrence: 47.07 km
-#> 
-#> ! No occurrences found for Ossicaulis lachnopus
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 478 occurrences remain(s)
-#> - Total original: 491
-#> - Retention rate: 97.4%
-#> 
-#> ✔ Found 439 occurrences for species Stereum hirsutum:
-#> 
-#> • Closest occurrence: 8.3 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 3 occurrences remain(s)
-#> - Total original: 3
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 3 occurrences for species Basidiodendron eyrei:
-#> 
-#> • Closest occurrence: 55.36 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-#> 
-#> • Closest occurrence: 53 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 651 occurrences remain(s)
-#> - Total original: 673
-#> - Retention rate: 96.7%
-#> 
-#> ✔ Found 606 occurrences for species Fomes fomentarius:
-#> 
-#> • Closest occurrence: 8.17 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 28 occurrences remain(s)
-#> - Total original: 30
-#> - Retention rate: 93.3%
-#> 
-#> ✔ Found 28 occurrences for species Cerocorticium molare:
-#> 
-#> • Closest occurrence: 12.71 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 5 occurrences remain(s)
-#> - Total original: 5
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 5 occurrences for species Aporpium canescens:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 22 occurrences remain(s)
-#> - Total original: 22
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 22 occurrences for species Hypochnicium analogum:
-#> 
-#> • Closest occurrence: 52.86 km
-```
-
-×
-
-**Warnings**
-
-``` popup-pre
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
 ```
 
 ``` r
@@ -320,10 +270,10 @@ head(occurrence_check)
     #>   <chr>                              <dbl>               <dbl>            <dbl>
     #> 1 Stereum ostrea                         1               47.1              47.1
     #> 2 Ossicaulis lachnopus                   0               NA                NA  
-    #> 3 Stereum hirsutum                     439                8.3              57.2
+    #> 3 Stereum hirsutum                     421                8.3              57.1
     #> 4 Basidiodendron eyrei                   3               55.4              58.9
     #> 5 Sistotrema oblongisporum               1               53                53  
-    #> 6 Fomes fomentarius                    606                8.17             54.0
+    #> 6 Fomes fomentarius                    621                8.17             53.5
     #> # ℹ 6 more variables: total_count_in_world <dbl>, search_radius <dbl>,
     #> #   closest_point_lat <dbl>, closest_point_lon <dbl>, sample_point_lat <dbl>,
     #> #   sample_point_lon <dbl>
@@ -342,14 +292,15 @@ Here’s what occurrence checking results might look like:
 #> Warning: `scale_fill_idest_d()` was deprecated in taxinfo 0.2.0.
 #> ℹ Please use `ggplotpq::scale_fill_idest_d()` instead.
 #> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was generated.
+#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+#> generated.
 ```
 
 ![Horizontal bar chart showing GBIF occurrence counts for taxa within a
 100km radius around a sampling location. Bars are colored by genus and
 show the ratio of local occurrences (within radius) to total global
 occurrences. Taxa names are ordered by count in radius from lowest to
-highest.](figures/unnamed-chunk-7-1.png)
+highest.](figures/checking-taxa-presence-unnamed-chunk-7-1.png)
 
 plot of chunk unnamed-chunk-7
 
@@ -370,7 +321,8 @@ occurrence_check |>
 ![Horizontal bar chart showing mean distance to sampling location for
 each taxon. Bars are colored by genus and ordered by mean distance. Text
 labels show the closest distance in kilometers and the count of
-occurrences for each taxon.](figures/unnamed-chunk-8-1.png)
+occurrences for each
+taxon.](figures/checking-taxa-presence-unnamed-chunk-8-1.png)
 
 plot of chunk unnamed-chunk-8
 
@@ -397,302 +349,94 @@ Compare occurrence patterns at different spatial scales:
 **Messages**
 
 ``` popup-pre
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007735-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.05 MB
+#> 
+#> On disk at ./0007735-261203113834103.zip
+#> 
 #> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007733-261203113834103
 #> 
-#> ✔ Found 1 occurrences for species Stereum ostrea:
+#> ℹ Waiting for download to complete (this may take a few minutes)...
 #> 
-#> • Closest occurrence: 47.07 km
+#> status: succeeded
 #> 
-#> ! No occurrences found for Ossicaulis lachnopus
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.08 MB
+#> 
+#> On disk at ./0007733-261203113834103.zip
+#> 
 #> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 273 occurrences remain(s)
-#> - Total original: 286
-#> - Retention rate: 95.5%
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007738-261203113834103
 #> 
-#> ✔ Found 177 occurrences for species Stereum hirsutum:
+#> ℹ Waiting for download to complete (this may take a few minutes)...
 #> 
-#> • Closest occurrence: 8.3 km
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.21 MB
+#> 
+#> On disk at ./0007738-261203113834103.zip
+#> 
 #> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007739-261203113834103
 #> 
-#> ✔ Found 0 occurrences for species Basidiodendron eyrei:
+#> ℹ Waiting for download to complete (this may take a few minutes)...
 #> 
-#> • Closest occurrence: 55.36 km
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 12.8 MB
+#> 
+#> On disk at ./0007739-261203113834103.zip
+#> 
 #> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 0 occurrences for species Sistotrema oblongisporum:
-#> 
-#> • Closest occurrence: 53 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 448 occurrences remain(s)
-#> - Total original: 470
-#> - Retention rate: 95.3%
-#> 
-#> ✔ Found 223 occurrences for species Fomes fomentarius:
-#> 
-#> • Closest occurrence: 8.17 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 24 occurrences remain(s)
-#> - Total original: 24
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 17 occurrences for species Cerocorticium molare:
-#> 
-#> • Closest occurrence: 12.71 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 5 occurrences remain(s)
-#> - Total original: 5
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 0 occurrences for species Aporpium canescens:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 18 occurrences remain(s)
-#> - Total original: 18
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 0 occurrences for species Hypochnicium analogum:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 1 occurrences for species Stereum ostrea:
-#> 
-#> • Closest occurrence: 47.07 km
-#> 
-#> ! No occurrences found for Ossicaulis lachnopus
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 478 occurrences remain(s)
-#> - Total original: 491
-#> - Retention rate: 97.4%
-#> 
-#> ✔ Found 439 occurrences for species Stereum hirsutum:
-#> 
-#> • Closest occurrence: 8.3 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 3 occurrences remain(s)
-#> - Total original: 3
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 3 occurrences for species Basidiodendron eyrei:
-#> 
-#> • Closest occurrence: 55.36 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-#> 
-#> • Closest occurrence: 53 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 651 occurrences remain(s)
-#> - Total original: 673
-#> - Retention rate: 96.7%
-#> 
-#> ✔ Found 606 occurrences for species Fomes fomentarius:
-#> 
-#> • Closest occurrence: 8.17 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 28 occurrences remain(s)
-#> - Total original: 30
-#> - Retention rate: 93.3%
-#> 
-#> ✔ Found 28 occurrences for species Cerocorticium molare:
-#> 
-#> • Closest occurrence: 12.71 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 5 occurrences remain(s)
-#> - Total original: 5
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 5 occurrences for species Aporpium canescens:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 22 occurrences remain(s)
-#> - Total original: 22
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 22 occurrences for species Hypochnicium analogum:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 1 occurrences remain(s)
-#> - Total original: 1
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 1 occurrences for species Stereum ostrea:
-#> 
-#> • Closest occurrence: 47.07 km
-#> 
-#> ! No occurrences found for Ossicaulis lachnopus
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 992 occurrences remain(s)
-#> - Total original: 1000
-#> - Retention rate: 99.2%
-#> 
-#> ✔ Found 691 occurrences for species Stereum hirsutum:
-#> 
-#> • Closest occurrence: 9.51 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 6 occurrences remain(s)
-#> - Total original: 6
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 6 occurrences for species Basidiodendron eyrei:
-#> 
-#> • Closest occurrence: 55.36 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 10 occurrences remain(s)
-#> - Total original: 10
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 7 occurrences for species Sistotrema oblongisporum:
-#> 
-#> • Closest occurrence: 53 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 978 occurrences remain(s)
-#> - Total original: 1000
-#> - Retention rate: 97.8%
-#> 
-#> ✔ Found 747 occurrences for species Fomes fomentarius:
-#> 
-#> • Closest occurrence: 8.17 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 64 occurrences remain(s)
-#> - Total original: 64
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 47 occurrences for species Cerocorticium molare:
-#> 
-#> • Closest occurrence: 12.71 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 5 occurrences remain(s)
-#> - Total original: 5
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 5 occurrences for species Aporpium canescens:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 22 occurrences remain(s)
-#> - Total original: 22
-#> - Retention rate: 100%
-#> 
-#> ✔ Found 22 occurrences for species Hypochnicium analogum:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 12 occurrences remain(s)
-#> - Total original: 15
-#> - Retention rate: 80%
-#> 
-#> ✔ Found 8 occurrences for species Stereum ostrea:
-#> 
-#> • Closest occurrence: 47.07 km
-#> 
-#> ! No occurrences found for Ossicaulis lachnopus
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 952 occurrences remain(s)
-#> - Total original: 1000
-#> - Retention rate: 95.2%
-#> 
-#> ✔ Found 797 occurrences for species Stereum hirsutum:
-#> 
-#> • Closest occurrence: 39.08 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 256 occurrences remain(s)
-#> - Total original: 265
-#> - Retention rate: 96.6%
-#> 
-#> ✔ Found 200 occurrences for species Basidiodendron eyrei:
-#> 
-#> • Closest occurrence: 55.36 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 244 occurrences remain(s)
-#> - Total original: 380
-#> - Retention rate: 64.2%
-#> 
-#> ✔ Found 200 occurrences for species Sistotrema oblongisporum:
-#> 
-#> • Closest occurrence: 53 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 953 occurrences remain(s)
-#> - Total original: 1000
-#> - Retention rate: 95.3%
-#> 
-#> ✔ Found 835 occurrences for species Fomes fomentarius:
-#> 
-#> • Closest occurrence: 37.76 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 906 occurrences remain(s)
-#> - Total original: 1000
-#> - Retention rate: 90.6%
-#> 
-#> ✔ Found 906 occurrences for species Cerocorticium molare:
-#> 
-#> • Closest occurrence: 103.21 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 12 occurrences remain(s)
-#> - Total original: 13
-#> - Retention rate: 92.3%
-#> 
-#> ✔ Found 12 occurrences for species Aporpium canescens:
-#> 
-#> • Closest occurrence: 52.86 km
-#> Reading 'ne_50m_land.zip' from naturalearth...
-#> ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-#> - 22 occurrences remain(s)
-#> - Total original: 28
-#> - Retention rate: 78.6%
-#> 
-#> ✔ Found 22 occurrences for species Hypochnicium analogum:
-#> 
-#> • Closest occurrence: 52.86 km
 ```
 
 ×
@@ -700,38 +444,8 @@ Compare occurrence patterns at different spatial scales:
 **Warnings**
 
 ``` popup-pre
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
-#> Warning: [vect] guessed crs
+#> Warning in cc_outl(otl_test, lon = lon, lat = lat, species = species, method =
+#> outliers_method, : Using raster approximation.
 ```
 
 ``` r
@@ -776,7 +490,7 @@ occurrence_multi_radius |>
 across different search radii (50, 100, 200, 500 km) for each taxon.
 Each panel represents one taxon with lines and points showing how
 occurrence counts increase with larger search
-radii.](figures/unnamed-chunk-10-1.png)
+radii.](figures/checking-taxa-presence-unnamed-chunk-10-1.png)
 
 plot of chunk unnamed-chunk-10
 
@@ -815,6 +529,7 @@ Use occurrence data to filter taxa that are unlikely to be present:
 ```
 
 ``` r
+
 # Set threshold for likely presence (e.g., at least 5 occurrences within 100km)
 min_occurrences <- 5
 
@@ -858,2933 +573,699 @@ knitr::kable(compar)
     For studies with multiple sampling sites:
 
     <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-    <div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-12' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-12' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-    <div id='msg-popup-unnamed-chunk-12' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Processing GPS point: "1.4861010918996_47.8236795176018"
+    <div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-12' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
+    <div id='msg-popup-unnamed-chunk-12' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+    #&gt; • Mycena renatii → Mycena renati
+    #&gt; ℹ Download key: 0007766-261203113834103
+    #&gt; 
+    #&gt; ℹ Waiting for download to complete (this may take a few minutes)...
+    #&gt; 
+    #&gt; status: succeeded
+    #&gt; 
+    #&gt; download is done, status: succeeded
+    #&gt; 
+    #&gt; ✔ Download complete. Importing data...
+    #&gt; 
+    #&gt; Download file size: 0.11 MB
+    #&gt; 
+    #&gt; On disk at ./0007766-261203113834103.zip
+    #&gt; 
+    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
+    #&gt; ℹ Processing GPS point: "2.15378528181872_48.340300238099"
+    #&gt; 
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; • Closest occurrence: 89.7 km
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 281 occurrences remain(s)
-    #&gt; - Total original: 281
-    #&gt; - Retention rate: 100%
-    #&gt; ✔ Found 116 occurrences for species Stereum hirsutum:
-    #&gt; • Closest occurrence: 8.29 km
     #&gt; 
-    ■                                  1% | ETA:  6m [K
-
-     [Kℹ Processing GPS point: "2.2993352883976_48.2367350320308"
-    #&gt; ■                                  1% | ETA:  6m
-    Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
+    #&gt; ℹ Processing GPS point: "1.96264844014979_48.3102590628735"
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
-    #&gt; ■                                  1% | ETA:  6m
+    #&gt; ℹ Processing GPS point: "1.95412804891624_47.9355387669182"
     #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■                                  1% | ETA:  6m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 21.83 km
-    #&gt; 
-    #&gt; ■                                  1% | ETA:  6m
-    #&gt; 
-    ■■                                 2% | ETA:  5m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.75391880935241_47.8166291060034"
-    #&gt; 
-    #&gt; ■■                                 2% | ETA:  5m
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.32603712693164_48.13242842918"
     #&gt; 
-    #&gt; ■■                                 2% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■                                 2% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 78.8 km
-    #&gt; 
-    #&gt; ■■                                 2% | ETA:  5m
-    #&gt; 
-    ■■                                 3% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.75792730852202_48.5406438706496"
-    #&gt; 
-    #&gt; ■■                                 3% | ETA:  4m
     #&gt; Cleaning suppress 14 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.56706571180668_48.3279465640394"
     #&gt; 
-    #&gt; ■■                                 3% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■                                 3% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 40.23 km
-    #&gt; 
-    #&gt; ■■                                 3% | ETA:  4m
-    #&gt; 
-    ■■                                 4% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.11533779950779_47.9584116800543"
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.78444479250716_47.7363507198616"
     #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 54.1 km
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-    ■■                                 4% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.98968665610563_47.7518540364153"
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.14782298399026_47.7270118410027"
     #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 78.69 km
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■                                 4% | ETA:  4m
-    #&gt; 
-    ■■■                                5% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.99594050913231_47.9730602147973"
-    #&gt; 
-    #&gt; ■■■                                5% | ETA:  4m
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.07732174561324_48.0246715418124"
     #&gt; 
-    #&gt; ■■■                                5% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■                                5% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 55.23 km
-    #&gt; 
-    #&gt; ■■■                                5% | ETA:  4m
-    #&gt; 
-    ■■■                                6% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.68379530350899_47.9636910609151"
-    #&gt; 
-    #&gt; ■■■                                6% | ETA:  3m
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.25927943445418_47.8815939272393"
     #&gt; 
-    #&gt; ■■■                                6% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■                                6% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 68.29 km
-    #&gt; 
-    #&gt; ■■■                                6% | ETA:  3m
-    #&gt; 
-    ■■■                                7% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.55556511489069_47.9021549864714"
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.83928832849845_48.4355607611805"
     #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 79.73 km
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-    ■■■                                7% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.76283250266615_47.9245699828038"
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 68.23 km
-    #&gt; 
-    #&gt; ■■■                                7% | ETA:  3m
-    #&gt; 
-    ■■■                                8% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.24408058438146_47.8155687267114"
-    #&gt; 
-    #&gt; ■■■                                8% | ETA:  3m
     #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.67947486628271_48.2506249371615"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
-    #&gt; ■■■                                8% | ETA:  3m
+    #&gt; ℹ Processing GPS point: "2.18665019411046_47.4646683569725"
     #&gt; 
-    ■■■■                               9% | ETA:  3m [K
+    #&gt; ℹ Processing GPS point: "2.36121785078173_47.6668036359722"
     #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.18060256056189_47.7163803338367"
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 79.98 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 211 occurrences remain(s)
-    #&gt; - Total original: 211
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 195 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 15.59 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 3 occurrences remain(s)
-    #&gt; - Total original: 3
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 3 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 81.97 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 86.43 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 495 occurrences remain(s)
-    #&gt; - Total original: 495
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 465 occurrences for species Fomes fomentarius:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 12.78 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 17 occurrences remain(s)
-    #&gt; - Total original: 17
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 17 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 23 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 5 occurrences remain(s)
-    #&gt; - Total original: 5
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 5 occurrences for species Aporpium canescens:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 84.44 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 22 occurrences remain(s)
-    #&gt; - Total original: 22
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 22 occurrences for species Hypochnicium analogum:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 81.97 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  3m
-    #&gt; 
-    ■■■■                               9% | ETA:  5m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.194041359546_48.3226996810885"
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
     #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
+    #&gt; ℹ Processing GPS point: "1.98869927348707_48.1684954720065"
     #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.55570790684956_48.2329909701314"
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.37718226377945_48.0771012651067"
     #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 57.88 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 4 occurrences remain(s)
-    #&gt; - Total original: 4
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 4 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 75.04 km
-    #&gt; 
-    #&gt; ■■■■                               9% | ETA:  5m
-    #&gt; 
-    ■■■■                              11% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.94402037644304_47.8232108413603"
-    #&gt; 
-    #&gt; ■■■■                              11% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.31567668568481_48.4276943417283"
     #&gt; 
-    #&gt; ■■■■                              11% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■                              11% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 72.18 km
-    #&gt; 
-    #&gt; ■■■■                              11% | ETA:  4m
-    #&gt; 
-    ■■■■■                             12% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.15212296392716_48.1076730627936"
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.10045692486283_48.0425598272645"
     #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 37.33 km
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-    ■■■■■                             12% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.17866024451568_47.9784287809566"
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 14 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.08598284251112_48.368104535814"
     #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 51.05 km
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 3 occurrences remain(s)
-    #&gt; - Total original: 3
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 3 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 58.15 km
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 5 occurrences remain(s)
-    #&gt; - Total original: 5
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 5 occurrences for species Aporpium canescens:
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 58.98 km
-    #&gt; 
-    #&gt; ■■■■■                             12% | ETA:  4m
-    #&gt; 
-    ■■■■■                             13% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.60122818798864_47.8599313706998"
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.74687089422304_47.607560186642"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.98980478971632_48.0790437367661"
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.44724646610911_47.7867795922324"
     #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 44.76 km
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 29 occurrences remain(s)
-    #&gt; - Total original: 32
-    #&gt; - Retention rate: 90.6%
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 29 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 52.75 km
-    #&gt; 
-    #&gt; ■■■■■                             13% | ETA:  4m
-    #&gt; 
-    ■■■■■                             15% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.04364455202932_48.3227813435762"
-    #&gt; 
-    #&gt; ■■■■■                             15% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.0663936755713_48.0332313056654"
     #&gt; 
-    #&gt; ■■■■■                             15% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■                             15% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 21.24 km
-    #&gt; 
-    #&gt; ■■■■■                             15% | ETA:  4m
-    #&gt; 
-    ■■■■■■                            15% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.9251944020232_47.7722906194223"
-    #&gt; 
-    #&gt; ■■■■■■                            15% | ETA:  4m
+    #&gt; ■■■■                              10% | ETA:  9s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
+    #&gt; ℹ Processing GPS point: "1.97214352288645_47.9022671510561"
     #&gt; 
-    #&gt; ■■■■■■                            15% | ETA:  4m
-    #&gt; 
-    ■■■■■■                            16% | ETA:  4m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.87206048896544_47.7724218267879"
-    #&gt; 
-    #&gt; ■■■■■■                            16% | ETA:  4m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.85308123487484_47.8392111692866"
     #&gt; 
-    #&gt; ■■■■■■                            16% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■                            16% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 79.38 km
-    #&gt; 
-    #&gt; ■■■■■■                            16% | ETA:  4m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■                            16% | ETA:  4m
-    #&gt; 
-    ■■■■■■                            17% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.74062920158094_47.9138174489072"
-    #&gt; 
-    #&gt; ■■■■■■                            17% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.44448144721521_47.763324903263"
     #&gt; 
-    #&gt; ■■■■■■                            17% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■                            17% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 70.15 km
-    #&gt; 
-    #&gt; ■■■■■■                            17% | ETA:  3m
-    #&gt; 
-    ■■■■■■                            18% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.97431155666963_47.8919119497415"
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.93542920824331_47.892187056794"
     #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 64.23 km
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-    ■■■■■■                            18% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.48263441603355_48.0261924844287"
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.79288270524681_47.6885860337873"
     #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 74.3 km
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 4 occurrences remain(s)
-    #&gt; - Total original: 4
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 4 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 78.3 km
-    #&gt; 
-    #&gt; ■■■■■■                            18% | ETA:  3m
-    #&gt; 
-    ■■■■■■■                           19% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.57243356349822_48.0868322859995"
-    #&gt; 
-    #&gt; ■■■■■■■                           19% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.01095053003934_47.8656553025311"
     #&gt; 
-    #&gt; ■■■■■■■                           19% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■                           19% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 64.91 km
-    #&gt; 
-    #&gt; ■■■■■■■                           19% | ETA:  3m
-    #&gt; 
-    ■■■■■■■                           20% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.0292250789377_48.0726171498082"
-    #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.30873698374988_48.1827150839206"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.29209124736533_47.8283733758595"
-    #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.19288925087306_47.8465526672591"
     #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 67.2 km
-    #&gt; 
-    #&gt; ■■■■■■■                           20% | ETA:  3m
-    #&gt; 
-    ■■■■■■■                           21% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.61470233209667_48.0988313611085"
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.63353943024224_48.1840541240744"
     #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 61.6 km
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 389 occurrences remain(s)
-    #&gt; - Total original: 402
-    #&gt; - Retention rate: 96.8%
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 350 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 26.46 km
-    #&gt; 
-    #&gt; ■■■■■■■                           21% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■                          22% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.21498966421748_48.295972436813"
-    #&gt; 
-    #&gt; ■■■■■■■■                          22% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.02659226853732_48.0658387971879"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■                          22% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■                          22% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-    #&gt; 
-    #&gt; ■■■■■■■■                          22% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 35.96 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          22% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■                          23% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.89493312259817_48.01884545766"
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.79331959230777_48.0795230083027"
     #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 54.09 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■                          23% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.25486553201844_47.7644966605838"
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.65434255732162_47.570426152002"
     #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 74.31 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 22 occurrences remain(s)
-    #&gt; - Total original: 22
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 22 occurrences for species Hypochnicium analogum:
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 74.65 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          23% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■                          24% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.03049928179273_47.8518325317124"
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.76802579363889_47.6170300174614"
     #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 67.16 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 79.02 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          24% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■                          25% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.01390756079847_48.1646937552455"
-    #&gt; 
-    #&gt; ■■■■■■■■                          25% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.72131127980677_48.0283523239355"
     #&gt; 
-    #&gt; ■■■■■■■■                          25% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■                          25% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 35.66 km
-    #&gt; 
-    #&gt; ■■■■■■■■                          25% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■                         26% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.38329502714333_47.9179197636477"
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.79961371093716_48.350155180349"
     #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 57.75 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■                         26% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.79653093345683_48.0116087875764"
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.26967838860372_48.18912205159"
     #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 58.89 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 22 occurrences remain(s)
-    #&gt; - Total original: 22
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 22 occurrences for species Hypochnicium analogum:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 76.4 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         26% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■                         27% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.80452770460834_48.0072137534363"
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.64483272251729_47.9772472595682"
     #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 58.93 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 350 occurrences remain(s)
-    #&gt; - Total original: 375
-    #&gt; - Retention rate: 93.3%
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 305 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 15.54 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         27% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■                         28% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.00024748559981_47.7333852356941"
-    #&gt; 
-    #&gt; ■■■■■■■■■                         28% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.07407493883778_48.2542669233534"
     #&gt; 
-    #&gt; ■■■■■■■■■                         28% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■                         28% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 80.46 km
-    #&gt; 
-    #&gt; ■■■■■■■■■                         28% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■                        28% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.87981820501418_48.1128645586334"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        28% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.00839211726488_47.9729603298137"
     #&gt; 
-    #&gt; ■■■■■■■■■■                        28% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        28% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 46.22 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        28% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■                        29% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.44862432057724_47.8143614451431"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        29% | ETA:  3m
-    #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        29% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        29% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 69.89 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        29% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■                        30% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.8952190532575_47.7112928397872"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 85.12 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 17 occurrences remain(s)
-    #&gt; - Total original: 17
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 17 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 21.89 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        30% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■                        31% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.89928147562711_47.888655500778"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 66.72 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■                        31% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.96107944701493_47.6767521091196"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97344990234037_47.9980554748977"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.00396596832688_47.9267196096506"
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.99721159495737_48.3059544969723"
     #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
+    #&gt; ℹ Processing GPS point: "1.92679213991362_47.7622160668364"
     #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 59.83 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 73.74 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■                        31% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■                       33% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.98038288416931_48.0538816328756"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       33% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97896521076661_47.9708627024142"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
+    #&gt; ■■■■■■                            16% | ETA:  8s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
-    #&gt; ■■■■■■■■■■■                       33% | ETA:  3m
+    #&gt; ℹ Processing GPS point: "2.33204887542784_47.8270257481027"
     #&gt; 
-    ■■■■■■■■■■■                       34% | ETA:  3m [K
+    #&gt; ■■■■■■                            16% | ETA:  8s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.03951410085234_47.8141564719444"
+    #&gt; ℹ Processing GPS point: "2.31101552438767_47.8912382437604"
     #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.08864098816174_47.6746093975662"
     #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 71.03 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■                       34% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.91916129044248_47.9690486959801"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  2m
-    #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 336 occurrences remain(s)
-    #&gt; - Total original: 361
-    #&gt; - Retention rate: 93.1%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 304 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 6.07 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■                       34% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■                      35% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.75249793897135_47.9626277044037"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.91226665571404_48.0242142090148"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
+    #&gt; ■■■■■■                            16% | ETA:  8s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
+    #&gt; ℹ Processing GPS point: "2.24197369107118_48.1962210380593"
     #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.01614424799679_48.1580134942152"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.71541480102823_47.9825843883137"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 36.2 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 364 occurrences remain(s)
-    #&gt; - Total original: 388
-    #&gt; - Retention rate: 93.8%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 330 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 14.6 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 29 occurrences remain(s)
-    #&gt; - Total original: 32
-    #&gt; - Retention rate: 90.6%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 29 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 43.86 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      35% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■                      36% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.05760676880779_48.4208011005223"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      36% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.98822046729358_47.9405230350154"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■                      36% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      36% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 16.38 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      36% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      36% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■                      37% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.96750508635991_48.2583979892214"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      37% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 3 occurrences remain(s)
-    #&gt; - Total original: 3
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.04074725983968_48.1227173690394"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■                      37% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 3 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      37% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 55.25 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      37% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■                      38% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.6648152807142_47.6512805131074"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      38% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.14860212709322_48.2699061175067"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■                      38% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      38% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 98.14 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      38% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■                      38% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■                     39% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.0208957460923_47.8011478160344"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.92446021338697_48.1975541261389"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 72.78 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■                     39% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.14252394307795_48.2639421994398"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 405 occurrences remain(s)
-    #&gt; - Total original: 418
-    #&gt; - Retention rate: 96.9%
+    #&gt; ℹ Processing GPS point: "2.47573603535115_48.1599871868905"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 357 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 9.53 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 3 occurrences remain(s)
-    #&gt; - Total original: 3
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 3 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 42.84 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     39% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■                     40% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.72377103410667_47.9989421202064"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 14 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.82241360859144_48.2826766231136"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 63.38 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 350 occurrences remain(s)
-    #&gt; - Total original: 377
-    #&gt; - Retention rate: 92.8%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 313 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 19.36 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 4 occurrences remain(s)
-    #&gt; - Total original: 4
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 4 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 83.58 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 481 occurrences remain(s)
-    #&gt; - Total original: 500
-    #&gt; - Retention rate: 96.2%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 388 occurrences for species Fomes fomentarius:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 9.43 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     40% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■                     41% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.210883969947_47.8377142602746"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     41% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.79278475007157_47.8021953142406"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     41% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     41% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 66.34 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     41% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■                     42% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.29943018778344_47.9222739558244"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.47355728451042_47.9873587306762"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
+    #&gt; ■■■■■■                            16% | ETA:  8s
+    #&gt; ℹ Processing GPS point: "2.11223080796197_48.1884219054786"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.00686588187344_47.9354214811856"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 58.85 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 329 occurrences remain(s)
-    #&gt; - Total original: 340
-    #&gt; - Retention rate: 96.8%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 303 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 0.9 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 3 occurrences remain(s)
-    #&gt; - Total original: 3
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 3 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 70.58 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Sistotrema oblongisporum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 72.88 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 494 occurrences remain(s)
-    #&gt; - Total original: 500
-    #&gt; - Retention rate: 98.8%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 455 occurrences for species Fomes fomentarius:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 1.43 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 29 occurrences remain(s)
-    #&gt; - Total original: 32
-    #&gt; - Retention rate: 90.6%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 28 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 54.94 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 5 occurrences remain(s)
-    #&gt; - Total original: 5
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 5 occurrences for species Aporpium canescens:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 70.66 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 22 occurrences remain(s)
-    #&gt; - Total original: 22
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 22 occurrences for species Hypochnicium analogum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 70.54 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■                     42% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■                    43% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.91217774869042_47.5174079690895"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.91081198957966_47.881111340207"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.80985723692523_47.9575478589018"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 14 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.81311669773054_48.1434363909379"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 63.24 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 345 occurrences remain(s)
-    #&gt; - Total original: 363
-    #&gt; - Retention rate: 95%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 297 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 11.55 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    43% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■                    45% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.83395870853466_48.1219315017671"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    45% | ETA:  3m
+    #&gt; ■■■■■■                            16% | ETA:  8s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    45% | ETA:  3m
+    #&gt; ℹ Processing GPS point: "2.09590031143314_48.0170258264742"
     #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    45% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.72 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■                    45% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■                   45% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.93395637851301_48.0678563568902"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  3m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.04739610995129_48.2070311662534"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.93 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■                   46% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.24290765102149_48.2813810125112"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   46% | ETA:  3m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.73211951840362_47.6305770132271"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   46% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   46% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 17.02 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   46% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   46% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■                   47% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.05872540028937_48.302394701658"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97851419330699_48.0662804997955"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■                   47% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.07311192398735_47.9918603563432"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.11554462478722_48.2044856399544"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 51.33 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■                   48% | ETA:  3m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.79423545440676_47.7104884597658"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   48% | ETA:  3m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.09081137617159_48.1102384124864"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   48% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   48% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 88 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   48% | ETA:  3m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■                   48% | ETA:  3m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■                  49% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.27351268065882_48.0048125639325"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  49% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.76193543373957_48.2881746626912"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  49% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  49% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.57 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  49% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■                  50% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.24363797030147_47.9447549477189"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.39464198059215_47.9851561969855"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 54.31 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■                  50% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.12716836153844_48.0187295951851"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.78479250334128_47.9773691191679"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.37 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■                  51% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.26372728935724_48.0897399170468"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.03879023271947_48.1712959674291"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.19121953447668_48.0927592222255"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
-    #&gt; Cleaning suppress 19 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 38.34 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■                  51% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.01782252475527_48.0515538003913"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.21720807714706_47.9628831799987"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m
+    #&gt; ℹ Processing GPS point: "2.01574518616086_48.2856103699806"
     #&gt; 
-    ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.94832418800796_48.08649070254"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.29403667272662_48.4163534888187"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■                 54% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.15250303422653_48.1201888916157"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 54% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.54286622905973_47.8865019789788"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 54% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■                 55% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.16927616560517_48.2311025328875"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 55% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 15 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.22326993686756_47.7824487152143"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 55% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 55% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 23.83 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■                 55% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.01210694162616_48.3020599305486"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m
-    #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 24.48 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                55% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■                56% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.9350825812771_47.8597752773594"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                56% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.19775162080334_48.2642020387522"
     #&gt; 
-    ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m [K
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.20507678326343_47.5035734427658"
+    #&gt; ℹ Processing GPS point: "1.79481453458886_48.1436323701746"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; ℹ Processing GPS point: "2.33888517784386_48.1439008787853"
     #&gt; 
-     [K
-    #&gt; ! No occurrences found for Stereum ostrea
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Ossicaulis lachnopus
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 112 occurrences remain(s)
-    #&gt; - Total original: 112
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 70 occurrences for species Stereum hirsutum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 13.69 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 2 occurrences remain(s)
-    #&gt; - Total original: 2
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 0 occurrences for species Basidiodendron eyrei:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 102.69 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Sistotrema oblongisporum
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 277 occurrences remain(s)
-    #&gt; - Total original: 277
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 214 occurrences for species Fomes fomentarius:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 3.41 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 9 occurrences remain(s)
-    #&gt; - Total original: 9
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 4 occurrences for species Cerocorticium molare:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 13.69 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ! No occurrences found for Aporpium canescens
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 4 occurrences remain(s)
-    #&gt; - Total original: 4
-    #&gt; - Retention rate: 100%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 0 occurrences for species Hypochnicium analogum:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 102.7 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                57% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.90686590016618_48.0168820455305"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 16 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "1.99122841340288_47.8069803538511"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 53.82 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
-    #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 481 occurrences remain(s)
-    #&gt; - Total original: 500
-    #&gt; - Retention rate: 96.2%
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 421 occurrences for species Fomes fomentarius:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 3.02 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■                58% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■■               58% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.07324487271148_48.0290363016356"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               58% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.08178486672333_48.0332917558771"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               58% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.39 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               58% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■■               59% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.80635420214086_48.1394888162458"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               59% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 1 occurrences remain(s)
-    #&gt; - Total original: 1
-    #&gt; - Retention rate: 100%
+    #&gt; ℹ Processing GPS point: "2.02304189560034_48.2120686731868"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               59% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ✔ Found 1 occurrences for species Stereum ostrea:
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               59% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; • Closest occurrence: 47.8 km
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               59% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "1.98340127563098_47.9824995895498"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "1.96471936084553_47.9267551872031"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2m
-    #&gt; 
-    ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m [K
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.13000863474002_48.0893193893191"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
+    #&gt; ℹ Processing GPS point: "2.41634326007292_48.0679548240668"
     #&gt; 
-     [K
-    #&gt; ! No taxonomic names found at the specified taxonomic rank.Please check the `taxonomic_rank` parameter and your phyloseq object.
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
-    #&gt; 
-     [K
-    #&gt; ℹ Processing GPS point: "2.19752469900431_48.0808515338862"
-    #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
     #&gt; Cleaning suppress 17 taxa and 0 samples.
-    #&gt; Reading 'ne_50m_land.zip' from naturalearth...
     #&gt; 
-     [K
-    #&gt; ℹ After cleaning with CoordinateCleaner::clean_coordinates:
-    #&gt; - 358 occurrences remain(s)
-    #&gt; - Total original: 385
-    #&gt; - Retention rate: 93%
+    #&gt; ℹ Processing GPS point: "2.40981323861475_47.5367224278271"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
     #&gt; 
-     [K
-    #&gt; ✔ Found 331 occurrences for species Stereum hirsutum:
+    #&gt; ℹ Processing GPS point: "1.83106223551841_48.237669582558"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
     #&gt; 
-     [K
-    #&gt; • Closest occurrence: 4.92 km
+    #&gt; ℹ Processing GPS point: "1.91548306761452_47.721932794701"
     #&gt; 
-    #&gt; ■■■■■■■■■■■■■■■■■■■               61% | ETA:  2m
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
     #&gt; 
-     [K
-    </pre></div>
-    <div id='warn-popup-unnamed-chunk-12' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
-    #&gt; Warning: [vect] guessed crs
+    #&gt; ℹ Processing GPS point: "1.99999141075865_47.6827629953391"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.7551222003322_48.2605867648398"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.12322898181546_48.1473636364065"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.11855781762107_47.8857781021683"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 15 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.27112092272644_47.9159238387849"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.83240831672601_48.1791838757857"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.20090689060169_48.2181408839314"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.18343642039568_47.9895943014687"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97067542072508_47.8659840308792"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.74773434504351_47.9200897512053"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.94928705359645_48.0867780191893"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.33339013181718_47.9624972173242"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.14446270297036_47.801259009262"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; ℹ Processing GPS point: "2.11878112613652_47.8155179595565"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.42299641380355_47.9954827000658"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.00322229031568_47.9978520297291"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.1229417849427_47.8999526095235"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.7729631568431_47.9636656648816"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.90478975247052_48.0379082892981"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.06314094768762_48.1005977926983"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; ℹ Processing GPS point: "2.03277827839152_48.334783892024"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 15 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.19153167128152_48.5094456304701"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97378073538867_48.104429767886"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.99064757126722_47.8215159743932"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.2165127788254_48.1456625214411"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.01121885130498_47.7682153945553"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 15 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.74367827703203_48.2986567500185"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.821043705051_47.8303500167269"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.15468493004139_48.0615363882137"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.1534748443053_48.3866044831587"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.14019479937274_48.1405086701922"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.10777709883748_48.0032619436257"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.22626599848211_48.1282937044844"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; ℹ Processing GPS point: "1.91232475814245_48.3310437936479"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.28046350192822_47.8280729053354"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.73229908399241_48.1234767986165"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.15280507237634_48.2671673126555"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.92089864516075_47.8931982444975"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.14133479319973_48.1056745687731"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.97677229416032_47.9852603543976"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.90372042172307_48.0218918972455"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.00976797910662_48.220036176224"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.06226060114487_47.9692843995802"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.99911596244422_47.968748417837"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.96090093122784_47.9227253749873"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 19 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "1.8219906649498_47.8306361012438"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 16 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.23955722388411_47.565414639602"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.00931500235313_47.8564187599255"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 15 taxa and 0 samples.
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.05234358121002_48.3399565520166"
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+    #&gt; Cleaning suppress 18 taxa and 0 samples.
+    #&gt; 
+    #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+    #&gt; 
+    #&gt; ℹ Processing GPS point: "2.26793905475309_47.9861613440118"
+    #&gt; 
+    #&gt; Cleaning suppress 17 taxa and 0 samples.
+    #&gt; 
+    #&gt; Cleaning suppress 9 taxa ( ASV7 / ASV12 / ASV25 / ASV27 / ASV34 / ASV42 / ASV46 / ASV49 / ASV54 ) and 32 sample(s) ( AD26-005-B_S9_MERGED.fastq.gz / AD26-005-H_S10_MERGED.fastq.gz / AD26-005-M_S11_MERGED.fastq.gz / ADABM30X-M_S16_MERGED.fastq.gz / B18-006-B_S19_MERGED.fastq.gz / BG7-010-H_S31_MERGED.fastq.gz / BO8-002_S41_MERGED.fastq.gz / BQ4-018-M_S51_MERGED.fastq.gz / BR8-005_S53_MERGED.fastq.gz / BT7-006_S56_MERGED.fastq.gz / CB8-019-B_S69_MERGED.fastq.gz / CB8-019-H_S70_MERGED.fastq.gz / CB8-019-M_S71_MERGED.fastq.gz / D18-003-M_S80_MERGED.fastq.gz / DJ2-008-H_S88_MERGED.fastq.gz / DS1-ABM002-B_S91_MERGED.fastq.gz / DS1-ABM002-H_S92_MERGED.fastq.gz / DS1-ABM002-M_S93_MERGED.fastq.gz / DY5-004-H_S97_MERGED.fastq.gz / F6-ABM-001_S105_MERGED.fastq.gz / F7-015-M_S106_MERGED.fastq.gz / H24-NVABM1-H_S111_MERGED.fastq.gz / J18-004-B_S114_MERGED.fastq.gz / J18-004-M_S116_MERGED.fastq.gz / N23-002-B_S130_MERGED.fastq.gz / NVABM-0163-H_S135_MERGED.fastq.gz / NVABM0216_S136_MERGED.fastq.gz / NVABM0244-M_S137_MERGED.fastq.gz / P27-ABM001_S155_MERGED.fastq.gz / T28-ABM602-B_S162_MERGED.fastq.gz / W25-ABMX_S164_MERGED.fastq.gz / W9-025-M_S169_MERGED.fastq.gz ).
+    #&gt; 
+    #&gt; ℹ After filtering taxa with at least 1 GBIF occurrences within 100km:
+    #&gt; - Taxa: 11/20 remain
+    #&gt; - Samples: 105/137 remain
+    #&gt; - Occurrences: 187/357 remain
     </pre></div>
 
 
@@ -3803,9 +1284,6 @@ knitr::kable(compar)
       n_occur = 500
     )
 
-    #> Error in `h()`:
-    #> ! error in evaluating the argument 'x' in selecting a method for function 't': Service Unavailable
-
 ``` r
 
 # Summarize by site
@@ -3817,22 +1295,103 @@ site_summary <- multi_location_check[[1]] |>
     .groups = "drop"
   ) |>
   arrange(desc(taxa_with_occurrences), desc(mean_nb_occurrences))
-```
-
-    #> Error:
-    #> ! object 'multi_location_check' not found
-
-``` r
 
 site_summary
 ```
 
-    #> Error:
-    #> ! object 'site_summary' not found
+    #> # A tibble: 121 × 3
+    #>    sample_name                       taxa_with_occurrences mean_nb_occurrences
+    #>    <chr>                                             <int>               <dbl>
+    #>  1 T28-ABM602-B_S162_MERGED.fastq.gz                     9                99.8
+    #>  2 NVABM0244-M_S137_MERGED.fastq.gz                      9                98.6
+    #>  3 DY5-004-H_S97_MERGED.fastq.gz                         9                97.4
+    #>  4 CB8-019-H_S70_MERGED.fastq.gz                         9                94.3
+    #>  5 N23-002-B_S130_MERGED.fastq.gz                        9                76.3
+    #>  6 C9-005_S65_MERGED.fastq.gz                            4               236. 
+    #>  7 O9-005-B_S152_MERGED.fastq.gz                         3               225  
+    #>  8 DZ6-ABM-001_S99_MERGED.fastq.gz                       3               208. 
+    #>  9 BV11-002-B_S57_MERGED.fastq.gz                        3               118. 
+    #> 10 A10-005-B_S188_MERGED.fastq.gz                        3               117  
+    #> # ℹ 111 more rows
 
 ### Sample Site Validation
 
 Validate your sampling sites against known distributions:
+
+🛈
+
+×
+
+**Messages**
+
+``` popup-pre
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007771-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.03 MB
+#> 
+#> On disk at ./0007771-261203113834103.zip
+#> 
+#> Reading 'ne_50m_land.zip' from naturalearth...
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007772-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.26 MB
+#> 
+#> On disk at ./0007772-261203113834103.zip
+#> 
+#> Reading 'ne_50m_land.zip' from naturalearth...
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007775-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0 MB
+#> 
+#> On disk at ./0007775-261203113834103.zip
+#> 
+#> Reading 'ne_50m_land.zip' from naturalearth...
+```
 
 ``` r
 # Define your sampling coordinates
@@ -3852,11 +1411,6 @@ site_validation <- purrr::map_dfr(1:nrow(sample_coords), function(i) {
 })
 ```
 
-    #> Error in `map()`:
-    #> ℹ In index: 1.
-    #> Caused by error in `h()`:
-    #> ! error in evaluating the argument 'x' in selecting a method for function 't': Service Unavailable
-
 ``` r
 
 # Summarize validation results
@@ -3867,22 +1421,51 @@ validation_summary <- site_validation |>
     mean_nb_occurrences = mean(count_in_radius),
     .groups = "drop"
   )
-```
-
-    #> Error:
-    #> ! object 'site_validation' not found
-
-``` r
 
 validation_summary
 ```
 
-    #> Error:
-    #> ! object 'validation_summary' not found
+    #> # A tibble: 3 × 4
+    #>   sample_point_lon sample_point_lat taxa_with_occurrences mean_nb_occurrences
+    #>              <dbl>            <dbl>                 <int>               <dbl>
+    #> 1             -1.6             47.2                     3                 1.8
+    #> 2              2.3             48.9                     3                39.4
+    #> 3              5.4             50.6                     6               414.
 
 ## Integration with Phyloseq
 
 Add occurrence information directly to your phyloseq object:
+
+🛈
+
+×
+
+**Messages**
+
+``` popup-pre
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 18 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007733-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.08 MB
+#> 
+#> On disk at ./0007733-261203113834103.zip
+#> 
+#> Reading 'ne_50m_land.zip' from naturalearth...
+```
 
 ``` r
 # Add occurrence data to phyloseq tax_table
@@ -3893,17 +1476,90 @@ data_with_occurrence <- tax_occur_check_pq(data_clean,
 )
 ```
 
-    #> Error in `h()`:
-    #> ! error in evaluating the argument 'x' in selecting a method for function 't': Service Unavailable
-
 ``` r
 
 # View enhanced tax_table with occurrence columns
 head(data_with_occurrence@tax_table)
 ```
 
-    #> Error:
-    #> ! object 'data_with_occurrence' not found
+    #> Taxonomy Table:     [6 taxa by 33 taxonomic ranks]:
+    #>       Domain  Phylum          Class            Order            
+    #> ASV7  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+    #> ASV8  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+    #> ASV12 "Fungi" "Basidiomycota" "Agaricomycetes" "Hymenochaetales"
+    #> ASV18 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+    #> ASV25 "Fungi" "Basidiomycota" "Agaricomycetes" "Agaricales"     
+    #> ASV26 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"     
+    #>       Family           Genus        Species      Trophic.Mode
+    #> ASV7  "Stereaceae"     NA           NA           "Saprotroph"
+    #> ASV8  "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
+    #> ASV12 "Schizoporaceae" "Xylodon"    "raduloides" "Saprotroph"
+    #> ASV18 "Stereaceae"     "Stereum"    "ostrea"     "Saprotroph"
+    #> ASV25 "Lyophyllaceae"  "Ossicaulis" "lachnopus"  "Saprotroph"
+    #> ASV26 "Stereaceae"     "Stereum"    "hirsutum"   "Saprotroph"
+    #>       Guild                                  Trait       Confidence.Ranking
+    #> ASV7  "Wood Saprotroph-Undefined Saprotroph" "NULL"      "Probable"        
+    #> ASV8  "Undefined Saprotroph"                 "White Rot" "Probable"        
+    #> ASV12 "Undefined Saprotroph"                 "White Rot" "Probable"        
+    #> ASV18 "Undefined Saprotroph"                 "White Rot" "Probable"        
+    #> ASV25 "Wood Saprotroph"                      "Brown Rot" "Probable"        
+    #> ASV26 "Undefined Saprotroph"                 "White Rot" "Probable"        
+    #>       Genus_species          currentName                                
+    #> ASV7  "NA_NA"                NA                                         
+    #> ASV8  "Stereum_ostrea"       "Stereum ostrea (Blume & T.Nees) Fr., 1838"
+    #> ASV12 "Xylodon_raduloides"   "Xylodon (Pers.) Gray, 1821"               
+    #> ASV18 "Stereum_ostrea"       "Stereum ostrea (Blume & T.Nees) Fr., 1838"
+    #> ASV25 "Ossicaulis_lachnopus" "Ossicaulis lachnopus (Fr.) Contu, 2000"   
+    #> ASV26 "Stereum_hirsutum"     "Stereum hirsutum (Willd.) Pers., 1800"    
+    #>       currentCanonicalSimple currentCanonicalSimple_dataSourceId
+    #> ASV7  NA                     NA                                 
+    #> ASV8  "Stereum ostrea"       "210"                              
+    #> ASV12 NA                     "210"                              
+    #> ASV18 "Stereum ostrea"       "210"                              
+    #> ASV25 "Ossicaulis lachnopus" "210"                              
+    #> ASV26 "Stereum hirsutum"     "210"                              
+    #>       currentCanonicalSimple_dataSourceTitleShort genusEpithet specificEpithet
+    #> ASV7  NA                                          NA           NA             
+    #> ASV8  "TAXREF"                                    "Stereum"    "ostrea"       
+    #> ASV12 "TAXREF"                                    "Xylodon"    NA             
+    #> ASV18 "TAXREF"                                    "Stereum"    "ostrea"       
+    #> ASV25 "TAXREF"                                    "Ossicaulis" "lachnopus"    
+    #> ASV26 "TAXREF"                                    "Stereum"    "hirsutum"     
+    #>       genusSpeciesEpithet    namePublishedInYear authorship bracketauthorship
+    #> ASV7  NA                     NA                  NA         NA               
+    #> ASV8  "Stereum ostrea"       "1838"              "Fr."      "Blume & T.Nees" 
+    #> ASV12 NA                     "1821"              "Gray"     "Pers."          
+    #> ASV18 "Stereum ostrea"       "1838"              "Fr."      "Blume & T.Nees" 
+    #> ASV25 "Ossicaulis lachnopus" "2000"              "Contu"    "Fr."            
+    #> ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         
+    #>       scientificNameAuthorship count_in_radius closest_distance_km
+    #> ASV7  NA                       NA              NA                 
+    #> ASV8  "(Blume & T.Nees) Fr."   "  1"           "47.07"            
+    #> ASV12 "(Pers.) Gray"           NA              NA                 
+    #> ASV18 "(Blume & T.Nees) Fr."   "  1"           "47.07"            
+    #> ASV25 "(Fr.) Contu"            "  0"           NA                 
+    #> ASV26 "(Willd.) Pers."         "421"           " 8.30"            
+    #>       mean_distance_km total_count_in_world search_radius closest_point_lat
+    #> ASV7  NA               NA                   NA            NA               
+    #> ASV8  "47.07"          "  8526"             "100"         "48.43261"       
+    #> ASV12 NA               NA                   NA            NA               
+    #> ASV18 "47.07"          "  8526"             "100"         "48.43261"       
+    #> ASV25 NA               "   216"             "100"         NA               
+    #> ASV26 "57.09"          "118485"             "100"         "48.79612"       
+    #>       closest_point_lon sample_point_lat sample_point_lon
+    #> ASV7  NA                NA               NA              
+    #> ASV8  "2.278890"        "48.8534"        "2.3488"        
+    #> ASV12 NA                NA               NA              
+    #> ASV18 "2.278890"        "48.8534"        "2.3488"        
+    #> ASV25 NA                "48.8534"        "2.3488"        
+    #> ASV26 "2.421410"        "48.8534"        "2.3488"        
+    #>       taxa_name             
+    #> ASV7  ""                    
+    #> ASV8  "Stereum ostrea"      
+    #> ASV12 ""                    
+    #> ASV18 "Stereum ostrea"      
+    #> ASV25 "Ossicaulis lachnopus"
+    #> ASV26 "Stereum hirsutum"
 
 ## Interpreting Results
 
@@ -3948,20 +1604,129 @@ Use occurrence checking for:
 
 Occurrence checking works well with other taxinfo functions:
 
-🛈
+🛈⚠
 
 ×
 
 **Messages**
 
 ``` popup-pre
+#> ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
+#>   recent taxa:
+#>   TAXREF (id 210): last updated 2025-04-02
+#> ℹ Compare update dates at <https://verifier.globalnames.org/data_sources>.
 #> ✔ GNA verification summary:
+#> 
 #> • Total taxa in phyloseq: 45
+#> 
 #> • Taxa submitted for verification: 37
+#> 
 #> • Genus-level only taxa: 2
+#> 
 #> • Total matches found: 25
-#> • Synonyms: 4 (including 4 at genus level)
-#> • Accepted names: 21 (including 15 at genus level)
+#> 
+#> • Synonyms: 4 (including 0 uninomial)
+#> 
+#> • Accepted names: 21 (including 6 uninomial)
+#> 
+#> ℹ 6 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
+#>   (`species_only` = TRUE)
+#> 
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 36 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Download key: 0007781-261203113834103
+#> 
+#> ℹ Waiting for download to complete (this may take a few minutes)...
+#> 
+#> status: succeeded
+#> 
+#> download is done, status: succeeded
+#> 
+#> ✔ Download complete. Importing data...
+#> 
+#> Download file size: 0.16 MB
+#> 
+#> On disk at ./0007781-261203113834103.zip
+#> 
+#> Reading 'ne_50m_land.zip' from naturalearth...
+#> ℹ Some taxa were verified with `gna_verifier_pq()` against another backbone
+#>   than the one queried here (GNA data sources 13 and 1):
+#> • TAXREF (id 210): 23 taxa
+#> ℹ Aligning the names on the queried backbone improves match rates, e.g.
+#>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
+#> ℹ Processing GBIF occurrences for Stereum ostrea
+#> 
+#> ℹ Processing GBIF occurrences for Stereum hirsutum
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> 
+#> ℹ Processing GBIF occurrences for Basidiodendron eyrei
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Fomes fomentarius
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Mycena renati
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> ℹ Processing GBIF occurrences for Cerocorticium molare
+#> 
+#> ■■■■■■                            18% | ETA:  6s
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> 
+#> ℹ Processing GBIF occurrences for Aporpium canescens
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Hypochnicium analogum
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Hyphoderma setigerum
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Trametes versicolor
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Exidia glandulosa
+#> 
+#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#> 
+#> ℹ Processing GBIF occurrences for Peniophorella pubera
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#> ℹ Processing GBIF occurrences for Auricularia mesenterica
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#> ℹ Processing GBIF occurrences for Hericium coralloides
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> 
+#> ℹ Processing GBIF occurrences for Xylodon flaviporus
+#> 
+#> Cleaning suppress 0 taxa and 25 samples.
+```
+
+×
+
+**Warnings**
+
+``` popup-pre
+#> Warning in cc_outl(otl_test, lon = lon, lat = lat, species = species, method =
+#> outliers_method, : Species with fewer than 7 unique records will not be tested.
 ```
 
 ``` r
@@ -3982,15 +1747,83 @@ data_complete <- data_fungi_mini |>
   clean_pq()
 ```
 
-    #> Error in `h()`:
-    #> ! error in evaluating the argument 'object' in selecting a method for function 'tax_table': error in evaluating the argument 'x' in selecting a method for function 't': Service Unavailable
-
 ``` r
 data_complete@tax_table[1:5, ]
 ```
 
-    #> Error:
-    #> ! object 'data_complete' not found
+    #> Taxonomy Table:     [5 taxa by 34 taxonomic ranks]:
+    #>       Domain  Phylum          Class            Order           
+    #> ASV8  "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"    
+    #> ASV18 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"    
+    #> ASV26 "Fungi" "Basidiomycota" "Agaricomycetes" "Russulales"    
+    #> ASV29 "Fungi" "Basidiomycota" "Agaricomycetes" "Auriculariales"
+    #> ASV32 "Fungi" "Basidiomycota" "Agaricomycetes" "Cantharellales"
+    #>       Family                              Genus            Species        
+    #> ASV8  "Stereaceae"                        "Stereum"        "ostrea"       
+    #> ASV18 "Stereaceae"                        "Stereum"        "ostrea"       
+    #> ASV26 "Stereaceae"                        "Stereum"        "hirsutum"     
+    #> ASV29 "Exidiaceae"                        "Basidiodendron" "eyrei"        
+    #> ASV32 "Cantharellales_fam_Incertae_sedis" "Sistotrema"     "oblongisporum"
+    #>       Trophic.Mode             Guild                             Trait      
+    #> ASV8  "Saprotroph"             "Undefined Saprotroph"            "White Rot"
+    #> ASV18 "Saprotroph"             "Undefined Saprotroph"            "White Rot"
+    #> ASV26 "Saprotroph"             "Undefined Saprotroph"            "White Rot"
+    #> ASV29 "Saprotroph"             "Undefined Saprotroph"            "NULL"     
+    #> ASV32 "Saprotroph-Symbiotroph" "Ectomycorrhizal-Wood Saprotroph" "White Rot"
+    #>       Confidence.Ranking Genus_species             
+    #> ASV8  "Probable"         "Stereum_ostrea"          
+    #> ASV18 "Probable"         "Stereum_ostrea"          
+    #> ASV26 "Probable"         "Stereum_hirsutum"        
+    #> ASV29 "Probable"         "Basidiodendron_eyrei"    
+    #> ASV32 "Possible"         "Sistotrema_oblongisporum"
+    #>       currentName                                             
+    #> ASV8  "Stereum ostrea (Blume & T.Nees) Fr., 1838"             
+    #> ASV18 "Stereum ostrea (Blume & T.Nees) Fr., 1838"             
+    #> ASV26 "Stereum hirsutum (Willd.) Pers., 1800"                 
+    #> ASV29 "Basidiodendron eyrei (Wakef.) Luck-Allen, 1963"        
+    #> ASV32 "Sistotrema oblongisporum M.P.Christ. & Hauerslev, 1960"
+    #>       currentCanonicalSimple     currentCanonicalSimple_dataSourceId
+    #> ASV8  "Stereum ostrea"           "210"                              
+    #> ASV18 "Stereum ostrea"           "210"                              
+    #> ASV26 "Stereum hirsutum"         "210"                              
+    #> ASV29 "Basidiodendron eyrei"     "210"                              
+    #> ASV32 "Sistotrema oblongisporum" "210"                              
+    #>       currentCanonicalSimple_dataSourceTitleShort genusEpithet    
+    #> ASV8  "TAXREF"                                    "Stereum"       
+    #> ASV18 "TAXREF"                                    "Stereum"       
+    #> ASV26 "TAXREF"                                    "Stereum"       
+    #> ASV29 "TAXREF"                                    "Basidiodendron"
+    #> ASV32 "TAXREF"                                    "Sistotrema"    
+    #>       specificEpithet genusSpeciesEpithet        namePublishedInYear
+    #> ASV8  "ostrea"        "Stereum ostrea"           "1838"             
+    #> ASV18 "ostrea"        "Stereum ostrea"           "1838"             
+    #> ASV26 "hirsutum"      "Stereum hirsutum"         "1800"             
+    #> ASV29 "eyrei"         "Basidiodendron eyrei"     "1963"             
+    #> ASV32 "oblongisporum" "Sistotrema oblongisporum" "1960"             
+    #>       authorship                bracketauthorship scientificNameAuthorship 
+    #> ASV8  "Fr."                     "Blume & T.Nees"  "(Blume & T.Nees) Fr."   
+    #> ASV18 "Fr."                     "Blume & T.Nees"  "(Blume & T.Nees) Fr."   
+    #> ASV26 "Pers."                   "Willd."          "(Willd.) Pers."         
+    #> ASV29 "Luck-Allen"              "Wakef."          "(Wakef.) Luck-Allen"    
+    #> ASV32 "M.P.Christ. & Hauerslev" NA                "M.P.Christ. & Hauerslev"
+    #>       count_in_radius closest_distance_km mean_distance_km total_count_in_world
+    #> ASV8  "  1"           "40.88"             "40.88"          "  8526"            
+    #> ASV18 "  1"           "40.88"             "40.88"          "  8526"            
+    #> ASV26 "425"           " 5.83"             "56.02"          "118485"            
+    #> ASV29 "  3"           "51.95"             "55.49"          "   891"            
+    #> ASV32 "  1"           "49.56"             "49.56"          "   982"            
+    #>       search_radius closest_point_lat closest_point_lon sample_point_lat
+    #> ASV8  "100"         "48.43261"        "2.278890"        "48.8"          
+    #> ASV18 "100"         "48.43261"        "2.278890"        "48.8"          
+    #> ASV26 "100"         "48.76022"        "2.248180"        "48.8"          
+    #> ASV29 "100"         "48.40650"        "2.680920"        "48.8"          
+    #> ASV32 "100"         "48.42400"        "2.662000"        "48.8"          
+    #>       sample_point_lon Global_occurences taxa_name                 
+    #> ASV8  "2.3"            " 12133"          "Stereum ostrea"          
+    #> ASV18 "2.3"            " 12133"          "Stereum ostrea"          
+    #> ASV26 "2.3"            "125830"          "Stereum hirsutum"        
+    #> ASV29 "2.3"            "  1197"          "Basidiodendron eyrei"    
+    #> ASV32 "2.3"            "  1193"          "Sistotrema oblongisporum"
 
 This approach provides a robust framework for validating taxa presence
 and improving the reliability of your microbiome or environmental DNA
@@ -4002,7 +1835,7 @@ analyses.
 sessionInfo()
 ```
 
-    #> R version 4.6.0 (2026-04-24)
+    #> R version 4.6.1 (2026-06-24)
     #> Platform: x86_64-pc-linux-gnu
     #> Running under: Pop!_OS 24.04 LTS
     #> 
@@ -4011,12 +1844,12 @@ sessionInfo()
     #> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
     #> 
     #> locale:
-    #>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
-    #>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
-    #>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
-    #>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+    #>  [1] LC_CTYPE=fr_FR.UTF-8       LC_NUMERIC=C              
+    #>  [3] LC_TIME=fr_FR.UTF-8        LC_COLLATE=fr_FR.UTF-8    
+    #>  [5] LC_MONETARY=fr_FR.UTF-8    LC_MESSAGES=fr_FR.UTF-8   
+    #>  [7] LC_PAPER=fr_FR.UTF-8       LC_NAME=C                 
     #>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
-    #> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+    #> [11] LC_MEASUREMENT=fr_FR.UTF-8 LC_IDENTIFICATION=C       
     #> 
     #> time zone: Europe/Paris
     #> tzcode source: system (glibc)
@@ -4025,53 +1858,57 @@ sessionInfo()
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] leafpop_0.1.0      leaflet_2.2.3      taxinfo_0.1.2      MiscMetabar_0.16.8
-    #> [5] dplyr_1.2.1        ggplot2_4.0.3      phyloseq_1.56.0   
+    #> [1] leafpop_0.1.0           leaflet_2.2.3           purrr_1.2.2            
+    #> [4] taxinfo_0.5.0.9000      MiscMetabar_0.19.0.9000 dplyr_1.2.1            
+    #> [7] ggplot2_4.0.4           phyloseq_1.56.0        
     #> 
     #> loaded via a namespace (and not attached):
     #>   [1] RColorBrewer_1.1-3      wk_0.9.5                jsonlite_2.0.0         
-    #>   [4] magrittr_2.0.5          farver_2.1.2            CoordinateCleaner_3.0.1
-    #>   [7] vctrs_0.7.3             multtest_2.68.0         RCurl_1.98-1.19        
-    #>  [10] base64enc_0.1-6         terra_1.9-27            htmltools_0.5.9        
-    #>  [13] forcats_1.0.1           curl_7.1.0              s2_1.1.11              
-    #>  [16] raster_3.6-32           divent_0.5-4            KernSmooth_2.23-26     
-    #>  [19] htmlwidgets_1.6.4       plyr_1.8.9              zoo_1.8-15             
-    #>  [22] uuid_1.2-2              whisker_0.4.1           igraph_2.3.2           
+    #>   [4] magrittr_2.0.5          CoordinateCleaner_3.0.1 farver_2.1.2           
+    #>   [7] vctrs_0.7.3             multtest_2.68.0         RCurl_1.98-1.20        
+    #>  [10] base64enc_0.1-6         terra_1.9-60            htmltools_0.5.9        
+    #>  [13] forcats_1.0.1           curl_8.2.0              s2_1.1.13              
+    #>  [16] raster_3.6-32           divent_0.6-0            KernSmooth_2.23-27     
+    #>  [19] htmlwidgets_1.6.4       plyr_1.8.9              zoo_1.9-1              
+    #>  [22] uuid_1.2-2              whisker_0.4.1           igraph_2.3.4           
     #>  [25] lifecycle_1.0.5         iterators_1.0.14        pkgconfig_2.0.3        
-    #>  [28] Matrix_1.7-5            R6_2.6.1                fastmap_1.2.0          
-    #>  [31] rbibutils_2.4.1         digest_0.6.39           mapview_2.11.4         
-    #>  [34] S4Vectors_0.50.1        leafem_0.2.5            textshaping_1.0.5      
-    #>  [37] crosstalk_1.2.2         vegan_2.7-5             labeling_0.4.3         
-    #>  [40] urltools_1.7.3.1        httr_1.4.8              NMOF_2.11-0            
-    #>  [43] mgcv_1.9-4              compiler_4.6.0          proxy_0.4-29           
-    #>  [46] bit64_4.8.2             withr_3.0.2             brew_1.0-10            
-    #>  [49] S7_0.2.2                DBI_1.3.0               maps_3.4.3             
-    #>  [52] MASS_7.3-65             gbif.range_1.6.0        classInt_0.4-11        
-    #>  [55] biomformat_1.40.0       permute_0.9-10          oai_0.4.0              
-    #>  [58] tools_4.6.0             units_1.0-1             otel_0.2.0             
-    #>  [61] ape_5.8-1               zip_3.0.0               rgbif_3.8.5            
-    #>  [64] satellite_1.0.6         glue_1.8.1              nlme_3.1-169           
-    #>  [67] grid_4.6.0              sf_1.1-1                cluster_2.1.8.2        
-    #>  [70] reshape2_1.4.5          ade4_1.7-24             generics_0.1.4         
-    #>  [73] leaflet.providers_3.0.0 gtable_0.3.6            tzdb_0.5.0             
-    #>  [76] class_7.3-23            tidyr_1.3.2             data.table_1.18.4      
-    #>  [79] hms_1.1.4               sp_2.2-1                xml2_1.5.2             
-    #>  [82] utf8_1.2.6              XVector_0.52.0          BiocGenerics_0.58.1    
-    #>  [85] ggrepel_0.9.8           foreach_1.5.2           pillar_1.11.1          
-    #>  [88] stringr_1.6.0           vroom_1.7.1             rglobi_0.3.4           
-    #>  [91] splines_4.6.0           lattice_0.22-9          survival_3.8-6         
-    #>  [94] FNN_1.1.4.1             gmp_0.7-5.1             bit_4.6.0              
-    #>  [97] tidyselect_1.2.1        pbapply_1.7-4           Biostrings_2.80.1      
-    #> [100] knitr_1.51              IRanges_2.46.0          Seqinfo_1.2.0          
-    #> [103] svglite_2.2.2           crul_1.6.0              stats4_4.6.0           
-    #> [106] xfun_0.58               wikitaxa_0.5.0          Biobase_2.72.0         
-    #> [109] taxize_0.10.1           stringi_1.8.7           lazyeval_0.2.3         
-    #> [112] evaluate_1.0.5          codetools_0.2-20        httpcode_0.3.0         
-    #> [115] tibble_3.3.1            cli_3.6.6               RcppParallel_5.1.11-2  
-    #> [118] systemfonts_1.3.2       Rdpack_2.6.6            jquerylib_0.1.4        
-    #> [121] Rcpp_1.1.1-1.1          rnaturalearth_1.2.0     triebeard_0.4.1        
-    #> [124] png_0.1-9               parallel_4.6.0          readr_2.2.0            
-    #> [127] openalexR_3.0.1         mclust_6.1.2            ClusterR_1.3.6         
-    #> [130] WikipediR_1.7.1         bitops_1.0-9            scales_1.4.0           
-    #> [133] e1071_1.7-17            purrr_1.2.2             crayon_1.5.3           
-    #> [136] geosphere_1.6-8         rlang_1.2.0
+    #>  [28] webshot2_0.1.2          Matrix_1.7-6            R6_2.6.1               
+    #>  [31] fastmap_1.2.0           magic_1.6-1-1           rbibutils_2.4.1        
+    #>  [34] digest_0.6.39           mapview_2.11.4          ps_1.9.3               
+    #>  [37] S4Vectors_0.50.3        leafem_0.2.5            textshaping_1.1.0      
+    #>  [40] crosstalk_1.2.2         vegan_2.7-8             labeling_0.4.3         
+    #>  [43] urltools_1.7.3.1        abind_1.4-8             NMOF_2.12-0            
+    #>  [46] httr_1.4.9              mgcv_1.9-5              compiler_4.6.1         
+    #>  [49] proxy_0.4-29            bit64_4.8.6             withr_3.0.3            
+    #>  [52] brew_1.0-10             S7_1.0.0                DBI_1.4.0              
+    #>  [55] maps_3.4.4              MASS_7.3-66             gbif.range_1.9.2       
+    #>  [58] classInt_0.4-11         biomformat_1.40.0       permute_0.10-1         
+    #>  [61] chromote_0.5.1          oai_0.4.0               tools_4.6.1            
+    #>  [64] units_1.0-1             otel_0.3.0              ape_5.8-1              
+    #>  [67] rgbif_3.9.0             glue_1.8.1              satellite_1.0.6        
+    #>  [70] promises_1.5.0          nlme_3.1-172            grid_4.6.1             
+    #>  [73] sf_1.1-3                cluster_2.1.8.3         reshape2_1.4.5         
+    #>  [76] ade4_1.7-24             generics_0.1.4          leaflet.providers_3.0.0
+    #>  [79] gtable_0.3.6            tzdb_0.5.0              class_7.3-24           
+    #>  [82] websocket_1.4.4         tidyr_1.3.2             data.table_1.18.6.1    
+    #>  [85] hms_1.1.4               sp_2.2-4                xml2_1.6.0             
+    #>  [88] utf8_1.2.6              XVector_0.52.0          BiocGenerics_0.58.1    
+    #>  [91] ggrepel_0.9.8           foreach_1.5.2           pillar_1.11.1          
+    #>  [94] stringr_1.6.0           vroom_1.7.1             later_1.4.8            
+    #>  [97] rglobi_0.3.6            splines_4.6.1           lattice_0.23-1         
+    #> [100] FNN_1.1.4.1             gmp_0.7-5.1             survival_3.8-13        
+    #> [103] bit_4.6.0               tidyselect_1.2.1        pbapply_1.7-5          
+    #> [106] Biostrings_2.80.2       knitr_1.52              IRanges_2.46.0         
+    #> [109] Seqinfo_1.2.0           svglite_2.2.2           crul_1.6.0             
+    #> [112] stats4_4.6.1            xfun_0.63               wikitaxa_0.5.0         
+    #> [115] Biobase_2.72.0          taxize_0.10.1           stringi_1.8.9          
+    #> [118] lazyeval_0.2.3          evaluate_1.0.5          codetools_0.2-20       
+    #> [121] httpcode_0.3.0          tibble_3.3.1            cli_3.6.6              
+    #> [124] RcppParallel_6.2.1      geometry_0.5.2          systemfonts_1.3.4      
+    #> [127] Rdpack_2.6.6            processx_3.10.0         jquerylib_0.1.4        
+    #> [130] Rcpp_1.1.2              rnaturalearth_1.2.0     triebeard_0.4.1        
+    #> [133] png_0.1-9               parallel_4.6.1          readr_2.2.0            
+    #> [136] openalexR_3.1.2         mclust_6.1.4            ClusterR_1.3.7         
+    #> [139] WikipediR_1.7.1         bitops_1.1-0            scales_1.4.0           
+    #> [142] e1071_1.7-17            crayon_1.5.3            geosphere_1.6-8        
+    #> [145] rlang_1.3.0

@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/gbif-functions.html">GBIF functions</a></li>
     <li><a class="dropdown-item" href="../articles/checking-taxa-presence.html">Checking taxa presence</a></li>
     <li><a class="dropdown-item" href="../articles/external-information.html">Adding information using external sources</a></li>
+    <li><a class="dropdown-item" href="../articles/data-sources.html">Which data source for which function</a></li>
     <li><a class="dropdown-item" href="../articles/surprise.html">Bayesian surprise</a></li>
     <li><a class="dropdown-item" href="../articles/sbc.html">Species Bound Cluster (SBC)</a></li>
   </ul>
@@ -72,7 +73,7 @@
                         <h4 data-toc-skip class="author">Adrien
 Taudiere</h4>
             
-            <h4 data-toc-skip class="date">2026-07-03</h4>
+            <h4 data-toc-skip class="date">2026-12-08</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/adrientaudiere/taxinfo/blob/HEAD/vignettes/sbc.Rmd" class="external-link"><code>vignettes/sbc.Rmd</code></a></small>
       <div class="d-none name"><code>sbc.Rmd</code></div>
@@ -337,16 +338,16 @@ similarity threshold can vary between these clusters”.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">taxnames</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;                            n_taxa mean_dist    min_dist  max_dist</span></span>
-<span><span class="co">#&gt; Hyperphyscia adglutinata       15 0.1853030 0.003300330 0.3940397</span></span>
-<span><span class="co">#&gt; Dacrymyces stenosporus         14 0.2673166 0.003278689 0.4824281</span></span>
-<span><span class="co">#&gt; Eutypa spinosa                 13 0.1797748 0.006389776 0.3079470</span></span>
-<span><span class="co">#&gt; Stereum ostrea                 13 0.1636422 0.005602241 0.4068966</span></span>
-<span><span class="co">#&gt; Scytalidium lignicola          13 0.2563321 0.003205128 0.4700315</span></span>
-<span><span class="co">#&gt; Penicillium brevicompactum     13 0.2586561 0.003257329 0.4899329</span></span>
-<span><span class="co">#&gt; Scheffersomyces lignosus       11 0.2536107 0.005882353 0.4980843</span></span>
+<span><span class="co">#&gt; Hyperphyscia adglutinata       15 0.1854036 0.003300330 0.3940397</span></span>
+<span><span class="co">#&gt; Dacrymyces stenosporus         14 0.2672569 0.003278689 0.4856230</span></span>
+<span><span class="co">#&gt; Eutypa spinosa                 13 0.2081162 0.006389776 0.3400000</span></span>
+<span><span class="co">#&gt; Stereum ostrea                 13 0.1567858 0.005602241 0.4027778</span></span>
+<span><span class="co">#&gt; Scytalidium lignicola          13 0.2581816 0.003205128 0.4579125</span></span>
+<span><span class="co">#&gt; Penicillium brevicompactum     13 0.2573195 0.003257329 0.4899329</span></span>
+<span><span class="co">#&gt; Scheffersomyces lignosus       11 0.2978331 0.005882353 0.4851190</span></span>
 <span><span class="co">#&gt; Angustimassarina acerina       10 0.2943042 0.003389831 0.4691358</span></span>
 <span><span class="co">#&gt; Xylodon raduloides              9 0.2416071 0.003030303 0.3971631</span></span>
-<span><span class="co">#&gt; Pertusaria leioplaca            9 0.3217032 0.005602241 0.4166667</span></span></code></pre>
+<span><span class="co">#&gt; Pertusaria leioplaca            9 0.3204756 0.005602241 0.4487952</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="cluster-taxa-into-sbc">Cluster taxa into SBC<a class="anchor" aria-label="anchor" href="#cluster-taxa-into-sbc"></a>
@@ -397,7 +398,7 @@ similarity threshold can vary between these clusters”.</p>
 |:-------------|------------:|-----------:|----------:|
 |Raw physeq    |      1839124|        1420|        185|
 |Abundant taxa |      1660524|         420|        185|
-|SBC           |       345218|         135|        178|
+|SBC           |      1492265|         298|        185|
 
 &lt;!-- KNITR_ASIS_OUTPUT_TOKEN --&gt;```
 
@@ -406,15 +407,15 @@ similarity threshold can vary between these clusters”.</p>
 
 sbc_clusters$summary</code></pre>
 <pre><code><span><span class="co">#&gt;   n_taxnames n_taxa n_unassigned n_already_SBC n_taxa_to_cluster</span></span>
-<span><span class="co">#&gt; 1        252   1334          720           147               467</span></span>
+<span><span class="co">#&gt; 1        252   1334          720           138               476</span></span>
 <span><span class="co">#&gt;   avg_cluster_size avg_cluster_size_excluding_singleton n_new_SBC n_SBC mean_d</span></span>
-<span><span class="co">#&gt; 1         2.177305                             3.459259       135   282    3.2</span></span>
+<span><span class="co">#&gt; 1         1.408257                             1.597315       298   436   17.6</span></span>
 <span><span class="co">#&gt;   median_d</span></span>
-<span><span class="co">#&gt; 1        3</span></span></code></pre>
+<span><span class="co">#&gt; 1       20</span></span></code></pre>
 </div>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://adrientaudiere.github.io/MiscMetabar/reference/summary_plot_pq.html" class="external-link">summary_plot_pq</a></span><span class="op">(</span><span class="va">sbc_clusters</span><span class="op">$</span><span class="va">physeq_SBC</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/unnamed-chunk-5-1.png" class="r-plt" alt="Summary visualization showing the distribution and characteristics of Species Bound Clusters (SBC) in the phyloseq object, including number of taxa, samples, and other key metrics." width="100%"></p>
+<p><img src="sbc_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Summary visualization showing the distribution and characteristics of Species Bound Clusters (SBC) in the phyloseq object, including number of taxa, samples, and other key metrics." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="visualize-results">Visualize results<a class="anchor" aria-label="anchor" href="#visualize-results"></a>
@@ -464,7 +465,7 @@ sbc_clusters$summary</code></pre>
 <span>    subtitle <span class="op">=</span> <span class="st">"The squared names are other taxonomic names present in a cluster"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<img src="figures/unnamed-chunk-6-1.png" class="r-plt" alt="Scatter plot showing the relationship between optimal clustering swarm parameter d (x-axis) and mean intra-taxonomic names distance (y-axis). Points are sized by number of taxa and colored by whether other taxonomic names are present in the cluster." width="100%">
+<img src="sbc_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Scatter plot showing the relationship between optimal clustering swarm parameter d (x-axis) and mean intra-taxonomic names distance (y-axis). Points are sized by number of taxa and colored by whether other taxonomic names are present in the cluster." width="100%">
 </div>
 <div class="chunk-with-popups" style="position: relative; margin: 0; padding: 0;">
 <div class="popup-icons" style="position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;">
@@ -494,7 +495,7 @@ sbc_clusters$summary</code></pre>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0.03</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_idest.html">theme_idest</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<img src="figures/unnamed-chunk-7-1.png" class="r-plt" alt="Violin plot with jittered points showing the distribution of mean intra-taxonomic distance (x-axis) grouped by whether optimal d is NA (y-axis). Points are colored by optimal d value. A red vertical line marks the threshold at 0.03." width="100%">
+<img src="sbc_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Violin plot with jittered points showing the distribution of mean intra-taxonomic distance (x-axis) grouped by whether optimal d is NA (y-axis). Points are colored by optimal d value. A red vertical line marks the threshold at 0.03." width="100%">
 </div>
 </div>
 <div class="section level2">
@@ -511,12 +512,12 @@ sbc_clusters$summary</code></pre>
 <span><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; locale:</span></span>
-<span><span class="co">#&gt;  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              </span></span>
-<span><span class="co">#&gt;  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    </span></span>
-<span><span class="co">#&gt;  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   </span></span>
-<span><span class="co">#&gt;  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 </span></span>
+<span><span class="co">#&gt;  [1] LC_CTYPE=fr_FR.UTF-8       LC_NUMERIC=C              </span></span>
+<span><span class="co">#&gt;  [3] LC_TIME=fr_FR.UTF-8        LC_COLLATE=fr_FR.UTF-8    </span></span>
+<span><span class="co">#&gt;  [5] LC_MONETARY=fr_FR.UTF-8    LC_MESSAGES=fr_FR.UTF-8   </span></span>
+<span><span class="co">#&gt;  [7] LC_PAPER=fr_FR.UTF-8       LC_NAME=C                 </span></span>
 <span><span class="co">#&gt;  [9] LC_ADDRESS=C               LC_TELEPHONE=C            </span></span>
-<span><span class="co">#&gt; [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       </span></span>
+<span><span class="co">#&gt; [11] LC_MEASUREMENT=fr_FR.UTF-8 LC_IDENTIFICATION=C       </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; time zone: Europe/Paris</span></span>
 <span><span class="co">#&gt; tzcode source: system (glibc)</span></span>
@@ -525,40 +526,40 @@ sbc_clusters$summary</code></pre>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] taxinfo_0.2.0.9000      MiscMetabar_0.17.0.9000 dplyr_1.2.1            </span></span>
-<span><span class="co">#&gt; [4] ggplot2_4.0.3           phyloseq_1.56.0        </span></span>
+<span><span class="co">#&gt; [1] taxinfo_0.5.0.9000      MiscMetabar_0.19.0.9000 dplyr_1.2.1            </span></span>
+<span><span class="co">#&gt; [4] ggplot2_4.0.4           phyloseq_1.56.0        </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span><span class="co">#&gt;  [1] ade4_1.7-24           tidyselect_1.2.1      farver_2.1.2         </span></span>
-<span><span class="co">#&gt;  [4] Biostrings_2.80.1     S7_0.2.2              bitops_1.0-9         </span></span>
-<span><span class="co">#&gt;  [7] divent_0.5-4          fastmap_1.2.0         RCurl_1.98-1.19      </span></span>
-<span><span class="co">#&gt; [10] digest_0.6.39         lifecycle_1.0.5       cluster_2.1.8.2      </span></span>
-<span><span class="co">#&gt; [13] survival_3.8-6        magrittr_2.0.5        compiler_4.6.1       </span></span>
-<span><span class="co">#&gt; [16] rlang_1.2.0           sass_0.4.10           tools_4.6.1          </span></span>
-<span><span class="co">#&gt; [19] igraph_2.3.3          yaml_2.3.12           data.table_1.18.4    </span></span>
-<span><span class="co">#&gt; [22] knitr_1.51            labeling_0.4.3        htmlwidgets_1.6.4    </span></span>
-<span><span class="co">#&gt; [25] plyr_1.8.9            RColorBrewer_1.1-3    withr_3.0.3          </span></span>
-<span><span class="co">#&gt; [28] purrr_1.2.2           BiocGenerics_0.58.1   desc_1.4.3           </span></span>
-<span><span class="co">#&gt; [31] grid_4.6.1            stats4_4.6.1          multtest_2.68.0      </span></span>
-<span><span class="co">#&gt; [34] biomformat_1.40.0     scales_1.4.0          iterators_1.0.14     </span></span>
-<span><span class="co">#&gt; [37] MASS_7.3-65           cli_3.6.6             rmarkdown_2.31       </span></span>
-<span><span class="co">#&gt; [40] vegan_2.7-5           crayon_1.5.3          ragg_1.5.2           </span></span>
-<span><span class="co">#&gt; [43] generics_0.1.4        otel_0.2.0            RcppParallel_5.1.11-2</span></span>
-<span><span class="co">#&gt; [46] reshape2_1.4.5        pbapply_1.7-4         DBI_1.3.0            </span></span>
-<span><span class="co">#&gt; [49] ape_5.8-1             cachem_1.1.0          stringr_1.6.0        </span></span>
-<span><span class="co">#&gt; [52] splines_4.6.1         parallel_4.6.1        XVector_0.52.0       </span></span>
-<span><span class="co">#&gt; [55] vctrs_0.7.3           Matrix_1.7-5          jsonlite_2.0.0       </span></span>
-<span><span class="co">#&gt; [58] IRanges_2.46.0        S4Vectors_0.50.1      ggrepel_0.9.8        </span></span>
-<span><span class="co">#&gt; [61] systemfonts_1.3.2     foreach_1.5.2         rglobi_0.3.4         </span></span>
-<span><span class="co">#&gt; [64] jquerylib_0.1.4       tidyr_1.3.2           glue_1.8.1           </span></span>
-<span><span class="co">#&gt; [67] pkgdown_2.2.0         codetools_0.2-20      stringi_1.8.7        </span></span>
-<span><span class="co">#&gt; [70] gtable_0.3.6          tibble_3.3.1          pillar_1.11.1        </span></span>
-<span><span class="co">#&gt; [73] htmltools_0.5.9       Seqinfo_1.2.0         R6_2.6.1             </span></span>
-<span><span class="co">#&gt; [76] textshaping_1.0.5     Rdpack_2.6.6          evaluate_1.0.5       </span></span>
-<span><span class="co">#&gt; [79] lattice_0.22-9        Biobase_2.72.0        rbibutils_2.4.1      </span></span>
-<span><span class="co">#&gt; [82] DECIPHER_3.8.0        bslib_0.11.0          Rcpp_1.1.1-1.1       </span></span>
-<span><span class="co">#&gt; [85] nlme_3.1-169          permute_0.9-10        mgcv_1.9-4           </span></span>
-<span><span class="co">#&gt; [88] xfun_0.58             fs_2.1.0              pkgconfig_2.0.3</span></span></code></pre>
+<span><span class="co">#&gt;  [1] ade4_1.7-24         tidyselect_1.2.1    farver_2.1.2       </span></span>
+<span><span class="co">#&gt;  [4] Biostrings_2.80.2   S7_1.0.0            bitops_1.1-0       </span></span>
+<span><span class="co">#&gt;  [7] divent_0.6-0        fastmap_1.2.0       RCurl_1.98-1.20    </span></span>
+<span><span class="co">#&gt; [10] digest_0.6.39       lifecycle_1.0.5     cluster_2.1.8.3    </span></span>
+<span><span class="co">#&gt; [13] survival_3.8-13     magrittr_2.0.5      compiler_4.6.1     </span></span>
+<span><span class="co">#&gt; [16] rlang_1.3.0         sass_0.5.0          tools_4.6.1        </span></span>
+<span><span class="co">#&gt; [19] igraph_2.3.4        yaml_2.3.12         data.table_1.18.6.1</span></span>
+<span><span class="co">#&gt; [22] knitr_1.52          labeling_0.4.3      htmlwidgets_1.6.4  </span></span>
+<span><span class="co">#&gt; [25] plyr_1.8.9          RColorBrewer_1.1-3  withr_3.0.3        </span></span>
+<span><span class="co">#&gt; [28] purrr_1.2.2         BiocGenerics_0.58.1 desc_1.4.3         </span></span>
+<span><span class="co">#&gt; [31] grid_4.6.1          stats4_4.6.1        multtest_2.68.0    </span></span>
+<span><span class="co">#&gt; [34] biomformat_1.40.0   scales_1.4.0        iterators_1.0.14   </span></span>
+<span><span class="co">#&gt; [37] MASS_7.3-66         cli_3.6.6           rmarkdown_2.32     </span></span>
+<span><span class="co">#&gt; [40] vegan_2.7-8         crayon_1.5.3        ragg_1.5.2         </span></span>
+<span><span class="co">#&gt; [43] generics_0.1.4      otel_0.3.0          RcppParallel_6.2.1 </span></span>
+<span><span class="co">#&gt; [46] reshape2_1.4.5      pbapply_1.7-5       DBI_1.4.0          </span></span>
+<span><span class="co">#&gt; [49] ape_5.8-1           cachem_1.1.0        stringr_1.6.0      </span></span>
+<span><span class="co">#&gt; [52] splines_4.6.1       parallel_4.6.1      XVector_0.52.0     </span></span>
+<span><span class="co">#&gt; [55] vctrs_0.7.3         Matrix_1.7-6        jsonlite_2.0.0     </span></span>
+<span><span class="co">#&gt; [58] IRanges_2.46.0      S4Vectors_0.50.3    ggrepel_0.9.8      </span></span>
+<span><span class="co">#&gt; [61] systemfonts_1.3.4   foreach_1.5.2       rglobi_0.3.6       </span></span>
+<span><span class="co">#&gt; [64] jquerylib_0.1.4     tidyr_1.3.2         glue_1.8.1         </span></span>
+<span><span class="co">#&gt; [67] pkgdown_2.2.1       codetools_0.2-20    stringi_1.8.9      </span></span>
+<span><span class="co">#&gt; [70] gtable_0.3.6        tibble_3.3.1        pillar_1.11.1      </span></span>
+<span><span class="co">#&gt; [73] htmltools_0.5.9     Seqinfo_1.2.0       R6_2.6.1           </span></span>
+<span><span class="co">#&gt; [76] textshaping_1.1.0   Rdpack_2.6.6        evaluate_1.0.5     </span></span>
+<span><span class="co">#&gt; [79] lattice_0.23-1      Biobase_2.72.0      rbibutils_2.4.1    </span></span>
+<span><span class="co">#&gt; [82] DECIPHER_3.8.1      bslib_0.12.0        Rcpp_1.1.2         </span></span>
+<span><span class="co">#&gt; [85] nlme_3.1-172        permute_0.10-1      mgcv_1.9-5         </span></span>
+<span><span class="co">#&gt; [88] xfun_0.63           fs_2.1.0            pkgconfig_2.0.3</span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
@@ -567,7 +568,7 @@ sbc_clusters$summary</code></pre>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="https://adrientaudiere.github.io" class="external-link">Adrien Taudiere</a>. Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Developed by <a href="https://adrientaudiere.github.io" class="external-link">Adrien Taudiere</a>. Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
 <div class="pkgdown-footer-right">

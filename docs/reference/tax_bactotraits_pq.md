@@ -35,6 +35,7 @@ tax_bactotraits_pq(
   positive_modalities = c("yes", "positive", "present", "true"),
   raw_cols = FALSE,
   col_prefix = "bt_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   cache_dir = tools::R_user_dir("taxinfo", "cache"),
   refresh = FALSE,
@@ -104,6 +105,14 @@ tax_bactotraits_pq(
 
   (Character, default \`"bt\_"\`) Prefix added to every new column of
   the \`tax_table\`.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - add_to_phyloseq:
 

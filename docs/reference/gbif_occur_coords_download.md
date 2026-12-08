@@ -14,7 +14,9 @@ gbif_occur_coords_download(
   year_gte = NULL,
   year_lte = NULL,
   geometry = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 ```
 
@@ -38,9 +40,14 @@ gbif_occur_coords_download(
 
 - method:
 
-  (character, default \`"download"\`). How occurrences are fetched: -
-  \`"download"\`: a single \[rgbif::occ_download()\] request for all
-  taxa at once (no 100,000-record cap, mints a citable DOI).
+  (character, default \`"download"\`). How occurrences are fetched.
+  \*\*Prefer \`"download"\` whenever GBIF credentials are available\*\*:
+  a single asynchronous request for all taxa is much lighter for the
+  GBIF infrastructure than repeated \[rgbif::occ_search()\] calls, it is
+  not capped, it mints a citable DOI and \`n_occur\` is then a random
+  sample of all the records. Keep \`"search"\` for quick looks at a few
+  taxa. - \`"download"\`: a single \[rgbif::occ_download()\] request for
+  all taxa at once (no 100,000-record cap, mints a citable DOI).
   \*\*Requires GBIF credentials\*\* (see
   \[check_gbif_credentials()\]). - \`"download_sql"\`:
   \[rgbif::occ_download_sql()\] with server-side column selection and
@@ -51,12 +58,14 @@ gbif_occur_coords_download(
   rank (\`HIGHERRANK\`); use \`"download"\` if you need full
   hierarchical coverage. - \`"search"\`: the legacy per-taxon
   \[rgbif::occ_search()\] loop (fast, capped at 100,000 records, no
-  credentials).
+  credentials). The \`n_occur\` records are the first ones returned by
+  GBIF, \*\*not a random sample\*\*.
 
 - country:
 
-  (character, default \`NULL\`). Optional ISO2 country code used as a
-  server-side filter for the download methods (e.g. \`"FR"\`).
+  (character vector, default \`NULL\`). Optional ISO 3166-1 alpha-2
+  country codes (e.g. \`"FR"\` or \`c("FR", "CH")\`) used as a
+  server-side filter by the three methods.
 
 - year_gte, year_lte:
 
@@ -73,6 +82,28 @@ gbif_occur_coords_download(
 - verbose:
 
   (logical, default \`TRUE\`). If \`TRUE\`, print progress messages.
+
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
 
 ## Value
 

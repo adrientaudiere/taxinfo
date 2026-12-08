@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 <span>  folder_name <span class="op">=</span> <span class="st">"photos_physeq"</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  checklist <span class="op">=</span> <span class="st">"backbone"</span>,</span>
 <span>  gallery <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  overwrite_folder <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -72,6 +73,8 @@
 <span>  img_width <span class="op">=</span> <span class="st">"200px"</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
 <span>  discard_NA <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  gbif_higherrank <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  gbif_kingdom <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -116,13 +119,22 @@ Cannot be TRUE if `taxnames` is provided.</p></dd>
 columns names added to the tax_table slot of the phyloseq object (default: NULL).</p></dd>
 
 
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
+
+
 <dt id="arg-checklist">checklist<a class="anchor" aria-label="anchor" href="#arg-checklist"></a></dt>
 <dd><p>(Character, default `"backbone"`) The GBIF checklist used
-to resolve names: `"backbone"` (legacy GBIF Backbone Taxonomy),
-`"colxr"` (Catalogue of Life Extended Release) or a raw GBIF dataset
-UUID. Defaults to `"backbone"` here because [rgbif::name_usage()] is a
-GBIF-Backbone API that cannot resolve COL XR keys. See [gbif_key_to_col()]
-for the rgbif 3.9.0 checklist migration.</p></dd>
+to resolve names with `source = "gbif"`. Only `"backbone"` (legacy GBIF
+Backbone Taxonomy) is supported: [rgbif::name_usage()] is a
+GBIF-Backbone API that cannot resolve the keys of another checklist, so
+the function stops with `"colxr"` (Catalogue of Life Extended Release).
+The argument is kept for consistency with the other GBIF functions. See
+[gbif_key_to_col()] for the rgbif 3.9.0 checklist migration.</p></dd>
 
 
 <dt id="arg-gallery">gallery<a class="anchor" aria-label="anchor" href="#arg-gallery"></a></dt>
@@ -178,6 +190,27 @@ and samples).</p></dd>
 <dt id="arg-discard-na">discard_NA<a class="anchor" aria-label="anchor" href="#arg-discard-na"></a></dt>
 <dd><p>(logical, default `TRUE`). Passed to
 [taxonomic_rank_to_taxnames()].</p></dd>
+
+
+<dt id="arg-gbif-higherrank">gbif_higherrank<a class="anchor" aria-label="anchor" href="#arg-gbif-higherrank"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).</p></dd>
+
+
+<dt id="arg-gbif-kingdom">gbif_kingdom<a class="anchor" aria-label="anchor" href="#arg-gbif-kingdom"></a></dt>
+<dd><p>(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

@@ -11,7 +11,7 @@ A wrapper of [taxize::gna_verifier()] apply to phyloseq object'><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,6 +67,7 @@ A wrapper of [taxize::gna_verifier()] apply to phyloseq object'><meta property="
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  genus_species_canonical_col <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  year_col <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  id_col <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -76,7 +77,7 @@ A wrapper of [taxize::gna_verifier()] apply to phyloseq object'><meta property="
 <span>  authorship_col <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  discard_NA <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  problematic_chars <span class="op">=</span> <span class="st">"[?\\\\#|&amp;]"</span>,</span>
-<span>  clean_problematic_chars <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  clean_problematic_chars <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  force_recompute <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  species_only <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  max_age_days <span class="op">=</span> <span class="fl">365</span></span>
@@ -107,7 +108,9 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).</p></dd>
   [taxize::gna_verifier()]. For example, 1=Catalogue of Life, 3=ITIS,
   4=NCBI, 5=Index Fungorum, 11=GBIF backbone, 13=Catalogue of Life XR and
   210=TaxRef. The `vignette("data-sources")` article lists the data source
-  matching each function of taxinfo.</p>
+  matching each function of taxinfo. The function stops for an id that is
+  not in [taxize::gna_data_sources()] (the check is skipped when this list
+  cannot be fetched).</p>
 <p>**Use a single data source.** With several ids, such as `c(1, 12)`, the
   GNA Verifier picks the best match of each name from whichever of these
   data sources it comes from, so the result mixes several taxonomic
@@ -164,9 +167,9 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).</p></dd>
    `currentCanonicalSimple` (and `genusEpithet`/`specificEpithet` when
    `genus_species_canonical_col = TRUE`, `namePublishedInYear` when
    `year_col = TRUE`, authorship columns when `authorship_col = TRUE`),
-   plus a column `taxa_names_in_phyloseq` with the original taxon name
-   from the phyloseq object (or `NULL` when `taxnames` is provided
-   directly).</p>
+   plus a column `taxa_names_in_phyloseq`, identical to `submittedName`
+   unless `taxnames` is a named vector: it then holds the names of the
+   vector.</p>
 <p>- If TRUE return a phyloseq object with amended slot `@taxtable`. Cannot be TRUE if `taxnames` is provided.
    At least three new columns are added:
    - **taxa_name**: The character string sent to gna_verifier (e.g.
@@ -179,12 +182,20 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).</p></dd>
 <p>Other columns can be added depending on the parameters:
       `genus_species_canonical_col` (adds "genusEpithet", "specificEpithet",
       and "genusSpeciesEpithet"), `year_col`, `id_col`, `data_source_col`,
-      `authorship`.</p></dd>
+      `authorship_col`.</p></dd>
 
 
 <dt id="arg-col-prefix">col_prefix<a class="anchor" aria-label="anchor" href="#arg-col-prefix"></a></dt>
 <dd><p>A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).</p></dd>
+
+
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
 
 
 <dt id="arg-genus-species-canonical-col">genus_species_canonical_col<a class="anchor" aria-label="anchor" href="#arg-genus-species-canonical-col"></a></dt>
@@ -272,14 +283,16 @@ Set to `NULL` to disable detection. Default: `"[?\\#|&amp;]"`.</p></dd>
 
 
 <dt id="arg-clean-problematic-chars">clean_problematic_chars<a class="anchor" aria-label="anchor" href="#arg-clean-problematic-chars"></a></dt>
-<dd><p>(logical, default `FALSE`) If `TRUE`,
-cells in the `taxonomic_rank` columns that match `problematic_chars`
-are replaced with `NA` (when `physeq` is provided) and matching names
-are filtered out (when `taxnames` is provided) before verification.
-If `FALSE` (the default), a warning is issued listing the problematic
-names but they are sent as-is – this will likely cause an error in
-[taxize::gna_verifier()]. Set to `TRUE` to handle them automatically,
-or clean the data upstream (e.g. with [MiscMetabar::simplify_taxo()]).</p></dd>
+<dd><p>(logical, default `TRUE`) If `TRUE`
+(the default), the names that match `problematic_chars` are not sent to
+the GNA Verifier: a warning lists them and they get `NA` in the new
+columns. The `tax_table` keeps its original names.
+If `FALSE`, a warning lists the problematic names and they are sent as
+they are: the batch query can then fail, in which case the names are
+verified one at a time (slower, with a second warning) and the
+problematic ones get no match.
+The data can also be cleaned upstream (e.g. with
+[MiscMetabar::simplify_taxo()]).</p></dd>
 
 
 <dt id="arg-force-recompute">force_recompute<a class="anchor" aria-label="anchor" href="#arg-force-recompute"></a></dt>
@@ -289,9 +302,9 @@ this call (i.e. columns matching `col_prefix` when `col_prefix` is
 set, or columns in `new_cols` when `col_prefix` is `NULL`) before
 performing the verification. This is useful when re-running
 `gna_verifier_pq()` on a phyloseq that already contains result
-columns from a previous call. If `FALSE`, existing columns are left
-in place, which can cause duplicate-column errors in
-`tax_table()` on re-runs.</p></dd>
+columns from a previous call. Same effect as `overwrite = TRUE`, kept
+for backward compatibility. If both are `FALSE`, a second run on the
+same phyloseq stops (see `overwrite`).</p></dd>
 
 
 <dt id="arg-species-only">species_only<a class="anchor" aria-label="anchor" href="#arg-species-only"></a></dt>
@@ -313,7 +326,10 @@ its last update date. The check is best-effort and silent when offline.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object
-  with new columns (see param add_to_phyloseq) in the tax_table slot.</p>
+  with new columns (see param add_to_phyloseq) in the tax_table slot.
+  The tibble holds one row per distinct submitted name, in the order of
+  submission: a name for which the GNA Verifier returns nothing (or that
+  `clean_problematic_chars` removed) gets a row of `NA`.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

@@ -32,15 +32,18 @@ tax_get_wk_lang(taxon_id, languages_pages = NULL)
 
 ## Value
 
-A tibble with three columns: "title", "site" and "lang". NA values are
-returned if wikipedia api return a response different from 200 or if the
-taxon_id is set to NA or "". If no wikipedia page is found in the all
-languages, a tibble with 0 is returned.
+A tibble with three columns, "title", "site" and "lang", and one row per
+wikipedia page. Three cases return a tibble of one row instead, with
+\`title\` set to \`taxon_id\`: \`site\` and \`lang\` are \`NA\` if the
+wikidata api returns a response different from 200 or if the taxon_id is
+set to NA or "", and \`0\` if the taxon has no page in any language. The
+tibble has no row when no page matches \`languages_pages\`. \`NA\` is
+returned when the request fails.
 
 ## See also
 
 \[tax_get_wk_pages_info()\], \[tax_get_wk_info_pq()\],
-\[tax_photo_pq()\]
+\[tax_photos_pq()\]
 
 ## Examples
 

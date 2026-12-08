@@ -38,6 +38,7 @@ tax_bioshifts_pq(
   data_sources = 1,
   shifts_data = NULL,
   col_prefix = "bioshift_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   verbose = TRUE
 )
@@ -97,6 +98,14 @@ tax_bioshifts_pq(
   (character, default \`"bioshift\_"\`) Prefix applied to the added
   columns (\`bioshift_LAT_rate\`, \`bioshift_ELE_rate\`,
   \`bioshift_n_records\`).
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - add_to_phyloseq:
 

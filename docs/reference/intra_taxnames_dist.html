@@ -21,7 +21,7 @@ depending on `align_method` — and the distance matrix is then computed with
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,7 +93,9 @@ depending on `align_method` — and the distance matrix is then computed with
 <dt id="arg-taxonomic-rank">taxonomic_rank<a class="anchor" aria-label="anchor" href="#arg-taxonomic-rank"></a></dt>
 <dd><p>Character. Name of the taxonomy column(s) containing
 taxonomic assignments to compute intra-taxa distances. Can be a vector of
-two columns (e.g. c("Genus", "Species"), the default).</p></dd>
+two columns (e.g. c("Genus", "Species"), the default). Names without a
+space (e.g. a genus alone) are discarded: a single column of uninomial
+names such as `"Genus"` gives an empty table.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -123,7 +125,8 @@ on large `refseq` slots).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments to pass to `DECIPHER::AlignSeqs()`</p></dd>
+<dd><p>Additional arguments to pass to [MiscMetabar::align_pq()], which
+sends them to the aligner (`DECIPHER::AlignSeqs()` or MAFFT).</p></dd>
 
 </dl></div>
     <div class="section level2">

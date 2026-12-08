@@ -8,8 +8,15 @@ alt="lifecycle-experimental"\>\</a\>
 For each name in \`taxnames\` (or for each taxon of a \`physeq\`
 object), checks whether a set of test GPS points lie within a WWF/TNC
 terrestrial ecoregion that is present in the taxon's GBIF range. The
-function is a thin comparison wrapper around \[tax_ecoregion_occur()\]
-(for the taxa) and \[points_to_ecoregions()\] (for the test points).
+test points are mapped to ecoregions with \[points_to_ecoregions()\];
+the GBIF occurrences of the taxa are fetched as set by \`method\` and
+\`sampling\`.
+
+\*\*Prefer \`method = "download"\` whenever GBIF credentials are
+available\*\* (see \[check_gbif_credentials()\]): a single download
+request for all taxa is much lighter for the GBIF infrastructure than
+repeated searches, and the answer rests on a random sample of all the
+records of each taxon.
 
 ## Usage
 
@@ -30,8 +37,13 @@ tax_check_ecoregion(
   batch_size = 250,
   min_points = 100,
   patience = 2,
+  method = c("search", "download", "download_sql"),
+  sampling = c("points", "first"),
+  country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 ```
 
@@ -129,6 +141,44 @@ tax_check_ecoregion(
   (numeric, default \`2\`). Number of consecutive batches without a new
   ecoregion tolerated before fetching stops.
 
+- method:
+
+  (character, default \`"search"\`). How GBIF occurrences are fetched,
+  passed to \[tax_gbif_occur_coords()\]. The default \`"search"\` needs
+  no credentials, but \*\*prefer \`"download"\` (or \`"download_sql"\`)
+  whenever GBIF credentials are available\*\*: a single download request
+  for all taxa is much lighter for the GBIF infrastructure than repeated
+  searches, and \`n_occur\` is then a random sample of all the records.
+  With \`"search"\`, the \`n_occur\` records are the first ones returned
+  by GBIF, \*\*not a random sample\*\*: they can come from a few
+  datasets and countries (e.g. the first 300 records of \*Amanita
+  muscaria\* are from the United States, New Zealand and Portugal), so
+  an ecoregion where a widespread taxon does occur can be missing from
+  the result.
+
+- sampling:
+
+  (character, default \`"points"\`). Which occurrences are fetched when
+  \`method = "search"\`; not used with the download methods. -
+  \`"points"\`: one request per taxon and per distinct ecoregion of the
+  test points, restricted to the bounding box of that ecoregion.
+  \`n_occur\` is shared equally between these ecoregions. The number of
+  requests does not depend on the number of GBIF records of the taxon,
+  and \`taxon_ecoregions\` only describes the occurrences fetched around
+  the ecoregions of the points, not the whole range of the taxon. A
+  bounding box is larger than its ecoregion: when a request reaches its
+  limit without any record inside the ecoregion, the absence is not
+  certain and a warning says so. - \`"first"\`: the first \`n_occur\`
+  records returned by GBIF for the taxon, wherever they are (see
+  \[tax_ecoregion_occur()\]). Not a random sample: an ecoregion where a
+  widespread taxon does occur can be missing.
+
+- country:
+
+  (character vector, default \`NULL\`). Optional ISO 3166-1 alpha-2
+  country codes (e.g. \`"FR"\` or \`c("FR", "CH")\`) used as a
+  server-side filter by the three methods.
+
 - discard_genus_alone:
 
   (logical, default \`TRUE\` when \`taxonomic_rank ==
@@ -140,12 +190,35 @@ tax_check_ecoregion(
   (logical, default \`TRUE\`). Passed to
   \[taxonomic_rank_to_taxnames()\].
 
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
+
 ## Value
 
 A list with four elements: - \`taxon_ecoregions\`: the long tibble
-produced by \[tax_ecoregion_occur()\]. When \`saturation = TRUE\`,
-\`attr(result\$taxon_ecoregions, "saturation")\` holds the per-taxon
-fetch summary. - \`points_ecoregion\`: the tibble produced by
+produced by \[tax_ecoregion_occur()\]. When \`saturation = TRUE\` (which
+needs \`sampling = "first"\`), \`attr(result\$taxon_ecoregions,
+"saturation")\` holds the per-taxon fetch summary. -
+\`points_ecoregion\`: the tibble produced by
 \[points_to_ecoregions()\]. - \`is_in_ecoregion\`: a logical matrix with
 rownames = taxon names and colnames = \`"point\_\<i\>"\`, shape \`n_taxa
 x n_points\`. \`TRUE\` means the ecoregion of the point is among the
@@ -160,6 +233,21 @@ The previous positional signature \`tax_check_ecoregion(taxa_name, lon,
 lat)\` is no longer supported: the first argument is now \`physeq\`. Use
 \`tax_check_ecoregion(taxnames = "Sp.", longitudes = lon, latitudes =
 lat)\` for single-species calls.
+
+## Coordinate cleaning
+
+With \`clean_coord = TRUE\`, the occurrences are converted to a plain
+data frame before they are passed to
+\[CoordinateCleaner::clean_coordinates()\]. Given a tibble that holds
+several species, the outlier test of CoordinateCleaner (seen in version
+3.0.1) numbers the rows within each species, then removes the flagged
+row numbers from the whole table. The outliers of one species are thus
+removed from another one: the result depends on the order of the rows,
+and a taxon with few records can lose all of them when it is queried
+along with a taxon with many records. Results obtained with
+\`clean_coord = TRUE\` and an earlier version of taxinfo may be
+affected, e.g. a number of occurrences that decreases when the search
+radius increases.
 
 ## See also
 

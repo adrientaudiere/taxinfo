@@ -35,6 +35,7 @@ tax_funendo_pq(
   max_levels = 30,
   collapse = " | ",
   col_prefix = "fe_",
+  overwrite = FALSE,
   add_to_phyloseq = NULL,
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
@@ -89,6 +90,14 @@ tax_funendo_pq(
 
   (Character, default \`"fe\_"\`) Prefix added to every new column of
   the \`tax_table\`.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - add_to_phyloseq:
 

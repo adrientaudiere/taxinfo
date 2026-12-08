@@ -39,6 +39,7 @@ fungal_traits_guilds(
   add_consensus = TRUE,
   consensus_col_prefix = "cons_",
   add_to_phyloseq = TRUE,
+  overwrite = FALSE,
   gna_data_sources = 1,
   verbose = TRUE
 )
@@ -67,8 +68,8 @@ fungal_traits_guilds(
 
 - ft_sep:
 
-  (Character, default \`";"\`) Field separator of the FungalTraits CSV
-  file. See \[utils::read.csv()\].
+  (Character, default \`"\t"\`, a tabulation) Field separator of the
+  FungalTraits CSV file. See \[utils::read.csv()\].
 
 - ft_col_prefix:
 
@@ -108,6 +109,14 @@ fungal_traits_guilds(
 
   (Logical, default \`TRUE\`) If \`TRUE\`, return an updated phyloseq
   object. If \`FALSE\`, return a tibble of the tax_table.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - gna_data_sources:
 
@@ -171,7 +180,7 @@ res_guild_2 <- fungal_traits_guilds(data_fungi_mini, gna_data_sources = 210)
 #> • Accepted names: 21 (including 6 uninomial)
 #> ℹ 6 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #>   (`species_only` = TRUE)
-#> ✔ Information from /tmp/RtmpkNZWLG/temp_libpath22140079692c01/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 22 taxonomic names.
+#> ✔ Information from /tmp/RtmplQItQD/temp_libpath1a25305e26b667/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 21 taxonomic names.
 #> Warning: Some `fg_tax_levels` not found in tax_table: "Kingdom".
 #> ✔ Added 11 FUNGuild columns to tax_table.
 #> ✔ Added 2 consensus columns:

@@ -7,11 +7,12 @@ alt="lifecycle-experimental"\>\</a\>
 
 A wrapper of \[gbif.range::get_gbif()\] and \[gbif.range::get_range()\]
 functions to get and plot the range of taxa using ggplot2. The function
-takes a phyloseq object as input and extracts the taxonomic names from
-the specified taxonomic rank. The occurrences are plotted as points on a
-map, along with the range of the taxon within a specified bioregion. The
-bioregion used is "eco_terra", which corresponds to terrestrial
-ecoregions defined by the World Wildlife Fund (WWF).
+takes either a phyloseq object, from which it extracts the taxonomic
+names at the specified taxonomic rank, or a vector of taxonomic names
+(\`taxnames\`). The occurrences are plotted as points on a map, along
+with the range of the taxon within a specified bioregion. The bioregion
+used is "eco_terra", which corresponds to terrestrial ecoregions defined
+by the World Wildlife Fund (WWF).
 
 ## Usage
 
@@ -28,6 +29,8 @@ range_bioreg_pq(
   remove_legend = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 )
 
@@ -54,21 +57,30 @@ plot_range_bioreg_pq(...)
 - occ_samp:
 
   (Numeric, default 5000) Number of occurrences to sample from GBIF. See
-  \[gbif.range::get_gbif()\] for more details.
+  \[gbif.range::get_gbif()\] for more details. It does not bound the run
+  time: above 10,000 GBIF records, \[gbif.range::get_gbif()\] splits the
+  extent into tiles, counts the records of each tile and applies
+  \`occ_samp\` to each of them, which takes several minutes per taxon.
+  With \`verbose = TRUE\`, the number of GBIF records of each taxon is
+  given before the fetch.
 
 - verbose:
 
-  (logical, default TRUE) If TRUE, prompt some messages.
+  (logical, default TRUE) If TRUE, prompt some messages. The ecoregion
+  layer is downloaded once and kept in the folder given by
+  \`getOption("gbif.range.save_dir")\`, by default the per-user cache of
+  taxinfo (\`tools::R_user_dir("taxinfo", "cache")\`).
 
 - verbose_gbif_range:
 
-  (logical, default TRUE) If TRUE, prompt some messages from gbif.range
+  (logical, default FALSE) If TRUE, prompt some messages from gbif.range
   functions.
 
 - make_plot:
 
-  (logical, default TRUE) If TRUE, return a list of ggplot objects. Else
-  return a list of range outputs from \[gbif.range::get_range()\].
+  (logical, default FALSE; TRUE in \[plot_range_bioreg_pq()\]) If TRUE,
+  return a list of ggplot objects. Else return a list of range outputs
+  from \[gbif.range::get_range()\].
 
 - crop_plot:
 
@@ -90,14 +102,36 @@ plot_range_bioreg_pq(...)
   (logical, default \`TRUE\`). Passed to
   \[taxonomic_rank_to_taxnames()\].
 
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
+
 - ...:
 
   Additional arguments to pass to \[gbif.range::get_gbif()\].
 
 ## Value
 
-If make_plot = TRUE (default), a list of ggplot objects, one for each
-taxon. If make_plot = FALSE, a list of range outputs from
+If make_plot = TRUE, a list of ggplot objects, one for each taxon. If
+make_plot = FALSE (default), a list of range outputs from
 \[gbif.range::get_range()\].
 
 ## Details
@@ -119,7 +153,7 @@ Adrien Taudiere
 ``` r
 if (FALSE) { # \dontrun{
 
-data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 
 res_range <- range_bioreg_pq(subset_taxa(
   data_fungi_mini_cleanNames,

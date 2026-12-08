@@ -16,6 +16,7 @@ tax_photos_pq(
   folder_name = "photos_physeq",
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   checklist = "backbone",
   gallery = FALSE,
   overwrite_folder = FALSE,
@@ -28,6 +29,8 @@ tax_photos_pq(
   img_width = "200px",
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 )
 ```
@@ -72,14 +75,24 @@ tax_photos_pq(
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object (default: NULL).
 
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
+
 - checklist:
 
   (Character, default \`"backbone"\`) The GBIF checklist used to resolve
-  names: \`"backbone"\` (legacy GBIF Backbone Taxonomy), \`"colxr"\`
-  (Catalogue of Life Extended Release) or a raw GBIF dataset UUID.
-  Defaults to \`"backbone"\` here because \[rgbif::name_usage()\] is a
-  GBIF-Backbone API that cannot resolve COL XR keys. See
-  \[gbif_key_to_col()\] for the rgbif 3.9.0 checklist migration.
+  names with \`source = "gbif"\`. Only \`"backbone"\` (legacy GBIF
+  Backbone Taxonomy) is supported: \[rgbif::name_usage()\] is a
+  GBIF-Backbone API that cannot resolve the keys of another checklist,
+  so the function stops with \`"colxr"\` (Catalogue of Life Extended
+  Release). The argument is kept for consistency with the other GBIF
+  functions. See \[gbif_key_to_col()\] for the rgbif 3.9.0 checklist
+  migration.
 
 - gallery:
 
@@ -133,6 +146,28 @@ tax_photos_pq(
 
   (logical, default \`TRUE\`). Passed to
   \[taxonomic_rank_to_taxnames()\].
+
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
 
 - ...:
 

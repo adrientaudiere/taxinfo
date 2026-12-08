@@ -15,7 +15,7 @@ back to a per-taxon [rgbif::occ_search()] loop.'><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,12 @@ back to a per-taxon [rgbif::occ_search()] loop.</p>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>(character, default `"download"`). How occurrences are fetched:
+<dd><p>(character, default `"download"`). How occurrences are
+fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+a single asynchronous request for all taxa is much lighter for the GBIF
+infrastructure than repeated [rgbif::occ_search()] calls, it is not
+capped, it mints a citable DOI and `n_occur` is then a random sample of
+all the records. Keep `"search"` for quick looks at a few taxa.
 - `"download"`: a single [rgbif::occ_download()] request for all taxa at
   once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
   credentials** (see [check_gbif_credentials()]).
@@ -93,7 +98,8 @@ back to a per-taxon [rgbif::occ_search()] loop.</p>
   under-return records for names matched at a higher rank (`HIGHERRANK`); use
   `"download"` if you need full hierarchical coverage.
 - `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-  at 100,000 records, no credentials).</p></dd>
+  at 100,000 records, no credentials). The `n_occur` records are the first
+  ones returned by GBIF, **not a random sample**.</p></dd>
 
 
 <dt id="arg-n-occur">n_occur<a class="anchor" aria-label="anchor" href="#arg-n-occur"></a></dt>

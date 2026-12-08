@@ -21,11 +21,16 @@
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/build_gbif_coords_sql.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/calculate_bbox.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_backbone_pq.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_data_sources_exist.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_data_sources_freshness.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_gbif_credentials.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_package.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/check_wk_dates.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/cluster_sbc.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/compute_occur_stats.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/drop_existing_tax_cols.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/ecoregion_occur_summary.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/ecoregion_points_fetch.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/ecoregion_sampling.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/ecoregion_saturation_fetch.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/ecoregion_saturation_step.html</loc></url>
@@ -49,6 +54,7 @@
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/gbif_occur_coords_download.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/gbif_occur_coords_search.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/gbif_taxa_to_backbone.html</loc></url>
+<url><loc>https://adrientaudiere.github.io/taxinfo/reference/gna_data_sources_cached.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/has_gbif_credentials.html</loc></url>
 <url><loc>https://adrientaudiere.github.io/taxinfo/reference/idest_colors.html</loc></url>

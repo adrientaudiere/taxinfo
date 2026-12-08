@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,7 @@
 <span>  <span class="va">gbif_taxa</span>,</span>
 <span>  <span class="va">n_occur</span>,</span>
 <span>  <span class="va">keep_cols</span>,</span>
+<span>  country <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  time_to_sleep <span class="op">=</span> <span class="fl">0.3</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -76,6 +77,12 @@ is issued when a taxon exceeded `n_occur`).</p></dd>
 
 <dt id="arg-keep-cols">keep_cols<a class="anchor" aria-label="anchor" href="#arg-keep-cols"></a></dt>
 <dd><p>(character) Occurrence columns to retain.</p></dd>
+
+
+<dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
+<dd><p>(character vector, default `NULL`). Optional ISO 3166-1
+alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+server-side filter by the three methods.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>

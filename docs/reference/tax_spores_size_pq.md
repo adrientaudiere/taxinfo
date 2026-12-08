@@ -18,6 +18,7 @@ tax_spores_size_pq(
   time_to_sleep = 0.5,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE
 )
@@ -60,6 +61,14 @@ tax_spores_size_pq(
   (character, default NULL) If not NULL, prefix to add to the new
   columns added to the phyloseq object.
 
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
+
 - discard_genus_alone:
 
   (logical, default \`TRUE\` when \`taxonomic_rank ==
@@ -74,10 +83,12 @@ tax_spores_size_pq(
 ## Value
 
 If \`add_to_phyloseq\` is TRUE, returns a phyloseq object with new
-columns in the tax_table slot: \`spore_size\`, \`spore_length\`,
-\`spore_width\`. If \`add_to_phyloseq\` is FALSE, returns a data.frame
-with columns \`taxa_name\`, \`spore_size\`, \`spore_length\`,
-\`spore_width\`.
+columns in the tax_table slot: \`spore_size\` (the size as written in
+mycoDB, e.g. "9-11 x 6-8" followed by the unit), \`spore_length_max\`,
+\`spore_length_min\`, \`spore_width_max\`, \`spore_width_min\`,
+\`spore_length_mean\` and \`spore_width_mean\` (in micrometres; the
+length is the larger of the two dimensions). If \`add_to_phyloseq\` is
+FALSE, returns a data.frame with the same columns and \`taxa_name\`.
 
 ## See also
 

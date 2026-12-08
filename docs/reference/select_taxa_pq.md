@@ -10,7 +10,7 @@ alt="lifecycle-experimental"\>\</a\>
 ``` r
 select_taxa_pq(
   physeq,
-  taxnames = NULL,
+  taxnames,
   taxonomic_rank = "currentCanonicalSimple",
   verbose = TRUE,
   clean_pq = FALSE,
@@ -26,7 +26,9 @@ select_taxa_pq(
 
 - taxnames:
 
-  (optional) A character vector of taxonomic names.
+  (required) A character vector of taxonomic names to select. When a
+  single taxon is selected, the phylogenetic tree of \`physeq\` is
+  dropped (a tree cannot hold a single tip).
 
 - taxonomic_rank:
 
@@ -46,7 +48,7 @@ select_taxa_pq(
 
 - ...:
 
-  Additional arguments to pass to \[subset_taxa_pq()\].
+  Additional arguments to pass to \[MiscMetabar::subset_taxa_pq()\].
 
 ## Value
 

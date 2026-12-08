@@ -26,7 +26,7 @@ scale_fill_idest_c(palette_name = "all_color_idest", direction = 1, ...)
 
 - ...:
 
-  Additional arguments passed to \[ggplot2::scale_color_gradientn()\].
+  Additional arguments passed to \[ggplot2::scale_fill_gradientn()\].
 
 ## Value
 

@@ -37,6 +37,7 @@ tax_faprotax_pq(
   faprotax_file = system.file("extdata", "FAPROTAX.txt", package = "taxinfo"),
   tax_levels = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"),
   col_prefix = "faprotax_",
+  overwrite = FALSE,
   binary = FALSE,
   valid_word_symbols = "-",
   add_to_phyloseq = TRUE,
@@ -67,6 +68,14 @@ tax_faprotax_pq(
 
   (Character, default \`"faprotax\_"\`) Prefix applied to all columns
   added to the \`tax_table\`.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - binary:
 

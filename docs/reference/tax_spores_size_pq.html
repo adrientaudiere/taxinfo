@@ -11,7 +11,7 @@ Extract spore size information from mycoDB (https://www.mycodb.fr/).'><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,6 +63,7 @@ Extract spore size information from mycoDB (https://www.mycodb.fr/).'><meta prop
 <span>  time_to_sleep <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
 <span>  discard_NA <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -107,6 +108,14 @@ else return a data.frame.</p></dd>
 If not NULL, prefix to add to the new columns added to the phyloseq object.</p></dd>
 
 
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
+
+
 <dt id="arg-discard-genus-alone">discard_genus_alone<a class="anchor" aria-label="anchor" href="#arg-discard-genus-alone"></a></dt>
 <dd><p>(logical, default `TRUE` when
 `taxonomic_rank == "currentCanonicalSimple"`). Passed to
@@ -121,9 +130,13 @@ If not NULL, prefix to add to the new columns added to the phyloseq object.</p><
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>If `add_to_phyloseq` is TRUE, returns a phyloseq object with
-new columns in the tax_table slot: `spore_size`, `spore_length`, `spore_width`.
-If `add_to_phyloseq` is FALSE, returns a data.frame with columns `taxa_name`,
-`spore_size`, `spore_length`, `spore_width`.</p>
+new columns in the tax_table slot: `spore_size` (the size as written in
+mycoDB, e.g. "9-11 x 6-8" followed by the unit), `spore_length_max`,
+`spore_length_min`, `spore_width_max`, `spore_width_min`,
+`spore_length_mean` and `spore_width_mean` (in micrometres; the length is
+the larger of the two
+dimensions). If `add_to_phyloseq` is FALSE, returns a data.frame with the
+same columns and `taxa_name`.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

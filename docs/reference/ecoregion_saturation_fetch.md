@@ -16,7 +16,10 @@ ecoregion_saturation_fetch(
   time_to_sleep = 0.3,
   verbose = TRUE,
   fetch_page = NULL,
-  key_fun = NULL
+  key_fun = NULL,
+  country = NULL,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 ```
 
@@ -75,6 +78,33 @@ ecoregion_saturation_fetch(
   (function or \`NULL\`) \`function(batch)\` returning the grouping keys
   (ecoregion names) of one batch of points. Defaults to a WWF/TNC lookup
   through \[points_to_ecoregions()\].
+
+- country:
+
+  (character or \`NULL\`) ISO 3166-1 alpha-2 country codes used as a
+  server-side filter by the default \`fetch_page\`.
+
+- gbif_higherrank:
+
+  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  know and only matches at a higher rank (e.g. the genus of an unknown
+  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
+  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
+  and gets the values of the higher-rank taxon, e.g. the occurrences of
+  the whole genus. GBIF also falls back to a higher rank for a name
+  shared by homonyms (same name, different authors): whatever the value
+  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
+  them is accepted and the others are synonyms (e.g. \*Tremella
+  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
+  is a synonym of \*Auricularia\* species).
+
+- gbif_kingdom:
+
+  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
+  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
+  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
+  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  kingdom.
 
 ## Value
 

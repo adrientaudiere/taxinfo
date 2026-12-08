@@ -9,6 +9,7 @@ gbif_occur_coords_search(
   gbif_taxa,
   n_occur,
   keep_cols,
+  country = NULL,
   verbose = TRUE,
   time_to_sleep = 0.3
 )
@@ -31,6 +32,12 @@ gbif_occur_coords_search(
 - keep_cols:
 
   (character) Occurrence columns to retain.
+
+- country:
+
+  (character vector, default \`NULL\`). Optional ISO 3166-1 alpha-2
+  country codes (e.g. \`"FR"\` or \`c("FR", "CH")\`) used as a
+  server-side filter by the three methods.
 
 - verbose:
 

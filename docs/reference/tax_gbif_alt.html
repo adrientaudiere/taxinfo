@@ -8,7 +8,9 @@ Two methods are available:
   occurrence records with non-null elevation values. This is the recommended
   approach by GBIF for research purposes. **Requires GBIF credentials.**
 - **&quot;elevatr&quot;**: Computes elevation from GPS coordinates retrieved from GBIF
-  using AWS Terrain Tiles via the `elevatr` package.
+  using AWS Terrain Tiles via the `elevatr` package. By default, the
+  coordinates come from a direct GBIF search capped at `n_coor_alt`
+  occurrences per taxon, which needs no GBIF credentials.
   This provides more complete coverage for occurrences that lack elevation
   data but requires the `elevatr` and `rnaturalearth` packages."><meta property="og:description" content="&amp;lt;a href=&quot;https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle&quot;&amp;gt;
 &amp;lt;img src=&quot;https://img.shields.io/badge/lifecycle-experimental-orange&quot; alt=&quot;lifecycle-experimental&quot;&amp;gt;&amp;lt;/a&amp;gt;
@@ -19,7 +21,9 @@ Two methods are available:
   occurrence records with non-null elevation values. This is the recommended
   approach by GBIF for research purposes. **Requires GBIF credentials.**
 - **&quot;elevatr&quot;**: Computes elevation from GPS coordinates retrieved from GBIF
-  using AWS Terrain Tiles via the `elevatr` package.
+  using AWS Terrain Tiles via the `elevatr` package. By default, the
+  coordinates come from a direct GBIF search capped at `n_coor_alt`
+  occurrences per taxon, which needs no GBIF credentials.
   This provides more complete coverage for occurrences that lack elevation
   data but requires the `elevatr` and `rnaturalearth` packages."><meta property="og:image" content="https://adrientaudiere.github.io/taxinfo/logo.svg"><link rel="stylesheet" href="pkgdown/extra.css"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -29,7 +33,7 @@ Two methods are available:
 
     <a class="navbar-brand me-2" href="../index.html">taxinfo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +79,9 @@ mean and standard deviation) for taxa from GBIF occurrence data.</p>
   occurrence records with non-null elevation values. This is the recommended
   approach by GBIF for research purposes. **Requires GBIF credentials.**
 - **"elevatr"**: Computes elevation from GPS coordinates retrieved from GBIF
-  using AWS Terrain Tiles via the `elevatr` package.
+  using AWS Terrain Tiles via the `elevatr` package. By default, the
+  coordinates come from a direct GBIF search capped at `n_coor_alt`
+  occurrences per taxon, which needs no GBIF credentials.
   This provides more complete coverage for occurrences that lack elevation
   data but requires the `elevatr` and `rnaturalearth` packages.</p>
     </div>
@@ -88,13 +94,16 @@ mean and standard deviation) for taxa from GBIF occurrence data.</p>
 <span>  taxonomic_rank <span class="op">=</span> <span class="st">"currentCanonicalSimple"</span>,</span>
 <span>  add_to_phyloseq <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_prefix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gbif"</span>, <span class="st">"elevatr"</span><span class="op">)</span>,</span>
 <span>  elev_zoom <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  n_coor_alt <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  discard_genus_alone <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">taxonomic_rank</span>, <span class="st">"currentCanonicalSimple"</span><span class="op">)</span>,</span>
 <span>  discard_NA <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  return_raw <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  return_raw <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  gbif_higherrank <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  gbif_kingdom <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -128,6 +137,14 @@ Cannot be TRUE if `taxnames` is provided.</p></dd>
 columns names added to the tax_table slot of the phyloseq object (default: NULL).</p></dd>
 
 
+<dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do when a new column
+already exists in the `tax_table`, for instance when the function is run
+a second time on its own result. If `FALSE`, the function stops; if
+`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+columns under other names instead.</p></dd>
+
+
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>(character, default "gbif") Method to retrieve elevation data:
 - "gbif": Use GBIF's Download API with `pred_notnull("elevation")` to retrieve
@@ -144,10 +161,16 @@ but are slower. Range: 1-14. See [elevatr::get_elev_point()] for details.</p></d
 
 
 <dt id="arg-n-coor-alt">n_coor_alt<a class="anchor" aria-label="anchor" href="#arg-n-coor-alt"></a></dt>
-<dd><p>(int, default NULL) Number of occurrences to samples. If
-left to NULL, all occurrences are used to computed the altitude. It allow
-quicker computation when using method "elevatr" on taxa with a large
-number of occurrences.</p></dd>
+<dd><p>(int, default NULL) Number of occurrences used per taxon.
+- With `method = "gbif"`, the occurrences are sampled after the download;
+  `NULL` uses all of them.
+- With `method = "elevatr"`, it is the limit of the GBIF search: `NULL`
+  stands for 1000, and at most `n_coor_alt` occurrences per taxon are
+  fetched (about one second per 100 occurrences, before the elevation
+  lookup). These are the first
+  records returned by GBIF, not a random sample. `Inf` fetches every
+  occurrence through the Download API instead, which requires GBIF
+  credentials and takes several minutes for a widespread taxon.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -172,6 +195,27 @@ and `elevation` (one row per occurrence), instead of the per-taxon
 statistics. `add_to_phyloseq` is then ignored. This is the input expected
 by [plot_tax_alt_pq()].</p></dd>
 
+
+<dt id="arg-gbif-higherrank">gbif_higherrank<a class="anchor" aria-label="anchor" href="#arg-gbif-higherrank"></a></dt>
+<dd><p>(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).</p></dd>
+
+
+<dt id="arg-gbif-kingdom">gbif_kingdom<a class="anchor" aria-label="anchor" href="#arg-gbif-kingdom"></a></dt>
+<dd><p>(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -180,7 +224,9 @@ by [plot_tax_alt_pq()].</p></dd>
  The returned data includes: altitude_min, altitude_max, altitude_q05,
  altitude_q50, altitude_q95, altitude_mean, altitude_sd, altitude_n_records,
  and canonicalName. When `method = "elevatr"`, also includes altitude_n_ocean
- (number of points detected in ocean).
+ (number of points detected in ocean). The column `canonicalName` holds the
+ submitted name, which can differ from the name GBIF matched (a name
+ matched at a higher rank, for example).
  If `return_raw = TRUE`, a long tibble of occurrence elevations.</p>
     </div>
     <div class="section level2">
@@ -206,6 +252,14 @@ citable downloads with DOIs.</p>
 <p>This method retrieves GPS coordinates from GBIF occurrence records and computes
 elevation using AWS Terrain Tiles via the `elevatr` package. This provides more
 complete coverage than relying on GBIF's elevation field.</p>
+<p>The coordinates come from [rgbif::occ_search()], capped at `n_coor_alt`
+occurrences per taxon (1000 by default), so no GBIF credentials are needed.
+The first records returned by GBIF are not a random sample of the range of
+a taxon: for a result based on every occurrence, use `n_coor_alt = Inf`
+(Download API) or `method = "gbif"`.</p>
+<p>The elevation lookup downloads the terrain tiles covering the extent of the
+occurrences: for a taxon with a worldwide range and `elev_zoom = 5`, it
+takes about a minute and a half, almost whatever `n_coor_alt`.</p>
 <p>Ocean points are detected using land boundaries from `rnaturalearth` and
 are reported in the `altitude_n_ocean` column. A warning is issued if
 ocean points are detected for a taxon.</p>
@@ -240,7 +294,8 @@ and `rnaturalearth` packages.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use elevatr method to compute elevation from GPS coordinates</span></span></span>
-<span class="r-in"><span><span class="co"># (provides more coverage, no GBIF credentials needed)</span></span></span>
+<span class="r-in"><span><span class="co"># (provides more coverage, no GBIF credentials needed: the coordinates</span></span></span>
+<span class="r-in"><span><span class="co"># come from a search capped at n_coor_alt occurrences per taxon)</span></span></span>
 <span class="r-in"><span><span class="va">altitude_elevatr</span> <span class="op">&lt;-</span> <span class="fu">tax_gbif_alt</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  taxnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Amanita muscaria"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  method <span class="op">=</span> <span class="st">"elevatr"</span>,</span></span>

@@ -17,8 +17,8 @@ in the same form (not "Genus_species" or "Genus Species Author"...).
 
 Note that the csv file need to be in a wide-format, i.e. one line for
 each distinct value in the \`csv_taxonomic_rank\` columns. You may want
-to transform your data.frame using \[tidyr::tidyr::pivot_wider()\]
-fonctions prior to write it in a new file.
+to transform your data.frame using \[tidyr::pivot_wider()\] fonctions
+prior to write it in a new file.
 
 ## Usage
 
@@ -31,6 +31,7 @@ tax_info_pq(
   csv_taxonomic_rank = NULL,
   add_to_phyloseq = NULL,
   col_prefix = NULL,
+  overwrite = FALSE,
   use_duck_db = FALSE,
   csv_cols_select = NULL,
   sep = ",",
@@ -78,9 +79,18 @@ tax_info_pq(
 - col_prefix:
 
   A character string to be added as a prefix to the new columns names
-  added to the tax_table slot of the phyloseq object. Required when a
-  column of the csv file already exists in the tax_table (e.g.
-  \`Phylum\`): the function aborts otherwise.
+  added to the tax_table slot of the phyloseq object. When a column of
+  the csv file already exists in the tax_table (e.g. \`Phylum\`), the
+  function stops unless a \`col_prefix\` or \`overwrite = TRUE\` is
+  given.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - use_duck_db:
 
@@ -98,7 +108,13 @@ tax_info_pq(
 
 - dec:
 
-  the field separator character. See \[utils::read.csv()\].
+  (character, default \`"."\`) The decimal separator of the file. Every
+  column is read as text. When \`dec\` is not \`"."\`, the cells that
+  are entirely a number written with \`dec\` get a \`"."\` instead (e.g.
+  \`"1,5"\` becomes \`"1.5"\` with \`dec = ","\`), so that
+  \`as.numeric()\` reads them; other cells (e.g. \`"007"\`, \`"a,b"\`)
+  and the \`csv_taxonomic_rank\` column are kept as written. A cell such
+  as \`"1,5"\` standing for two codes is converted too.
 
 - verbose:
 

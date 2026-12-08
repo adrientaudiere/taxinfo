@@ -33,6 +33,7 @@ tax_metatraits_pq(
   taxonomy = "gtdb",
   no_predictions = FALSE,
   col_prefix = "mt_",
+  overwrite = FALSE,
   add_to_phyloseq = TRUE,
   cache_dir = tools::R_user_dir("taxinfo", "cache"),
   refresh = FALSE,
@@ -92,6 +93,14 @@ tax_metatraits_pq(
 
   (Character, default \`"mt\_"\`) Prefix applied to all trait columns
   added to the \`tax_table\`.
+
+- overwrite:
+
+  (logical, default \`FALSE\`) What to do when a new column already
+  exists in the \`tax_table\`, for instance when the function is run a
+  second time on its own result. If \`FALSE\`, the function stops; if
+  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
+  new columns under other names instead.
 
 - add_to_phyloseq:
 
