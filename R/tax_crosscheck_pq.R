@@ -9,7 +9,8 @@
 #' \itemize{
 #'   \item \strong{GNA Verifier} (via [taxize::gna_verifier()]) with
 #'     `data_sources = 11` (GBIF Backbone Taxonomy)
-#'   \item \strong{rgbif backbone} (via [rgbif::name_backbone_checklist()])
+#'   \item \strong{rgbif backbone} (via [rgbif::name_backbone_checklist()],
+#'     on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 #' }
 #'
 #' Because the two services use different matching algorithms and update
@@ -60,7 +61,7 @@
 #'
 #' res$venn_plot
 #'
-#' res_taxref <- tax_crosscheck_gbif_pq(data_fungi, data_sources = 12)
+#' res_taxref <- tax_crosscheck_gbif_pq(data_fungi, data_sources = 210)
 #'
 #' # Cross-check a vector of names
 #' res2 <- tax_crosscheck_gbif_pq(taxnames = c(
@@ -110,7 +111,7 @@ tax_crosscheck_gbif_pq <- function(
   }
 
   # Run GBIF backbone checklist
-  backbone_res <- gbif_backbone_checklist(taxnames)
+  backbone_res <- gbif_backbone_checklist(taxnames, checklist = "backbone")
 
   # Extract canonical names for comparison
   # Aligned on the submitted names: neither result is guaranteed to hold one

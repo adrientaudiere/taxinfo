@@ -113,16 +113,24 @@ test_that("tax_photos_pq physeq + gallery=TRUE + simple_caption=FALSE works", {
 test_that("tax_photos_pq physeq + gallery=TRUE + simple_caption=TRUE returns phyloseq", {
   skip_on_cran()
   physeq2 <- make_mini_physeq()
+  # A tree: selecting one taxon must not raise the phyloseq tree warning
+  skip_if_not_installed("ape")
+  tree <- ape::rtree(phyloseq::ntaxa(physeq2))
+  tree$tip.label <- phyloseq::taxa_names(physeq2)
+  physeq2 <- phyloseq::merge_phyloseq(physeq2, phyloseq::phy_tree(tree))
   vcr::use_cassette("photos_caption_true", {
     for (src in c("gbif", "wikitaxa")) {
-      result <- tax_photos_pq(
-        physeq2,
-        gallery = TRUE,
-        add_to_phyloseq = TRUE,
-        simple_caption = TRUE,
-        source = src,
-        verbose = FALSE
+      warns <- capture_warnings(
+        result <- tax_photos_pq(
+          physeq2,
+          gallery = TRUE,
+          add_to_phyloseq = TRUE,
+          simple_caption = TRUE,
+          source = src,
+          verbose = FALSE
+        )
       )
+      expect_false(any(grepl("reduce tree", warns)))
       expect_s4_class(result, "phyloseq")
     }
   })

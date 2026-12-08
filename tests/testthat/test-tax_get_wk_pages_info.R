@@ -61,3 +61,26 @@ test_that("the Wikidata helpers name a wrong number of identifiers", {
   expect_error(tax_get_wk_lang(c("Q1", "Q2")), "single")
   expect_error(tax_get_wk_pages_info(), "exactly one")
 })
+
+test_that("the Wikipedia functions check the page-view dates before any request", {
+  expect_error(
+    tax_get_wk_pages_info(
+      taxon_id = "Q1",
+      start_date = "2023-12-31",
+      end_date = "2023-01-01"
+    ),
+    "is before"
+  )
+  expect_error(
+    tax_get_wk_pages_info(taxon_id = "Q1", start_date = "2023-01-01"),
+    "together"
+  )
+  expect_error(
+    tax_get_wk_info_pq(
+      taxnames = "Fomes fomentarius",
+      start_date = "2023-12-31",
+      end_date = "2023-01-01"
+    ),
+    "is before"
+  )
+})

@@ -38,7 +38,6 @@
 #' @param col_prefix A character string to be added as a prefix to the new
 #' columns names added to the tax_table slot of the phyloseq object (default: NULL).
 #' @param verbose (Logical, default: TRUE). Whether to print progress messages.
-#' @param ... Additional parameters passed to [tax_occur_check()].
 #' @param discard_genus_alone (logical, default `TRUE` when
 #'  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
 #'  [taxonomic_rank_to_taxnames()].
@@ -48,6 +47,7 @@
 #' @return Either a data frame (if add_to_phyloseq = FALSE) or a new phyloseq
 #' object (if add_to_phyloseq = TRUE).
 #'
+#' @inheritSection tax_occur_check Coordinate cleaning
 #' @seealso [tax_occur_check()], [tax_occur_multi_check_pq()]
 #' @author Adrien Taudiere
 #'
@@ -96,6 +96,7 @@
 #' }
 #' @export
 #' @inheritParams augment_tax_table
+#' @inheritParams gbif_match_taxa
 tax_occur_check_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -114,7 +115,8 @@ tax_occur_check_pq <- function(
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
-  ...
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   method <- match.arg(method)
   if (length(longitude) > 1 || length(latitude) > 1) {
@@ -161,7 +163,11 @@ tax_occur_check_pq <- function(
       ))
     }
   }
-  gbif_taxa <- gbif_match_taxa(taxnames_raw)
+  gbif_taxa <- gbif_match_taxa(
+    taxnames_raw,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   # Worldwide georeferenced counts per taxon (no credentials needed).
   world_counts <- vapply(

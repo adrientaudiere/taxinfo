@@ -36,7 +36,10 @@
 #' @param axis_title_family Font family for axis titles (default is mono_family).
 #' @param axis_title_size Font size for axis titles (default is 12).
 #' @param axis_title_face Font face for axis titles (default is "plain").
-#' @param axis_title_just Justification for axis titles (default is "c" for center).
+#' @param axis_title_just Justification for axis titles (default is "c" for
+#'  center): one letter for both axes, or two letters, the first for the x
+#'  axis and the second for the y axis, among "l" or "b" (start), "c" or "m"
+#'  (center) and "r" or "t" (end).
 #' @param plot_margin Margin around the plot (default is margin(12, 12, 12, 12)).
 #' @param panel_spacing Spacing between panels (default is unit(1.2, "lines")).
 #' @param grid_col Color for grid lines (default is "#cccccc").
@@ -235,6 +238,9 @@ theme_idest <- function(
     ret <- ret + theme(axis.ticks.length = grid::unit(5, "pt"))
   }
 
+  if (nchar(axis_title_just) == 1) {
+    axis_title_just <- strrep(axis_title_just, 2)
+  }
   xj <- switch(
     tolower(substr(axis_title_just, 1, 1)),
     b = 0,
@@ -556,6 +562,7 @@ scale_color_idest_c <- function(
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
 #'
 #' @inheritParams scale_color_idest_c
+#' @param ... Additional arguments passed to [ggplot2::scale_fill_gradientn()].
 #' @returns A ggplot2 scale object.
 #' @export
 #' @author Adrien Taudiere
@@ -582,7 +589,7 @@ scale_fill_idest_c <- function(
     )
   }
 
-  scale_color_gradientn(
+  scale_fill_gradientn(
     colors = idest_colors(
       palette_name = palette_name,
       direction = direction,
@@ -721,6 +728,9 @@ idest_colors <- function(
 
   if (missing(n)) {
     n <- length(palette[[1]])
+  }
+  if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 1) {
+    stop("n must be a single number of colors, at least 1.")
   }
 
   if (missing(direction)) {

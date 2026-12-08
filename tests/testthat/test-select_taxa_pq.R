@@ -63,6 +63,7 @@ test_that("select_taxa_pq selects taxa by Trait column", {
 test_that("select_taxa_pq requires taxnames and drops the tree of a single taxon quietly", {
   expect_error(select_taxa_pq(data_fungi_mini, verbose = FALSE), "taxnames")
 
+  skip_if_not_installed("ape")
   tree <- ape::rtree(phyloseq::ntaxa(data_fungi_mini))
   tree$tip.label <- phyloseq::taxa_names(data_fungi_mini)
   pq_tree <- phyloseq::merge_phyloseq(data_fungi_mini, phyloseq::phy_tree(tree))

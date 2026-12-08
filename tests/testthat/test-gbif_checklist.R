@@ -159,6 +159,7 @@ test_that("gbif_taxa_to_backbone re-matches COL XR taxa by name", {
       tibble::tibble(
         verbatim_name = c("Amanita muscaria", "Xxx yyy"),
         usageKey = c(8168319L, NA),
+        canonicalName = c("Amanita muscaria", NA),
         matchType = c("EXACT", "NONE")
       )
     }
@@ -192,6 +193,7 @@ test_that("download_sql queries backbone keys but reports COL XR keys", {
       tibble::tibble(
         verbatim_name = "Xylobolus subpileatus",
         usageKey = sp_key,
+        canonicalName = "Xylobolus subpileatus",
         matchType = "EXACT"
       )
     },
@@ -264,6 +266,114 @@ test_that("gbif_match_taxa drops unmatched names of a mixed call", {
   expect_named(res, c("usageKey", "canonicalName", "verbatim_name"))
 })
 
+test_that("gbif_match_taxa sends gbif_kingdom with every name", {
+  sent <- NULL
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      sent <<- name_data
+      tibble::tibble(
+        usageKey = "VW8Z",
+        canonicalName = "Clavulina rugosa",
+        matchType = "EXACT",
+        verbatim_name = "Clavulina rugosa"
+      )
+    }
+  )
+  gbif_match_taxa("Clavulina rugosa")
+  expect_equal(sent, "Clavulina rugosa")
+  gbif_match_taxa("Clavulina rugosa", gbif_kingdom = "Fungi")
+  expect_equal(
+    sent,
+    data.frame(scientificName = "Clavulina rugosa", kingdom = "Fungi")
+  )
+  expect_error(
+    gbif_match_taxa("Clavulina rugosa", gbif_kingdom = c("Fungi", "Plantae")),
+    "single character"
+  )
+})
+
+test_that("gbif_match_taxa gives a homonym name its only accepted homonym", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      if (!isTRUE(list(...)$verbose)) {
+        return(tibble::tibble(
+          usageKey = c("BM", "624VH"),
+          canonicalName = c("Basidiomycota", "Inocybaceae"),
+          matchType = "HIGHERRANK",
+          verbatim_name = c("Tremella mesenterica", "Inocybe umbrina")
+        ))
+      }
+      tibble::tibble(
+        usageKey = c("BM", "9YPH3", "583MW", "624VH", "3PRSB", "3PRSC"),
+        canonicalName = c(
+          "Basidiomycota",
+          rep("Tremella mesenterica", 2),
+          "Inocybaceae",
+          rep("Inocybe umbrina", 2)
+        ),
+        status = c(
+          "ACCEPTED",
+          "ACCEPTED",
+          "SYNONYM",
+          "ACCEPTED",
+          "AMBIGUOUS_SYNONYM",
+          "AMBIGUOUS_SYNONYM"
+        ),
+        matchType = c(
+          "HIGHERRANK",
+          "EXACT",
+          "EXACT",
+          "HIGHERRANK",
+          "EXACT",
+          "EXACT"
+        ),
+        is_alternative = c(FALSE, TRUE, TRUE, FALSE, TRUE, TRUE),
+        verbatim_name = rep(
+          c("Tremella mesenterica", "Inocybe umbrina"),
+          each = 3
+        )
+      )
+    }
+  )
+  res <- gbif_match_taxa(c("Tremella mesenterica", "Inocybe umbrina"))
+  expect_equal(res$usageKey, "9YPH3")
+  expect_equal(res$verbatim_name, "Tremella mesenterica")
+  # With gbif_higherrank = TRUE too, the homonym replaces the phylum, and the
+  # unresolved name keeps its higher-rank match
+  res <- gbif_match_taxa(
+    c("Tremella mesenterica", "Inocybe umbrina"),
+    gbif_higherrank = TRUE
+  )
+  expect_equal(
+    res$usageKey[res$verbatim_name == "Tremella mesenterica"],
+    "9YPH3"
+  )
+  expect_equal(res$usageKey[res$verbatim_name == "Inocybe umbrina"], "624VH")
+})
+
+test_that("gbif_match_taxa keeps the spelling variants GBIF returns as main match", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      tibble::tibble(
+        usageKey = c("6JZ5Y", "5TYZ9", NA),
+        canonicalName = c("Gautieria citrina", "Amanita muscaria", NA),
+        matchType = c("VARIANT", "EXACT", "NONE"),
+        verbatim_name = name_data
+      )
+    }
+  )
+  expect_message(
+    res <- gbif_match_taxa(c(
+      "Gautiera citrina",
+      "Amanita muscaria",
+      "Xxx yyy"
+    )),
+    "spelling variant"
+  )
+  expect_equal(res$verbatim_name, c("Gautiera citrina", "Amanita muscaria"))
+  expect_equal(res$canonicalName[1], "Gautieria citrina")
+})
+
 test_that("gbif_key_chr writes numeric keys in full", {
   expect_equal(
     gbif_key_chr(c(2e6, 5231190, 3e9, NA)),
@@ -306,4 +416,24 @@ test_that("gbif_match_taxa reports unmatched names and accepts an empty input", 
   )
   expect_equal(res$verbatim_name, "Amanita muscaria")
   expect_equal(nrow(suppressMessages(gbif_match_taxa(character(0)))), 0)
+})
+
+test_that("gbif_match_taxa leaves out higher-rank matches unless asked", {
+  local_mocked_bindings(
+    gbif_backbone_checklist = function(name_data, checklist = NULL, ...) {
+      tibble::tibble(
+        usageKey = c(1, 2),
+        canonicalName = c("Amanita muscaria", "Xylodon"),
+        matchType = c("EXACT", "HIGHERRANK"),
+        verbatim_name = name_data
+      )
+    }
+  )
+  taxnames <- c("Amanita muscaria", "Xylodon unknown")
+  expect_message(res <- gbif_match_taxa(taxnames), "gbif_higherrank = TRUE")
+  expect_equal(res$verbatim_name, "Amanita muscaria")
+  expect_equal(
+    gbif_match_taxa(taxnames, gbif_higherrank = TRUE)$verbatim_name,
+    taxnames
+  )
 })

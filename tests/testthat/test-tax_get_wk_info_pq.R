@@ -60,3 +60,19 @@ test_that("tax_get_wk_info_pq returns tibble with add_to_phyloseq = FALSE", {
 
   expect_s3_class(wk_info, "tbl_df")
 })
+
+test_that("tax_get_wk_info_pq counts no language for a taxon without page", {
+  local_mocked_bindings(wt_data_id = function(name) name, .package = "wikitaxa")
+  local_mocked_bindings(
+    tax_get_wk_lang = function(taxon_id, ...) {
+      site <- switch(taxon_id, unknown = NA, nopage = 0, "enwiki")
+      tibble::tibble(title = taxon_id, site = site, lang = site)
+    },
+    tax_get_wk_pages_info = function(...) list(page_length = 0, page_views = 0)
+  )
+  res <- tax_get_wk_info_pq(
+    taxnames = c("unknown", "nopage", "onepage"),
+    verbose = FALSE
+  )
+  expect_identical(unname(res$lang), c(NA, 0, 1))
+})

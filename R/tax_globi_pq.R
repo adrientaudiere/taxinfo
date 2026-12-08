@@ -26,9 +26,11 @@
 #' @param valid_taxo_target_taxon (logical, default TRUE) If TRUE, verify the
 #'  scientific names of the target_taxon_name using [taxize::gna_verifier()]
 #'  function and keep only valid names.
-#' @param add_target_canonical (logical, default TRUE) If TRUE, add a column
-#'   `target_taxon_Canonical` with the current accepted name (resolve the
-#'   synonymie) of the target_taxon_name using [taxize::gna_verifier()] function.
+#' @param add_target_canonical (logical, default TRUE) Only used if
+#'   `valid_taxo_target_taxon` is TRUE. If TRUE, the interaction columns hold
+#'   the current accepted name (resolve the synonymie) of the target taxa,
+#'   given by [taxize::gna_verifier()]. If FALSE, they hold the verified names
+#'   as GloBI returns them.
 #' @param data_sources (integer, default `1`, Catalogue of Life) GNA data
 #'  source used to verify the target taxon names. Use a single data source:
 #'  several ids mix several taxonomic backbones (see [gna_verifier_pq()] and
@@ -54,6 +56,8 @@
 #'  [taxonomic_rank_to_taxnames()].
 #' @returns Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 #' object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+#' When no interaction is found for any taxon, `NULL` (if
+#' add_to_phyloseq = FALSE) or the unchanged phyloseq object.
 #' @author Adrien Taudiere
 #' @export
 #'
@@ -202,6 +206,11 @@ tax_globi_pq <- function(
           ) |>
           filter(!is.na(interaction_type))
 
+        if (!add_target_canonical) {
+          tib_globi <- tib_globi |>
+            mutate(target_taxon_Canonical = target_taxon_name)
+        }
+
         tib_globi_i <- tib_globi |>
           tidyr::pivot_wider(
             names_from = interaction_type,
@@ -212,11 +221,6 @@ tax_globi_pq <- function(
             paste0(na.omit(x), collapse = "; ")
           })) |>
           distinct()
-
-        if (!add_target_canonical) {
-          tib_globi_i <- tib_globi_i |>
-            select(-target_taxon_Canonical)
-        }
 
         if (verbose) {
           cli::cli_alert_info(

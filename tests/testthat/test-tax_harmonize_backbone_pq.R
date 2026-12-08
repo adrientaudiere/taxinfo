@@ -295,6 +295,15 @@ test_that("tax_harmonize_backbone_pq validates its inputs", {
     tax_harmonize_backbone_pq(
       pq,
       anchor = "Genus",
+      backbone = backbone,
+      suffixes = "_Euk"
+    ),
+    "matches no column"
+  )
+  expect_error(
+    tax_harmonize_backbone_pq(
+      pq,
+      anchor = "Genus",
       backbone = data.frame(Genus = "Amanita")
     ),
     "name"

@@ -45,6 +45,11 @@ resolve_taxa_input <- function(
   if (is.null(taxnames) && is.null(physeq)) {
     cli::cli_abort("You must specify either {.arg physeq} or {.arg taxnames}")
   }
+  if (!is.null(taxnames) && !is.character(taxnames)) {
+    cli::cli_abort(
+      "{.arg taxnames} must be a character vector, not {.obj_type_friendly {taxnames}}."
+    )
+  }
 
   if (is.null(add_to_phyloseq)) {
     add_to_phyloseq <- !is.null(physeq)

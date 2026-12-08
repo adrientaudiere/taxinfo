@@ -39,24 +39,28 @@
 #' @param max_d Integer. Maximum d value to test for SWARM (default: 20)
 #' @param include_unassigned Logical. Whether to cluster unassigned taxa
 #'  separately (default: TRUE)
-#' @param allow_multiple_taxa Logical. If TRUE, allow clusters to contain
-#'  multiple taxnames (default: FALSE)
 #' @param regroup_cluster Logical. If TRUE, regroup taxa in the phyloseq object
-#'  based on their cluster_ID using [merge_taxa_vec()] (default: TRUE)
+#'  based on their cluster_ID using [MiscMetabar::merge_taxa_vec()] (default: TRUE)
 #' @param tax_adjust (integer, default `1L`). See ?[MiscMetabar::merge_taxa_vec()]
 #'  0: no adjustment; 1: phyloseq-compatible adjustment; 2: conservative adjustment
 #' @param verbose Logical. Print progress messages (default: TRUE)
 #'
 #' @author Adrien Taudiere
 #' @return A list containing:
-#'   - clusters: data.frame with taxa_id, taxnames, cluster_ID, optimal_d
-#'   - summary: data.frame with summary statistics
+#'   - clusters: data.frame with taxa_id, taxnames, cluster_ID, optimal_d,
+#'     other_taxnames_in_cluster and unassigned_taxa_in_cluster
+#'   - summary: data.frame of one row with summary statistics
+#'     - n_taxnames: number of unique taxnames
 #'     - n_taxa: total number of taxa
 #'     - n_unassigned: number of unassigned taxa
-#'     - n_taxa: number of unique taxnames
 #'     - n_already_SBC: number of taxnames already represented by a single taxa
-#'     - n_taxa_to_cluster: number of taxnames with multiple taxa to cluster
-#'     - n_SBC: number of SBC clusters created
+#'     - n_taxa_to_cluster: number of taxa of the taxnames represented by
+#'       several taxa (`n_taxa - n_unassigned - n_already_SBC`)
+#'     - avg_cluster_size: mean number of assigned taxa per SBC
+#'     - avg_cluster_size_excluding_singleton: mean number of taxa per new SBC
+#'     - n_new_SBC: number of SBC clusters created
+#'     - n_SBC: total number of SBC (`n_new_SBC + n_already_SBC`)
+#'     - mean_d, median_d: mean and median of the optimal d values
 #'   - d_per_taxnames: data.frame with taxnames, n_taxa, optimal_d, n_clusters,
 #'     other_taxnames, unassigned_taxa
 #'   - physeq_with_info: modified phyloseq object with cluster info added to tax_table
@@ -98,7 +102,6 @@ cluster_sbc <- function(
   taxonomic_rank = c("Genus", "Species"),
   max_d = 20,
   include_unassigned = TRUE,
-  allow_multiple_taxa = FALSE,
   regroup_cluster = TRUE,
   tax_adjust = 1L,
   verbose = TRUE,
@@ -151,7 +154,7 @@ cluster_sbc <- function(
 
   d_per_taxnames <- data.frame(
     taxnames = character(),
-    n_sbc = integer(),
+    n_taxa = integer(),
     optimal_d = integer(),
     n_clusters = integer(),
     other_taxnames = character(),
@@ -397,7 +400,7 @@ cluster_sbc <- function(
       "Unassigned taxa: {.val {final_res$summary$n_unassigned}}"
     )
     cli::cli_alert_info(
-      "Unique taxonomic names: {.val {final_res$summary$n_taxa}}"
+      "Unique taxonomic names: {.val {final_res$summary$n_taxnames}}"
     )
     cli::cli_alert_info(
       "Already single-taxa taxnames: {.val {final_res$summary$n_already_SBC}}"

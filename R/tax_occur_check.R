@@ -50,6 +50,18 @@
 #'  - sample_point_lon: Longitude of the tested point
 #'  - occ_data (optional, if `return_all_occ` is TRUE): Data frame of all occurrences
 #'  found within the radius
+#' @section Coordinate cleaning:
+#' With `clean_coord = TRUE`, the occurrences are converted to a plain data
+#' frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+#' Given a tibble that holds several species, the outlier test of
+#' CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
+#' species, then removes the flagged row numbers from the whole table. The
+#' outliers of one species are thus removed from another one: the result
+#' depends on the order of the rows, and a taxon with few records can lose all
+#' of them when it is queried along with a taxon with many records. Results
+#' obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+#' affected, e.g. a number of occurrences that decreases when the search
+#' radius increases.
 #' @seealso [tax_occur_check_pq()], [tax_occur_multi_check_pq()],
 #'  [rgbif::occ_download()]
 #' @examples
@@ -93,6 +105,7 @@
 #'   leaflet::addCircleMarkers(lat, long, color = "orange", radius = 2, opacity = 1)
 #' }
 #'
+#' @inheritParams gbif_match_taxa
 #' @author Adrien Taudiere
 #' @export
 tax_occur_check <- function(
@@ -116,6 +129,8 @@ tax_occur_check <- function(
   verbose = TRUE,
   clean_coord_verbose = FALSE,
   n_occur = 1000,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 ) {
   method <- match.arg(method)
@@ -150,9 +165,16 @@ tax_occur_check <- function(
     cli::cli_abort("{.arg radius_km} must be a single positive number")
   }
 
-  species_key <- gbif_backbone(taxa_name)$usageKey
+  gbif_match <- gbif_backbone(taxa_name, kingdom = gbif_kingdom)
+  species_key <- gbif_match$usageKey
   if (is.null(species_key)) {
     stop("Species ", taxa_name, " not found")
+  }
+  if (!gbif_higherrank && identical(gbif_match$matchType, "HIGHERRANK")) {
+    cli::cli_abort(c(
+      "GBIF matches {.emph {taxa_name}} at a higher rank only.",
+      "i" = "Set {.code gbif_higherrank = TRUE} to check the occurrences of this higher-rank taxon."
+    ))
   }
 
   bbox <- calculate_bbox(
@@ -472,7 +494,8 @@ fetch_occur_for_taxa <- function(
 #' @inheritParams tax_occur_check
 #' @param occ_all (data frame) Attributed occurrences for all taxa (output of
 #'  [fetch_occur_for_taxa()]).
-#' @param gbif_taxa (tibble) Resolved taxa with `usageKey` and `canonicalName`.
+#' @param gbif_taxa (tibble) Resolved taxa with `usageKey` and `verbatim_name`
+#'  (the submitted name, which keys the result: see [augment_tax_table()]).
 #' @param world_counts (numeric) Per-taxon worldwide georeferenced counts,
 #'  aligned with the rows of `gbif_taxa`.
 #' @returns A tibble with one row per taxon and the [tax_occur_check()] statistic
@@ -504,7 +527,7 @@ occur_check_compute_df <- function(
       circle_form = circle_form
     )
     tibble::tibble(
-      taxa_name = gbif_taxa$canonicalName[i],
+      taxa_name = gbif_taxa$verbatim_name[i],
       count_in_radius = stats$count_in_radius,
       closest_distance_km = stats$closest_distance_km,
       mean_distance_km = stats$mean_distance_km,

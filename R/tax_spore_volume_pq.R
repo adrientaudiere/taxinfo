@@ -191,6 +191,10 @@ tax_spores_volume_pq <- function(
   # Kingdom guard ------------------------------------------------------------
   if (is.null(kingdom_rank)) {
     kingdom_rank <- intersect(c("Kingdom", "Domain"), tax_ranks)[1]
+  } else if (!kingdom_rank %in% tax_ranks) {
+    cli::cli_abort(
+      "{.arg kingdom_rank} = {.val {kingdom_rank}} is not a column of the {.field tax_table}."
+    )
   }
   if (!is.null(kingdom_rank) && !is.na(kingdom_rank)) {
     fungal <- normalize_taxon_key(tax_df[[kingdom_rank]]) == "fungi"

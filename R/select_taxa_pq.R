@@ -14,7 +14,7 @@
 #' @param clean_pq (logical, default FALSE) If TRUE, clean the phyloseq object
 #' after subsetting (i.e. remove empty taxa and samples). If FALSE, only
 #' empty taxa are removed to take all samples.
-#' @param ... Additional arguments to pass to [subset_taxa_pq()].
+#' @param ... Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].
 #'
 #' @returns A new phyloseq object containing only the selected taxa.
 #' @export

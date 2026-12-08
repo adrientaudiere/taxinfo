@@ -180,7 +180,14 @@ ecoregion_points_fetch <- function(
       )
   })
 
-  occ <- dplyr::bind_rows(pages)
+  # The empty first tibble keeps the two columns when there is no page
+  occ <- dplyr::bind_rows(
+    tibble::tibble(
+      taxon_name = character(),
+      usageKey = gbif_taxa$usageKey[0]
+    ),
+    pages
+  )
   full <- vapply(pages, nrow, integer(1)) >= quota
   attr(occ, "truncated") <- tibble::tibble(
     taxon_name = gbif_taxa$verbatim_name[strata$taxon[full]],
@@ -216,6 +223,7 @@ ecoregion_points_fetch <- function(
 #'  WWF/TNC lookup through [points_to_ecoregions()].
 #' @param country (character or `NULL`) ISO 3166-1 alpha-2 country codes used
 #'  as a server-side filter by the default `fetch_page`.
+#' @inheritParams gbif_match_taxa
 #'
 #' @returns A tibble of occurrences with `taxon_name` and `usageKey`, with
 #'  `attr(, "missing_taxa")` (query names without any occurrence) and
@@ -237,7 +245,9 @@ ecoregion_saturation_fetch <- function(
   verbose = TRUE,
   fetch_page = NULL,
   key_fun = NULL,
-  country = NULL
+  country = NULL,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   if (!is.numeric(n_occur) || length(n_occur) != 1 || n_occur <= 0) {
     cli::cli_abort("{.arg n_occur} must be a positive number")
@@ -258,7 +268,11 @@ ecoregion_saturation_fetch <- function(
         "Either {.arg taxnames} or {.arg gbif_taxa} must be provided"
       )
     }
-    gbif_taxa <- gbif_match_taxa(unique(taxnames))
+    gbif_taxa <- gbif_match_taxa(
+      unique(taxnames),
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
+    )
   }
   if (nrow(gbif_taxa) == 0) {
     empty <- tibble::tibble(

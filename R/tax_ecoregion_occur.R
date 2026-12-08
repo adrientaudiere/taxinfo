@@ -59,6 +59,7 @@
 #'  (`taxon_name`, `n_points`, `n_ecoregions`, `n_batches`, `status`).
 #'
 #' @author Adrien Taudiere
+#' @inheritSection tax_occur_check Coordinate cleaning
 #' @seealso [tax_gbif_occur_coords()], [tax_check_ecoregion()],
 #'  [tax_ecoregion_occur_pq()]
 #' @examples
@@ -69,6 +70,7 @@
 #' )
 #' }
 #' @export
+#' @inheritParams gbif_match_taxa
 tax_ecoregion_occur <- function(
   taxnames,
   n_occur = 1000,
@@ -82,7 +84,9 @@ tax_ecoregion_occur <- function(
   batch_size = 250,
   min_points = 100,
   patience = 2,
-  country = NULL
+  country = NULL,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   check_country_codes(country)
   if (!is.numeric(min_nb_occur) || min_nb_occur < 0) {
@@ -106,7 +110,9 @@ tax_ecoregion_occur <- function(
       clean_coord = clean_coord,
       time_to_sleep = time_to_sleep,
       verbose = verbose,
-      country = country
+      country = country,
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
     )
   } else {
     if (saturation && verbose) {
@@ -121,7 +127,9 @@ tax_ecoregion_occur <- function(
       country = country,
       clean_coord = clean_coord,
       verbose = verbose,
-      time_to_sleep = time_to_sleep
+      time_to_sleep = time_to_sleep,
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
     )
   }
   ecoregion_occur_summary(occ, taxnames, min_nb_occur, min_proportion)

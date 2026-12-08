@@ -42,3 +42,20 @@ test_that("intra_taxnames_dist names a missing refseq slot", {
   )
   expect_error(intra_taxnames_dist(no_refseq), "refseq")
 })
+
+test_that("intra_taxnames_dist returns NA distances when every name has one taxon", {
+  one_each <- taxonomic_rank_to_taxnames(
+    data_fungi_mini,
+    c("Genus", "Species"),
+    distinct_names = FALSE,
+    discard_NA = FALSE
+  )
+  keep <- !duplicated(one_each)
+  names(keep) <- phyloseq::taxa_names(data_fungi_mini)
+  res <- intra_taxnames_dist(
+    phyloseq::prune_taxa(keep, data_fungi_mini),
+    verbose = FALSE
+  )
+  expect_true(all(res$n_taxa == 1))
+  expect_true(all(is.na(res$mean_dist)))
+})

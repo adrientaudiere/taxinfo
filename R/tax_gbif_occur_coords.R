@@ -6,8 +6,8 @@
 #'
 #' Retrieves georeferenced GBIF occurrences for each name in `taxnames` and
 #' returns them as a long tibble. Taxa are resolved to GBIF usage keys once via
-#' [rgbif::name_backbone_checklist()] (filtering on
-#' `matchType %in% c("EXACT", "HIGHERRANK")`), then occurrences are fetched
+#' [rgbif::name_backbone_checklist()] (keeping the `"EXACT"` matches, and the
+#' `"HIGHERRANK"` ones with `gbif_higherrank = TRUE`), then occurrences are fetched
 #' with one of three methods (see `method`). Rows with missing coordinates are
 #' dropped.
 #'
@@ -55,6 +55,7 @@
 #'  occurrences are listed in `attr(result, "missing_taxa")`.
 #'
 #' @author Adrien Taudiere
+#' @inheritSection tax_occur_check Coordinate cleaning
 #' @seealso [tax_ecoregion_occur()], [rgbif::occ_download()],
 #'  [rgbif::occ_download_sql()], [rgbif::occ_search()]
 #' @examples
@@ -80,6 +81,7 @@
 #' )
 #' }
 #' @export
+#' @inheritParams gbif_match_taxa
 tax_gbif_occur_coords <- function(
   taxnames,
   n_occur = 1000,
@@ -90,7 +92,9 @@ tax_gbif_occur_coords <- function(
   geometry = NULL,
   clean_coord = FALSE,
   verbose = TRUE,
-  time_to_sleep = 0.3
+  time_to_sleep = 0.3,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   method <- match.arg(method)
 
@@ -110,7 +114,11 @@ tax_gbif_occur_coords <- function(
 
   taxnames <- unique(taxnames)
 
-  gbif_taxa <- gbif_match_taxa(taxnames)
+  gbif_taxa <- gbif_match_taxa(
+    taxnames,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   empty_result <- function() {
     res <- tibble::tibble(
@@ -158,7 +166,9 @@ tax_gbif_occur_coords <- function(
       year_gte = year_gte,
       year_lte = year_lte,
       geometry = geometry,
-      verbose = verbose
+      verbose = verbose,
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
     )
   }
 
@@ -262,6 +272,7 @@ gbif_occur_coords_search <- function(
 #' Single GBIF download for [tax_gbif_occur_coords()]
 #'
 #' @inheritParams tax_gbif_occur_coords
+#' @inheritParams gbif_match_taxa
 #' @param gbif_taxa (tibble) Resolved GBIF taxa with `usageKey`, `canonicalName`
 #'  and `verbatim_name`.
 #' @param keep_cols (character) Occurrence columns to retain.
@@ -277,7 +288,9 @@ gbif_occur_coords_download <- function(
   year_gte = NULL,
   year_lte = NULL,
   geometry = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   no_filter <- is.null(country) &&
     is.null(year_gte) &&
@@ -301,7 +314,12 @@ gbif_occur_coords_download <- function(
       )
     }
     # SQL columns hold GBIF Backbone keys only: re-match COL XR taxa there.
-    attrib_taxa <- gbif_taxa_to_backbone(gbif_taxa, verbose = verbose)
+    attrib_taxa <- gbif_taxa_to_backbone(
+      gbif_taxa,
+      verbose = verbose,
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
+    )
     if (nrow(attrib_taxa) == 0) {
       return(NULL)
     }

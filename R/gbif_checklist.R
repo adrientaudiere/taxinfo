@@ -212,27 +212,78 @@ gbif_backbone_checklist <- function(name_data, checklist = NULL, ...) {
   }
 }
 
-#' Resolve names to GBIF taxa (EXACT or HIGHERRANK matches)
+#' Resolve names to GBIF taxa
 #'
-#' Runs [gbif_backbone_checklist()] and keeps the `EXACT` / `HIGHERRANK`
-#' matches, one row per (`usageKey`, `canonicalName`, `verbatim_name`). When
-#' no name matches, GBIF returns neither a `usageKey` nor a `canonicalName`
-#' column; the result is then a zero-row tibble with these three columns, so
-#' callers can rely on them, and a warning alert is shown (callers then skip
-#' every GBIF occurrence call and return their usual, empty output).
+#' Runs [gbif_backbone_checklist()] and keeps, one row per (`usageKey`,
+#' `canonicalName`, `verbatim_name`):
+#' - the `EXACT` matches;
+#' - the `VARIANT` matches (a spelling variant, e.g. *Gautiera citrina* for
+#'   *Gautieria citrina*), which GBIF only returns as its main match when no
+#'   other candidate competes: `canonicalName` then holds the name as GBIF
+#'   spells it, and a message lists every pair (queried name, GBIF name).
+#'   After [gna_verifier_pq()], these are mostly spelling differences between
+#'   the GNA data source and the GBIF checklist (e.g. *Gautiera* in TAXREF,
+#'   *Gautieria* in COL XR). Neither the GBIF confidence nor the edit distance
+#'   tells such a variant from another species with a close name (*Inocybe
+#'   umbrosa* for *Inocybe umbrina*: confidence 93, edit distance 2), so no
+#'   threshold is applied: check the listed pairs;
+#' - for a name shared by homonyms (same name, different authors), which
+#'   GBIF matches at their common higher rank, the only accepted homonym when
+#'   the others are synonyms (see `gbif_higherrank`);
+#' - the other `HIGHERRANK` matches with `gbif_higherrank = TRUE`.
+#'
+#' When no name matches, GBIF returns neither a `usageKey` nor a
+#' `canonicalName` column; the result is then a zero-row tibble with these
+#' three columns, so callers can rely on them, and a warning alert is shown
+#' (callers then skip every GBIF occurrence call and return their usual,
+#' empty output).
 #' @param taxnames (character) Names to match.
 #' @param checklist Checklist spec, see [gbif_checklist_key()].
+#' @param gbif_higherrank (logical, default `FALSE`) What to do with a name
+#'  that GBIF does not know and only matches at a higher rank (e.g. the genus
+#'  of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+#'  (recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+#'  kept and gets the values of the higher-rank taxon, e.g. the occurrences
+#'  of the whole genus. GBIF also falls back to a higher rank for a name
+#'  shared by homonyms (same name, different authors): whatever the value of
+#'  `gbif_higherrank`, such a name gets its homonym if exactly one of them is
+#'  accepted and the others are synonyms (e.g. *Tremella mesenterica*
+#'  (Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+#'  *Auricularia* species).
+#' @param gbif_kingdom (character of length 1, default `NULL`) Kingdom sent
+#'  to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+#'  of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+#'  `gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.
 #' @returns A tibble with columns `usageKey`, `canonicalName` and
 #'  `verbatim_name`.
 #' @author Adrien Taudiere
 #' @keywords internal
-gbif_match_taxa <- function(taxnames, checklist = NULL) {
+gbif_match_taxa <- function(
+  taxnames,
+  checklist = NULL,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
+) {
   res <- if (length(taxnames) > 0) {
-    gbif_backbone_checklist(taxnames, checklist = checklist)
+    gbif_backbone_checklist(
+      gbif_name_data(taxnames, gbif_kingdom),
+      checklist = checklist
+    )
   }
+  higher <- character()
+  variants <- character()
   if (all(c("usageKey", "canonicalName") %in% names(res))) {
+    higher <- unique(res$verbatim_name[res$matchType %in% "HIGHERRANK"])
+    is_variant <- res$matchType %in% "VARIANT"
+    variants <- unique(paste0(
+      res$verbatim_name[is_variant],
+      " → ",
+      res$canonicalName[is_variant]
+    ))
     res <- res |>
-      dplyr::filter(.data$matchType %in% c("EXACT", "HIGHERRANK")) |>
+      dplyr::filter(
+        .data$matchType %in% c("EXACT", "VARIANT", "HIGHERRANK")
+      ) |>
       dplyr::distinct(.data$usageKey, .data$canonicalName, .data$verbatim_name)
   } else {
     res <- tibble::tibble(
@@ -241,7 +292,37 @@ gbif_match_taxa <- function(taxnames, checklist = NULL) {
       verbatim_name = character()
     )
   }
-  unmatched <- setdiff(taxnames, res$verbatim_name)
+  if (length(variants) > 0) {
+    # Every pair is listed, so that each correction can be checked
+    cli::cli_inform(c(
+      "i" = "{.val {length(variants)}} queried name{?s} matched GBIF as a spelling variant (queried \u2192 GBIF):",
+      stats::setNames(
+        gsub("([{}])", "\\1\\1", variants),
+        rep("*", length(variants))
+      )
+    ))
+  }
+  if (length(higher) > 0) {
+    homonyms <- gbif_accepted_homonym(higher, checklist, gbif_kingdom)
+    if (nrow(homonyms) > 0) {
+      cli::cli_alert_info(
+        "{.val {nrow(homonyms)}} queried name{?s} shared by homonyms in GBIF {?gets/get} {?its/their} only accepted homonym: {.val {utils::head(homonyms$verbatim_name, 5)}}{if (nrow(homonyms) > 5) ', ...'}."
+      )
+      res <- res |>
+        dplyr::filter(!.data$verbatim_name %in% homonyms$verbatim_name) |>
+        dplyr::bind_rows(homonyms)
+      higher <- setdiff(higher, homonyms$verbatim_name)
+    }
+  }
+  if (length(higher) > 0 && !gbif_higherrank) {
+    res <- res |> dplyr::filter(!.data$verbatim_name %in% higher)
+    cli::cli_alert_warning(
+      "{.val {length(higher)}} queried name{?s} matched a GBIF taxon at a higher rank only and {?is/are} left out: {.val {utils::head(higher, 5)}}{if (length(higher) > 5) ', ...'}. Set {.code gbif_higherrank = TRUE} to keep {cli::qty(length(higher))}{?it/them}."
+    )
+  } else {
+    higher <- character()
+  }
+  unmatched <- setdiff(taxnames, c(res$verbatim_name, higher))
   if (nrow(res) == 0) {
     cli::cli_alert_warning(
       "None of the {.val {length(taxnames)}} queried name{?s} matched a GBIF taxon."
@@ -252,6 +333,82 @@ gbif_match_taxa <- function(taxnames, checklist = NULL) {
     )
   }
   res
+}
+
+#' The only accepted homonym of names GBIF matched at a higher rank
+#'
+#' GBIF matches a name shared by homonyms (same name, different authors) at
+#' their common higher rank. Its alternatives are fetched again
+#' (`verbose = TRUE`) and the name gets the one `EXACT` alternative with an
+#' `ACCEPTED` status, when the other `EXACT` alternatives are synonyms (any
+#' `*SYNONYM` status).
+#' @param taxnames (character) Names GBIF matched at a higher rank.
+#' @inheritParams gbif_match_taxa
+#' @returns A tibble with columns `usageKey`, `canonicalName` and
+#'  `verbatim_name`, one row per resolved name.
+#' @keywords internal
+#' @noRd
+gbif_accepted_homonym <- function(
+  taxnames,
+  checklist = NULL,
+  gbif_kingdom = NULL
+) {
+  alt <- gbif_backbone_checklist(
+    gbif_name_data(taxnames, gbif_kingdom),
+    checklist = checklist,
+    verbose = TRUE
+  )
+  empty <- tibble::tibble(
+    usageKey = character(),
+    canonicalName = character(),
+    verbatim_name = character()
+  )
+  needed <- c(
+    "is_alternative",
+    "matchType",
+    "status",
+    "usageKey",
+    "canonicalName"
+  )
+  if (!all(needed %in% names(alt))) {
+    return(empty)
+  }
+  exact <- alt |>
+    dplyr::filter(
+      .data$is_alternative %in% TRUE,
+      .data$matchType %in% "EXACT",
+      .data$canonicalName == .data$verbatim_name
+    )
+  if (nrow(exact) == 0) {
+    return(empty)
+  }
+  exact |>
+    dplyr::group_by(.data$verbatim_name) |>
+    dplyr::filter(
+      sum(.data$status %in% "ACCEPTED") == 1,
+      all(.data$status %in% "ACCEPTED" | grepl("SYNONYM", .data$status)),
+      .data$status %in% "ACCEPTED"
+    ) |>
+    dplyr::ungroup() |>
+    dplyr::distinct(.data$usageKey, .data$canonicalName, .data$verbatim_name)
+}
+
+#' Names to send to [gbif_backbone_checklist()]
+#'
+#' @param taxnames (character) Names to match.
+#' @inheritParams gbif_match_taxa
+#' @returns `taxnames`, or with a kingdom a data frame with the columns
+#'  `scientificName` and `kingdom`.
+#' @keywords internal
+#' @noRd
+gbif_name_data <- function(taxnames, gbif_kingdom = NULL) {
+  if (is.null(gbif_kingdom)) {
+    return(taxnames)
+  }
+  if (!is.character(gbif_kingdom) || length(gbif_kingdom) != 1) {
+    cli::cli_abort("{.arg gbif_kingdom} must be a single character string.")
+  }
+  data.frame(scientificName = taxnames, kingdom = gbif_kingdom)
 }
 
 #' Checklist-pinned [rgbif::name_backbone()]
@@ -411,11 +568,17 @@ gbif_occ_count <- function(taxon_key, ...) {
 #' @param gbif_taxa (tibble) Resolved taxa with `usageKey` and
 #'  `verbatim_name`.
 #' @param verbose (logical) Report the re-matching and the dropped taxa.
+#' @inheritParams gbif_match_taxa
 #' @returns `gbif_taxa` with GBIF Backbone `usageKey`s (unchanged when its
 #'  keys already are backbone keys).
 #' @author Adrien Taudiere
 #' @keywords internal
-gbif_taxa_to_backbone <- function(gbif_taxa, verbose = TRUE) {
+gbif_taxa_to_backbone <- function(
+  gbif_taxa,
+  verbose = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
+) {
   if (gbif_key_checklist(gbif_taxa$usageKey) == "backbone") {
     return(gbif_taxa)
   }
@@ -424,17 +587,13 @@ gbif_taxa_to_backbone <- function(gbif_taxa, verbose = TRUE) {
       "GBIF SQL downloads only know GBIF Backbone keys: re-matching {.val {nrow(gbif_taxa)}} taxa in the GBIF Backbone."
     )
   }
-  bb <- gbif_backbone_checklist(
+  bb <- gbif_match_taxa(
     unique(gbif_taxa$verbatim_name),
-    checklist = "backbone"
+    checklist = "backbone",
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
   )
-  bb_keys <- if ("usageKey" %in% names(bb)) {
-    bb$usageKey
-  } else {
-    rep(NA, nrow(bb))
-  }
-  bb_keys[!bb$matchType %in% c("EXACT", "HIGHERRANK")] <- NA
-  new_keys <- bb_keys[match(gbif_taxa$verbatim_name, bb$verbatim_name)]
+  new_keys <- bb$usageKey[match(gbif_taxa$verbatim_name, bb$verbatim_name)]
 
   dropped <- gbif_taxa$verbatim_name[is.na(new_keys)]
   if (length(dropped) > 0) {

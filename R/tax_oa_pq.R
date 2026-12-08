@@ -47,7 +47,9 @@
 #' @returns Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 #'  object, if add_to_phyloseq = TRUE, with 1 (`n_doi`) or 4 (`n_doi`,
 #'  `list_doi`, `n_citation` and `list_keywords`
-#'  if `count_only` is FALSE) new column(s) in the tax_table.
+#'  if `count_only` is FALSE) new column(s) in the tax_table. With
+#'  `return_raw_oa = TRUE`, a list named by taxonomic name holding, for each
+#'  name, the raw result of [openalexR::oa_fetch()].
 #'
 #'  - n_doi: number of publications citing this taxa in title or abstract
 #'  - list_doi: list of DOIs separate by ";"
@@ -163,10 +165,9 @@ tax_oa_pq <- function(
   }
 
   if (length(taxnames) == 0) {
-    cli::cli_warn(
-      "No taxonomic names found for the specified taxonomic rank(s). Returning NULL."
+    cli::cli_abort(
+      "No taxonomic name to search in OpenAlex: {.arg taxnames} is empty, or the {.arg taxonomic_rank} column(s) hold no name."
     )
-    return(NULL)
   }
 
   if (return_raw_oa) {
@@ -261,6 +262,11 @@ tax_oa_pq <- function(
         ) |>
         arrange(desc(n_doi))
     }
+    # One row per submitted name, as with `count_only = TRUE`
+    tib_publi <- tibble(taxa_name = unique(unname(taxnames))) |>
+      left_join(tib_publi, by = "taxa_name") |>
+      mutate(n_doi = dplyr::coalesce(n_doi, 0L)) |>
+      arrange(desc(n_doi))
   }
 
   if (add_to_phyloseq) {

@@ -48,16 +48,16 @@ calculate_bbox <- function(longitude = NULL, latitude = NULL, radius_km = 1) {
 #' Create a text to summarize the number of samples, taxa, sequences and occurrences of selected taxa in a phyloseq object for a given value in the column of a tax_table
 #'
 #' @param physeq A phyloseq object
-#' @param taxnames (optional) A character vector of taxonomic names.
+#' @param taxnames (required) A character vector of taxonomic names.
 #' @param taxonomic_rank (Character, default "currentCanonicalSimple")
 #'  The column(s) present in the @tax_table slot of the phyloseq object. Can
 #'  be a vector of two columns (e.g. c("Genus", "Species")).
 #' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
-#' @param min_nb_seq minimum number of sequences by OTUs by
-#'   samples to take into count this OTUs in this sample. For example,
-#'   if min_nb_seq=2,each value of 2 or less in the OTU table
-#'   will not count in the venn diagram
-#' @param ... Additional arguments to pass to [subset_taxa_pq()].
+#' @param min_nb_seq (numeric, default 0) Minimum number of sequences by OTUs
+#'   by samples to take into count this OTUs in this sample. For example,
+#'   if min_nb_seq=2, each value below 2 in the OTU table is set to 0 before
+#'   the summary.
+#' @param ... Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].
 #' @author Adrien Taudiere
 #'
 #' @returns A character string summarizing the number of samples, taxa, sequences and occurrences of the selected taxa.
@@ -107,11 +107,11 @@ taxa_summary_text <- function(
         sum(new_physeq2@otu_table > 0)
 
       cli::cli_alert_info(c(
-        "Filtering OTUs with less than {.val {min_nb_seq}} sequences removed:/n",
-        "  - {.val {removed_samples}} samples/n",
-        "  - {.val {removed_taxa}} taxa/n",
-        "  - {.val {removed_sequences}} sequences/n",
-        "  - {.val {removed_occurrences}} occurrences/n"
+        "Filtering OTUs with less than {.val {min_nb_seq}} sequences removed:\n",
+        "  - {.val {removed_samples}} samples\n",
+        "  - {.val {removed_taxa}} taxa\n",
+        "  - {.val {removed_sequences}} sequences\n",
+        "  - {.val {removed_occurrences}} occurrences\n"
       ))
     }
     new_physeq <- new_physeq2
@@ -631,10 +631,17 @@ muffle_warning <- function(expr, pattern) {
 #' [CoordinateCleaner::clean_coordinates()] without the terra warning
 #' "[vect] guessed crs", raised at every call on longitude / latitude data
 #'
+#' @param x (data frame) Occurrences. Converted to a plain data frame: on a
+#'  tibble holding several species, the outlier test of CoordinateCleaner 3.0.1
+#'  numbers the rows within each species and removes the flagged row numbers
+#'  from the whole table, i.e. from other species.
 #' @param ... Passed on to [CoordinateCleaner::clean_coordinates()].
 #' @noRd
-clean_coordinates_quiet <- function(...) {
-  muffle_warning(CoordinateCleaner::clean_coordinates(...), "guessed crs")
+clean_coordinates_quiet <- function(x, ...) {
+  muffle_warning(
+    CoordinateCleaner::clean_coordinates(as.data.frame(x), ...),
+    "guessed crs"
+  )
 }
 
 # Keep the occurrences that pass every CoordinateCleaner test

@@ -361,4 +361,13 @@ test_that("ecoregion_points_fetch shares n_occur between ecoregions and flags fu
   expect_equal(nrow(occ), 4)
   expect_equal(unique(occ$taxon_name), "Taxon 1")
   expect_equal(attr(occ, "truncated")$ECO_NAME, "B")
+
+  none <- ecoregion_points_fetch(
+    fake_gbif_taxa(1),
+    eco_names = character(0),
+    ecoregions = eco,
+    fetch_page = fetch_page
+  )
+  expect_equal(nrow(none), 0)
+  expect_named(none, c("taxon_name", "usageKey"))
 })

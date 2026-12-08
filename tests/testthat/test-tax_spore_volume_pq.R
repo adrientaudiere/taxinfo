@@ -108,3 +108,14 @@ test_that("tax_spores_volume_pq can return a tibble and honours col_prefix", {
     c("sp_meiospores_volume", "sp_meiospores_matching_level") %in% colnames(tib)
   ))
 })
+
+test_that("tax_spores_volume_pq rejects a kingdom_rank absent from the tax_table", {
+  expect_error(
+    tax_spores_volume_pq(
+      make_spore_pq(),
+      kingdom_rank = "NoSuchRank",
+      verbose = FALSE
+    ),
+    "kingdom_rank"
+  )
+})

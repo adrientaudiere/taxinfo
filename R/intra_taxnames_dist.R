@@ -15,7 +15,9 @@
 #' @param physeq A phyloseq object containing ASV/OTU sequences and refseq
 #' @param taxonomic_rank Character. Name of the taxonomy column(s) containing
 #'  taxonomic assignments to compute intra-taxa distances. Can be a vector of
-#'  two columns (e.g. c("Genus", "Species"), the default).
+#'  two columns (e.g. c("Genus", "Species"), the default). Names without a
+#'  space (e.g. a genus alone) are discarded: a single column of uninomial
+#'  names such as `"Genus"` gives an empty table.
 #' @param verbose Logical. Print progress messages (default: TRUE)
 #' @param verbose_DECIPHER Logical. If TRUE, print messages from the aligner and
 #'  from `DECIPHER::DistanceMatrix()` (default: FALSE)
@@ -27,7 +29,8 @@
 #'  [MiscMetabar::is_mafft_installed()].
 #' @param discard_NA (logical, default `TRUE`). Passed to
 #'  [taxonomic_rank_to_taxnames()].
-#' @param ... Additional arguments to pass to `DECIPHER::AlignSeqs()`
+#' @param ... Additional arguments to pass to [MiscMetabar::align_pq()], which
+#'  sends them to the aligner (`DECIPHER::AlignSeqs()` or MAFFT).
 #'
 #' @returns A data.frame with columns:
 #' - taxnames: taxonomic names

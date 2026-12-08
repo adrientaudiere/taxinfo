@@ -43,9 +43,11 @@
 #' @param ... Additional arguments to pass to [gbif.range::get_gbif()]. Only
 #'  used with `n_occur = Inf`.
 #'
-#' @returns A list of ggplot2 objects, one for each taxon.
+#' @returns A list of ggplot2 objects, one for each taxon, or of mapview
+#'  objects with `interactive_plot = TRUE` (which requires `physeq`). A taxon
+#'  without GBIF match or occurrence gets no plot.
 #' @export
-#' @seealso [gbif.range::get_gbif()], [range_bioreg_pq()], [tax_check_occur_pq()], [tax_check_ecoregion()]
+#' @seealso [gbif.range::get_gbif()], [range_bioreg_pq()], [tax_occur_check_pq()], [tax_check_ecoregion()]
 #'
 #' @author Adrien Taudiere
 #'
@@ -96,6 +98,7 @@
 #' (p[[1]] + p[[2]]) /
 #'   (p[[3]] + p[[4]]) & no_legend()
 #' }
+#' @inheritParams gbif_match_taxa
 plot_tax_gbif_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -115,6 +118,8 @@ plot_tax_gbif_pq <- function(
   ),
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 ) {
   taxnames <- resolve_taxa_input(
@@ -135,7 +140,11 @@ plot_tax_gbif_pq <- function(
     )
   }
   if (capped) {
-    gbif_taxa <- gbif_match_taxa(unique(taxnames))
+    gbif_taxa <- gbif_match_taxa(
+      unique(taxnames),
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
+    )
   }
   country_codes <- NULL
   hex_note <- ""

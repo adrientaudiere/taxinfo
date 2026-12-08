@@ -108,7 +108,7 @@
 #' @export
 #' @author Adrien Taudière
 #'
-#' @seealso [tax_crosscheck_pq()], [gna_verifier_pq()],
+#' @seealso [tax_crosscheck_gbif_pq()], [gna_verifier_pq()],
 #'   [rgbif::name_backbone_checklist()]
 #'
 #' @examples
@@ -164,7 +164,6 @@
 #'    ), suffix = "_dada2",
 #'    from_sintax = TRUE
 #'  )
-#'  add_new_taxonomy_pq(data_fungi_mini, ref_fasta, method = "dada2")
 #' # Online GBIF backbone, restricted to fungi, on two database tracks at once:
 #' data_fungi_mini <-
 #' tax_harmonize_backbone_pq(
@@ -315,10 +314,9 @@ harmonize_build_plan <- function(tax, anchor, suffixes, ranks) {
     names(track_cols) <- ranks
     present <- track_cols[track_cols %in% colnames(tax)]
     if (length(present) == 0) {
-      cli::cli_warn(
-        "Track suffix {.val {suffix}} matches no column; skipped."
+      cli::cli_abort(
+        "Track suffix {.val {suffix}} of {.arg suffixes} matches no column of the {.field tax_table}: none of {.val {unname(track_cols)}} exists."
       )
-      next
     }
     present_ranks <- names(present)
 

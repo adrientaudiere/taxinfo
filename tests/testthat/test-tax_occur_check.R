@@ -103,3 +103,15 @@ test_that("tax_occur_check with return_all_occ = TRUE", {
   expect_true("occ_data" %in% names(res_occ))
   expect_s3_class(res_occ$occ_data, "data.frame")
 })
+
+test_that("tax_occur_check stops on a higher-rank match unless asked", {
+  local_mocked_bindings(
+    gbif_backbone = function(name, ...) {
+      list(usageKey = 1, matchType = "HIGHERRANK")
+    }
+  )
+  expect_error(
+    tax_occur_check("Xylodon unknown", longitude = 2, latitude = 48),
+    "gbif_higherrank"
+  )
+})

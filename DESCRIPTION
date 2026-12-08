@@ -41,6 +41,7 @@ Imports:
     tools,
     utils
 Suggests:
+    ape,
     BioShiftR,
     CoordinateCleaner,
     dbplyr,

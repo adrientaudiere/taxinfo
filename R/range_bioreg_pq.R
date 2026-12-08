@@ -5,8 +5,9 @@
 #'
 #' A wrapper of [gbif.range::get_gbif()] and [gbif.range::get_range()] functions
 #'   to get and plot the range of taxa using ggplot2.
-#'   The function takes a phyloseq object as input and  extracts the taxonomic
-#'   names from the specified  taxonomic rank.
+#'   The function takes either a phyloseq object, from which it extracts the
+#'   taxonomic names at the specified taxonomic rank, or a vector of
+#'   taxonomic names (`taxnames`).
 #'   The occurrences are plotted as points on a map, along with the range of
 #'   the taxon within a specified bioregion. The bioregion used is "eco_terra",
 #'   which corresponds to terrestrial ecoregions defined by the World Wildlife
@@ -52,7 +53,7 @@
 #' @examples
 #' \dontrun{
 #'
-#' data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+#' data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 #'
 #' res_range <- range_bioreg_pq(subset_taxa(
 #'   data_fungi_mini_cleanNames,
@@ -74,6 +75,7 @@
 #'
 #' p[[1]] / p[[2]]
 #' }
+#' @inheritParams gbif_match_taxa
 range_bioreg_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -86,6 +88,8 @@ range_bioreg_pq <- function(
   remove_legend = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 ) {
   taxnames <- resolve_taxa_input(
@@ -96,9 +100,11 @@ range_bioreg_pq <- function(
     discard_NA = discard_NA
   )$taxnames
 
-  gbif_taxa <- gbif_backbone_checklist(taxnames) |>
-    filter(matchType %in% c("EXACT", "HIGHERRANK")) |>
-    distinct()
+  gbif_taxa <- gbif_match_taxa(
+    taxnames,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   save_dir <- getOption(
     "gbif.range.save_dir",
@@ -221,15 +227,15 @@ range_bioreg_pq <- function(
               plot.background = element_blank(),
               legend.position = "none"
             )
+        }
 
-          if (crop_plot) {
-            p[[tax_i]] <- p[[tax_i]] +
-              coord_sf(
-                xlim = c(bb_bioreg[1], bb_bioreg[2]),
-                ylim = c(bb_bioreg[3], bb_bioreg[4]),
-                expand = FALSE
-              )
-          }
+        if (crop_plot) {
+          p[[tax_i]] <- p[[tax_i]] +
+            coord_sf(
+              xlim = c(bb_bioreg[1], bb_bioreg[2]),
+              ylim = c(bb_bioreg[3], bb_bioreg[4]),
+              expand = FALSE
+            )
         }
       }
     }

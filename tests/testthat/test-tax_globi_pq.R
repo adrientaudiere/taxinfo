@@ -147,3 +147,31 @@ test_that("tax_globi_pq joins several targets of an interaction type", {
   )
   expect_equal(res$hasHost, "Fagus sylvatica; Quercus robur")
 })
+
+test_that("tax_globi_pq add_target_canonical chooses accepted or GloBI names", {
+  skip_if_not_installed("rglobi")
+  local_mocked_bindings(
+    get_interactions_by_taxa = fake_globi_interactions,
+    .package = "rglobi"
+  )
+  local_mocked_bindings(
+    gna_verifier = function(names, ...) {
+      data.frame(
+        submittedName = names,
+        currentCanonicalSimple = "Fagus accepted"
+      )
+    },
+    .package = "taxize"
+  )
+  globi <- function(...) {
+    tax_globi_pq(
+      taxnames = "Fomes fomentarius",
+      interaction_types = list("hasHost"),
+      add_to_phyloseq = FALSE,
+      verbose = FALSE,
+      ...
+    )$hasHost
+  }
+  expect_equal(globi(), "Fagus accepted")
+  expect_equal(globi(add_target_canonical = FALSE), "Fagus sylvatica")
+})

@@ -29,13 +29,7 @@
 check_data_sources_freshness <- function(data_sources, max_age_days = 365) {
   tryCatch(
     {
-      cache <- get(".taxinfo_cache", envir = asNamespace("taxinfo"))
-      if (exists("gna_data_sources", envir = cache, inherits = FALSE)) {
-        ds <- get("gna_data_sources", envir = cache, inherits = FALSE)
-      } else {
-        ds <- taxize::gna_data_sources()
-        assign("gna_data_sources", ds, envir = cache)
-      }
+      ds <- gna_data_sources_cached()
 
       sel <- ds[ds$id %in% data_sources, , drop = FALSE]
       if (nrow(sel) == 0) {
@@ -64,5 +58,47 @@ check_data_sources_freshness <- function(data_sources, max_age_days = 365) {
     },
     error = function(e) invisible(NULL)
   )
+  invisible(NULL)
+}
+
+#' List the GNA data sources, fetched once per session
+#'
+#' @returns The data frame of [taxize::gna_data_sources()].
+#'
+#' @author Adrien Taudiere
+#' @keywords internal
+gna_data_sources_cached <- function() {
+  cache <- get(".taxinfo_cache", envir = asNamespace("taxinfo"))
+  if (!exists("gna_data_sources", envir = cache, inherits = FALSE)) {
+    assign("gna_data_sources", taxize::gna_data_sources(), envir = cache)
+  }
+  get("gna_data_sources", envir = cache, inherits = FALSE)
+}
+
+#' Stop when a GNA data source id does not exist
+#'
+#' The GNA Verifier ignores an unknown data source id and answers that no name
+#' matches. The list of data sources is a network call (cached once per
+#' session): when it cannot be fetched, the check is skipped.
+#'
+#' @inheritParams check_data_sources_freshness
+#' @param call Environment used in the error message.
+#'
+#' @returns Invisibly `NULL`, called for its error.
+#'
+#' @author Adrien Taudiere
+#' @keywords internal
+check_data_sources_exist <- function(data_sources, call = parent.frame()) {
+  ds <- tryCatch(gna_data_sources_cached(), error = function(e) NULL)
+  unknown <- setdiff(data_sources, ds$id)
+  if (!is.null(ds) && length(unknown) > 0) {
+    cli::cli_abort(
+      c(
+        "{.arg data_sources} holds {length(unknown)} id{?s} that {?is/are} not {?a /}GNA data source{?s}: {.val {unknown}}.",
+        "i" = "See {.fn taxize::gna_data_sources} or {.url https://verifier.globalnames.org/data_sources}."
+      ),
+      call = call
+    )
+  }
   invisible(NULL)
 }

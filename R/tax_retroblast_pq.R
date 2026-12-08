@@ -39,12 +39,14 @@
 #' @param start_date The start date for the search. If NULL (default),
 #' the search is not limited by date. The date must be in the format
 #' "YYYY-MM-DD".
-#' @param end_date () The end date for the search. If NULL (default), the search
+#' @param end_date The end date for the search. If NULL (default), the search
 #' is not limited by date. If start_date is not NULL and end_date is NULL,
 #' the end_date is set to today's date. The date must be in the format
 #' "YYYY-MM-DD".
-#' @param min_length (int) Minimum sequence length to consider in the search.
-#' @param max_length (int) Maximum sequence length to consider in the search.
+#' @param min_length (int, default 300) Minimum sequence length to consider
+#'  in the search.
+#' @param max_length (int, default 4000) Maximum sequence length to consider
+#'  in the search.
 #' @param refseq_only (logical, default FALSE) If TRUE, only sequences from the
 #'  RefSeq database are retrieved. RefSeq is a curated non-redundant database
 #'  of sequences from NCBI. If FALSE, all sequences from NCBI nucleotide database
@@ -53,6 +55,10 @@
 #' @param sup_params (char) Additional parameters to be added to the search term.
 #'   By default set to ("NOT uncultured[Title] NOT clone[Title]") to exclude
 #'   uncultured and clone sequences.
+#' @param min_cover_cut (default: 50) minimum percentage of the ASV/OTU
+#'   sequence covered by the alignment. The cover is computed on the ASV/OTU
+#'   sequence, not on the NCBI one, which is usually much longer than a
+#'   metabarcoding amplicon.
 #' @param ... Additional parameters to be passed to
 #'    [MiscMetabar::blast_to_phyloseq()] including: `nproc`, `e_value_cut` and
 #'     `args_blastn`
@@ -68,16 +74,20 @@
 #'
 #'  The list is composed of two elements:
 #'   1. `tib_retroblast`: A tibble with one row for each taxa of the phyloseq object:
-#'      - `blast_queried`: (logical) queried names for sequences
-#'      - `blast_result`: (logical) Number of queried names with at least one
+#'      - `taxa_name`: Name of the taxa (ASV/OTU) in the phyloseq object
+#'      - `taxnames_species`: Taxonomic name of the taxa, used to query NCBI
+#'      nucleotide database
+#'      - `blast_queried`: (logical) TRUE if the taxonomic name was queried
+#'      for sequences
+#'      - `blast_result`: (logical) TRUE if the queried name has at least one
 #'       blast result
-#'      - `good_assign`: (logical) Number of good assignation (best blast
+#'      - `good_assign`: (logical) TRUE for a good assignation (best blast
 #'      hit with %identity >= id_cut corresponding to the same taxon name
 #'      as the one assigned to the ASV/OTU)
-#'      - `alt_assign`: Number of alternative assignation proposed
+#'      - `alt_assign`: (character) The alternative assignation proposed
 #'      (best blast hit with %identity >= id_cut and taxon name present in
-#'       the phyloseq object)
-#'      - `taxa_name`: Taxonomic name used to query NCBI nucleotide database
+#'       the phyloseq object), `NA` for a taxa without alternative. The
+#'       column is `FALSE` when no taxa has an alternative.
 #'
 #'   2. `entrez_search`: A list of the rentrez::entrez_search results
 #'   for each taxon name
@@ -88,7 +98,7 @@
 #' \dontrun{
 #' data_fungi_mini_cleanNames <-
 #'   gna_verifier_pq(data_fungi_mini,
-#'     data_source = 210)
+#'     data_sources = 210)
 #'
 #' res_retro <- tax_retroblast_pq(data_fungi_mini_cleanNames,
 #'   marker = c("ITS", "internal transcribed spacer"),
@@ -107,7 +117,8 @@
 #'
 #' res_retro_100 <- tax_retroblast_pq(data_fungi_mini_cleanNames,
 #'   marker = c("ITS", "internal transcribed spacer"),
-#'   retmax = 100, id_cut = 100
+#'   retmax = 100, id_cut = 100,
+#'   add_to_phyloseq = FALSE
 #' )
 #'
 #' # nb of queried names for sequences (id=100%)
@@ -139,6 +150,7 @@ tax_retroblast_pq <- function(
   max_length = 4000,
   refseq_only = FALSE,
   sup_params = "NOT uncultured[Title] NOT clone[Title]",
+  min_cover_cut = 50,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
   ...
@@ -221,9 +233,11 @@ tax_retroblast_pq <- function(
             paste(paste0(marker, "[Title]"), collapse = " OR "),
             ")"
           ),
-          start_date,
+          " AND ",
+          # Entrez reads date ranges written YYYY/MM/DD only
+          gsub("-", "/", start_date),
           ":",
-          end_date,
+          gsub("-", "/", end_date),
           "[PDAT]",
           " AND ",
           min_length,
@@ -312,9 +326,16 @@ tax_retroblast_pq <- function(
       seq2search = temp_fasta,
       unique_per_seq = FALSE,
       id_cut = id_cut,
+      min_cover_cut = 0,
       ...
     )
-    if (is.null(res_b_raw)) {
+    if (!is.null(res_b_raw)) {
+      taxa_cover <- 100 *
+        res_b_raw[["Alignment length"]] /
+        res_b_raw[["Taxa seq. length"]]
+      res_b_raw <- res_b_raw[taxa_cover >= min_cover_cut, , drop = FALSE]
+    }
+    if (is.null(res_b_raw) || nrow(res_b_raw) == 0) {
       res_tax_i <- FALSE
       res_tax[[tax_i]] <- res_tax_i
     } else {
@@ -326,7 +347,7 @@ tax_retroblast_pq <- function(
       taxa_blast <- res_b |>
         pull(`Taxa name`)
 
-      res_tax_i <- taxa_pq_i == taxa_blast
+      res_tax_i <- taxa_pq_i %in% taxa_blast
       names(res_tax_i) <- taxa_pq_i
       res_tax[[tax_i]] <- res_tax_i
 
@@ -342,13 +363,7 @@ tax_retroblast_pq <- function(
   no_blast_results <- lapply(res_tax2, is.null) |>
     unlist()
 
-  good_assignation <- tibble(
-    "taxnames_species" = rep(names(res_tax), lengths(res_tax)),
-    "good_assign" = unlist(res_tax, use.names = FALSE),
-    "taxa_name" = sub(".*\\.", "", names(unlist(res_tax)))
-  ) |>
-    filter(!is.na(taxa_name)) |>
-    filter(!taxa_name == "NA")
+  good_taxa <- unlist(lapply(res_tax, \(x) names(x)[x]), use.names = FALSE)
 
   alternative_assignation <- tibble(
     "alt_assign" = rep(names(res_tax2), lengths(res_tax2)),
@@ -372,8 +387,7 @@ tax_retroblast_pq <- function(
         names(no_blast_results)[!no_blast_results]
     ) |>
     mutate(
-      "good_assign" = taxa_name %in%
-        good_assignation$taxa_name[good_assignation$good_assign]
+      "good_assign" = taxa_name %in% good_taxa
     )
 
   if (nrow(alternative_assignation) > 0) {

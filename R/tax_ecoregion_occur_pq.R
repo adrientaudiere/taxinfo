@@ -18,13 +18,14 @@
 #'  column(s) of `physeq@tax_table` to paste together as taxon names.
 #' @param add_to_phyloseq (logical, default `TRUE` when `physeq` is provided,
 #'  `FALSE` otherwise). If `TRUE`, add three columns
-#'  (`<col_prefix>ecoregion_top`, `<col_prefix>ecoregion_n`,
-#'  `<col_prefix>ecoregion_list`) to `physeq@tax_table` and return the
+#'  (`<col_prefix>top`, `<col_prefix>n`,
+#'  `<col_prefix>list`) to `physeq@tax_table` and return the
 #'  updated phyloseq object. If `FALSE`, return the long tibble from
 #'  [tax_ecoregion_occur()].
 #' @param col_prefix (character, default `NULL`). Prefix for the new tax_table
 #'  columns. Defaults to `"ecoregion_"` if `NULL` (yielding
-#'  `ecoregion_top` / `ecoregion_n` / `ecoregion_list`).
+#'  `ecoregion_top` / `ecoregion_n` / `ecoregion_list`). The prefix replaces
+#'  `"ecoregion_"`: `col_prefix = "x_"` yields `x_top` / `x_n` / `x_list`.
 #' @inheritParams tax_ecoregion_occur
 #' @param discard_genus_alone (logical, default `TRUE` when
 #'  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
@@ -41,6 +42,7 @@
 #'  [tax_ecoregion_occur()]; not available on the phyloseq output).
 #'
 #' @author Adrien Taudiere
+#' @inheritSection tax_occur_check Coordinate cleaning
 #' @seealso [tax_ecoregion_occur()], [tax_check_ecoregion()],
 #'  [taxonomic_rank_to_taxnames()]
 #' @examples
@@ -54,6 +56,7 @@
 #' }
 #' @export
 #' @inheritParams augment_tax_table
+#' @inheritParams gbif_match_taxa
 tax_ecoregion_occur_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -74,7 +77,9 @@ tax_ecoregion_occur_pq <- function(
   method = "search",
   country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   resolved <- resolve_taxa_input(
     physeq = physeq,
@@ -107,7 +112,9 @@ tax_ecoregion_occur_pq <- function(
     min_points = min_points,
     patience = patience,
     method = method,
-    country = country
+    country = country,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
   )
 
   summary_tbl <- long_tbl |>

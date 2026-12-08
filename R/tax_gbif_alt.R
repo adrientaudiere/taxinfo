@@ -65,7 +65,9 @@
 #'  The returned data includes: altitude_min, altitude_max, altitude_q05,
 #'  altitude_q50, altitude_q95, altitude_mean, altitude_sd, altitude_n_records,
 #'  and canonicalName. When `method = "elevatr"`, also includes altitude_n_ocean
-#'  (number of points detected in ocean).
+#'  (number of points detected in ocean). The column `canonicalName` holds the
+#'  submitted name, which can differ from the name GBIF matched (a name
+#'  matched at a higher rank, for example).
 #'  If `return_raw = TRUE`, a long tibble of occurrence elevations.
 #' @export
 #' @author Adrien Taudiere
@@ -169,6 +171,7 @@
 #'   theme(legend.position = "bottom")
 #' }
 #' @inheritParams augment_tax_table
+#' @inheritParams gbif_match_taxa
 tax_gbif_alt <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -182,7 +185,9 @@ tax_gbif_alt <- function(
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
-  return_raw = FALSE
+  return_raw = FALSE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   # Validate and set method
   method <- match.arg(method)
@@ -234,7 +239,11 @@ tax_gbif_alt <- function(
     check_gbif_backbone(physeq, taxonomic_rank = taxonomic_rank)
   }
 
-  gbif_taxa <- gbif_match_taxa(taxnames)
+  gbif_taxa <- gbif_match_taxa(
+    taxnames,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   if (verbose) {
     cli::cli_alert_info("Using method: {.val {method}}")
@@ -281,7 +290,7 @@ tax_gbif_alt <- function(
     # Process elevation data for each taxon
     for (i in seq_len(nrow(gbif_taxa))) {
       taxon_key <- gbif_taxa$usageKey[i]
-      species_name <- gbif_taxa$canonicalName[i]
+      species_name <- gbif_taxa$verbatim_name[i]
 
       if (verbose) {
         cli::cli_alert_info(
@@ -378,7 +387,7 @@ tax_gbif_alt <- function(
         occ
       }) |>
         dplyr::bind_rows()
-      capped <- gbif_taxa$canonicalName[
+      capped <- gbif_taxa$verbatim_name[
         gbif_taxon_keys %in%
           names(which(table(occ_data[["usageKey"]]) >= n_coor_alt))
       ]
@@ -410,7 +419,7 @@ tax_gbif_alt <- function(
     # Process elevation data for each taxon
     for (i in seq_len(nrow(gbif_taxa))) {
       taxon_key <- gbif_taxa$usageKey[i]
-      species_name <- gbif_taxa$canonicalName[i]
+      species_name <- gbif_taxa$verbatim_name[i]
 
       if (verbose) {
         cli::cli_alert_info(

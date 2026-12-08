@@ -8,7 +8,7 @@ http_interactions:
       content-encoding: gzip
       content-length: '1062'
       content-type: application/json
-      date: Thu, 03 Dec 2026 09:19:39 GMT
+      date: Fri, 04 Dec 2026 09:23:48 GMT
       server: nginx/1.18.0 (Ubuntu)
       status: 'HTTP/2 200 '
       vary:
@@ -17,7 +17,7 @@ http_interactions:
     body:
       string: |
         {"metadata":{"namesNumber":3,"vernaculars":[""],"dataSources":[11]},"names":[{"id":"ec098ac5-fbe5-59a5-8e05-b0d993aa6fd9","name":"Amanita muscaria","cardinality":2,"matchType":"Exact","bestResult":{"dataSourceId":11,"dataSourceTitleShort":"GBIF Backbone Taxonomy","curation":"AutoCurated","recordId":"8168319","outlink":"https://gbif.org/species/8168319","entryDate":"2024-01-11","sortScore":9.410739851747246,"matchedNameID":"8b18ede3-2a01-52f5-83c2-499961408419","matchedName":"Amanita muscaria (L.) Lam.","matchedCardinality":2,"matchedCanonicalSimple":"Amanita muscaria","matchedCanonicalFull":"Amanita muscaria","currentRecordId":"8168319","currentNameId":"8b18ede3-2a01-52f5-83c2-499961408419","currentName":"Amanita muscaria (L.) Lam.","currentCardinality":2,"currentCanonicalSimple":"Amanita muscaria","currentCanonicalFull":"Amanita muscaria","taxonomicStatus":"Accepted","isSynonym":false,"classificationPath":"Fungi|Basidiomycota|Agaricomycetes|Agaricales|Amanitaceae|Amanita|Amanita muscaria","classificationRanks":"kingdom|phylum|class|order|family|genus|species","classificationIds":"5|34|186|1499|4171|6005964|8168319","editDistance":0,"stemEditDistance":0,"matchType":"Exact","scoreDetails":{"cardinalityScore":1,"infraSpecificRankScore":0,"fuzzyLessScore":1,"curatedDataScore":0.33333334,"authorMatchScore":0.14285715,"acceptedNameScore":1,"parsingQualityScore":1}},"dataSourcesNum":1,"dataSourcesIds":[11],"curation":"AutoCurated"},{"id":"6ceb8f7b-9ea8-59fa-8508-e8c22836ec12","name":"Boletus edulis","cardinality":2,"matchType":"Exact","bestResult":{"dataSourceId":11,"dataSourceTitleShort":"GBIF Backbone Taxonomy","curation":"AutoCurated","recordId":"5954958","outlink":"https://gbif.org/species/5954958","entryDate":"2024-01-11","sortScore":9.410739851747246,"matchedNameID":"f7f8cc09-b2ec-594e-b528-2168295e4723","matchedName":"Boletus edulis Bull.","matchedCardinality":2,"matchedCanonicalSimple":"Boletus edulis","matchedCanonicalFull":"Boletus edulis","currentRecordId":"5954958","currentNameId":"f7f8cc09-b2ec-594e-b528-2168295e4723","currentName":"Boletus edulis Bull.","currentCardinality":2,"currentCanonicalSimple":"Boletus edulis","currentCanonicalFull":"Boletus edulis","taxonomicStatus":"Accepted","isSynonym":false,"classificationPath":"Fungi|Basidiomycota|Agaricomycetes|Boletales|Boletaceae|Boletus|Boletus edulis","classificationRanks":"kingdom|phylum|class|order|family|genus|species","classificationIds":"5|34|186|1063|8789|8287374|5954958","editDistance":0,"stemEditDistance":0,"matchType":"Exact","scoreDetails":{"cardinalityScore":1,"infraSpecificRankScore":0,"fuzzyLessScore":1,"curatedDataScore":0.33333334,"authorMatchScore":0.14285715,"acceptedNameScore":1,"parsingQualityScore":1},"vernaculars":[{"name":"Gewoon Eekhoorntjesbrood"}]},"dataSourcesNum":1,"dataSourcesIds":[11],"curation":"AutoCurated"},{"id":"fc4baadf-1ac6-557f-a902-ba2f2bae51d6","name":"Russula","cardinality":1,"matchType":"Exact","bestResult":{"dataSourceId":11,"dataSourceTitleShort":"GBIF Backbone Taxonomy","curation":"AutoCurated","recordId":"2551169","outlink":"https://gbif.org/species/2551169","entryDate":"2024-01-11","sortScore":9.410739851747246,"matchedNameID":"cb9a0494-911c-5743-bf06-a344750d36d4","matchedName":"Russula Pers.","matchedCardinality":1,"matchedCanonicalSimple":"Russula","matchedCanonicalFull":"Russula","currentRecordId":"2551169","currentNameId":"cb9a0494-911c-5743-bf06-a344750d36d4","currentName":"Russula Pers.","currentCardinality":1,"currentCanonicalSimple":"Russula","currentCanonicalFull":"Russula","taxonomicStatus":"Accepted","isSynonym":false,"classificationPath":"Fungi|Basidiomycota|Agaricomycetes|Russulales|Russulaceae|Russula","classificationRanks":"kingdom|phylum|class|order|family|genus","classificationIds":"5|34|186|1144|7609|2551169","editDistance":0,"stemEditDistance":0,"matchType":"Exact","scoreDetails":{"cardinalityScore":1,"infraSpecificRankScore":0,"fuzzyLessScore":1,"curatedDataScore":0.33333334,"authorMatchScore":0.14285715,"acceptedNameScore":1,"parsingQualityScore":1}},"dataSourcesNum":1,"dataSourcesIds":[11],"curation":"AutoCurated"}]}
-  recorded_at: 2026-12-03 09:19:39
+  recorded_at: 2026-12-04 09:23:48
 - request:
     method: POST
     uri: https://api.gbif.org/v1/parser/name
@@ -33,12 +33,12 @@ http_interactions:
       expires: '0'
       x-frame-options: DENY
       content-type: application/json
-      date: Thu, 03 Dec 2026 09:19:39 GMT
+      date: Fri, 04 Dec 2026 09:23:48 GMT
       cache-control: public, max-age=3601
       content-encoding: gzip
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers,
         Accept-Encoding
-      x-varnish: '28639930973'
+      x-varnish: '29472397365'
       age: '0'
       via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       content-length: '285'
@@ -51,72 +51,72 @@ http_interactions:
         edulis","canonicalNameWithMarker":"Boletus edulis","canonicalNameComplete":"Boletus
         edulis Bull.","rankMarker":"sp."},{"scientificName":"Russula Pers.","type":"SCIENTIFIC","genusOrAbove":"Russula","authorship":"Pers.","parsed":true,"parsedPartially":false,"canonicalName":"Russula","canonicalNameWithMarker":"Russula","canonicalNameComplete":"Russula
         Pers."}]'
-  recorded_at: 2026-12-03 09:19:39
+  recorded_at: 2026-12-04 09:23:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Amanita+muscaria&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
+    uri: https://api.gbif.org/v2/species/match?scientificName=Amanita+muscaria&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Thu, 03 Dec 2026 09:19:38 GMT
+      date: Fri, 04 Dec 2026 09:23:47 GMT
       cache-control: public, max-age=3601
-      x-varnish: 28709945752 28692976150
+      x-varnish: 29455261928 29490317705
       age: '1'
       via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '1084'
+      content-length: '1011'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"5TYZ9","name":"Amanita muscaria (L.) Lam.","canonicalName":"Amanita
+      string: '{"usage":{"key":"8168319","name":"Amanita muscaria (L.) Lam.","canonicalName":"Amanita
         muscaria","authorship":"(L.) Lam.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Amanita","specificEpithet":"muscaria","type":"SCIENTIFIC","formattedName":"<i>Amanita</i>
-        <i>muscaria</i> (L.) Lam."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"N8","name":"Agaricales","rank":"ORDER"},{"key":"68Y","name":"Amanitaceae","rank":"FAMILY"},{"key":"T7Z","name":"Amanita","rank":"GENUS"},{"key":"5TYZ9","name":"Amanita
-        muscaria","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":11,"nameParse":1,"luceneMatch":10}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"environments":["TERRESTRIAL"],"synonym":false}'
-  recorded_at: 2026-12-03 09:19:39
+        <i>muscaria</i> (L.) Lam."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1499","name":"Agaricales","rank":"ORDER"},{"key":"4171","name":"Amanitaceae","rank":"FAMILY"},{"key":"6005964","name":"Amanita","rank":"GENUS"},{"key":"8168319","name":"Amanita
+        muscaria","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":8,"nameParse":0,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-04 09:23:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Boletus+edulis&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
+    uri: https://api.gbif.org/v2/species/match?scientificName=Boletus+edulis&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Thu, 03 Dec 2026 09:19:38 GMT
+      date: Fri, 04 Dec 2026 09:23:47 GMT
       cache-control: public, max-age=3601
-      x-varnish: 28646906202 28498720598
+      x-varnish: 29502704046 29419255722
       age: '1'
       via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '1080'
+      content-length: '1010'
       connection: keep-alive
     body:
-      string: '{"usage":{"key":"MCH9","name":"Boletus edulis Bull.","canonicalName":"Boletus
+      string: '{"usage":{"key":"5954958","name":"Boletus edulis Bull.","canonicalName":"Boletus
         edulis","authorship":"Bull.","rank":"SPECIES","code":"BOTANICAL","status":"ACCEPTED","genericName":"Boletus","specificEpithet":"edulis","type":"SCIENTIFIC","formattedName":"<i>Boletus</i>
-        <i>edulis</i> Bull."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"TS","name":"Boletales","rank":"ORDER"},{"key":"79Z","name":"Boletaceae","rank":"FAMILY"},{"key":"62HH2","name":"Boletus","rank":"GENUS"},{"key":"MCH9","name":"Boletus
-        edulis","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":8,"timings":{"nameNRank":0,"sciNameMatch":9,"nameParse":0,"luceneMatch":8}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"LEAST_CONCERN","statusCode":"LC","sourceId":"122090234"}],"environments":["TERRESTRIAL"],"synonym":false}'
-  recorded_at: 2026-12-03 09:19:39
+        <i>edulis</i> Bull."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1063","name":"Boletales","rank":"ORDER"},{"key":"8789","name":"Boletaceae","rank":"FAMILY"},{"key":"8287374","name":"Boletus","rank":"GENUS"},{"key":"5954958","name":"Boletus
+        edulis","rank":"SPECIES"}],"diagnostics":{"matchType":"EXACT","confidence":97,"timeTaken":7,"timings":{"nameNRank":0,"sciNameMatch":8,"nameParse":1,"luceneMatch":7}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"LEAST_CONCERN","statusCode":"LC","sourceId":"122090234"}],"synonym":false}'
+  recorded_at: 2026-12-04 09:23:48
 - request:
     method: GET
-    uri: https://api.gbif.org/v2/species/match?scientificName=Russula&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b
+    uri: https://api.gbif.org/v2/species/match?scientificName=Russula&checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
   response:
     status: 200
     headers:
       status: HTTP/1.1 200 OK
       vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
       content-type: application/json
-      date: Thu, 03 Dec 2026 09:19:39 GMT
+      date: Fri, 04 Dec 2026 09:23:48 GMT
       cache-control: public, max-age=3601
-      x-varnish: '28696384437'
+      x-varnish: '29455261932'
       age: '0'
       via: 1.1 prodapicache-vh.gbif.org (Varnish/9.0)
       accept-ranges: bytes
-      content-length: '896'
       connection: keep-alive
+      transfer-encoding: chunked
     body:
-      string: '{"usage":{"key":"7B7X","name":"Russula Pers.","canonicalName":"Russula","authorship":"Pers.","rank":"GENUS","code":"BOTANICAL","status":"ACCEPTED","type":"SCIENTIFIC","formattedName":"<i>Russula</i>
-        Pers."},"classification":[{"key":"CS5HF","name":"Eukaryota","rank":"DOMAIN"},{"key":"F","name":"Fungi","rank":"KINGDOM"},{"key":"BM","name":"Basidiomycota","rank":"PHYLUM"},{"key":"7C","name":"Agaricomycetes","rank":"CLASS"},{"key":"3ZF","name":"Russulales","rank":"ORDER"},{"key":"62794","name":"Russulaceae","rank":"FAMILY"},{"key":"7B7X","name":"Russula","rank":"GENUS"}],"diagnostics":{"matchType":"EXACT","confidence":94,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":10,"nameParse":0,"luceneMatch":10}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
-  recorded_at: 2026-12-03 09:19:39
+      string: '{"usage":{"key":"2551169","name":"Russula Pers.","canonicalName":"Russula","authorship":"Pers.","rank":"GENUS","code":"BOTANICAL","status":"ACCEPTED","type":"SCIENTIFIC","formattedName":"<i>Russula</i>
+        Pers."},"classification":[{"key":"5","name":"Fungi","rank":"KINGDOM"},{"key":"34","name":"Basidiomycota","rank":"PHYLUM"},{"key":"186","name":"Agaricomycetes","rank":"CLASS"},{"key":"1144","name":"Russulales","rank":"ORDER"},{"key":"7609","name":"Russulaceae","rank":"FAMILY"},{"key":"2551169","name":"Russula","rank":"GENUS"}],"diagnostics":{"matchType":"HIGHERRANK","confidence":92,"timeTaken":10,"timings":{"nameNRank":0,"sciNameMatch":10,"nameParse":0,"luceneMatch":10}},"additionalStatus":[{"clbDatasetKey":"53131","datasetAlias":"IUCN","datasetKey":"19491596-35ae-4a91-9a98-85cf505f1bd3","status":"NOT_EVALUATED","statusCode":"NE"}],"synonym":false}'
+  recorded_at: 2026-12-04 09:23:48
 recorded_with: VCR-vcr/2.1.0

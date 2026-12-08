@@ -125,3 +125,30 @@ test_that("taxa_summary_text input validation", {
   # expect_error(taxa_summary_text(NULL))
   skip("Requires phyloseq objects and MiscMetabar package")
 })
+
+test_that("clean_coordinates_quiet flags outliers in their own taxon", {
+  skip_if_not_installed("CoordinateCleaner")
+  step <- c(0, 1, 3, 4, 6, 7, 9, 10, 12, 13) / 100
+  occ <- tibble::tibble(
+    taxon_name = rep(c("Taxon a", "Taxon b"), times = c(10, 11)),
+    decimalLongitude = c(2 + step, 20, 5 + step),
+    decimalLatitude = c(48 + step, 60, 45 + step)
+  )
+  kept_by_taxon <- function(x) {
+    cleaned <- suppressWarnings(clean_coordinates_quiet(
+      x,
+      lon = "decimalLongitude",
+      lat = "decimalLatitude",
+      species = "taxon_name",
+      tests = "outliers",
+      verbose = FALSE
+    ))
+    tapply(cleaned$.summary, cleaned$taxon_name, sum)
+  }
+
+  expect_equal(c(kept_by_taxon(occ)), c("Taxon a" = 10, "Taxon b" = 10))
+  expect_equal(
+    c(kept_by_taxon(occ[rev(seq_len(nrow(occ))), ])),
+    c("Taxon a" = 10, "Taxon b" = 10)
+  )
+})

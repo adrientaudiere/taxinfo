@@ -21,7 +21,7 @@
 #'   `tax_table` used to match against the FungalTraits genus column.
 #' @param ft_csv_rank (Character, default `"GENUS"`) Column in the FungalTraits
 #'   CSV file that contains genus names.
-#' @param ft_sep (Character, default `"\t"`, a tabulation) Field separator of the FungalTraits
+#' @param ft_sep (Character, default `"\\t"`, a tabulation) Field separator of the FungalTraits
 #'   CSV file. See [utils::read.csv()].
 #' @param ft_col_prefix (Character, default `"ft_"`) Prefix applied to all
 #'   columns imported from FungalTraits.
@@ -201,7 +201,8 @@ fungal_traits_guilds <- function(
       )
     }
 
-    if (httr::http_error(db_url)) {
+    # http_error() throws, not returns TRUE, when the host cannot be resolved
+    if (tryCatch(httr::http_error(db_url), error = \(e) TRUE)) {
       cli::cli_warn(
         "Cannot access FUNGuild database at {.url {db_url}}. Skipping FUNGuild."
       )

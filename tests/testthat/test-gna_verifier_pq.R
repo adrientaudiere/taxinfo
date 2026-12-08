@@ -340,8 +340,9 @@ test_that("gna_verifier_pq handles names without authorship, duplicates and NA",
     taxnames = c("Russula", "Lost name", NA, "Amanita", "Russula"),
     verbose = FALSE
   )
-  expect_equal(res$submittedName, c("Russula", "Amanita"))
-  expect_equal(res$taxa_names_in_phyloseq, c("Russula", "Amanita"))
+  expect_equal(res$submittedName, c("Russula", "Lost name", "Amanita"))
+  expect_equal(res$taxa_names_in_phyloseq, res$submittedName)
+  expect_equal(res$currentName, c("Russula", NA, "Amanita"))
   expect_true(all(is.na(res$scientificNameAuthorship)))
   expect_true(all(is.na(res$namePublishedInYear)))
   expect_error(
@@ -374,4 +375,86 @@ test_that("gna_verifier_pq force_recompute replaces the year and authorship colu
     verbose = FALSE
   ))
   expect_setequal(colnames(twice@tax_table), colnames(once@tax_table))
+})
+
+test_that("gna_verifier_pq warns about problematic characters with both settings", {
+  fake_gna <- function(names, ...) {
+    names <- names[!is.na(names)]
+    data.frame(
+      submittedName = names,
+      currentName = names,
+      currentCanonicalSimple = names,
+      matchedCardinality = 2,
+      taxonomicStatus = "Accepted"
+    )
+  }
+  testthat::local_mocked_bindings(gna_verifier = fake_gna, .package = "taxize")
+  testthat::local_mocked_bindings(
+    name_parse = \(x) data.frame(scientificname = x),
+    .package = "rgbif"
+  )
+  verify <- function(...) {
+    gna_verifier_pq(
+      taxnames = c("Amanita muscaria", "Russula #1"),
+      verbose = FALSE,
+      ...
+    )
+  }
+  expect_warning(res <- verify(), "not sent")
+  expect_equal(res$submittedName, c("Amanita muscaria", "Russula #1"))
+  expect_equal(res$currentName, c("Amanita muscaria", NA))
+  expect_warning(
+    res <- verify(clean_problematic_chars = FALSE),
+    "sent as they are"
+  )
+  expect_equal(nrow(res), 2)
+  expect_error(gna_verifier_pq(taxnames = 1:3, verbose = FALSE), "character")
+
+  # With a phyloseq object, the tax_table keeps the problematic names
+  physeq <- data_fungi_mini
+  physeq@tax_table[1, "Genus"] <- "Russula #1"
+  expect_warning(
+    res <- gna_verifier_pq(
+      physeq,
+      taxonomic_rank = "Genus",
+      verbose = FALSE
+    ),
+    "not sent"
+  )
+  expect_equal(unname(as.character(res@tax_table[1, "Genus"])), "Russula #1")
+  expect_true(is.na(as.character(res@tax_table[1, "currentName"])))
+})
+
+test_that("gna_verifier_pq stops when no query gets an answer", {
+  testthat::local_mocked_bindings(
+    gna_verifier = \(...) stop("Could not resolve host"),
+    .package = "taxize"
+  )
+  expect_error(
+    suppressWarnings(gna_verifier_pq(
+      taxnames = c("Amanita muscaria", "Russula nigricans"),
+      verbose = FALSE
+    )),
+    "no result"
+  )
+})
+
+test_that("gna_verifier_pq stops for an unknown data source id", {
+  cache <- asNamespace("taxinfo")$.taxinfo_cache
+  old <- cache$gna_data_sources
+  withr::defer(assign("gna_data_sources", old, envir = cache))
+  assign("gna_data_sources", data.frame(id = c(1, 210)), envir = cache)
+  expect_error(
+    gna_verifier_pq(taxnames = "Amanita muscaria", data_sources = c(1, 99999)),
+    "99999"
+  )
+  expect_no_error(check_data_sources_exist(c(1, 210)))
+
+  # The check is skipped when the list cannot be fetched
+  rm("gna_data_sources", envir = cache)
+  testthat::local_mocked_bindings(
+    gna_data_sources = function(...) stop("offline"),
+    .package = "taxize"
+  )
+  expect_no_error(check_data_sources_exist(99999))
 })

@@ -37,6 +37,24 @@ test_that("fungal_traits_guilds runs gna_verifier_pq when names are absent", {
   expect_true("ft_primary_lifestyle" %in% colnames(res@tax_table))
 })
 
+test_that("fungal_traits_guilds skips FUNGuild when its server cannot be reached", {
+  local_mocked_bindings(
+    http_error = \(...) stop("Could not resolve host: www.stbates.org"),
+    .package = "httr"
+  )
+  expect_warning(
+    res <- fungal_traits_guilds(
+      load_clean_pq(),
+      add_consensus = FALSE,
+      fg_tax_levels = "Genus",
+      verbose = FALSE
+    ),
+    "Cannot access FUNGuild"
+  )
+  expect_s4_class(res, "phyloseq")
+  expect_true("ft_primary_lifestyle" %in% colnames(res@tax_table))
+})
+
 test_that("fungal_traits_guilds returns tibble when add_to_phyloseq = FALSE", {
   skip_on_cran()
   res <- fungal_traits_guilds(

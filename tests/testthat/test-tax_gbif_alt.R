@@ -171,7 +171,7 @@ test_that("tax_gbif_alt with elevatr uses a capped search by default", {
     gbif_match_taxa = function(taxnames, ...) {
       tibble::tibble(
         usageKey = "1",
-        canonicalName = taxnames,
+        canonicalName = "Aaa",
         verbatim_name = taxnames
       )
     },
@@ -209,6 +209,7 @@ test_that("tax_gbif_alt with elevatr uses a capped search by default", {
   res <- alt()
   expect_equal(res$altitude_n_records, 5)
   expect_equal(res$altitude_max, 500)
+  expect_equal(res$canonicalName, "Aaa bbb")
   expect_equal(alt(n_coor_alt = 3)$altitude_n_records, 3)
   expect_equal(limits, c(1000, 3))
   expect_error(alt(n_coor_alt = Inf), "no download expected")

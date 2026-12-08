@@ -187,3 +187,15 @@ test_that("tax_occur_multi_check_pq reads the coordinates from sample data colum
     "not found"
   )
 })
+
+test_that("tax_occur_multi_check_pq rejects several taxonomic_rank columns", {
+  expect_error(
+    tax_occur_multi_check_pq(
+      clean,
+      taxonomic_rank = c("Genus", "Species"),
+      longitudes = 1,
+      latitudes = 1
+    ),
+    "single column"
+  )
+})

@@ -15,11 +15,12 @@
 #' @param col_prefix A character string to be added as a prefix to the new
 #' columns names added to the tax_table slot of the phyloseq object (default: NULL).
 #' @param checklist (Character, default `"backbone"`) The GBIF checklist used
-#'  to resolve names: `"backbone"` (legacy GBIF Backbone Taxonomy),
-#'  `"colxr"` (Catalogue of Life Extended Release) or a raw GBIF dataset
-#'  UUID. Defaults to `"backbone"` here because [rgbif::name_usage()] is a
-#'  GBIF-Backbone API that cannot resolve COL XR keys. See [gbif_key_to_col()]
-#'  for the rgbif 3.9.0 checklist migration.
+#'  to resolve names. Only `"backbone"` (legacy GBIF Backbone Taxonomy) is
+#'  supported: [rgbif::name_usage()] is a GBIF-Backbone API that cannot
+#'  resolve the keys of another checklist, so the function stops with
+#'  `"colxr"` (Catalogue of Life Extended Release). The argument is kept for
+#'  consistency with the other GBIF functions. See [gbif_key_to_col()] for
+#'  the rgbif 3.9.0 checklist migration.
 #' @param discard_genus_alone (logical, default `TRUE` when
 #'  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
 #'  [taxonomic_rank_to_taxnames()].
@@ -48,6 +49,7 @@
 #' tax_iucn_code_pq(taxnames = c("Amanita muscaria", "Boletus edulis"))
 #' }
 #' @inheritParams augment_tax_table
+#' @inheritParams gbif_match_taxa
 tax_iucn_code_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -57,7 +59,9 @@ tax_iucn_code_pq <- function(
   overwrite = FALSE,
   checklist = "backbone",
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   resolved <- resolve_taxa_input(
     physeq = physeq,
@@ -75,7 +79,12 @@ tax_iucn_code_pq <- function(
     taxonomic_rank = taxonomic_rank
   )
 
-  gbif_taxa <- gbif_match_taxa(taxnames, checklist = checklist)
+  gbif_taxa <- gbif_match_taxa(
+    taxnames,
+    checklist = checklist,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   # Get IUCN Red List category for each taxon in the backbone
   iucn_codes <- vapply(

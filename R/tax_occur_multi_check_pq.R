@@ -8,11 +8,13 @@
 #' and latitude).
 #'
 #' @param physeq (required) A phyloseq object.
-#' @param taxonomic_rank The taxonomic rank to use for the check. Default is
+#' @param taxonomic_rank The taxonomic rank to use for the check, as a single
+#' column of the `tax_table`. Default is
 #' "currentCanonicalSimple" which corresponds to the cleaned scientific names in
 #' the phyloseq object if [gna_verifier_pq()] was used with default parameter.
-#' @param min_occur Minimum number of occurrences in the radius to keep the taxon
-#' (default: 0).
+#' @param min_occur A taxon is kept in a sample when it has more than
+#' `min_occur` occurrences in the radius (default: 0, i.e. at least one
+#' occurrence).
 #' @param verbose (Logical, default: TRUE). Whether to print progress messages.
 #' @param lon_column Column name in sample_data containing longitudes.
 #' @param longitudes  Vector of longitudes corresponding to samples in the phyloseq object.
@@ -43,17 +45,18 @@
 #' @param ... Additional parameters (currently unused; reserved for forward
 #'  compatibility).
 #'
-#' @returns A list containing:
-#'  - A tibble resulting from the concatenation of result of function
-#'   [tax_occur_check()] for each GPS position.
-#'  - A matrix of samples x taxa with the number of occurrences in the radius
-#'    for each case of the matrix.
-#'  - A new phyloseq object with taxa filtered based on min_occur. Be careful,
-#'  the filtering may be very stringent.
+#' @returns A list of three elements:
+#'  - `tax_range_list`: A tibble resulting from the concatenation of result of
+#'   function [tax_occur_check()] for each GPS position.
+#'  - `otu_matrix_occurence`: A matrix of taxa (rows) x samples (columns) with
+#'    the number of occurrences in the radius for each case of the matrix.
+#'  - `new_physeq`: A new phyloseq object with taxa filtered based on
+#'  min_occur. Be careful, the filtering may be very stringent.
 #'
 #' @export
 #' @author Adrien Taudiere
-#' @seealso [tax_occur_check()], [tax_occur_multi_pq()]
+#' @inheritSection tax_occur_check Coordinate cleaning
+#' @seealso [tax_occur_check()], [tax_occur_check_pq()]
 #' @examples
 #' \dontrun{
 #' data_fungi_mini_cleanNames <-
@@ -66,6 +69,7 @@
 #'     latitudes = c(47.38, 47.38, 45.83, 43.65, 43.93)
 #'   )
 #' }
+#' @inheritParams gbif_match_taxa
 tax_occur_multi_check_pq <- function(
   physeq = NULL,
   taxonomic_rank = "currentCanonicalSimple",
@@ -83,9 +87,16 @@ tax_occur_multi_check_pq <- function(
   clean_coord_verbose = FALSE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 ) {
   method <- match.arg(method)
+  if (length(taxonomic_rank) != 1) {
+    cli::cli_abort(
+      "{.arg taxonomic_rank} must be a single column of the {.field tax_table}, not {.val {length(taxonomic_rank)}} columns."
+    )
+  }
   if (is.null(longitudes) & !is.null(lon_column)) {
     if (!lon_column %in% colnames(physeq@sam_data)) {
       cli::cli_abort(
@@ -148,7 +159,11 @@ tax_occur_multi_check_pq <- function(
     discard_genus_alone = discard_genus_alone,
     discard_NA = discard_NA
   )
-  gbif_taxa <- gbif_match_taxa(all_taxnames)
+  gbif_taxa <- gbif_match_taxa(
+    all_taxnames,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   world_counts <- vapply(
     gbif_taxa$usageKey,
@@ -248,7 +263,8 @@ tax_occur_multi_check_pq <- function(
   otu_matrix_occurence <- matrix(
     0,
     nrow = ntaxa(physeq),
-    ncol = nsamples(physeq)
+    ncol = nsamples(physeq),
+    dimnames = list(taxa_names(physeq), sample_names(physeq))
   )
 
   for (i in seq_len(nrow(tax_range_mini))) {
@@ -275,9 +291,9 @@ tax_occur_multi_check_pq <- function(
     remaining_occurrences <- sum(new_physeq@otu_table > 0)
 
     cli::cli_alert_info(c(
-      "After filtering taxa with at least {.val {min_occur + 1}} GBIF occurrences within {.val {radius_km}}km:/n",
-      "  - Taxa: {.val {remaining_taxa}}/{.val {ntaxa(physeq)}} remain/n",
-      "  - Samples: {.val {remaining_samples}}/{.val {nsamples(physeq)}} remain/n",
+      "After filtering taxa with at least {.val {min_occur + 1}} GBIF occurrences within {.val {radius_km}}km:\n",
+      "  - Taxa: {.val {remaining_taxa}}/{.val {ntaxa(physeq)}} remain\n",
+      "  - Samples: {.val {remaining_samples}}/{.val {nsamples(physeq)}} remain\n",
       "  - Occurrences: {.val {remaining_occurrences}}/{.val {sum(physeq@otu_table > 0)}} remain"
     ))
   }

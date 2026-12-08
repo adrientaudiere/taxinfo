@@ -98,3 +98,63 @@ test_that("tax_retroblast_pq rejects a missing marker and a wrong date format", 
     "YYYY-MM-DD"
   )
 })
+
+test_that("tax_retroblast_pq computes the cover on the taxon sequence", {
+  skip_if_not_installed("rentrez")
+  pq <- load_clean_pq()
+  pq <- phyloseq::prune_taxa(c("ASV35", "ASV53"), pq)
+  blast_args <- NULL
+  local_mocked_bindings(
+    entrez_search = function(...) list(count = 1, ids = "1"),
+    entrez_fetch = function(...) ">seq\nACGT",
+    .package = "rentrez"
+  )
+  local_mocked_bindings(
+    blast_to_phyloseq = function(...) {
+      blast_args <<- list(...)
+      data.frame(
+        "Taxa name" = c("ASV53", "ASV35"),
+        "Taxa seq. length" = c(344, 344),
+        "Alignment length" = c(344, 100),
+        "% id. match" = c(100, 99.5),
+        check.names = FALSE
+      )
+    }
+  )
+  retro <- function(...) {
+    res <- tax_retroblast_pq(
+      pq,
+      marker = "ITS",
+      add_to_phyloseq = FALSE,
+      verbose = FALSE,
+      ...
+    )$tib_retroblast
+    stats::setNames(res$good_assign, res$taxa_name)
+  }
+
+  expect_identical(retro(), c(ASV35 = FALSE, ASV53 = TRUE))
+  expect_identical(blast_args$min_cover_cut, 0)
+  expect_identical(retro(min_cover_cut = 0), c(ASV35 = TRUE, ASV53 = TRUE))
+})
+
+test_that("tax_retroblast_pq sends a valid Entrez date range", {
+  skip_if_not_installed("rentrez")
+  pq <- phyloseq::prune_taxa(c("ASV35", "ASV53"), load_clean_pq())
+  term <- NULL
+  local_mocked_bindings(
+    entrez_search = function(term, ...) {
+      term <<- term
+      list(count = 0, ids = character())
+    },
+    .package = "rentrez"
+  )
+  suppressWarnings(tax_retroblast_pq(
+    pq,
+    marker = "ITS",
+    start_date = "2015-01-01",
+    end_date = "2020-12-31",
+    add_to_phyloseq = FALSE,
+    verbose = FALSE
+  ))
+  expect_match(term, ") AND 2015/01/01:2020/12/31[PDAT] AND ", fixed = TRUE)
+})

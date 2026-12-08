@@ -59,10 +59,10 @@
 #'   - `taxa_name`: Taxonomic name used to query wikipedia
 #'
 #' @export
-#' @seealso [tax_get_wk_lang()], [tax_get_wk_pages_info()], [tax_photo_pq()]
+#' @seealso [tax_get_wk_lang()], [tax_get_wk_pages_info()], [tax_photos_pq()]
 #' @examples
 #' \dontrun{
-#' data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+#' data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 #'
 #' wk_info <- tax_get_wk_info_pq(subset_taxa_pq(
 #'   data_fungi_mini_cleanNames,
@@ -113,6 +113,7 @@ tax_get_wk_info_pq <- function(
   discard_NA = TRUE
 ) {
   check_package("wikitaxa")
+  check_wk_dates(start_date, end_date)
 
   resolved <- resolve_taxa_input(
     physeq = physeq,
@@ -199,7 +200,16 @@ tax_get_wk_info_pq <- function(
   }
 
   tib_info_wk <- tibble(
-    "lang" = sapply(wk_lang, function(x) if (is.data.frame(x)) nrow(x) else NA),
+    "lang" = sapply(wk_lang, function(x) {
+      if (!is.data.frame(x)) {
+        NA
+      } else if (nrow(x) == 1 && (is.na(x$site) || x$site == 0)) {
+        # tax_get_wk_lang() answers one row of NA (unknown taxon) or 0 (no page)
+        as.numeric(x$site)
+      } else {
+        nrow(x)
+      }
+    }),
     "page_length" = sapply(wk_pages_info, function(x) {
       if (is.list(x)) x$page_length else NA
     }),
@@ -239,13 +249,15 @@ tax_get_wk_info_pq <- function(
 #' @param languages_pages (Character vector)
 #' If not NULL, only the languages present in this vector will be queried.
 #'
-#' @returns A tibble with three columns: "title", "site" and "lang". NA values
-#'  are returned if wikipedia api return a response different from 200 or
-#'  if the taxon_id is set to NA or "". If no
-#'  wikipedia page is found in the all languages, a tibble with 0
-#'  is returned.
+#' @returns A tibble with three columns, "title", "site" and "lang", and one
+#'  row per wikipedia page. Three cases return a tibble of one row instead,
+#'  with `title` set to `taxon_id`: `site` and `lang` are `NA` if the
+#'  wikidata api returns a response different from 200 or if the taxon_id is
+#'  set to NA or "", and `0` if the taxon has no page in any language. The
+#'  tibble has no row when no page matches `languages_pages`. `NA` is returned
+#'  when the request fails.
 #' @export
-#' @seealso [tax_get_wk_pages_info()], [tax_get_wk_info_pq()], [tax_photo_pq()]
+#' @seealso [tax_get_wk_pages_info()], [tax_get_wk_info_pq()], [tax_photos_pq()]
 #' @examples
 #' tax_get_wk_lang("Q10723171")
 #' tax_get_wk_lang("Q10723171") |>
@@ -365,16 +377,19 @@ tax_get_wk_lang <- function(taxon_id, languages_pages = NULL) {
 #'   the start date is set to 'n_days' before the end date.
 #' @param end_date The end date for the page views. If NULL (default),
 #'  the end date is set to yesterday's date.
-#' @param verbose (logical, default TRUE) If TRUE, prompt some messages.
+#' @param verbose (logical, default FALSE) If TRUE, prompt some messages.
 #'
 #' @returns A list with two elements:
 #'  - `page_length`: Mean length of the wikipedia pages (in characters)
 #'  - `page_views`: Total number of page views over the last 'n_days' days
 #'    (`NA` when a page-view request fails, e.g. when the API throttles it)
 #'
+#'  Both are `0` when the taxon has no page. `NA` is returned instead of the
+#'  list when the computation fails.
+#'
 #' @author Adrien Taudiere
 #' @export
-#' @seealso [tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photo_pq()]
+#' @seealso [tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photos_pq()]
 #' @examples
 #' \dontrun{
 #' tax_get_wk_pages_info("Q10723171")
@@ -411,6 +426,7 @@ tax_get_wk_pages_info <- function(
   end_date = NULL,
   verbose = FALSE
 ) {
+  check_wk_dates(start_date, end_date)
   if (is.null(tib_list) & !is.null(taxon_id)) {
     tib_list_pages <- tax_get_wk_lang(
       taxon_id,
@@ -433,7 +449,7 @@ tax_get_wk_pages_info <- function(
           "No pages found for taxon ID {.val {taxon_id}} in languages: {.val {paste(languages_pages, collapse = ', ')}}"
         )
       }
-      return(tibble("page_length" = 0, "page_views" = 0))
+      return(list("page_length" = 0, "page_views" = 0))
     }
   }
 
@@ -581,4 +597,30 @@ wk_get <- function(url) {
     terminate_on = c(200, 404),
     quiet = TRUE
   )
+}
+
+#' Check the page-view dates of the Wikipedia functions
+#'
+#' @param start_date,end_date Dates, or character strings read by
+#'  [as.Date()], or `NULL`.
+#' @param call Environment used in the error message.
+#'
+#' @returns `NULL`, invisibly. Called for its error.
+#'
+#' @author Adrien Taudiere
+#' @keywords internal
+check_wk_dates <- function(start_date, end_date, call = parent.frame()) {
+  if (is.null(start_date) != is.null(end_date)) {
+    cli::cli_abort(
+      "{.arg start_date} and {.arg end_date} must be given together, or both left to {.code NULL}.",
+      call = call
+    )
+  }
+  if (!is.null(start_date) && as.Date(end_date) < as.Date(start_date)) {
+    cli::cli_abort(
+      "{.arg end_date} ({.val {as.character(end_date)}}) is before {.arg start_date} ({.val {as.character(start_date)}}).",
+      call = call
+    )
+  }
+  invisible(NULL)
 }

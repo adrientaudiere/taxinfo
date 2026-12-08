@@ -54,6 +54,7 @@
 #' for single-species calls.
 #'
 #' @author Adrien Taudiere
+#' @inheritSection tax_occur_check Coordinate cleaning
 #' @seealso [tax_ecoregion_occur()], [tax_ecoregion_occur_pq()],
 #'  [points_to_ecoregions()], [tax_occur_check()]
 #' @examples
@@ -68,6 +69,7 @@
 #' res$is_in_ecoregion
 #' }
 #' @export
+#' @inheritParams gbif_match_taxa
 tax_check_ecoregion <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -88,7 +90,9 @@ tax_check_ecoregion <- function(
   sampling = c("points", "first"),
   country = NULL,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   if (missing(longitudes) || missing(latitudes)) {
     cli::cli_abort(
@@ -118,7 +122,11 @@ tax_check_ecoregion <- function(
   truncated <- NULL
   if (by_points) {
     occ <- ecoregion_points_fetch(
-      gbif_taxa = gbif_match_taxa(unique(taxnames)),
+      gbif_taxa = gbif_match_taxa(
+        unique(taxnames),
+        gbif_higherrank = gbif_higherrank,
+        gbif_kingdom = gbif_kingdom
+      ),
       eco_names = unique(stats::na.omit(points_tbl$ECO_NAME)),
       ecoregions = load_ecoregions(),
       n_occur = n_occur,
@@ -150,7 +158,9 @@ tax_check_ecoregion <- function(
       batch_size = batch_size,
       min_points = min_points,
       patience = patience,
-      country = country
+      country = country,
+      gbif_higherrank = gbif_higherrank,
+      gbif_kingdom = gbif_kingdom
     )
   }
 

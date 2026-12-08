@@ -36,7 +36,7 @@
 #'  object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
 #' @export
 #' @author Adrien Taudiere
-#' @seealso [rgbif::occ_search()], [plot_tax_gbif_pq()], [tax_occurr_pq()]
+#' @seealso [rgbif::occ_search()], [plot_tax_gbif_pq()], [tax_occur_check_pq()]
 #' @details
 #' This function is mainly a wrapper of the work of others.
 #'  Please cite `rgbif` package.
@@ -63,6 +63,7 @@
 #'   xlab("Number of occurrences (log10 scale) at global (grey) scale and in France (blue)")
 #' }
 #' @inheritParams augment_tax_table
+#' @inheritParams gbif_match_taxa
 tax_gbif_occur_pq <- function(
   physeq = NULL,
   taxnames = NULL,
@@ -75,7 +76,9 @@ tax_gbif_occur_pq <- function(
   verbose = TRUE,
   time_to_sleep = 0.3,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 ) {
   resolved <- resolve_taxa_input(
     physeq = physeq,
@@ -91,7 +94,11 @@ tax_gbif_occur_pq <- function(
     check_gbif_backbone(physeq, taxonomic_rank = taxonomic_rank)
   }
 
-  gbif_taxa <- gbif_match_taxa(taxnames)
+  gbif_taxa <- gbif_match_taxa(
+    taxnames,
+    gbif_higherrank = gbif_higherrank,
+    gbif_kingdom = gbif_kingdom
+  )
 
   if (by_country && by_years) {
     cli::cli_abort(

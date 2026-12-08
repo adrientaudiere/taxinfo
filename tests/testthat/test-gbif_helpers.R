@@ -69,7 +69,8 @@ test_that("occur_check_compute_df ignores the `key` column of occ_search() data"
   )
   gbif_taxa <- tibble::tibble(
     usageKey = c("5TYZ9", "OTHER"),
-    canonicalName = c("Aaa bbb", "Ccc ddd")
+    canonicalName = c("Aaa", "Ccc ddd"),
+    verbatim_name = c("Aaa bbb", "Ccc ddd")
   )
   res <- occur_check_compute_df(
     occ_all,
@@ -80,6 +81,7 @@ test_that("occur_check_compute_df ignores the `key` column of occ_search() data"
     radius_km = 50
   )
   expect_equal(res$count_in_radius, c(2, 1))
+  expect_equal(res$taxa_name, c("Aaa bbb", "Ccc ddd"))
 })
 
 test_that("attribute_gbif_records attributes by speciesKey and taxonKey", {
