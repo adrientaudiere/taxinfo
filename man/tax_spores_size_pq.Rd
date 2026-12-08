@@ -55,9 +55,10 @@ columns under other names instead.}
 \value{
 If `add_to_phyloseq` is TRUE, returns a phyloseq object with
 new columns in the tax_table slot: `spore_size` (the size as written in
-mycoDB, e.g. "9-11 x 6-8 \u00b5m"), `spore_length_max`, `spore_length_min`,
-`spore_width_max`, `spore_width_min`, `spore_length_mean` and
-`spore_width_mean` (in \u00b5m; the length is the larger of the two
+mycoDB, e.g. "9-11 x 6-8" followed by the unit), `spore_length_max`,
+`spore_length_min`, `spore_width_max`, `spore_width_min`,
+`spore_length_mean` and `spore_width_mean` (in micrometres; the length is
+the larger of the two
 dimensions). If `add_to_phyloseq` is FALSE, returns a data.frame with the
 same columns and `taxa_name`.
 }

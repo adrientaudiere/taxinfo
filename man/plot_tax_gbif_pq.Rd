@@ -18,6 +18,8 @@ plot_tax_gbif_pq(
   info_names = c("country", "country code", "acceptedScientificName", "ScientificName"),
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 )
 }
@@ -64,11 +66,30 @@ The information to retrieve from GBIF for each occurrence. See
 \item{discard_NA}{(logical, default `TRUE`). Passed to
 [taxonomic_rank_to_taxnames()].}
 
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+
 \item{...}{Additional arguments to pass to [gbif.range::get_gbif()]. Only
 used with `n_occur = Inf`.}
 }
 \value{
-A list of ggplot2 objects, one for each taxon.
+A list of ggplot2 objects, one for each taxon, or of mapview
+ objects with `interactive_plot = TRUE` (which requires `physeq`). A taxon
+ without GBIF match or occurrence gets no plot.
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
@@ -131,7 +152,7 @@ requireNamespace("patchwork")
 }
 }
 \seealso{
-[gbif.range::get_gbif()], [range_bioreg_pq()], [tax_check_occur_pq()], [tax_check_ecoregion()]
+[gbif.range::get_gbif()], [range_bioreg_pq()], [tax_occur_check_pq()], [tax_check_ecoregion()]
 }
 \author{
 Adrien Taudiere

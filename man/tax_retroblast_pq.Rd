@@ -19,6 +19,7 @@ tax_retroblast_pq(
   max_length = 4000,
   refseq_only = FALSE,
   sup_params = "NOT uncultured[Title] NOT clone[Title]",
+  min_cover_cut = 50,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
   ...
@@ -59,14 +60,16 @@ columns under other names instead.}
 the search is not limited by date. The date must be in the format
 "YYYY-MM-DD".}
 
-\item{end_date}{() The end date for the search. If NULL (default), the search
+\item{end_date}{The end date for the search. If NULL (default), the search
 is not limited by date. If start_date is not NULL and end_date is NULL,
 the end_date is set to today's date. The date must be in the format
 "YYYY-MM-DD".}
 
-\item{min_length}{(int) Minimum sequence length to consider in the search.}
+\item{min_length}{(int, default 300) Minimum sequence length to consider
+in the search.}
 
-\item{max_length}{(int) Maximum sequence length to consider in the search.}
+\item{max_length}{(int, default 4000) Maximum sequence length to consider
+in the search.}
 
 \item{refseq_only}{(logical, default FALSE) If TRUE, only sequences from the
 RefSeq database are retrieved. RefSeq is a curated non-redundant database
@@ -77,6 +80,11 @@ lead to no sequence retrieved for some taxon names.}
 \item{sup_params}{(char) Additional parameters to be added to the search term.
 By default set to ("NOT uncultured[Title] NOT clone[Title]") to exclude
 uncultured and clone sequences.}
+
+\item{min_cover_cut}{(default: 50) minimum percentage of the ASV/OTU
+sequence covered by the alignment. The cover is computed on the ASV/OTU
+sequence, not on the NCBI one, which is usually much longer than a
+metabarcoding amplicon.}
 
 \item{discard_genus_alone}{(logical, default `TRUE` when
 `taxonomic_rank == "currentCanonicalSimple"`). Passed to
@@ -96,16 +104,20 @@ object, if add_to_phyloseq = TRUE, with new columns based on the
 
  The list is composed of two elements:
   1. `tib_retroblast`: A tibble with one row for each taxa of the phyloseq object:
-     - `blast_queried`: (logical) queried names for sequences
-     - `blast_result`: (logical) Number of queried names with at least one
+     - `taxa_name`: Name of the taxa (ASV/OTU) in the phyloseq object
+     - `taxnames_species`: Taxonomic name of the taxa, used to query NCBI
+     nucleotide database
+     - `blast_queried`: (logical) TRUE if the taxonomic name was queried
+     for sequences
+     - `blast_result`: (logical) TRUE if the queried name has at least one
       blast result
-     - `good_assign`: (logical) Number of good assignation (best blast
+     - `good_assign`: (logical) TRUE for a good assignation (best blast
      hit with %identity >= id_cut corresponding to the same taxon name
      as the one assigned to the ASV/OTU)
-     - `alt_assign`: Number of alternative assignation proposed
+     - `alt_assign`: (character) The alternative assignation proposed
      (best blast hit with %identity >= id_cut and taxon name present in
-      the phyloseq object)
-     - `taxa_name`: Taxonomic name used to query NCBI nucleotide database
+      the phyloseq object), `NA` for a taxa without alternative. The
+      column is `FALSE` when no taxa has an alternative.
 
   2. `entrez_search`: A list of the rentrez::entrez_search results
   for each taxon name
@@ -133,7 +145,7 @@ list of taxonomic names (taxnames is not a parameter of the function).
 \dontrun{
 data_fungi_mini_cleanNames <-
   gna_verifier_pq(data_fungi_mini,
-    data_source = 210)
+    data_sources = 210)
 
 res_retro <- tax_retroblast_pq(data_fungi_mini_cleanNames,
   marker = c("ITS", "internal transcribed spacer"),
@@ -152,7 +164,8 @@ table(res_retro$tib_retroblast$alt_assign)
 
 res_retro_100 <- tax_retroblast_pq(data_fungi_mini_cleanNames,
   marker = c("ITS", "internal transcribed spacer"),
-  retmax = 100, id_cut = 100
+  retmax = 100, id_cut = 100,
+  add_to_phyloseq = FALSE
 )
 
 # nb of queried names for sequences (id=100\%)

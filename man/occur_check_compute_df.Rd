@@ -18,7 +18,8 @@ occur_check_compute_df(
 \item{occ_all}{(data frame) Attributed occurrences for all taxa (output of
 [fetch_occur_for_taxa()]).}
 
-\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey` and `canonicalName`.}
+\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey` and `verbatim_name`
+(the submitted name, which keys the result: see [augment_tax_table()]).}
 
 \item{world_counts}{(numeric) Per-taxon worldwide georeferenced counts,
 aligned with the rows of `gbif_taxa`.}

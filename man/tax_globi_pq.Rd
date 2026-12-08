@@ -59,9 +59,11 @@ all interaction types are queried.}
 scientific names of the target_taxon_name using [taxize::gna_verifier()]
 function and keep only valid names.}
 
-\item{add_target_canonical}{(logical, default TRUE) If TRUE, add a column
-`target_taxon_Canonical` with the current accepted name (resolve the
-synonymie) of the target_taxon_name using [taxize::gna_verifier()] function.}
+\item{add_target_canonical}{(logical, default TRUE) Only used if
+`valid_taxo_target_taxon` is TRUE. If TRUE, the interaction columns hold
+the current accepted name (resolve the synonymie) of the target taxa,
+given by [taxize::gna_verifier()]. If FALSE, they hold the verified names
+as GloBI returns them.}
 
 \item{data_sources}{(integer, default `1`, Catalogue of Life) GNA data
 source used to verify the target taxon names. Use a single data source:
@@ -96,6 +98,8 @@ strange ones such as what is obtain with rglobi. Only used if
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+When no interaction is found for any taxon, `NULL` (if
+add_to_phyloseq = FALSE) or the unchanged phyloseq object.
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">

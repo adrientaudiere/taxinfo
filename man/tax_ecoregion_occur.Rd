@@ -17,7 +17,9 @@ tax_ecoregion_occur(
   batch_size = 250,
   min_points = 100,
   patience = 2,
-  country = NULL
+  country = NULL,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 }
 \arguments{
@@ -86,6 +88,23 @@ without a new ecoregion tolerated before fetching stops.}
 \item{country}{(character vector, default `NULL`). Optional ISO 3166-1
 alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
 server-side filter by the three methods.}
+
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
 }
 \value{
 A tibble with columns `taxon_name`, `ECO_NAME`, `biome`, `realm`,
@@ -106,6 +125,21 @@ proportion of occurrences per (taxon, ecoregion). Use
 [tax_ecoregion_occur_pq()] for the phyloseq wrapper, and
 [tax_check_ecoregion()] to compare the profile to specific GPS points.
 }
+\section{Coordinate cleaning}{
+
+With `clean_coord = TRUE`, the occurrences are converted to a plain data
+frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+Given a tibble that holds several species, the outlier test of
+CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
+species, then removes the flagged row numbers from the whole table. The
+outliers of one species are thus removed from another one: the result
+depends on the order of the rows, and a taxon with few records can lose all
+of them when it is queried along with a taxon with many records. Results
+obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+affected, e.g. a number of occurrences that decreases when the search
+radius increases.
+}
+
 \examples{
 \dontrun{
 tax_ecoregion_occur(

@@ -103,7 +103,10 @@ theme_idest(
 
 \item{axis_title_face}{Font face for axis titles (default is "plain").}
 
-\item{axis_title_just}{Justification for axis titles (default is "c" for center).}
+\item{axis_title_just}{Justification for axis titles (default is "c" for
+center): one letter for both axes, or two letters, the first for the x
+axis and the second for the y axis, among "l" or "b" (start), "c" or "m"
+(center) and "r" or "t" (end).}
 
 \item{plot_margin}{Margin around the plot (default is margin(12, 12, 12, 12)).}
 

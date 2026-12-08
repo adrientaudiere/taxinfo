@@ -17,6 +17,8 @@ range_bioreg_pq(
   remove_legend = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL,
   ...
 )
 
@@ -60,6 +62,23 @@ messages from gbif.range functions.}
 \item{discard_NA}{(logical, default `TRUE`). Passed to
 [taxonomic_rank_to_taxnames()].}
 
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+
 \item{...}{Additional arguments to pass to [gbif.range::get_gbif()].}
 }
 \value{
@@ -72,8 +91,9 @@ If make_plot = FALSE (default), a list of range outputs from [gbif.range::get_ra
 
 A wrapper of [gbif.range::get_gbif()] and [gbif.range::get_range()] functions
   to get and plot the range of taxa using ggplot2.
-  The function takes a phyloseq object as input and  extracts the taxonomic
-  names from the specified  taxonomic rank.
+  The function takes either a phyloseq object, from which it extracts the
+  taxonomic names at the specified taxonomic rank, or a vector of
+  taxonomic names (`taxnames`).
   The occurrences are plotted as points on a map, along with the range of
   the taxon within a specified bioregion. The bioregion used is "eco_terra",
   which corresponds to terrestrial ecoregions defined by the World Wildlife
@@ -86,7 +106,7 @@ A wrapper of [gbif.range::get_gbif()] and [gbif.range::get_range()] functions
 \examples{
 \dontrun{
 
-data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 
 res_range <- range_bioreg_pq(subset_taxa(
   data_fungi_mini_cleanNames,

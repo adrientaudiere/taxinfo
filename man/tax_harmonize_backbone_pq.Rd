@@ -188,7 +188,6 @@ as.data.frame(tax_table(harmonised))
    ), suffix = "_dada2",
    from_sintax = TRUE
  )
- add_new_taxonomy_pq(data_fungi_mini, ref_fasta, method = "dada2")
 # Online GBIF backbone, restricted to fungi, on two database tracks at once:
 data_fungi_mini <-
 tax_harmonize_backbone_pq(
@@ -199,7 +198,7 @@ tax_harmonize_backbone_pq(
 }
 }
 \seealso{
-[tax_crosscheck_pq()], [gna_verifier_pq()],
+[tax_crosscheck_gbif_pq()], [gna_verifier_pq()],
   [rgbif::name_backbone_checklist()]
 }
 \author{

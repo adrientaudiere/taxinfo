@@ -16,7 +16,7 @@ The available palette are c("all_color_idest", "ligth_color_idest",
 
 \item{direction}{Direction of the palette. 1 for standard, -1 for reversed.}
 
-\item{...}{Additional arguments passed to [ggplot2::scale_color_gradientn()].}
+\item{...}{Additional arguments passed to [ggplot2::scale_fill_gradientn()].}
 }
 \value{
 A ggplot2 scale object.

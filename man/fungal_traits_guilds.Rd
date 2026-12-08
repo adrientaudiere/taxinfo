@@ -43,7 +43,7 @@ Defaults to the simplified version bundled with the package.}
 \item{ft_csv_rank}{(Character, default `"GENUS"`) Column in the FungalTraits
 CSV file that contains genus names.}
 
-\item{ft_sep}{(Character, default `"\t"`, a tabulation) Field separator of the FungalTraits
+\item{ft_sep}{(Character, default `"\\t"`, a tabulation) Field separator of the FungalTraits
 CSV file. See [utils::read.csv()].}
 
 \item{ft_col_prefix}{(Character, default `"ft_"`) Prefix applied to all

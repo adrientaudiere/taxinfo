@@ -49,13 +49,16 @@ the start date is set to 'n_days' before the end date.}
 \item{end_date}{The end date for the page views. If NULL (default),
 the end date is set to yesterday's date.}
 
-\item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
+\item{verbose}{(logical, default FALSE) If TRUE, prompt some messages.}
 }
 \value{
 A list with two elements:
  - `page_length`: Mean length of the wikipedia pages (in characters)
  - `page_views`: Total number of page views over the last 'n_days' days
    (`NA` when a page-view request fails, e.g. when the API throttles it)
+
+ Both are `0` when the taxon has no page. `NA` is returned instead of the
+ list when the computation fails.
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
@@ -90,7 +93,7 @@ tax_get_wk_pages_info(
 }
 }
 \seealso{
-[tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photo_pq()]
+[tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photos_pq()]
 }
 \author{
 Adrien Taudiere

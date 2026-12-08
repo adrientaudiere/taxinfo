@@ -20,7 +20,9 @@ intra_taxnames_dist(
 
 \item{taxonomic_rank}{Character. Name of the taxonomy column(s) containing
 taxonomic assignments to compute intra-taxa distances. Can be a vector of
-two columns (e.g. c("Genus", "Species"), the default).}
+two columns (e.g. c("Genus", "Species"), the default). Names without a
+space (e.g. a genus alone) are discarded: a single column of uninomial
+names such as `"Genus"` gives an empty table.}
 
 \item{verbose}{Logical. Print progress messages (default: TRUE)}
 
@@ -38,7 +40,8 @@ on large `refseq` slots).}
 `align_method = "mafft"`. Default to NULL, i.e. the usual lookup of
 [MiscMetabar::is_mafft_installed()].}
 
-\item{...}{Additional arguments to pass to `DECIPHER::AlignSeqs()`}
+\item{...}{Additional arguments to pass to [MiscMetabar::align_pq()], which
+sends them to the aligner (`DECIPHER::AlignSeqs()` or MAFFT).}
 }
 \value{
 A data.frame with columns:

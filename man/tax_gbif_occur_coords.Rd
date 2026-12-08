@@ -14,7 +14,9 @@ tax_gbif_occur_coords(
   geometry = NULL,
   clean_coord = FALSE,
   verbose = TRUE,
-  time_to_sleep = 0.3
+  time_to_sleep = 0.3,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 }
 \arguments{
@@ -64,6 +66,23 @@ server-side spatial filter for `method = "download"`
 \item{time_to_sleep}{(numeric, default `0.3`). Seconds to pause between
 [rgbif::occ_search()] calls to avoid GBIF rate-limiting. Only used when
 `method = "search"`.}
+
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
 }
 \value{
 A tibble with columns `taxon_name`, `usageKey`, `decimalLongitude`,
@@ -76,11 +95,26 @@ A tibble with columns `taxon_name`, `usageKey`, `decimalLongitude`,
 
 Retrieves georeferenced GBIF occurrences for each name in `taxnames` and
 returns them as a long tibble. Taxa are resolved to GBIF usage keys once via
-[rgbif::name_backbone_checklist()] (filtering on
-`matchType %in% c("EXACT", "HIGHERRANK")`), then occurrences are fetched
+[rgbif::name_backbone_checklist()] (keeping the `"EXACT"` matches, and the
+`"HIGHERRANK"` ones with `gbif_higherrank = TRUE`), then occurrences are fetched
 with one of three methods (see `method`). Rows with missing coordinates are
 dropped.
 }
+\section{Coordinate cleaning}{
+
+With `clean_coord = TRUE`, the occurrences are converted to a plain data
+frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+Given a tibble that holds several species, the outlier test of
+CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
+species, then removes the flagged row numbers from the whole table. The
+outliers of one species are thus removed from another one: the result
+depends on the order of the rows, and a taxon with few records can lose all
+of them when it is queried along with a taxon with many records. Results
+obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+affected, e.g. a number of occurrences that decreases when the search
+radius increases.
+}
+
 \examples{
 \dontrun{
 # Default: GBIF Download API (requires GBIF_USER, GBIF_PWD, GBIF_EMAIL)

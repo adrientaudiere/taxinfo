@@ -106,7 +106,7 @@ This is a very brut/raw approach of the notion of cultural keystone species
 }
 \examples{
 \dontrun{
-data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_source = 210)
+data_fungi_mini_cleanNames <- gna_verifier_pq(data_fungi_mini, data_sources = 210)
 
 wk_info <- tax_get_wk_info_pq(subset_taxa_pq(
   data_fungi_mini_cleanNames,
@@ -139,5 +139,5 @@ subset_taxa(data_fungi_mini_cleanNames_wk_info, !is.na(page_views)) |>
 }
 }
 \seealso{
-[tax_get_wk_lang()], [tax_get_wk_pages_info()], [tax_photo_pq()]
+[tax_get_wk_lang()], [tax_get_wk_pages_info()], [tax_photos_pq()]
 }

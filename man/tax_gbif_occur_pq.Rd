@@ -16,7 +16,9 @@ tax_gbif_occur_pq(
   verbose = TRUE,
   time_to_sleep = 0.3,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
-  discard_NA = TRUE
+  discard_NA = TRUE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 }
 \arguments{
@@ -60,6 +62,23 @@ this value if you are blocked by the error "To download GBIF occurrence data in 
 
 \item{discard_NA}{(logical, default `TRUE`). Passed to
 [taxonomic_rank_to_taxnames()].}
+
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
@@ -100,7 +119,7 @@ ggplot(
 }
 }
 \seealso{
-[rgbif::occ_search()], [plot_tax_gbif_pq()], [tax_occurr_pq()]
+[rgbif::occ_search()], [plot_tax_gbif_pq()], [tax_occur_check_pq()]
 }
 \author{
 Adrien Taudiere

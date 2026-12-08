@@ -26,7 +26,7 @@ gna_verifier_pq(
   authorship_col = TRUE,
   discard_NA = TRUE,
   problematic_chars = "[?\\\\\\\\#|&]",
-  clean_problematic_chars = FALSE,
+  clean_problematic_chars = TRUE,
   force_recompute = FALSE,
   species_only = TRUE,
   max_age_days = 365
@@ -46,7 +46,9 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).}
   [taxize::gna_verifier()]. For example, 1=Catalogue of Life, 3=ITIS,
   4=NCBI, 5=Index Fungorum, 11=GBIF backbone, 13=Catalogue of Life XR and
   210=TaxRef. The `vignette("data-sources")` article lists the data source
-  matching each function of taxinfo.
+  matching each function of taxinfo. The function stops for an id that is
+  not in [taxize::gna_data_sources()] (the check is skipped when this list
+  cannot be fetched).
 
   **Use a single data source.** With several ids, such as `c(1, 12)`, the
   GNA Verifier picks the best match of each name from whichever of these
@@ -94,9 +96,9 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).}
    `currentCanonicalSimple` (and `genusEpithet`/`specificEpithet` when
    `genus_species_canonical_col = TRUE`, `namePublishedInYear` when
    `year_col = TRUE`, authorship columns when `authorship_col = TRUE`),
-   plus a column `taxa_names_in_phyloseq` with the original taxon name
-   from the phyloseq object (or `NULL` when `taxnames` is provided
-   directly).
+   plus a column `taxa_names_in_phyloseq`, identical to `submittedName`
+   unless `taxnames` is a named vector: it then holds the names of the
+   vector.
 
  - If TRUE return a phyloseq object with amended slot `@taxtable`. Cannot be TRUE if `taxnames` is provided.
    At least three new columns are added:
@@ -111,7 +113,7 @@ be a vector of two columns (e.g. the default c("Genus", "Species")).}
      Other columns can be added depending on the parameters:
       `genus_species_canonical_col` (adds "genusEpithet", "specificEpithet",
       and "genusSpeciesEpithet"), `year_col`, `id_col`, `data_source_col`,
-      `authorship`.}
+      `authorship_col`.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
@@ -188,16 +190,14 @@ containing these characters are reported and, if
 `clean_problematic_chars` is `TRUE`, handled before verification.
 Set to `NULL` to disable detection. Default: `"[?\\\\#|&]"`.}
 
-\item{clean_problematic_chars}{(logical, default `FALSE`) If `TRUE`,
-cells in the `taxonomic_rank` columns that match `problematic_chars`
-are replaced with `NA` (when `physeq` is provided) and matching names
-are filtered out (when `taxnames` is provided) before verification.
-**With a phyloseq object, the original names are lost**: they are
-replaced with `NA` in the returned `tax_table` too.
-If `FALSE` (the default), a warning lists the problematic names and they
-are sent as they are: the batch query can then fail, in which case the
-names are verified one at a time (slower, with a second warning) and the
-problematic ones get no match; the `tax_table` keeps its original names.
+\item{clean_problematic_chars}{(logical, default `TRUE`) If `TRUE`
+(the default), the names that match `problematic_chars` are not sent to
+the GNA Verifier: a warning lists them and they get `NA` in the new
+columns. The `tax_table` keeps its original names.
+If `FALSE`, a warning lists the problematic names and they are sent as
+they are: the batch query can then fail, in which case the names are
+verified one at a time (slower, with a second warning) and the
+problematic ones get no match.
 The data can also be cleaned upstream (e.g. with
 [MiscMetabar::simplify_taxo()]).}
 
@@ -226,6 +226,9 @@ its last update date. The check is best-effort and silent when offline.}
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object
   with new columns (see param add_to_phyloseq) in the tax_table slot.
+  The tibble holds one row per distinct submitted name, in the order of
+  submission: a name for which the GNA Verifier returns nothing (or that
+  `clean_problematic_chars` removed) gets a row of `NA`.
 }
 \description{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">

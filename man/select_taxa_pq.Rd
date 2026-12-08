@@ -30,7 +30,7 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 after subsetting (i.e. remove empty taxa and samples). If FALSE, only
 empty taxa are removed to take all samples.}
 
-\item{...}{Additional arguments to pass to [subset_taxa_pq()].}
+\item{...}{Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].}
 }
 \value{
 A new phyloseq object containing only the selected taxa.

@@ -16,7 +16,7 @@ taxa_summary_text(
 \arguments{
 \item{physeq}{A phyloseq object}
 
-\item{taxnames}{(optional) A character vector of taxonomic names.}
+\item{taxnames}{(required) A character vector of taxonomic names.}
 
 \item{taxonomic_rank}{(Character, default "currentCanonicalSimple")
 The column(s) present in the @tax_table slot of the phyloseq object. Can
@@ -24,12 +24,12 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
-\item{min_nb_seq}{minimum number of sequences by OTUs by
-samples to take into count this OTUs in this sample. For example,
-if min_nb_seq=2,each value of 2 or less in the OTU table
-will not count in the venn diagram}
+\item{min_nb_seq}{(numeric, default 0) Minimum number of sequences by OTUs
+by samples to take into count this OTUs in this sample. For example,
+if min_nb_seq=2, each value below 2 in the OTU table is set to 0 before
+the summary.}
 
-\item{...}{Additional arguments to pass to [subset_taxa_pq()].}
+\item{...}{Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].}
 }
 \value{
 A character string summarizing the number of samples, taxa, sequences and occurrences of the selected taxa.

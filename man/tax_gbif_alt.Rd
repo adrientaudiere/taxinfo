@@ -17,7 +17,9 @@ tax_gbif_alt(
   verbose = TRUE,
   discard_genus_alone = identical(taxonomic_rank, "currentCanonicalSimple"),
   discard_NA = TRUE,
-  return_raw = FALSE
+  return_raw = FALSE,
+  gbif_higherrank = FALSE,
+  gbif_kingdom = NULL
 )
 }
 \arguments{
@@ -79,6 +81,23 @@ each GBIF occurrence used, as a long tibble with columns `canonicalName`
 and `elevation` (one row per occurrence), instead of the per-taxon
 statistics. `add_to_phyloseq` is then ignored. This is the input expected
 by [plot_tax_alt_pq()].}
+
+\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+that GBIF does not know and only matches at a higher rank (e.g. the genus
+of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
+(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+kept and gets the values of the higher-rank taxon, e.g. the occurrences
+of the whole genus. GBIF also falls back to a higher rank for a name
+shared by homonyms (same name, different authors): whatever the value of
+`gbif_higherrank`, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. *Tremella mesenterica*
+(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+*Auricularia* species).}
+
+\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
+to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
+of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
+`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
@@ -86,7 +105,9 @@ Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
  The returned data includes: altitude_min, altitude_max, altitude_q05,
  altitude_q50, altitude_q95, altitude_mean, altitude_sd, altitude_n_records,
  and canonicalName. When `method = "elevatr"`, also includes altitude_n_ocean
- (number of points detected in ocean).
+ (number of points detected in ocean). The column `canonicalName` holds the
+ submitted name, which can differ from the name GBIF matched (a name
+ matched at a higher rank, for example).
  If `return_raw = TRUE`, a long tibble of occurrence elevations.
 }
 \description{
