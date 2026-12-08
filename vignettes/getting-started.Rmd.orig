@@ -113,7 +113,7 @@ print(paste("The enriched taxonomic table now has the following new columns: ", 
 ```
 
 
-```{r, fig.alt="Scatter plot showing molecular abundance (log10 scale) on the x-axis and taxa names on the y-axis. Points are colored by ecological guild, sized by number of publications, and shaped indicate the interaction with Quercus species. Wikipedia page view counts are displayed as text labels next to each point."}
+```{r, fig.asp=0.75, fig.alt="Scatter plot showing molecular abundance (log10 scale) on the x-axis and taxa names on the y-axis. Points are colored by ecological guild, sized by number of publications, and shaped indicate the interaction with Quercus species. Wikipedia page view counts are displayed as text labels next to each point."}
 # todo add a title and add openalex information on the plot
 psm <- psmelt(data_enriched) |>
   mutate(nb_num = map_dbl(nb, ~ sum(as.numeric(unlist(strsplit(.x, "; "))), na.rm = TRUE))) |>
@@ -129,11 +129,7 @@ psm <- psmelt(data_enriched) |>
     Quercus_interaction = unique(Quercus_interaction)
   ) |>
   mutate(page_views = ifelse(is.na(page_views) | page_views == 0, NA, page_views)) |>
-  mutate(n_doi = ifelse(is.na(n_doi), 0, n_doi)) |>
-  mutate(taxa_name_italic = map_chr(taxa_name, ~ ifelse(length(strsplit(.x, " ")[[1]]) == 2,
-    paste0("italic('", .x, "')"),
-    .x
-  )))
+  mutate(n_doi = ifelse(is.na(n_doi), 0, n_doi))
 psm
 
 ggplot(psm, aes(
@@ -141,23 +137,29 @@ ggplot(psm, aes(
   x = log10(1 + Abundance),
   size = n_doi,
   color = Guild,
-  shape = Quercus_interaction == 0
+  shape = Quercus_interaction == 1
 )) +
   geom_point() +
-  geom_text(aes(label = page_views), size = 2.5, color = "black", nudge_x = 0.07) +
-  scale_size_continuous(name = "Number of publications") +
+  geom_text(aes(label = page_views), size = 2.5, color = "black", hjust = 0, nudge_x = 0.05) +
+  scale_size(name = "Number of publications", range = c(2, 6), breaks = c(0, 250, 500)) +
+  scale_shape_manual(name = "Hosted by Quercus (GLOBI)", values = c("FALSE" = 16, "TRUE" = 17), labels = c("FALSE" = "No", "TRUE" = "Yes")) +
+  scale_color_discrete(labels = \(x) stringr::str_wrap(x, 30)) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.15))) +
   xlab("Molecular abundance (log10 scale)") +
   ylab("Taxa") +
-  scale_y_discrete(labels = parse(text = psm$taxa_name_italic)) +
   theme_idest(plot_title_size = 12, subtitle_size = 9, axis_text_family = "mono", axis_text_size = 8) +
   theme(
+    axis.text.y = element_text(face = "italic"),
+    legend.title = element_text(size = 9),
     legend.text = element_text(size = 8),
-    legend.key.size = unit(1, "line")
+    legend.key.size = unit(1, "line"),
+    legend.spacing.y = unit(0.3, "line"),
+    legend.key.spacing.y = unit(0.4, "line"),
+    plot.title.position = "plot"
   ) +
-  scale_size(range = c(2, 6)) +
   labs(
     title = "Number of sequences for each taxa.",
-    subtitle = stringr::str_wrap("Color of points indicates the ecological guild. Shape indicates if the taxon is hosted by Quercus species in GLOBI. The number on the right of each point indicates the number of wikipedia page views on the last 30 days.", width = 112)
+    subtitle = stringr::str_wrap("Color of points indicates the ecological guild. Shape indicates if the taxon is hosted by Quercus species in GLOBI. The number on the right of each point indicates the number of wikipedia page views on the last 30 days.", width = 100)
   )
 ```
 

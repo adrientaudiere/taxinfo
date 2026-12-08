@@ -50,6 +50,7 @@ knitr::opts_chunk$set(
   fig.width = 700 / 96,
   fig.asp = 1 / 1.618,
   dpi = 192,
+  fig.cap = "",
   error = FALSE
 )
 # `error = FALSE` stops at the first failing chunk (knitr's default writes the

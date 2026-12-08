@@ -136,15 +136,15 @@ gbif_years |>
   labs(
     title = "GBIF Occurrences Over Time",
     x = "Year",
-    y = "Number of GBIF occurrences"
+    y = "Number of GBIF occurrences (log10)"
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(
     data = summarise(group_by(arrange(filter(gbif_years, !is.na(count)), desc(year)), query_name), count = first(count), year = first(year)),
     aes(label = query_name, x = as.numeric(year)), hjust = 0,
-    direction = "y", size = 3
+    direction = "y", size = 3, nudge_x = 1, fontface = "italic", segment.color = "grey70"
   ) +
-  xlim(2010, 2026) +
+  scale_x_continuous(limits = c(2010, 2033), breaks = seq(2010, 2025, 5)) +
   theme(legend.position = "none")
 ```
 
@@ -164,7 +164,7 @@ ggplot(gbif_years_cumsum, aes(
   labs(
     title = "GBIF Cumulative Occurrences Over Time",
     x = "Year",
-    y = "Number of GBIF occurrences"
+    y = "Cumulative GBIF occurrences (log10)"
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(
@@ -180,9 +180,9 @@ ggplot(gbif_years_cumsum, aes(
       label = query_name,
       x = as.numeric(year)
     ),
-    hjust = 0, direction = "y", size = 3
+    hjust = 0, direction = "y", size = 3, nudge_x = 1, fontface = "italic", segment.color = "grey70"
   ) +
-  xlim(2008, 2026) +
+  scale_x_continuous(limits = c(2008, 2033), breaks = seq(2010, 2025, 5)) +
   theme(legend.position = "none")
 ```
 

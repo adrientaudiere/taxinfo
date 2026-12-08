@@ -326,10 +326,7 @@ leaflet() |>
   leaflet::addCircleMarkers(2.3522, 48.8566, color = "orange", radius = 2, opacity = 1)
 ```
 
-<div class="figure">
-<img src="figures/checking-taxa-presence-unnamed-chunk-3-1.png" alt="Interactive leaflet map centered on Paris showing GBIF occurrence points for Fagus sylvatica. Blue circles represent occurrence locations within a 50km radius, and an orange marker shows the center point at Paris coordinates (2.3522E, 48.8566N)." width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-3</p>
-</div></div>
+<img src="figures/checking-taxa-presence-unnamed-chunk-3-1.png" alt="Interactive leaflet map centered on Paris showing GBIF occurrence points for Fagus sylvatica. Blue circles represent occurrence locations within a 50km radius, and an orange marker shows the center point at Paris coordinates (2.3522E, 48.8566N)." width="100%" /></div>
 
 
 ## Basic Occurrence Checking fo phyloseq object
@@ -378,10 +375,7 @@ data_clean <- prune_taxa(taxa = taxa_names(data_fungi_mini)[1:20], data_fungi_mi
 summary_plot_pq(data_clean)
 ```
 
-<div class="figure">
-<img src="figures/checking-taxa-presence-unnamed-chunk-4-1.png" alt="Summary of a phyloseq object" width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-4</p>
-</div></div>
+<img src="figures/checking-taxa-presence-unnamed-chunk-4-1.png" alt="Summary of a phyloseq object" width="100%" /></div>
 
 
 
@@ -486,10 +480,7 @@ Here's what occurrence checking results might look like:
 #&gt; Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #&gt; generated.
 </pre></div>
-<div class="figure">
-<img src="figures/checking-taxa-presence-unnamed-chunk-7-1.png" alt="Horizontal bar chart showing GBIF occurrence counts for taxa within a 100km radius around a sampling location. Bars are colored by genus and show the ratio of local occurrences (within radius) to total global occurrences. Taxa names are ordered by count in radius from lowest to highest." width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-7</p>
-</div></div>
+<img src="figures/checking-taxa-presence-unnamed-chunk-7-1.png" alt="Horizontal bar chart showing GBIF occurrence counts for taxa within a 100km radius around a sampling location. Bars are colored by genus and show the ratio of local occurrences (within radius) to total global occurrences. Taxa names are ordered by count in radius from lowest to highest." width="100%" /></div>
 
 
 We can also explore the minimum and mean distance to sampling location.
@@ -504,14 +495,20 @@ occurrence_check |>
   ggplot(aes(x = mean_distance_km, y = taxa_name)) +
   geom_col(aes(fill = Genus)) +
   scale_fill_idest_d(name = "Genus") +
-  geom_text(aes(label = paste0("Closest: ", closest_distance_km, " km"), x = 10), size = 3) +
-  geom_text(aes(label = paste0("n=", count_in_radius)), nudge_x = -2, size = 3)
+  geom_text(
+    aes(label = paste0("n = ", count_in_radius, ", closest: ", closest_distance_km, " km")),
+    hjust = -0.05, size = 2.5
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.45))) +
+  labs(
+    title = "Distance to the sampling location",
+    x = "Mean distance of the occurrences in radius (km)",
+    y = "Taxa"
+  ) +
+  theme_idest()
 ```
 
-<div class="figure">
 <img src="figures/checking-taxa-presence-unnamed-chunk-8-1.png" alt="Horizontal bar chart showing mean distance to sampling location for each taxon. Bars are colored by genus and ordered by mean distance. Text labels show the closest distance in kilometers and the count of occurrences for each taxon." width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-8</p>
-</div>
 
 
 The results include:
@@ -664,18 +661,18 @@ occurrence_multi_radius |>
   geom_line(alpha = 0.6) +
   geom_point(alpha = 0.8) +
   facet_wrap(~taxa_name, scales = "free_y") +
+  scale_x_discrete(labels = \(x) sub(" km", "", x)) +
+  scale_y_continuous(breaks = \(l) unique(floor(pretty(l)))) +
+  expand_limits(y = c(0, 1)) +
   labs(
     title = "Occurrence Scaling by Radius",
-    x = "Search Radius",
-    y = "Count in Radius"
+    x = "Search radius (km)",
+    y = "Count in radius"
   ) +
-  theme_idest(base_size = 8, strip_text_size = 7, strip_text_face = "italic")
+  theme_idest(base_size = 8, strip_text_size = 7, strip_text_face = "italic", strip_text_family = "sans")
 ```
 
-<div class="figure">
 <img src="figures/checking-taxa-presence-unnamed-chunk-10-1.png" alt="Small multiples faceted plot showing occurrence scaling patterns across different search radii (50, 100, 200, 500 km) for each taxon. Each panel represents one taxon with lines and points showing how occurrence counts increase with larger search radii." width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-10</p>
-</div>
 
 ### Filtering Unlikely Taxa
 
@@ -734,15 +731,13 @@ compar <- MiscMetabar::track_wkflow(
 knitr::kable(compar)
 ```
 
-```
-<!-- KNITR_ASIS_OUTPUT_TOKEN -->
+
 
 |         | nb_sequences| nb_clusters| nb_samples|
 |:--------|------------:|-----------:|----------:|
 |initial  |       388567|          20|        137|
 |filtered |        77836|           6|         27|
 
-<!-- KNITR_ASIS_OUTPUT_TOKEN -->```
 </div>
 
 
@@ -819,617 +814,616 @@ For studies with multiple sampling sites:
 #&gt; 
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
-#&gt; 
 #&gt; ℹ Processing GPS point: "1.98869927348707_48.1684954720065"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
+#&gt; 
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.37718226377945_48.0771012651067"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.31567668568481_48.4276943417283"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.10045692486283_48.0425598272645"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 14 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.08598284251112_48.368104535814"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.74687089422304_47.607560186642"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.44724646610911_47.7867795922324"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■                              11% | ETA:  9s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
+#&gt; 
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.0663936755713_48.0332313056654"
 #&gt; 
-#&gt; ■■■■                              10% | ETA:  9s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
-#&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97214352288645_47.9022671510561"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.85308123487484_47.8392111692866"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.44448144721521_47.763324903263"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.93542920824331_47.892187056794"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.79288270524681_47.6885860337873"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.01095053003934_47.8656553025311"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.30873698374988_48.1827150839206"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.19288925087306_47.8465526672591"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.63353943024224_48.1840541240744"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.02659226853732_48.0658387971879"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.79331959230777_48.0795230083027"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.65434255732162_47.570426152002"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.76802579363889_47.6170300174614"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.72131127980677_48.0283523239355"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.79961371093716_48.350155180349"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.26967838860372_48.18912205159"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.64483272251729_47.9772472595682"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.07407493883778_48.2542669233534"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.00839211726488_47.9729603298137"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97344990234037_47.9980554748977"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.99721159495737_48.3059544969723"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.92679213991362_47.7622160668364"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97896521076661_47.9708627024142"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.33204887542784_47.8270257481027"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.31101552438767_47.8912382437604"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.08864098816174_47.6746093975662"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.91226665571404_48.0242142090148"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.24197369107118_48.1962210380593"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.71541480102823_47.9825843883137"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.98822046729358_47.9405230350154"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.04074725983968_48.1227173690394"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.14860212709322_48.2699061175067"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.92446021338697_48.1975541261389"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.47573603535115_48.1599871868905"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 14 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.82241360859144_48.2826766231136"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.79278475007157_47.8021953142406"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.47355728451042_47.9873587306762"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; ℹ Processing GPS point: "2.11223080796197_48.1884219054786"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.91081198957966_47.881111340207"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 14 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.81311669773054_48.1434363909379"
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
-#&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.09590031143314_48.0170258264742"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.04739610995129_48.2070311662534"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■                            15% | ETA:  8s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.73211951840362_47.6305770132271"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97851419330699_48.0662804997955"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.11554462478722_48.2044856399544"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.09081137617159_48.1102384124864"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.76193543373957_48.2881746626912"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.39464198059215_47.9851561969855"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.78479250334128_47.9773691191679"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.03879023271947_48.1712959674291"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.21720807714706_47.9628831799987"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.01574518616086_48.2856103699806"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.29403667272662_48.4163534888187"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.54286622905973_47.8865019789788"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.22326993686756_47.7824487152143"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.19775162080334_48.2642020387522"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.79481453458886_48.1436323701746"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; ℹ Processing GPS point: "2.33888517784386_48.1439008787853"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.99122841340288_47.8069803538511"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.08178486672333_48.0332917558771"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.02304189560034_48.2120686731868"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.96471936084553_47.9267551872031"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.41634326007292_48.0679548240668"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.40981323861475_47.5367224278271"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.83106223551841_48.237669582558"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.91548306761452_47.721932794701"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.99999141075865_47.6827629953391"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.7551222003322_48.2605867648398"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.12322898181546_48.1473636364065"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.11855781762107_47.8857781021683"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.27112092272644_47.9159238387849"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.83240831672601_48.1791838757857"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.20090689060169_48.2181408839314"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.18343642039568_47.9895943014687"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97067542072508_47.8659840308792"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.74773434504351_47.9200897512053"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.94928705359645_48.0867780191893"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.33339013181718_47.9624972173242"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.14446270297036_47.801259009262"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; ℹ Processing GPS point: "2.11878112613652_47.8155179595565"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.42299641380355_47.9954827000658"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   45% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
-#&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.00322229031568_47.9978520297291"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.1229417849427_47.8999526095235"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.7729631568431_47.9636656648816"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.90478975247052_48.0379082892981"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.06314094768762_48.1005977926983"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; ℹ Processing GPS point: "2.03277827839152_48.334783892024"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.19153167128152_48.5094456304701"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97378073538867_48.104429767886"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.99064757126722_47.8215159743932"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.2165127788254_48.1456625214411"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.01121885130498_47.7682153945553"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.74367827703203_48.2986567500185"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.821043705051_47.8303500167269"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.15468493004139_48.0615363882137"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.1534748443053_48.3866044831587"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.14019479937274_48.1405086701922"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.10777709883748_48.0032619436257"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.22626599848211_48.1282937044844"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; ℹ Processing GPS point: "1.91232475814245_48.3310437936479"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.28046350192822_47.8280729053354"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.73229908399241_48.1234767986165"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.15280507237634_48.2671673126555"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.92089864516075_47.8931982444975"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.14133479319973_48.1056745687731"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.97677229416032_47.9852603543976"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.90372042172307_48.0218918972455"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.00976797910662_48.220036176224"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.06226060114487_47.9692843995802"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.99911596244422_47.968748417837"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 17 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.96090093122784_47.9227253749873"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 19 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "1.8219906649498_47.8306361012438"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 16 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.23955722388411_47.565414639602"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.00931500235313_47.8564187599255"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 15 taxa and 0 samples.
 #&gt; 
 #&gt; ℹ Processing GPS point: "2.05234358121002_48.3399565520166"
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          75% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  2s
 #&gt; Cleaning suppress 18 taxa and 0 samples.
 #&gt; 
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
@@ -1845,54 +1839,56 @@ Occurrence checking works well with other taxinfo functions:
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
+#&gt; ■■■■■■                            18% | ETA:  7s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
+#&gt; ■■■■■■                            18% | ETA:  7s
+#&gt; ■■■■■■■■                          24% | ETA:  7s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
+#&gt; ■■■■■■■■                          24% | ETA:  7s
 #&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
+#&gt; ■■■■■■■■                          24% | ETA:  7s
 #&gt; ℹ Processing GBIF occurrences for Mycena renati
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
+#&gt; ■■■■■■■■                          24% | ETA:  7s
 #&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
 #&gt; 
-#&gt; ■■■■■■                            18% | ETA:  6s
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#&gt; 
+#&gt; ■■■■■■■■                          24% | ETA:  7s
 #&gt; ℹ Processing GBIF occurrences for Aporpium canescens
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■                          24% | ETA:  7s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
 #&gt; ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
 #&gt; ℹ Processing GBIF occurrences for Hyphoderma setigerum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
 #&gt; ℹ Processing GBIF occurrences for Trametes versicolor
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
 #&gt; ℹ Processing GBIF occurrences for Exidia glandulosa
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
-#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
 #&gt; ℹ Processing GBIF occurrences for Peniophorella pubera
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■       88% | ETA:  1s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Auricularia mesenterica
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■       88% | ETA:  1s
 #&gt; ℹ Processing GBIF occurrences for Hericium coralloides
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■        82% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■       88% | ETA:  1s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Xylodon flaviporus

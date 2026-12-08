@@ -475,36 +475,33 @@ Once names are verified, you can enrich your data with various sources:
 #&gt; • Mycena renatii → Mycena renati
 #&gt; ℹ Processing GBIF occurrences for Stereum ostrea
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  7s
-#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  7s
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
+#&gt; ■■■■■■■■■■                        30% | ETA:  3s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
+#&gt; ■■■■■■■■■■                        30% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
+#&gt; ■■■■■■■■■■                        30% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
+#&gt; ■■■■■■■■■■                        30% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
 #&gt; ℹ Processing GBIF occurrences for Mycena renati
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA:  5s
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
-#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
 #&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
 #&gt; ℹ Processing GBIF occurrences for Aporpium canescens
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  1s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA:  2s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
@@ -516,64 +513,58 @@ Once names are verified, you can enrich your data with various sources:
 #&gt;   `gna_verifier_pq(data_sources = 207)`.
 #&gt; ℹ Getting taxonomic IDs from Wikidata...
 #&gt; 
-#&gt; ! Wikidata API busy for "Fomes fomentarius", retrying in 2s (attempt 1/3)...
-#&gt; 
-#&gt; ! Wikidata API busy for "Mycena renatii", retrying in 2s (attempt 1/3)...
-#&gt; 
-#&gt; ! Wikidata API busy for "Aporpium canescens", retrying in 2s (attempt 1/3)...
-#&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Stereum ostrea
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA: 23s
+#&gt; ■■■■■■■                           20% | ETA: 24s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA: 23s
-#&gt; ■■■■■■■■■■                        30% | ETA: 19s
+#&gt; ■■■■■■■                           20% | ETA: 24s
+#&gt; ■■■■■■■■■■                        30% | ETA: 20s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA: 19s
-#&gt; ■■■■■■■■■■■■■                     40% | ETA: 32s
+#&gt; ■■■■■■■■■■                        30% | ETA: 20s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA: 35s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #&gt; 
-#&gt; ■■■■■■■■■■■■■                     40% | ETA: 32s
-#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
-#&gt; 
+#&gt; ■■■■■■■■■■■■■                     40% | ETA: 35s
 #&gt; ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
-#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA: 35s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 19s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 19s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 23s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Mycena renatii
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 23s
 #&gt; ℹ Getting page views from Wikipedia for Cerocorticium molare
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 23s
 #&gt; ℹ Getting page views from Wikipedia for Aporpium canescens
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 23s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Hypochnicium analogum
 #&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Stereum ostrea
 #&gt; 
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 33s
+#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 37s
 #&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Ossicaulis lachnopus
 #&gt; 
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 33s
+#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 37s
+#&gt; Fetching OpenAlex ■■■■■■■                           20% |  ETA: 21s
+#&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Stereum hirsutum
 #&gt; 
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 33s
+#&gt; Fetching OpenAlex ■■■■■■■                           20% |  ETA: 21s
 #&gt; Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 39s
 #&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Basidiodendron eyrei
@@ -582,20 +573,20 @@ Once names are verified, you can enrich your data with various sources:
 #&gt; ℹ Fetching OpenAlex works for taxon: Sistotrema oblongisporum
 #&gt; 
 #&gt; Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 39s
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 20s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 21s
 #&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Fomes fomentarius
 #&gt; 
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 20s
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 27s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 21s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 26s
 #&gt; 
 #&gt; ℹ Fetching OpenAlex works for taxon: Mycena renatii
 #&gt; 
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 27s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 26s
 #&gt; ℹ Fetching OpenAlex works for taxon: Cerocorticium molare
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 27s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 26s
 #&gt; ℹ Fetching OpenAlex works for taxon: Aporpium canescens
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 27sFetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  5s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 26sFetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  5s
 #&gt; ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
 #&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  5s
 </pre></div>
@@ -631,10 +622,7 @@ print(paste("The enriched taxonomic table now has the following new columns: ", 
 
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-6' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-6' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-<div id='msg-popup-unnamed-chunk-6' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; Scale for size is already present.
-#&gt; Adding another scale for size, which will replace the existing scale.
-</pre></div>
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-6' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
 <div id='warn-popup-unnamed-chunk-6' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: `theme_idest()` was deprecated in taxinfo 0.2.0.
 #&gt; ℹ Please use `ggplotpq::theme_idest()` instead.
 #&gt; This warning is displayed once per session.
@@ -661,16 +649,12 @@ psm <- psmelt(data_enriched) |>
     Quercus_interaction = unique(Quercus_interaction)
   ) |>
   mutate(page_views = ifelse(is.na(page_views) | page_views == 0, NA, page_views)) |>
-  mutate(n_doi = ifelse(is.na(n_doi), 0, n_doi)) |>
-  mutate(taxa_name_italic = map_chr(taxa_name, ~ ifelse(length(strsplit(.x, " ")[[1]]) == 2,
-    paste0("italic('", .x, "')"),
-    .x
-  )))
+  mutate(n_doi = ifelse(is.na(n_doi), 0, n_doi))
 psm
 ```
 
 ```
-#> # A tibble: 10 × 8
+#> # A tibble: 10 × 7
 #>    taxa_name         Abundance page_views Guild nb_num n_doi Quercus_interaction
 #>    <chr>                 <dbl>      <dbl> <chr>  <dbl> <dbl>               <dbl>
 #>  1 Aporpium canesce…     10784         NA Unde…      0     1                   0
@@ -683,7 +667,6 @@ psm
 #>  8 Sistotrema oblon…     16933        131 Ecto…      6     2                   1
 #>  9 Stereum hirsutum      20660       3069 Unde…    367   251                   1
 #> 10 Stereum ostrea        74225       1620 Unde…    105    34                   1
-#> # ℹ 1 more variable: taxa_name_italic <chr>
 ```
 
 
@@ -694,30 +677,33 @@ ggplot(psm, aes(
   x = log10(1 + Abundance),
   size = n_doi,
   color = Guild,
-  shape = Quercus_interaction == 0
+  shape = Quercus_interaction == 1
 )) +
   geom_point() +
-  geom_text(aes(label = page_views), size = 2.5, color = "black", nudge_x = 0.07) +
-  scale_size_continuous(name = "Number of publications") +
+  geom_text(aes(label = page_views), size = 2.5, color = "black", hjust = 0, nudge_x = 0.05) +
+  scale_size(name = "Number of publications", range = c(2, 6), breaks = c(0, 250, 500)) +
+  scale_shape_manual(name = "Hosted by Quercus (GLOBI)", values = c("FALSE" = 16, "TRUE" = 17), labels = c("FALSE" = "No", "TRUE" = "Yes")) +
+  scale_color_discrete(labels = \(x) stringr::str_wrap(x, 30)) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.15))) +
   xlab("Molecular abundance (log10 scale)") +
   ylab("Taxa") +
-  scale_y_discrete(labels = parse(text = psm$taxa_name_italic)) +
   theme_idest(plot_title_size = 12, subtitle_size = 9, axis_text_family = "mono", axis_text_size = 8) +
   theme(
+    axis.text.y = element_text(face = "italic"),
+    legend.title = element_text(size = 9),
     legend.text = element_text(size = 8),
-    legend.key.size = unit(1, "line")
+    legend.key.size = unit(1, "line"),
+    legend.spacing.y = unit(0.3, "line"),
+    legend.key.spacing.y = unit(0.4, "line"),
+    plot.title.position = "plot"
   ) +
-  scale_size(range = c(2, 6)) +
   labs(
     title = "Number of sequences for each taxa.",
-    subtitle = stringr::str_wrap("Color of points indicates the ecological guild. Shape indicates if the taxon is hosted by Quercus species in GLOBI. The number on the right of each point indicates the number of wikipedia page views on the last 30 days.", width = 112)
+    subtitle = stringr::str_wrap("Color of points indicates the ecological guild. Shape indicates if the taxon is hosted by Quercus species in GLOBI. The number on the right of each point indicates the number of wikipedia page views on the last 30 days.", width = 100)
   )
 ```
 
-<div class="figure">
-<img src="figures/getting-started-unnamed-chunk-6-1.png" alt="Scatter plot showing molecular abundance (log10 scale) on the x-axis and taxa names on the y-axis. Points are colored by ecological guild, sized by number of publications, and shaped indicate the interaction with Quercus species. Wikipedia page view counts are displayed as text labels next to each point." width="100%" />
-<p class="caption">plot of chunk unnamed-chunk-6</p>
-</div></div>
+<img src="figures/getting-started-unnamed-chunk-6-1.png" alt="Scatter plot showing molecular abundance (log10 scale) on the x-axis and taxa names on the y-axis. Points are colored by ecological guild, sized by number of publications, and shaped indicate the interaction with Quercus species. Wikipedia page view counts are displayed as text labels next to each point." width="100%" /></div>
 
 
 ## Using Taxnames Instead of Phyloseq Objects
@@ -730,14 +716,19 @@ Most functions in **taxinfo** can work with either a phyloseq object or a vector
 #&gt; •  →
 #&gt; ℹ Processing GBIF occurrences for Amanita muscaria
 #&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  2s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Boletus edulis
+#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Cantharellus cibarius
 #&gt; ℹ Getting taxonomic IDs from Wikidata...
 #&gt; ℹ Getting page views from Wikipedia for Amanita muscaria
-#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 23s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 24s
 #&gt; ℹ Getting page views from Wikipedia for Boletus edulis
-#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 23s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■             67% | ETA: 24s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; ℹ Getting page views from Wikipedia for Cantharellus cibarius
 </pre></div>
 

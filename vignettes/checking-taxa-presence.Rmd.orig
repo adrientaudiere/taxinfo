@@ -126,8 +126,8 @@ occurrence_check |>
   ggplot(aes(x = count_in_radius, y = taxa_name)) +
   geom_col(aes(fill = Genus), alpha = 0.7) +
   scale_fill_idest_d(name = "Genus") +
-  geom_text(aes(label = paste0(count_in_radius, " / ", total_count_in_world)), hjust = -0.1, size = 2) +
-  xlim(c(0, 650)) +
+  geom_text(aes(label = paste0(count_in_radius, " / ", total_count_in_world)), hjust = -0.1, size = 2.5) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.25))) +
   labs(
     title = "Taxa Occurrence in GBIF",
     subtitle = paste0(
@@ -152,8 +152,17 @@ occurrence_check |>
   ggplot(aes(x = mean_distance_km, y = taxa_name)) +
   geom_col(aes(fill = Genus)) +
   scale_fill_idest_d(name = "Genus") +
-  geom_text(aes(label = paste0("Closest: ", closest_distance_km, " km"), x = 10), size = 3) +
-  geom_text(aes(label = paste0("n=", count_in_radius)), nudge_x = -2, size = 3)
+  geom_text(
+    aes(label = paste0("n = ", count_in_radius, ", closest: ", closest_distance_km, " km")),
+    hjust = -0.05, size = 2.5
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.45))) +
+  labs(
+    title = "Distance to the sampling location",
+    x = "Mean distance of the occurrences in radius (km)",
+    y = "Taxa"
+  ) +
+  theme_idest()
 ```
 
 
@@ -201,12 +210,15 @@ occurrence_multi_radius |>
   geom_line(alpha = 0.6) +
   geom_point(alpha = 0.8) +
   facet_wrap(~taxa_name, scales = "free_y") +
+  scale_x_discrete(labels = \(x) sub(" km", "", x)) +
+  scale_y_continuous(breaks = \(l) unique(floor(pretty(l)))) +
+  expand_limits(y = c(0, 1)) +
   labs(
     title = "Occurrence Scaling by Radius",
-    x = "Search Radius",
-    y = "Count in Radius"
+    x = "Search radius (km)",
+    y = "Count in radius"
   ) +
-  theme_idest(base_size = 8, strip_text_size = 7, strip_text_face = "italic")
+  theme_idest(base_size = 8, strip_text_size = 7, strip_text_face = "italic", strip_text_family = "sans")
 ```
 
 ### Filtering Unlikely Taxa

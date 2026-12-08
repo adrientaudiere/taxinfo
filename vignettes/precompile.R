@@ -48,6 +48,13 @@ vignettes <- c(
   "gbif-functions",
   "checking-taxa-presence"
 )
+# Optional arguments: the vignettes to knit (default: all of them), e.g.
+#   Rscript vignettes/precompile.R getting-started
+only <- commandArgs(trailingOnly = TRUE)
+if (length(only) > 0) {
+  stopifnot(all(only %in% vignettes))
+  vignettes <- only
+}
 
 for (v in vignettes) {
   src <- paste0(v, ".Rmd.orig")
@@ -66,6 +73,7 @@ for (v in vignettes) {
     fig.width = 700 / 96,
     fig.asp = 1 / 1.618,
     dpi = 192,
+    fig.cap = "",
     error = FALSE
   )
   # `error = FALSE` stops at the first failing chunk (knitr's default writes

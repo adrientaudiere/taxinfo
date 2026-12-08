@@ -107,17 +107,28 @@ ggplot(wiki_analysis, aes(
   size = page_length
 )) +
   geom_point(alpha = 0.6, color = "steelblue") +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.2))) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
   labs(
     title = "Species salience in public knowledge",
-    subtitle = "Page views in 4 different countries : en, fr, de and es",
+    subtitle = "Page views in 4 Wikipedia languages: en, fr, de and es",
     x = "Number of Wikipedia languages",
     y = "Page views (log10 scale)",
-    size = "Mean page length"
+    size = "Mean page length",
+    caption = paste(
+      sum(wiki_analysis$lang == 0),
+      "taxa without a page in these languages share the point at the origin"
+    )
   ) +
   theme_idest() +
   ggrepel::geom_text_repel(aes(label = currentCanonicalSimple),
+    data = \(d) filter(d, lang > 0),
     size = 3,
     max.overlaps = 10,
+    fontface = "italic",
+    box.padding = 0.6,
+    point.padding = 0.8,
+    seed = 1
   )
 ```
 
@@ -247,10 +258,11 @@ ggplot(
   theme_minimal() +
   theme(
     axis.title = element_blank(),
-    axis.text.y = element_blank(),
+    axis.text = element_blank(),
     axis.ticks = element_blank(),
     panel.grid = element_blank(),
-    legend.position = "bottom"
+    legend.position = "bottom",
+    legend.box = "vertical"
   ) +
   coord_flip() +
   labs(title = "Fungal-Plant Interaction Network")
@@ -277,10 +289,13 @@ graph <- igraph::graph_from_data_frame(edges, directed = FALSE, vertices = nodes
 ggraph(graph, layout = "fr") +
   geom_edge_link(aes(width = weight, color = type), alpha = 0.6) +
   geom_node_point(aes(fill = node_type), size = 5, shape = 21, color = "black") +
-  geom_node_text(aes(label = ifelse(node_type == "Fungal", name, "")), repel = TRUE, size = 3) +
+  geom_node_label(
+    aes(filter = node_type == "Fungal", label = name),
+    repel = TRUE, size = 3, fontface = "italic", fill = alpha("white", 0.8), label.size = 0
+  ) +
   scale_edge_width_continuous(range = c(0.5, 3), name = "Number of interactions") +
-  scale_edge_color_manual(values = c("grey60", "purple", "cyan", "green")) +
-  scale_fill_manual(values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
+  scale_edge_color_manual(name = "Interaction type", values = c("grey60", "purple", "cyan", "green")) +
+  scale_fill_manual(name = "Node", values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
   theme_idest(grid = FALSE, axis_text_size = 0) +
   labs(
     title = "Fungal-Plant Interaction Network",
@@ -299,9 +314,9 @@ Get publication data for your taxa and add it to the previous wikipedia-enhanced
 ```{r}
 data_clean_oa <- tax_oa_pq(data_clean_wk)
 
+# The column `list_doi` (all the DOIs of a taxon) is too long to print
 head(data_clean_oa@tax_table[, c(
   "n_doi",
-  "list_doi",
   "taxa_name"
 )])
 ```
@@ -333,7 +348,8 @@ data_clean_oa@tax_table |>
     title = "Scientific Interest vs Public Interest",
     x = "Number of Publications (log10)",
     y = "Wikipedia Page Views (log10)",
-    size = "Mean nb of citation"
+    size = "Mean nb of citation",
+    color = "Wikipedia languages"
   ) +
   ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, color = "black", fontface = "italic") +
   theme_idest() +
@@ -401,14 +417,16 @@ psmelt(data_clean_ft) |>
   geom_text(aes(label = Abundance, y = 2 + occurence), size = 3, color = "black", hjust = 0) +
   coord_flip() +
   scale_fill_viridis_d() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(
     title = "Fungal Lifestyle",
     subtitle = "Number in black indicates the total number of sequences for each taxa.",
-    x = "Primary Lifestyle",
-    y = "Number of occurrence (samples)"
+    x = "Taxa",
+    y = "Number of occurrence (samples)",
+    fill = "Primary lifestyle"
   ) +
   theme_idest() +
-  theme(axis.text.y = element_text(face = "italic"))
+  theme(axis.text.y = element_text(face = "italic"), plot.title.position = "plot")
 ```
 
 ### TAXREF Integration
@@ -509,15 +527,18 @@ data_fungi_full@tax_table[1:3, ]
 Assess information completeness across sources:
 
 ```{r}
+# A count of 0 (no occurrence, no Wikipedia page, no publication) is not data
+has_data <- \(x) !is.na(x) & as.numeric(x) > 0
+
 # Calculate information completeness
 completeness_analysis <- data_fungi_full@tax_table |>
   as.data.frame() |>
   summarise(
-    gbif = 100 * mean(!is.na(Global_occurences)),
-    wikipedia = 100 * mean(!is.na(lang)),
+    gbif = 100 * mean(has_data(Global_occurences)),
+    wikipedia = 100 * mean(has_data(lang)),
     globi = 100 * mean(!is.na(nb)),
     taxref = 100 * mean(!is.na(taxref_CD_NOM)),
-    openalex = 100 * mean(!is.na(n_doi))
+    openalex = 100 * mean(has_data(n_doi))
   ) |>
   tidyr::pivot_longer(everything(), names_to = "data_source", values_to = "completeness")
 ```
@@ -582,10 +603,19 @@ ggplot(viz_data, aes(
     subtitle = "GBIF occurrences, Wikipedia popularity, interactions, and traits",
     x = "GBIF Occurrences (log10)",
     y = "Wikipedia Page Views (log10)",
-    size = "n_doi (log10)"
+    size = "Publications (log10)"
   ) +
-  ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, fontface = "italic") +
-  theme_idest()
+  ggrepel::geom_text_repel(aes(label = currentCanonicalSimple), size = 3, fontface = "italic", box.padding = 0.4, min.segment.length = 0, force = 3, seed = 1, max.overlaps = Inf) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+  scale_y_continuous(expand = expansion(mult = c(0.15, 0.12))) +
+  guides(color = guide_legend(override.aes = list(size = 3))) +
+  theme_idest() +
+  theme(
+    legend.title = element_text(size = 9),
+    legend.text = element_text(size = 8),
+    legend.key.size = unit(0.9, "line"),
+    legend.spacing.y = unit(0.2, "line")
+  )
 ```
 
 
@@ -601,9 +631,9 @@ knowledge_gaps <- data_fungi_full@tax_table |>
   as.data.frame() |>
   select(Global_occurences, lang, nb, taxref_CD_NOM, n_doi, currentCanonicalSimple) |>
   mutate(
-    gbif_info = !is.na(Global_occurences),
-    wk_info = !is.na(lang),
-    oa_info = !is.na(n_doi),
+    gbif_info = has_data(Global_occurences),
+    wk_info = has_data(lang),
+    oa_info = has_data(n_doi),
     taxref_info = (!is.na(taxref_CD_NOM) | taxref_CD_NOM == "NA"),
     globi_info = (!is.na(nb))
   ) |>

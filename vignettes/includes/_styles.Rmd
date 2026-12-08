@@ -20,6 +20,12 @@ html_escape <- function(x) {
 
 knitr::knit_hooks$set(
   output = function(x, options) {
+    # `asis` output (e.g. knitr::kable()) is markdown already: no code fence,
+    # and the token knitr's own chunk hook would remove is dropped here.
+    asis_token <- "<!-- KNITR_ASIS_OUTPUT_TOKEN -->"
+    if (identical(options$results, "asis") || grepl(asis_token, x, fixed = TRUE)) {
+      return(gsub(asis_token, "", x, fixed = TRUE))
+    }
     paste0("```\n", x, "```\n")
   },
   message = function(x, options) {
