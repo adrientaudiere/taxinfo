@@ -12,34 +12,34 @@ gbif_taxa_to_backbone(
 )
 }
 \arguments{
-\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey` and
-`verbatim_name`.}
+\item{gbif_taxa}{(tibble) Resolved taxa with \code{usageKey} and
+\code{verbatim_name}.}
 
 \item{verbose}{(logical) Report the re-matching and the dropped taxa.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
-`gbif_taxa` with GBIF Backbone `usageKey`s (unchanged when its
- keys already are backbone keys).
+\code{gbif_taxa} with GBIF Backbone \code{usageKey}s (unchanged when its
+keys already are backbone keys).
 }
 \description{
-GBIF SQL downloads filter on the literal `taxonkey` / `specieskey`
+GBIF SQL downloads filter on the literal \code{taxonkey} / \code{specieskey}
 occurrence columns, which always hold GBIF Backbone numeric keys. Taxa
 resolved in another checklist (COL XR) are therefore re-matched by name in
 the GBIF Backbone; taxa without a backbone match are dropped with a

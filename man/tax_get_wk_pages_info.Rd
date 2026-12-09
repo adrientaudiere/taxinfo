@@ -18,23 +18,23 @@ tax_get_wk_pages_info(
 )
 }
 \arguments{
-\item{taxon_id}{(Character string) The Wikidata taxon identifier; either `taxon_id` or `tib_list` must be given (e.g. "Q10723171" for Xylobolus subpileatus)}
+\item{taxon_id}{(Character string) The Wikidata taxon identifier; either \code{taxon_id} or \code{tib_list} must be given (e.g. "Q10723171" for Xylobolus subpileatus)}
 
-\item{tib_list}{A tibble as returned by [tax_get_wk_lang()] with columns
+\item{tib_list}{A tibble as returned by \code{\link[=tax_get_wk_lang]{tax_get_wk_lang()}} with columns
 "title", "site" and "lang".}
 
 \item{languages_pages}{(Character vector)
 If not NULL, only the languages present in this vector will be queried.
-   The language codes are the two- or three-letter codes defined by ISO 639-1.
-   For example, c("en", "fr", "de") will query only the English, French and
-   German Wikipedia pages.}
+The language codes are the two- or three-letter codes defined by ISO 639-1.
+For example, c("en", "fr", "de") will query only the English, French and
+German Wikipedia pages.}
 
 \item{time_to_sleep}{(numeric, default 0.3) Time to sleep between two calls to
 wikipedia API.}
 
 \item{summarize_function_length}{A function to summarize the page length
 across languages. Default is "mean". Other options can be "sum", "median",
- "max", "min", etc.}
+"max", "min", etc.}
 
 \item{summarize_function_views}{A function to summarize the page views
 across languages. Default is "sum". Other options can be "mean", "median",
@@ -53,19 +53,24 @@ the end date is set to yesterday's date.}
 }
 \value{
 A list with two elements:
- - `page_length`: Mean length of the wikipedia pages (in characters)
- - `page_views`: Total number of page views over the last 'n_days' days
-   (`NA` when a page-view request fails, e.g. when the API throttles it)
+\itemize{
+\item \code{page_length}: Mean length of the wikipedia pages (in characters)
+\item \code{page_views}: Total number of page views over the last 'n_days' days
+(\code{NA} when a page-view request fails, e.g. when the API throttles it)
+}
 
- Both are `0` when the taxon has no page. `NA` is returned instead of the
- list when the computation fails.
+Both are \code{0} when the taxon has no page. \code{NA} is returned instead of the
+list when the computation fails.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Input can be either a taxon_id (Wikidata taxon identifier) or a tibble as
-returned by [tax_get_wk_lang()].
+returned by \code{\link[=tax_get_wk_lang]{tax_get_wk_lang()}}.
 }
 \examples{
 \dontrun{
@@ -93,7 +98,7 @@ tax_get_wk_pages_info(
 }
 }
 \seealso{
-[tax_get_wk_lang()], [tax_get_wk_info_pq()], [tax_photos_pq()]
+\code{\link[=tax_get_wk_lang]{tax_get_wk_lang()}}, \code{\link[=tax_get_wk_info_pq]{tax_get_wk_info_pq()}}, \code{\link[=tax_photos_pq]{tax_photos_pq()}}
 }
 \author{
 Adrien Taudiere

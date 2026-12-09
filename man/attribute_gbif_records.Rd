@@ -9,24 +9,24 @@ attribute_gbif_records(occ_data, gbif_taxa)
 \arguments{
 \item{occ_data}{(data frame) Imported GBIF occurrences (SIMPLE_CSV schema).}
 
-\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey`, `canonicalName` and
-`verbatim_name`.}
+\item{gbif_taxa}{(tibble) Resolved taxa with \code{usageKey}, \code{canonicalName} and
+\code{verbatim_name}.}
 }
 \value{
-`occ_data` with two added columns, `taxon_name` (the queried
- `verbatim_name`) and `usageKey` (the queried key). Records may be duplicated
- if they match more than one queried taxon.
+\code{occ_data} with two added columns, \code{taxon_name} (the queried
+\code{verbatim_name}) and \code{usageKey} (the queried key). Records may be duplicated
+if they match more than one queried taxon.
 }
 \description{
 Internal helper that tags each record of a GBIF download with the queried
-taxon it belongs to. A predicate download with `pred_in("taxonKey", keys)` is
-*hierarchical*: it returns a taxon and all its descendants, whose own
-`taxonKey` is more specific than the queried key. A naive equality join on
-`taxonKey` therefore drops infraspecific records (and every record of a
+taxon it belongs to. A predicate download with \code{pred_in("taxonKey", keys)} is
+\emph{hierarchical}: it returns a taxon and all its descendants, whose own
+\code{taxonKey} is more specific than the queried key. A naive equality join on
+\code{taxonKey} therefore drops infraspecific records (and every record of a
 higher-rank query). Records are attributed by membership instead: a record
-belongs to queried key `K` when its `taxonKey` *or* `speciesKey` equals `K`;
-as a fallback for higher-rank matches, the queried `canonicalName` is matched
-against the record's taxonomic name columns (`species`, `genus`, `family`, …).
+belongs to queried key \code{K} when its \code{taxonKey} \emph{or} \code{speciesKey} equals \code{K};
+as a fallback for higher-rank matches, the queried \code{canonicalName} is matched
+against the record's taxonomic name columns (\code{species}, \code{genus}, \code{family}, …).
 }
 \author{
 Adrien Taudiere

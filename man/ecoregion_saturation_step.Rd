@@ -13,12 +13,12 @@ ecoregion_saturation_step(
 )
 }
 \arguments{
-\item{state}{A list with elements `n_points` (numeric), `seen` (character
-vector of grouping keys already observed) and `stale` (number of
+\item{state}{A list with elements \code{n_points} (numeric), \code{seen} (character
+vector of grouping keys already observed) and \code{stale} (number of
 consecutive batches that brought no new key).}
 
-\item{batch_keys}{(character) Grouping keys (e.g. `ECO_NAME` values) of the
-new batch. `NA` and empty values are ignored.}
+\item{batch_keys}{(character) Grouping keys (e.g. \code{ECO_NAME} values) of the
+new batch. \code{NA} and empty values are ignored.}
 
 \item{n_batch_points}{(numeric) Number of points in the new batch.}
 
@@ -29,7 +29,7 @@ allowed to fire.}
 before the set is declared saturated.}
 }
 \value{
-The updated `state`, with a new logical element `saturated`.
+The updated \code{state}, with a new logical element \code{saturated}.
 }
 \description{
 One transition of the ecoregion-saturation state machine

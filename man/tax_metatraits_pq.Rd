@@ -24,76 +24,79 @@ tax_metatraits_pq(
 \arguments{
 \item{physeq}{(required) A phyloseq object.}
 
-\item{taxonomic_rank}{(Character, default `c("Genus", "Species")`) Column(s)
-of `tax_table` holding the GTDB names. The first element is the genus
+\item{taxonomic_rank}{(Character, default \code{c("Genus", "Species")}) Column(s)
+of \code{tax_table} holding the GTDB names. The first element is the genus
 column; the (optional) second element is the species column. Supply a
-single genus column (e.g. `"Genus"`) to match at the genus level only.}
+single genus column (e.g. \code{"Genus"}) to match at the genus level only.}
 
-\item{level}{(Character vector, default `c("species", "genus")`) Taxonomic
-levels to query, in order of preference. Use `"genus"` alone to skip the
+\item{level}{(Character vector, default \code{c("species", "genus")}) Taxonomic
+levels to query, in order of preference. Use \code{"genus"} alone to skip the
 large (~140 MB) species download.}
 
-\item{traits}{(Character vector or `NULL`) Trait names (metaTraits
-`trait_name`) to keep. `NULL` (default) keeps every trait found for the
+\item{traits}{(Character vector or \code{NULL}) Trait names (metaTraits
+\code{trait_name}) to keep. \code{NULL} (default) keeps every trait found for the
 matched taxa.}
 
-\item{groups}{(Character vector or `NULL`) If supplied, keep only traits
-whose metaTraits `group_1` category is in this vector (e.g.
-`"Metabolism"`, `"Environmental preferences"`). Applied on top of
-`traits`.}
+\item{groups}{(Character vector or \code{NULL}) If supplied, keep only traits
+whose metaTraits \code{group_1} category is in this vector (e.g.
+\code{"Metabolism"}, \code{"Environmental preferences"}). Applied on top of
+\code{traits}.}
 
-\item{min_consensus_percentage}{(Numeric, default `0`) Drop trait values
-whose `consensus_percentage` is below this threshold (set them to `NA`).}
+\item{min_consensus_percentage}{(Numeric, default \code{0}) Drop trait values
+whose \code{consensus_percentage} is below this threshold (set them to \code{NA}).}
 
-\item{taxonomy}{(Character, default `"gtdb"`) Taxonomy of the summary files.
-Only `"gtdb"` supports name-based joins and is currently implemented.}
+\item{taxonomy}{(Character, default \code{"gtdb"}) Taxonomy of the summary files.
+Only \code{"gtdb"} supports name-based joins and is currently implemented.}
 
-\item{no_predictions}{(Logical, default `FALSE`) If `TRUE`, use the
+\item{no_predictions}{(Logical, default \code{FALSE}) If \code{TRUE}, use the
 culture-based-only summary files (without genome-based predictions).}
 
-\item{col_prefix}{(Character, default `"mt_"`) Prefix applied to all trait
-columns added to the `tax_table`.}
+\item{col_prefix}{(Character, default \code{"mt_"}) Prefix applied to all trait
+columns added to the \code{tax_table}.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an updated
-phyloseq object. If `FALSE`, return a tibble of the augmented `tax_table`.}
+\item{add_to_phyloseq}{(Logical, default \code{TRUE}) If \code{TRUE}, return an updated
+phyloseq object. If \code{FALSE}, return a tibble of the augmented \code{tax_table}.}
 
 \item{cache_dir}{(Character) Directory used to cache the downloaded summary
-files. Defaults to `tools::R_user_dir("taxinfo", "cache")`.}
+files. Defaults to \code{tools::R_user_dir("taxinfo", "cache")}.}
 
-\item{refresh}{(Logical, default `FALSE`) If `TRUE`, re-download the summary
+\item{refresh}{(Logical, default \code{FALSE}) If \code{TRUE}, re-download the summary
 files even if a cached copy exists.}
 
-\item{verbose}{(Logical, default `TRUE`) If `TRUE`, print progress messages.}
+\item{verbose}{(Logical, default \code{TRUE}) If \code{TRUE}, print progress messages.}
 }
 \value{
-Either an updated phyloseq object (when `add_to_phyloseq = TRUE`)
-  or a tibble of the augmented `tax_table`. A `mt_trait_level` column records
-  whether each taxon's traits came from the `"species"` or `"genus"` summary
-  (`NA` when unmatched).
+Either an updated phyloseq object (when \code{add_to_phyloseq = TRUE})
+or a tibble of the augmented \code{tax_table}. A \code{mt_trait_level} column records
+whether each taxon's traits came from the \code{"species"} or \code{"genus"} summary
+(\code{NA} when unmatched).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Augments the `tax_table` slot of a phyloseq object with harmonised microbial
+
+Augments the \code{tax_table} slot of a phyloseq object with harmonised microbial
 phenotypic traits from the metaTraits resource (Podlesny et al. 2026,
-<https://metatraits.embl.de>). metaTraits integrates culture-derived trait
+\url{https://metatraits.embl.de}). metaTraits integrates culture-derived trait
 information (BacDive, BV-BRC, JGI IMG, GOLD) with genome-based predictions
 over GTDB r220, covering more than 140 traits (cell morphology, motility,
 sporulation, oxygen/temperature/pH/salinity preferences, metabolism, ...).
 
 Traits are matched on GTDB taxon names.
-Matching is done species-first: when a taxon's `Species` name is present in
+Matching is done species-first: when a taxon's \code{Species} name is present in
 the species-level summary its traits are used, and any trait missing at the
 species level falls back to the genus-level summary. The (large) summary
 tables are downloaded once and cached in a per-user directory
-(`tools::R_user_dir("taxinfo", "cache")`).
+(\code{tools::R_user_dir("taxinfo", "cache")}).
 }
 \examples{
 \dontrun{
@@ -116,11 +119,11 @@ tib <- tax_metatraits_pq(GlobalPatterns, level = "genus", add_to_phyloseq = FALS
 }
 \references{
 Podlesny et al. (2026). metaTraits: a large-scale integration of
-microbial phenotypic trait information. *Nucleic Acids Research*,
+microbial phenotypic trait information. \emph{Nucleic Acids Research},
 \doi{10.1093/nar/gkaf1241}
 }
 \seealso{
-[tax_faprotax_pq()], [fungal_traits_guilds()], [tax_info_pq()]
+\code{\link[=tax_faprotax_pq]{tax_faprotax_pq()}}, \code{\link[=fungal_traits_guilds]{fungal_traits_guilds()}}, \code{\link[=tax_info_pq]{tax_info_pq()}}
 }
 \author{
 Adrien Taudiere

@@ -7,33 +7,33 @@
 gbif_download(..., sql = NULL, format = "SIMPLE_CSV", verbose = TRUE)
 }
 \arguments{
-\item{...}{Predicates built with [rgbif::pred()], [rgbif::pred_in()], etc.
-Passed to [rgbif::occ_download()]. Ignored when `sql` is supplied.}
+\item{...}{Predicates built with \code{\link[rgbif:pred]{rgbif::pred()}}, \code{\link[rgbif:pred_in]{rgbif::pred_in()}}, etc.
+Passed to \code{\link[rgbif:occ_download]{rgbif::occ_download()}}. Ignored when \code{sql} is supplied.}
 
-\item{sql}{(character, default `NULL`). A SQL query string. When supplied, the
-download is submitted with [rgbif::occ_download_sql()] (server-side filtering
-and `LIMIT`) instead of predicates. The SQL Download API is a gated preview;
+\item{sql}{(character, default \code{NULL}). A SQL query string. When supplied, the
+download is submitted with \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}} (server-side filtering
+and \code{LIMIT}) instead of predicates. The SQL Download API is a gated preview;
 the account must be enabled for it.}
 
-\item{format}{(character, default `"SIMPLE_CSV"`). Download format passed to
-[rgbif::occ_download()]. Ignored when `sql` is supplied.}
+\item{format}{(character, default \code{"SIMPLE_CSV"}). Download format passed to
+\code{\link[rgbif:occ_download]{rgbif::occ_download()}}. Ignored when \code{sql} is supplied.}
 
-\item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). If \code{TRUE}, print progress messages.}
 }
 \value{
 A tibble of imported occurrence records. The download key and DOI are
- attached as `attr(x, "key")` and `attr(x, "doi")` for citation.
+attached as \code{attr(x, "key")} and \code{attr(x, "doi")} for citation.
 }
 \description{
 Internal helper that wraps the full asynchronous GBIF Download API lifecycle
 (submit, wait, get, import, clean up) in a single call. It accepts either a
-set of predicates (forwarded to [rgbif::occ_download()]) or a SQL query (sent
-to [rgbif::occ_download_sql()]). GBIF credentials are required; see
-[check_gbif_credentials()].
+set of predicates (forwarded to \code{\link[rgbif:occ_download]{rgbif::occ_download()}}) or a SQL query (sent
+to \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}}). GBIF credentials are required; see
+\code{\link[=check_gbif_credentials]{check_gbif_credentials()}}.
 }
 \seealso{
-[rgbif::occ_download()], [rgbif::occ_download_sql()],
- [check_gbif_credentials()]
+\code{\link[rgbif:occ_download]{rgbif::occ_download()}}, \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}},
+\code{\link[=check_gbif_credentials]{check_gbif_credentials()}}
 }
 \author{
 Adrien Taudiere

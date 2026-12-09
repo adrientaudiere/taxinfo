@@ -14,51 +14,53 @@ gbif_match_taxa(
 \arguments{
 \item{taxnames}{(character) Names to match.}
 
-\item{checklist}{Checklist spec, see [gbif_checklist_key()].}
+\item{checklist}{Checklist spec, see \code{\link[=gbif_checklist_key]{gbif_checklist_key()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
-A tibble with columns `usageKey`, `canonicalName` and
- `verbatim_name`.
+A tibble with columns \code{usageKey}, \code{canonicalName} and
+\code{verbatim_name}.
 }
 \description{
-Runs [gbif_backbone_checklist()] and keeps, one row per (`usageKey`,
-`canonicalName`, `verbatim_name`):
-- the `EXACT` matches;
-- the `VARIANT` matches (a spelling variant, e.g. *Gautiera citrina* for
-  *Gautieria citrina*), which GBIF only returns as its main match when no
-  other candidate competes: `canonicalName` then holds the name as GBIF
-  spells it, and a message lists every pair (queried name, GBIF name).
-  After [gna_verifier_pq()], these are mostly spelling differences between
-  the GNA data source and the GBIF checklist (e.g. *Gautiera* in TAXREF,
-  *Gautieria* in COL XR). Neither the GBIF confidence nor the edit distance
-  tells such a variant from another species with a close name (*Inocybe
-  umbrosa* for *Inocybe umbrina*: confidence 93, edit distance 2), so no
-  threshold is applied: check the listed pairs;
-- for a name shared by homonyms (same name, different authors), which
-  GBIF matches at their common higher rank, the only accepted homonym when
-  the others are synonyms (see `gbif_higherrank`);
-- the other `HIGHERRANK` matches with `gbif_higherrank = TRUE`.
+Runs \code{\link[=gbif_backbone_checklist]{gbif_backbone_checklist()}} and keeps, one row per (\code{usageKey},
+\code{canonicalName}, \code{verbatim_name}):
+\itemize{
+\item the \code{EXACT} matches;
+\item the \code{VARIANT} matches (a spelling variant, e.g. \emph{Gautiera citrina} for
+\emph{Gautieria citrina}), which GBIF only returns as its main match when no
+other candidate competes: \code{canonicalName} then holds the name as GBIF
+spells it, and a message lists every pair (queried name, GBIF name).
+After \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}, these are mostly spelling differences between
+the GNA data source and the GBIF checklist (e.g. \emph{Gautiera} in TAXREF,
+\emph{Gautieria} in COL XR). Neither the GBIF confidence nor the edit distance
+tells such a variant from another species with a close name (\emph{Inocybe
+umbrosa} for \emph{Inocybe umbrina}: confidence 93, edit distance 2), so no
+threshold is applied: check the listed pairs;
+\item for a name shared by homonyms (same name, different authors), which
+GBIF matches at their common higher rank, the only accepted homonym when
+the others are synonyms (see \code{gbif_higherrank});
+\item the other \code{HIGHERRANK} matches with \code{gbif_higherrank = TRUE}.
+}
 }
 \details{
-When no name matches, GBIF returns neither a `usageKey` nor a
-`canonicalName` column; the result is then a zero-row tibble with these
+When no name matches, GBIF returns neither a \code{usageKey} nor a
+\code{canonicalName} column; the result is then a zero-row tibble with these
 three columns, so callers can rely on them, and a warning alert is shown
 (callers then skip every GBIF occurrence call and return their usual,
 empty output).

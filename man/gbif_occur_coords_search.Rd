@@ -2,7 +2,7 @@
 % Please edit documentation in R/tax_gbif_occur_coords.R
 \name{gbif_occur_coords_search}
 \alias{gbif_occur_coords_search}
-\title{Per-taxon `occ_search` loop for [tax_gbif_occur_coords()]}
+\title{Per-taxon \code{occ_search} loop for \code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}}
 \usage{
 gbif_occur_coords_search(
   gbif_taxa,
@@ -14,31 +14,31 @@ gbif_occur_coords_search(
 )
 }
 \arguments{
-\item{gbif_taxa}{(tibble) Resolved GBIF taxa with `usageKey`, `canonicalName`
-and `verbatim_name`.}
+\item{gbif_taxa}{(tibble) Resolved GBIF taxa with \code{usageKey}, \code{canonicalName}
+and \code{verbatim_name}.}
 
-\item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
-keep per taxon. With `method = "search"` this is a server-side limit; with
+\item{n_occur}{(numeric, default \code{1000}). Maximum number of occurrences to
+keep per taxon. With \code{method = "search"} this is a server-side limit; with
 the download methods it is applied as a local sample after import (a warning
-is issued when a taxon exceeded `n_occur`).}
+is issued when a taxon exceeded \code{n_occur}).}
 
 \item{keep_cols}{(character) Occurrence columns to retain.}
 
-\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
-alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+\item{country}{(character vector, default \code{NULL}). Optional ISO 3166-1
+alpha-2 country codes (e.g. \code{"FR"} or \code{c("FR", "CH")}) used as a
 server-side filter by the three methods.}
 
-\item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). If \code{TRUE}, print progress messages.}
 
-\item{time_to_sleep}{(numeric, default `0.3`). Seconds to pause between
-[rgbif::occ_search()] calls to avoid GBIF rate-limiting. Only used when
-`method = "search"`.}
+\item{time_to_sleep}{(numeric, default \code{0.3}). Seconds to pause between
+\code{\link[rgbif:occ_search]{rgbif::occ_search()}} calls to avoid GBIF rate-limiting. Only used when
+\code{method = "search"}.}
 }
 \value{
-A tibble of occurrences with `taxon_name` and `usageKey`, or `NULL`.
+A tibble of occurrences with \code{taxon_name} and \code{usageKey}, or \code{NULL}.
 }
 \description{
-Per-taxon `occ_search` loop for [tax_gbif_occur_coords()]
+Per-taxon \code{occ_search} loop for \code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}
 }
 \author{
 Adrien Taudiere

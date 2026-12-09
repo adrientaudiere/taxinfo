@@ -27,14 +27,14 @@ tax_occur_check_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.
+\item{physeq}{(optional) phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.
 The phyloseq object containing the taxa to check.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
 \item{taxonomic_rank}{Character. The taxonomic rank to use for the check.
 Default is "currentCanonicalSimple" which corresponds to the cleaned
-scientific names in the phyloseq object if [gna_verifier_pq()] was used with
+scientific names in the phyloseq object if \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} was used with
 default parameter.}
 
 \item{longitude}{Numeric. Longitude of the test point in decimal degrees.}
@@ -46,84 +46,87 @@ default parameter.}
 \item{n_occur}{Numeric. Maximum number of occurrences to retrieve from GBIF
 for each taxon (default: 1000).}
 
-\item{method}{(character, default `"download"`). How occurrences are fetched.
-`"download"` issues a single [rgbif::occ_download()] for all taxa around the
-point (**requires GBIF credentials**); `"search"` uses a per-taxon
-[rgbif::occ_search()] loop. See [tax_occur_check()].}
+\item{method}{(character, default \code{"download"}). How occurrences are fetched.
+\code{"download"} issues a single \code{\link[rgbif:occ_download]{rgbif::occ_download()}} for all taxa around the
+point (\strong{requires GBIF credentials}); \code{"search"} uses a per-taxon
+\code{\link[rgbif:occ_search]{rgbif::occ_search()}} loop. See \code{\link[=tax_occur_check]{tax_occur_check()}}.}
 
 \item{circle_form}{(Logical, default: TRUE). Whether to use a circular search
 area. If FALSE, a square bounding box is used.}
 
 \item{clean_coord}{(Logical, default: TRUE). Whether to clean coordinates
-using `CoordinateCleaner`.}
+using \code{CoordinateCleaner}.}
 
 \item{clean_coord_verbose}{(Logical, default: FALSE). Whether to print
-messages from `CoordinateCleaner`.}
+messages from \code{CoordinateCleaner}.}
 
 \item{add_to_phyloseq}{(Logical, default TRUE when physeq is provided, FALSE when taxnames is provided).
 Whether to add the results as new columns in the phyloseq object's tax_table. If TRUE, the results will be
 appended to the tax_table with appropriate column names.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{verbose}{(Logical, default: TRUE). Whether to print progress messages.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
 Either a data frame (if add_to_phyloseq = FALSE) or a new phyloseq
 object (if add_to_phyloseq = TRUE).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 This function performs a species range check for taxa contained
-  in a phyloseq object. The result can optionally be added to the phyloseq
-  object's tax_table as new columns.
+in a phyloseq object. The result can optionally be added to the phyloseq
+object's tax_table as new columns.
 }
 \section{Coordinate cleaning}{
 
-With `clean_coord = TRUE`, the occurrences are converted to a plain data
-frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+With \code{clean_coord = TRUE}, the occurrences are converted to a plain data
+frame before they are passed to \code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}}.
 Given a tibble that holds several species, the outlier test of
 CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
 species, then removes the flagged row numbers from the whole table. The
 outliers of one species are thus removed from another one: the result
 depends on the order of the rows, and a taxon with few records can lose all
 of them when it is queried along with a taxon with many records. Results
-obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+obtained with \code{clean_coord = TRUE} and an earlier version of taxinfo may be
 affected, e.g. a number of occurrences that decreases when the search
 radius increases.
 }
@@ -173,7 +176,7 @@ subset_taxa_pq(data_fungi_mini_cleanNames_range_verif, cond_count_sup_0) |>
 }
 }
 \seealso{
-[tax_occur_check()], [tax_occur_multi_check_pq()]
+\code{\link[=tax_occur_check]{tax_occur_check()}}, \code{\link[=tax_occur_multi_check_pq]{tax_occur_multi_check_pq()}}
 }
 \author{
 Adrien Taudiere

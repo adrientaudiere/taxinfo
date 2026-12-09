@@ -7,8 +7,8 @@
 gbif_checklist_key(checklist = NULL)
 }
 \arguments{
-\item{checklist}{`NULL` (use the `taxinfo.gbif_checklist` option, falling
-back to [gbif_ambient_checklist()]), `"colxr"`, `"backbone"`, or a raw
+\item{checklist}{\code{NULL} (use the \code{taxinfo.gbif_checklist} option, falling
+back to \code{\link[=gbif_ambient_checklist]{gbif_ambient_checklist()}}), \code{"colxr"}, \code{"backbone"}, or a raw
 GBIF dataset UUID (passed through unchanged).}
 }
 \value{

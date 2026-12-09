@@ -23,7 +23,7 @@ tax_gbif_alt(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -34,145 +34,162 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 \item{add_to_phyloseq}{(logical, default TRUE when physeq is provided, FALSE when taxnames is provided)
 If TRUE, add new column(s) in the tax_table of the phyloseq object.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{method}{(character, default "gbif") Method to retrieve elevation data:
-- "gbif": Use GBIF's Download API with `pred_notnull("elevation")` to retrieve
-  only records with elevation data. This is the recommended approach by GBIF
-  for research. **Requires GBIF credentials** (see Details).
-- "elevatr": Compute elevation from GPS coordinates using AWS Terrain Tiles.
-  Requires the `elevatr` and `rnaturalearth` packages.}
+\itemize{
+\item "gbif": Use GBIF's Download API with \code{pred_notnull("elevation")} to retrieve
+only records with elevation data. This is the recommended approach by GBIF
+for research. \strong{Requires GBIF credentials} (see Details).
+\item "elevatr": Compute elevation from GPS coordinates using AWS Terrain Tiles.
+Requires the \code{elevatr} and \code{rnaturalearth} packages.
+}}
 
 \item{elev_zoom}{(numeric, default 5) Zoom level for AWS Terrain Tiles.
-Only used when `method = "elevatr"`. Higher values give finer resolution
-but are slower. Range: 1-14. See [elevatr::get_elev_point()] for details.}
+Only used when \code{method = "elevatr"}. Higher values give finer resolution
+but are slower. Range: 1-14. See \code{\link[elevatr:get_elev_point]{elevatr::get_elev_point()}} for details.}
 
 \item{n_coor_alt}{(int, default NULL) Number of occurrences used per taxon.
-- With `method = "gbif"`, the occurrences are sampled after the download;
-  `NULL` uses all of them.
-- With `method = "elevatr"`, it is the limit of the GBIF search: `NULL`
-  stands for 1000, and at most `n_coor_alt` occurrences per taxon are
-  fetched (about one second per 100 occurrences, before the elevation
-  lookup). These are the first
-  records returned by GBIF, not a random sample. `Inf` fetches every
-  occurrence through the Download API instead, which requires GBIF
-  credentials and takes several minutes for a widespread taxon.}
+\itemize{
+\item With \code{method = "gbif"}, the occurrences are sampled after the download;
+\code{NULL} uses all of them.
+\item With \code{method = "elevatr"}, it is the limit of the GBIF search: \code{NULL}
+stands for 1000, and at most \code{n_coor_alt} occurrences per taxon are
+fetched (about one second per 100 occurrences, before the elevation
+lookup). These are the first
+records returned by GBIF, not a random sample. \code{Inf} fetches every
+occurrence through the Download API instead, which requires GBIF
+credentials and takes several minutes for a widespread taxon.
+}}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
 \item{return_raw}{(logical, default FALSE) If TRUE, return the elevation of
-each GBIF occurrence used, as a long tibble with columns `canonicalName`
-and `elevation` (one row per occurrence), instead of the per-taxon
-statistics. `add_to_phyloseq` is then ignored. This is the input expected
-by [plot_tax_alt_pq()].}
+each GBIF occurrence used, as a long tibble with columns \code{canonicalName}
+and \code{elevation} (one row per occurrence), instead of the per-taxon
+statistics. \code{add_to_phyloseq} is then ignored. This is the input expected
+by \code{\link[=plot_tax_alt_pq]{plot_tax_alt_pq()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
- object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
- The returned data includes: altitude_min, altitude_max, altitude_q05,
- altitude_q50, altitude_q95, altitude_mean, altitude_sd, altitude_n_records,
- and canonicalName. When `method = "elevatr"`, also includes altitude_n_ocean
- (number of points detected in ocean). The column `canonicalName` holds the
- submitted name, which can differ from the name GBIF matched (a name
- matched at a higher rank, for example).
- If `return_raw = TRUE`, a long tibble of occurrence elevations.
+object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+The returned data includes: altitude_min, altitude_max, altitude_q05,
+altitude_q50, altitude_q95, altitude_mean, altitude_sd, altitude_n_records,
+and canonicalName. When \code{method = "elevatr"}, also includes altitude_n_ocean
+(number of points detected in ocean). The column \code{canonicalName} holds the
+submitted name, which can differ from the name GBIF matched (a name
+matched at a higher rank, for example).
+If \code{return_raw = TRUE}, a long tibble of occurrence elevations.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Retrieve altitude/elevation statistics (minimum, maximum, 5%, 50%, 95% quantiles,
+
+Retrieve altitude/elevation statistics (minimum, maximum, 5\%, 50\%, 95\% quantiles,
 mean and standard deviation) for taxa from GBIF occurrence data.
 
 Two methods are available:
-- **"gbif"** (default): Uses GBIF's Download API (`occ_download()`) to retrieve
-  occurrence records with non-null elevation values. This is the recommended
-  approach by GBIF for research purposes. **Requires GBIF credentials.**
-- **"elevatr"**: Computes elevation from GPS coordinates retrieved from GBIF
-  using AWS Terrain Tiles via the `elevatr` package. By default, the
-  coordinates come from a direct GBIF search capped at `n_coor_alt`
-  occurrences per taxon, which needs no GBIF credentials.
-  This provides more complete coverage for occurrences that lack elevation
-  data but requires the `elevatr` and `rnaturalearth` packages.
+\itemize{
+\item \strong{"gbif"} (default): Uses GBIF's Download API (\code{occ_download()}) to retrieve
+occurrence records with non-null elevation values. This is the recommended
+approach by GBIF for research purposes. \strong{Requires GBIF credentials.}
+\item \strong{"elevatr"}: Computes elevation from GPS coordinates retrieved from GBIF
+using AWS Terrain Tiles via the \code{elevatr} package. By default, the
+coordinates come from a direct GBIF search capped at \code{n_coor_alt}
+occurrences per taxon, which needs no GBIF credentials.
+This provides more complete coverage for occurrences that lack elevation
+data but requires the \code{elevatr} and \code{rnaturalearth} packages.
+}
 }
 \details{
-## Method "gbif" (default)
+\subsection{Method "gbif" (default)}{
 
-This method uses GBIF's Download API via `rgbif::occ_download()` with the
+This method uses GBIF's Download API via \code{rgbif::occ_download()} with the
 following predicates:
-- `pred_in("taxonKey", gbif_taxon_keys)` - Filter by taxon keys
-- `pred("hasCoordinate", TRUE)` - Only records with coordinates
-- `pred("hasGeospatialIssue", FALSE)` - Exclude records with geospatial issues
-- `pred_notnull("elevation")` - Only records with elevation data
+\itemize{
+\item \code{pred_in("taxonKey", gbif_taxon_keys)} - Filter by taxon keys
+\item \code{pred("hasCoordinate", TRUE)} - Only records with coordinates
+\item \code{pred("hasGeospatialIssue", FALSE)} - Exclude records with geospatial issues
+\item \code{pred_notnull("elevation")} - Only records with elevation data
+}
 
 This is the recommended approach by GBIF for research purposes as it provides
 citable downloads with DOIs.
 
-**GBIF credentials are required.** You must:
-1. Register at <https://www.gbif.org/user/register>
-2. Store credentials in your `.Renviron` file:
-   - `GBIF_USER=your_username`
-   - `GBIF_PWD=your_password`
-   - `GBIF_EMAIL=your_email`
-3. See <https://docs.ropensci.org/rgbif/reference/occ_download.html> for more details.
+\strong{GBIF credentials are required.} You must:
+\enumerate{
+\item Register at \url{https://www.gbif.org/user/register}
+\item Store credentials in your \code{.Renviron} file:
+\itemize{
+\item \code{GBIF_USER=your_username}
+\item \code{GBIF_PWD=your_password}
+\item \code{GBIF_EMAIL=your_email}
+}
+\item See \url{https://docs.ropensci.org/rgbif/reference/occ_download.html} for more details.
+}
 
 Note: Downloads are asynchronous and may take some time to complete.
+}
 
-## Method "elevatr"
+\subsection{Method "elevatr"}{
 
 This method retrieves GPS coordinates from GBIF occurrence records and computes
-elevation using AWS Terrain Tiles via the `elevatr` package. This provides more
+elevation using AWS Terrain Tiles via the \code{elevatr} package. This provides more
 complete coverage than relying on GBIF's elevation field.
 
-The coordinates come from [rgbif::occ_search()], capped at `n_coor_alt`
+The coordinates come from \code{\link[rgbif:occ_search]{rgbif::occ_search()}}, capped at \code{n_coor_alt}
 occurrences per taxon (1000 by default), so no GBIF credentials are needed.
 The first records returned by GBIF are not a random sample of the range of
-a taxon: for a result based on every occurrence, use `n_coor_alt = Inf`
-(Download API) or `method = "gbif"`.
+a taxon: for a result based on every occurrence, use \code{n_coor_alt = Inf}
+(Download API) or \code{method = "gbif"}.
 
 The elevation lookup downloads the terrain tiles covering the extent of the
-occurrences: for a taxon with a worldwide range and `elev_zoom = 5`, it
-takes about a minute and a half, almost whatever `n_coor_alt`.
+occurrences: for a taxon with a worldwide range and \code{elev_zoom = 5}, it
+takes about a minute and a half, almost whatever \code{n_coor_alt}.
 
-Ocean points are detected using land boundaries from `rnaturalearth` and
-are reported in the `altitude_n_ocean` column. A warning is issued if
+Ocean points are detected using land boundaries from \code{rnaturalearth} and
+are reported in the \code{altitude_n_ocean} column. A warning is issued if
 ocean points are detected for a taxon.
 
-Please cite `rgbif` package. When using method "elevatr", also cite `elevatr`
-and `rnaturalearth` packages.
+Please cite \code{rgbif} package. When using method "elevatr", also cite \code{elevatr}
+and \code{rnaturalearth} packages.
+}
 }
 \examples{
 \dontrun{
@@ -228,7 +245,7 @@ data_fungi_mini_with_alt@tax_table |>
 }
 }
 \seealso{
-[rgbif::occ_download()], [elevatr::get_elev_point()], [tax_gbif_occur_pq()], [plot_tax_gbif_pq()], [plot_tax_alt_pq()]
+\code{\link[rgbif:occ_download]{rgbif::occ_download()}}, \code{\link[elevatr:get_elev_point]{elevatr::get_elev_point()}}, \code{\link[=tax_gbif_occur_pq]{tax_gbif_occur_pq()}}, \code{\link[=plot_tax_gbif_pq]{plot_tax_gbif_pq()}}, \code{\link[=plot_tax_alt_pq]{plot_tax_alt_pq()}}
 }
 \author{
 Adrien Taudiere

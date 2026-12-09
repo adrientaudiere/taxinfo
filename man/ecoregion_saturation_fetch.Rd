@@ -22,18 +22,18 @@ ecoregion_saturation_fetch(
 )
 }
 \arguments{
-\item{taxnames}{(character) Query names. Ignored when `gbif_taxa` is
+\item{taxnames}{(character) Query names. Ignored when \code{gbif_taxa} is
 supplied.}
 
-\item{gbif_taxa}{(tibble or `NULL`) Resolved GBIF taxa with columns
-`usageKey` and `verbatim_name` (as returned by
-[rgbif::name_backbone_checklist()]). When `NULL`, `taxnames` are resolved
+\item{gbif_taxa}{(tibble or \code{NULL}) Resolved GBIF taxa with columns
+\code{usageKey} and \code{verbatim_name} (as returned by
+\code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}). When \code{NULL}, \code{taxnames} are resolved
 through the GBIF backbone (network).}
 
 \item{n_occur}{(numeric) Hard cap on the number of occurrences fetched per
 taxon.}
 
-\item{batch_size}{(numeric) Page size of each `fetch_page` call.}
+\item{batch_size}{(numeric) Page size of each \code{fetch_page} call.}
 
 \item{min_points}{(numeric) Minimum number of points fetched per taxon
 before the saturation rule may fire.}
@@ -41,47 +41,46 @@ before the saturation rule may fire.}
 \item{patience}{(numeric) Consecutive batches without a new ecoregion
 tolerated before stopping.}
 
-\item{clean_coord}{(logical) If `TRUE`, run
-[CoordinateCleaner::clean_coordinates()] on the result.}
+\item{clean_coord}{(logical) If \code{TRUE}, run
+\code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}} on the result.}
 
 \item{time_to_sleep}{(numeric) Courtesy delay between GBIF calls (used by
-the default `fetch_page`).}
+the default \code{fetch_page}).}
 
 \item{verbose}{(logical) Progress messages.}
 
-\item{fetch_page}{(function or `NULL`) `function(taxon_key, limit, start)`
-returning one page of occurrences. Defaults to [gbif_occ_search_page()].}
+\item{fetch_page}{(function or \code{NULL}) \verb{function(taxon_key, limit, start)}
+returning one page of occurrences. Defaults to \code{\link[=gbif_occ_search_page]{gbif_occ_search_page()}}.}
 
-\item{key_fun}{(function or `NULL`) `function(batch)` returning the
+\item{key_fun}{(function or \code{NULL}) \verb{function(batch)} returning the
 grouping keys (ecoregion names) of one batch of points. Defaults to a
-WWF/TNC lookup through [points_to_ecoregions()].}
+WWF/TNC lookup through \code{\link[=points_to_ecoregions]{points_to_ecoregions()}}.}
 
-\item{country}{(character or `NULL`) ISO 3166-1 alpha-2 country codes used
-as a server-side filter by the default `fetch_page`.}
+\item{country}{(character or \code{NULL}) ISO 3166-1 alpha-2 country codes used
+as a server-side filter by the default \code{fetch_page}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
-A tibble of occurrences with `taxon_name` and `usageKey`, with
- `attr(, "missing_taxa")` (query names without any occurrence) and
- `attr(, "saturation")` (one row per fetched taxon: `taxon_name`,
- `n_points`, `n_ecoregions`, `n_batches`, `status` in `c("saturated",
- "exhausted", "cap")`).
+A tibble of occurrences with \code{taxon_name} and \code{usageKey}, with
+\code{attr(, "missing_taxa")} (query names without any occurrence) and
+\code{attr(, "saturation")} (one row per fetched taxon: \code{taxon_name},
+\code{n_points}, \code{n_ecoregions}, \code{n_batches}, \code{status} in \code{c("saturated", "exhausted", "cap")}).
 }
 \description{
 Fetch GBIF occurrences per taxon until its ecoregion set saturates

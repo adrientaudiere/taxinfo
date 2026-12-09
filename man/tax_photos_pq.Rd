@@ -31,7 +31,7 @@ tax_photos_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -48,27 +48,27 @@ will be downloaded. Only used if both add_to_phyloseq and gallery are FALSE.}
 If TRUE, a new phyloseq object is returned with a new column containing the URL
 (entitled with the parameter col_name_url) in the tax_table.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{checklist}{(Character, default `"backbone"`) The GBIF checklist used
-to resolve names with `source = "gbif"`. Only `"backbone"` (legacy GBIF
-Backbone Taxonomy) is supported: [rgbif::name_usage()] is a
+\item{checklist}{(Character, default \code{"backbone"}) The GBIF checklist used
+to resolve names with \code{source = "gbif"}. Only \code{"backbone"} (legacy GBIF
+Backbone Taxonomy) is supported: \code{\link[rgbif:name_usage]{rgbif::name_usage()}} is a
 GBIF-Backbone API that cannot resolve the keys of another checklist, so
-the function stops with `"colxr"` (Catalogue of Life Extended Release).
+the function stops with \code{"colxr"} (Catalogue of Life Extended Release).
 The argument is kept for consistency with the other GBIF functions. See
-[gbif_key_to_col()] for the rgbif 3.9.0 checklist migration.}
+\code{\link[=gbif_key_to_col]{gbif_key_to_col()}} for the rgbif 3.9.0 checklist migration.}
 
 \item{gallery}{(logical, default FALSE) If TRUE, a html gallery is
-created using [htmltools::browsable()].}
+created using \code{\link[htmltools:browsable]{htmltools::browsable()}}.}
 
 \item{overwrite_folder}{(logical, default FALSE) If TRUE, the folder
 specified in the parameter folder_name will be deleted if it already exists.}
@@ -79,8 +79,8 @@ tax_table}
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
 \item{caption_valign}{(character, default "bottom")
-Vertical alignment of the caption in the gallery. Either `"bottom"` or
-`"top"`.}
+Vertical alignment of the caption in the gallery. Either \code{"bottom"} or
+\code{"top"}.}
 
 \item{caption_font_size}{(int) Size of the caption font in the gallery.}
 
@@ -93,50 +93,55 @@ and samples).}
 
 \item{img_width}{(character, default "200px") Width of images in the gallery.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 
 \item{...}{Unused, kept for backward compatibility.}
 }
 \value{
 There is three behavior.(i) If add_to_phyloseq = TRUE, a new
- phyloseq object is returned with a new column (called with the parameter
- col_name_url) in the tax_table containing the URL; the gallery is printed
- as a side-effect if `gallery = TRUE`. (ii) If add_to_phyloseq = FALSE and
- gallery = TRUE, the HTML gallery is returned. (iii) If both gallery = FALSE
- and add_to_phyloseq = FALSE, photos are downloaded in a folder
- (folder_name parameter) and the list of url are returned in the form of
- a tibble.
+phyloseq object is returned with a new column (called with the parameter
+col_name_url) in the tax_table containing the URL; the gallery is printed
+as a side-effect if \code{gallery = TRUE}. (ii) If add_to_phyloseq = FALSE and
+gallery = TRUE, the HTML gallery is returned. (iii) If both gallery = FALSE
+and add_to_phyloseq = FALSE, photos are downloaded in a folder
+(folder_name parameter) and the list of url are returned in the form of
+a tibble.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
+
+Find photos of taxa from GBIF or Wikitaxa.
 }
 \details{
 There is three behavior. See the returns section. Gbif source is quicker
- than wikitaxa source. Note that for the moment the function only return
- one photo per species.
+than wikitaxa source. Note that for the moment the function only return
+one photo per species.
 }
 \examples{
 \dontrun{

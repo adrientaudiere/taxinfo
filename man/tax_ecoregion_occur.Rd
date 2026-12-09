@@ -25,117 +25,119 @@ tax_ecoregion_occur(
 \arguments{
 \item{taxnames}{(character vector) Scientific names of the taxa to query.}
 
-\item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
-keep per taxon. With `method = "search"` this is a server-side limit; with
+\item{n_occur}{(numeric, default \code{1000}). Maximum number of occurrences to
+keep per taxon. With \code{method = "search"} this is a server-side limit; with
 the download methods it is applied as a local sample after import (a warning
-is issued when a taxon exceeded `n_occur`).}
+is issued when a taxon exceeded \code{n_occur}).}
 
-\item{method}{(character, default `"search"`). How GBIF occurrences are
-fetched, passed to [tax_gbif_occur_coords()]. The default `"search"` needs
-no credentials, but **prefer `"download"` (or `"download_sql"`) whenever
-GBIF credentials are available**: a single download request for all taxa
+\item{method}{(character, default \code{"search"}). How GBIF occurrences are
+fetched, passed to \code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}. The default \code{"search"} needs
+no credentials, but \strong{prefer \code{"download"} (or \code{"download_sql"}) whenever
+GBIF credentials are available}: a single download request for all taxa
 is much lighter for the GBIF infrastructure than repeated searches, and
-`n_occur` is then a random sample of all the records.
-With `"search"`, the `n_occur` records are the first ones returned by GBIF,
-**not a random sample**: they can come from a few datasets and countries
-(e.g. the first 300 records of *Amanita muscaria* are from the United
+\code{n_occur} is then a random sample of all the records.
+With \code{"search"}, the \code{n_occur} records are the first ones returned by GBIF,
+\strong{not a random sample}: they can come from a few datasets and countries
+(e.g. the first 300 records of \emph{Amanita muscaria} are from the United
 States, New Zealand and Portugal), so an ecoregion where a widespread
 taxon does occur can be missing from the result.}
 
-\item{min_nb_occur}{(numeric, default `0`). Keep only (taxon, ecoregion)
+\item{min_nb_occur}{(numeric, default \code{0}). Keep only (taxon, ecoregion)
 pairs with at least this many occurrences.}
 
-\item{min_proportion}{(numeric, default `0`). Keep only (taxon, ecoregion)
-pairs whose share of the taxon's total occurrences is `>= min_proportion`
-(a number in `[0, 1]`). Combined with `min_nb_occur` via AND.}
+\item{min_proportion}{(numeric, default \code{0}). Keep only (taxon, ecoregion)
+pairs whose share of the taxon's total occurrences is \verb{>= min_proportion}
+(a number in \verb{[0, 1]}). Combined with \code{min_nb_occur} via AND.}
 
-\item{clean_coord}{(logical, default `FALSE`). If `TRUE`, run
-[CoordinateCleaner::clean_coordinates()] on the result (requires the
-`CoordinateCleaner` package).}
+\item{clean_coord}{(logical, default \code{FALSE}). If \code{TRUE}, run
+\code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}} on the result (requires the
+\code{CoordinateCleaner} package).}
 
-\item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). If \code{TRUE}, print progress messages.}
 
-\item{time_to_sleep}{(numeric, default `0.3`). Seconds to pause between
-[rgbif::occ_search()] calls to avoid GBIF rate-limiting. Only used when
-`method = "search"`.}
+\item{time_to_sleep}{(numeric, default \code{0.3}). Seconds to pause between
+\code{\link[rgbif:occ_search]{rgbif::occ_search()}} calls to avoid GBIF rate-limiting. Only used when
+\code{method = "search"}.}
 
-\item{saturation}{(logical, default `FALSE`). If `TRUE` (and
-`method = "search"`), occurrences are fetched in batches of `batch_size`
+\item{saturation}{(logical, default \code{FALSE}). If \code{TRUE} (and
+\code{method = "search"}), occurrences are fetched in batches of \code{batch_size}
 and fetching stops as soon as the taxon's ecoregion set has stopped
-growing for `patience` consecutive batches (and at least `min_points`
+growing for \code{patience} consecutive batches (and at least \code{min_points}
 points were fetched). This directly minimises the number of GBIF points
 needed per taxon: once the ecoregion set is stable, the remaining GBIF
 records cannot change the profile and are not downloaded. Use
-`saturation = FALSE` to always fetch the full `n_occur` budget. Ignored
+\code{saturation = FALSE} to always fetch the full \code{n_occur} budget. Ignored
 with the download methods (a GBIF download is a single one-shot request).
-The per-taxon fetch summary is the `"saturation"` attribute of the long
-tibble built by [tax_ecoregion_occur()]: `attr(result, "saturation")`
-for [tax_ecoregion_occur()] and for [tax_ecoregion_occur_pq()] with
-`add_to_phyloseq = FALSE`, and `attr(result$taxon_ecoregions,
-"saturation")` for [tax_check_ecoregion()]. It is not returned when
-[tax_ecoregion_occur_pq()] outputs a phyloseq object
-(`add_to_phyloseq = TRUE`).}
+The per-taxon fetch summary is the \code{"saturation"} attribute of the long
+tibble built by \code{\link[=tax_ecoregion_occur]{tax_ecoregion_occur()}}: \code{attr(result, "saturation")}
+for \code{\link[=tax_ecoregion_occur]{tax_ecoregion_occur()}} and for \code{\link[=tax_ecoregion_occur_pq]{tax_ecoregion_occur_pq()}} with
+\code{add_to_phyloseq = FALSE}, and \code{attr(result$taxon_ecoregions, "saturation")} for \code{\link[=tax_check_ecoregion]{tax_check_ecoregion()}}. It is not returned when
+\code{\link[=tax_ecoregion_occur_pq]{tax_ecoregion_occur_pq()}} outputs a phyloseq object
+(\code{add_to_phyloseq = TRUE}).}
 
-\item{batch_size}{(numeric, default `250`). Page size of each GBIF fetch
-when `saturation = TRUE`.}
+\item{batch_size}{(numeric, default \code{250}). Page size of each GBIF fetch
+when \code{saturation = TRUE}.}
 
-\item{min_points}{(numeric, default `100`). Minimum number of points
+\item{min_points}{(numeric, default \code{100}). Minimum number of points
 fetched per taxon before the saturation rule is allowed to fire.}
 
-\item{patience}{(numeric, default `2`). Number of consecutive batches
+\item{patience}{(numeric, default \code{2}). Number of consecutive batches
 without a new ecoregion tolerated before fetching stops.}
 
-\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
-alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+\item{country}{(character vector, default \code{NULL}). Optional ISO 3166-1
+alpha-2 country codes (e.g. \code{"FR"} or \code{c("FR", "CH")}) used as a
 server-side filter by the three methods.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
-A tibble with columns `taxon_name`, `ECO_NAME`, `biome`, `realm`,
- `n_occur`, `prop_occur`. Taxa with zero retrievable occurrences appear
- once with `NA` in the ecoregion columns and `n_occur = 0L`, so downstream
- joins do not silently drop them. When the saturation early-stop ran,
- `attr(result, "saturation")` holds one row per fetched taxon
- (`taxon_name`, `n_points`, `n_ecoregions`, `n_batches`, `status`).
+A tibble with columns \code{taxon_name}, \code{ECO_NAME}, \code{biome}, \code{realm},
+\code{n_occur}, \code{prop_occur}. Taxa with zero retrievable occurrences appear
+once with \code{NA} in the ecoregion columns and \code{n_occur = 0L}, so downstream
+joins do not silently drop them. When the saturation early-stop ran,
+\code{attr(result, "saturation")} holds one row per fetched taxon
+(\code{taxon_name}, \code{n_points}, \code{n_ecoregions}, \code{n_batches}, \code{status}).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-For each name in `taxnames`, retrieves GBIF occurrence coordinates
-([tax_gbif_occur_coords()]), maps them to WWF/TNC terrestrial ecoregions in
+
+For each name in \code{taxnames}, retrieves GBIF occurrence coordinates
+(\code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}), maps them to WWF/TNC terrestrial ecoregions in
 a single spatial join and returns a long tibble with the number and the
 proportion of occurrences per (taxon, ecoregion). Use
-[tax_ecoregion_occur_pq()] for the phyloseq wrapper, and
-[tax_check_ecoregion()] to compare the profile to specific GPS points.
+\code{\link[=tax_ecoregion_occur_pq]{tax_ecoregion_occur_pq()}} for the phyloseq wrapper, and
+\code{\link[=tax_check_ecoregion]{tax_check_ecoregion()}} to compare the profile to specific GPS points.
 }
 \section{Coordinate cleaning}{
 
-With `clean_coord = TRUE`, the occurrences are converted to a plain data
-frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+With \code{clean_coord = TRUE}, the occurrences are converted to a plain data
+frame before they are passed to \code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}}.
 Given a tibble that holds several species, the outlier test of
 CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
 species, then removes the flagged row numbers from the whole table. The
 outliers of one species are thus removed from another one: the result
 depends on the order of the rows, and a taxon with few records can lose all
 of them when it is queried along with a taxon with many records. Results
-obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+obtained with \code{clean_coord = TRUE} and an earlier version of taxinfo may be
 affected, e.g. a number of occurrences that decreases when the search
 radius increases.
 }
@@ -149,8 +151,8 @@ tax_ecoregion_occur(
 }
 }
 \seealso{
-[tax_gbif_occur_coords()], [tax_check_ecoregion()],
- [tax_ecoregion_occur_pq()]
+\code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}, \code{\link[=tax_check_ecoregion]{tax_check_ecoregion()}},
+\code{\link[=tax_ecoregion_occur_pq]{tax_ecoregion_occur_pq()}}
 }
 \author{
 Adrien Taudiere

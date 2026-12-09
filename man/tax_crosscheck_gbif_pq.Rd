@@ -15,54 +15,57 @@ tax_crosscheck_gbif_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or
-`taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or
+\code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
 \item{taxonomic_rank}{Character vector. The column(s) in the
-`@tax_table` slot used to construct taxon names when `physeq` is
-provided. Default `c("Genus", "Species")`.}
+\verb{@tax_table} slot used to construct taxon names when \code{physeq} is
+provided. Default \code{c("Genus", "Species")}.}
 
 \item{data_sources}{Integer or character vector passed to
-[taxize::gna_verifier()]. Default `11` (GBIF Backbone Taxonomy).
-Use `c(1, 11)` to also include Catalogue of Life, for example.}
+\code{\link[taxize:gna_verifier]{taxize::gna_verifier()}}. Default \code{11} (GBIF Backbone Taxonomy).
+Use \code{c(1, 11)} to also include Catalogue of Life, for example.}
 
-\item{plot}{(logical, default `TRUE`). If `TRUE` and
+\item{plot}{(logical, default \code{TRUE}). If \code{TRUE} and
 \pkg{ggVennDiagram} is installed, a Venn diagram of the two sets
 of matched canonical names is included in the returned list.}
 
-\item{verbose}{(logical, default `TRUE`). Print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). Print progress messages.}
 
-\item{...}{Additional arguments passed to [gna_verifier_pq()].}
+\item{...}{Additional arguments passed to \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}.}
 }
 \value{
 A list with the following elements:
-  \itemize{
-    \item \code{gna_results}: tibble returned by [gna_verifier_pq()]
-      (with `add_to_phyloseq = FALSE`).
-    \item \code{backbone_results}: tibble returned by
-      [rgbif::name_backbone_checklist()].
-    \item \code{comparison}: data.frame with one row per submitted
-      taxon, columns for the canonical name from each source, and a
-      \code{status} column (\code{"match"}, \code{"mismatch"},
-      \code{"gna_only"}, \code{"backbone_only"}, or \code{"both_na"}).
-    \item \code{summary}: named numeric vector with counts of each
-      status category.
-    \item \code{venn_plot}: (optional) a \pkg{ggVennDiagram} object
-      comparing the two sets of matched canonical names.
-  }
+\itemize{
+\item \code{gna_results}: tibble returned by \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}
+(with \code{add_to_phyloseq = FALSE}).
+\item \code{backbone_results}: tibble returned by
+\code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}.
+\item \code{comparison}: data.frame with one row per submitted
+taxon, columns for the canonical name from each source, and a
+\code{status} column (\code{"match"}, \code{"mismatch"},
+\code{"gna_only"}, \code{"backbone_only"}, or \code{"both_na"}).
+\item \code{summary}: named numeric vector with counts of each
+status category.
+\item \code{venn_plot}: (optional) a \pkg{ggVennDiagram} object
+comparing the two sets of matched canonical names.
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Compares name-verification results from two independent sources:
 \itemize{
-  \item \strong{GNA Verifier} (via [taxize::gna_verifier()]) with
-    `data_sources = 11` (GBIF Backbone Taxonomy)
-  \item \strong{rgbif backbone} (via [rgbif::name_backbone_checklist()],
-    on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
+\item \strong{GNA Verifier} (via \code{\link[taxize:gna_verifier]{taxize::gna_verifier()}}) with
+\code{data_sources = 11} (GBIF Backbone Taxonomy)
+\item \strong{rgbif backbone} (via \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}},
+on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 }
 
 Because the two services use different matching algorithms and update
@@ -90,7 +93,7 @@ res2$summary
 }
 }
 \seealso{
-[gna_verifier_pq()], [rgbif::name_backbone_checklist()]
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}}, \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}
 }
 \author{
 Adrien Taudière

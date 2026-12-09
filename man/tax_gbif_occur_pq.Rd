@@ -22,7 +22,7 @@ tax_gbif_occur_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -33,15 +33,15 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 \item{add_to_phyloseq}{(logical, default TRUE when physeq is provided, FALSE when taxnames is provided)
 If TRUE, add new column(s) in the tax_table of the phyloseq object.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{by_country}{(logical, default FALSE) If TRUE, the number of occurrences
@@ -56,44 +56,47 @@ is computed by years}
 rgbif::occ_search(). Useful to avoid to be blocked by GBIF. Try to increase
 this value if you are blocked by the error "To download GBIF occurrence data in bulk, please request..."}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
- object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
+object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-A wrapper of [rgbif::occ_search()] function to get the number of occurrences.
+
+A wrapper of \code{\link[rgbif:occ_search]{rgbif::occ_search()}} function to get the number of occurrences.
 Optionally, the number of occurrences can be obtained by years or by country.
 }
 \details{
 This function is mainly a wrapper of the work of others.
- Please cite `rgbif` package.
+Please cite \code{rgbif} package.
 }
 \examples{
 \dontrun{
@@ -119,7 +122,7 @@ ggplot(
 }
 }
 \seealso{
-[rgbif::occ_search()], [plot_tax_gbif_pq()], [tax_occur_check_pq()]
+\code{\link[rgbif:occ_search]{rgbif::occ_search()}}, \code{\link[=plot_tax_gbif_pq]{plot_tax_gbif_pq()}}, \code{\link[=tax_occur_check_pq]{tax_occur_check_pq()}}
 }
 \author{
 Adrien Taudiere

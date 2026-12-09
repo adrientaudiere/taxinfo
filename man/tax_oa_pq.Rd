@@ -21,7 +21,7 @@ tax_oa_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames`
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames}
 must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
@@ -32,10 +32,10 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 
 \item{count_only}{(Logical, default FALSE) If
 TRUE, only the number of works on a given taxa is return, leading to a
-faster call to `openalexR::oa_fetch()`. Note that if count_only is set to TRUE
+faster call to \code{openalexR::oa_fetch()}. Note that if count_only is set to TRUE
 all works (including e.g. preprint and dataset)
 are count, leading to higher number of works than if count_only is set to
-FALSE (see parameter `type_works`).}
+FALSE (see parameter \code{type_works}).}
 
 \item{return_raw_oa}{(Logical, default FALSE) If TRUE, return the raw list of
 publications from Open Alex for each taxa as a list of data.frame. Can be
@@ -46,58 +46,62 @@ section examples). If TRUE, add_to_phyloseq is set to FALSE automatically.}
 FALSE when taxnames is provided and FALSE if return_raw_oa is set to TRUE).
 If TRUE, return a new phyloseq object with new columns in the tax_table slot.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{type_works}{(A list of type to select)
-See Open Alex [documentation](https://docs.openalex.org/api-entities/works/work-object#type).
+See Open Alex \href{https://docs.openalex.org/api-entities/works/work-object#type}{documentation}.
 Only used if count_only is set to FALSE Default is c("article", "review",
 "book-chapter", "book", "letter").}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{...}{Other params to passed on [openalexR::oa_fetch()]}
+\item{...}{Other params to passed on \code{\link[openalexR:oa_fetch]{openalexR::oa_fetch()}}}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
- object, if add_to_phyloseq = TRUE, with 1 (`n_doi`) or 4 (`n_doi`,
- `list_doi`, `n_citation` and `list_keywords`
- if `count_only` is FALSE) new column(s) in the tax_table. With
- `return_raw_oa = TRUE`, a list named by taxonomic name holding, for each
- name, the raw result of [openalexR::oa_fetch()].
-
- - n_doi: number of publications citing this taxa in title or abstract
- - list_doi: list of DOIs separate by ";"
- - n_citation: total number of citations for all publications citing this taxa
- - list_keywords: list of keywords from all publications citing this taxa
+object, if add_to_phyloseq = TRUE, with 1 (\code{n_doi}) or 4 (\code{n_doi},
+\code{list_doi}, \code{n_citation} and \code{list_keywords}
+if \code{count_only} is FALSE) new column(s) in the tax_table. With
+\code{return_raw_oa = TRUE}, a list named by taxonomic name holding, for each
+name, the raw result of \code{\link[openalexR:oa_fetch]{openalexR::oa_fetch()}}.
+\itemize{
+\item n_doi: number of publications citing this taxa in title or abstract
+\item list_doi: list of DOIs separate by ";"
+\item n_citation: total number of citations for all publications citing this taxa
+\item list_keywords: list of keywords from all publications citing this taxa
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-  A wrapper of [openalexR::oa_fetch()] function to get the number of
-  scientific works (and a list of doi if count_only is set to FALSE) for each
-  taxa of a phyloseq object. Each taxa name is searched in the title and abstract
-  of the works present in Open Alex database.
+
+A wrapper of \code{\link[openalexR:oa_fetch]{openalexR::oa_fetch()}} function to get the number of
+scientific works (and a list of doi if count_only is set to FALSE) for each
+taxa of a phyloseq object. Each taxa name is searched in the title and abstract
+of the works present in Open Alex database.
 }
 \details{
 This function is mainly a wrapper of the work of others.
-  Please cite `openalexR` package.
+Please cite \code{openalexR} package.
 }
 \examples{
 \dontrun{

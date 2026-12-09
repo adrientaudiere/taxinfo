@@ -53,7 +53,7 @@
 #'  are retrieved. Note that using refseq_only = TRUE is experimental and may
 #'  lead to no sequence retrieved for some taxon names.
 #' @param sup_params (char) Additional parameters to be added to the search term.
-#'   By default set to ("NOT uncultured[Title] NOT clone[Title]") to exclude
+#'   By default set to `"NOT uncultured[Title] NOT clone[Title]"` to exclude
 #'   uncultured and clone sequences.
 #' @param min_cover_cut (default: 50) minimum percentage of the ASV/OTU
 #'   sequence covered by the alignment. The cover is computed on the ASV/OTU

@@ -18,7 +18,7 @@ select_taxa_pq(
 
 \item{taxnames}{(required) A character vector of taxonomic names to
 select. When a single taxon is selected, the phylogenetic tree of
-`physeq` is dropped (a tree cannot hold a single tip).}
+\code{physeq} is dropped (a tree cannot hold a single tip).}
 
 \item{taxonomic_rank}{(Character, default "currentCanonicalSimple")
 The column(s) present in the @tax_table slot of the phyloseq object. Can
@@ -30,14 +30,19 @@ be a vector of two columns (e.g. c("Genus", "Species")).}
 after subsetting (i.e. remove empty taxa and samples). If FALSE, only
 empty taxa are removed to take all samples.}
 
-\item{...}{Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].}
+\item{...}{Additional arguments to pass to \code{\link[MiscMetabar:subset_taxa_pq]{MiscMetabar::subset_taxa_pq()}}.}
 }
 \value{
 A new phyloseq object containing only the selected taxa.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
+
+Select taxa in a phyloseq object based on names in a given column of the tax_table.
 }
 \examples{
 \dontrun{
@@ -59,7 +64,7 @@ select_taxa_pq(data_fungi, taxonomic_rank = "Trait", taxnames = c("Soft Rot")) |
   summary_plot_pq()
 }
 \seealso{
-[MiscMetabar::subset_taxa_pq()]
+\code{\link[MiscMetabar:subset_taxa_pq]{MiscMetabar::subset_taxa_pq()}}
 }
 \author{
 Adrien Taudiere

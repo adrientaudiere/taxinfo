@@ -7,13 +7,13 @@
 check_gbif_credentials()
 }
 \value{
-Invisibly `TRUE` when credentials are available; otherwise aborts.
+Invisibly \code{TRUE} when credentials are available; otherwise aborts.
 }
 \description{
 Internal helper that stops with an informative message (registration link and
-`.Renviron` guidance) when the GBIF credentials required by the Download API
-are not set. Used by [gbif_download()] and every function that relies on
-`rgbif::occ_download()` / `rgbif::occ_download_sql()`.
+\code{.Renviron} guidance) when the GBIF credentials required by the Download API
+are not set. Used by \code{\link[=gbif_download]{gbif_download()}} and every function that relies on
+\code{rgbif::occ_download()} / \code{rgbif::occ_download_sql()}.
 }
 \author{
 Adrien Taudiere

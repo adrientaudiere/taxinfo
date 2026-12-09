@@ -25,7 +25,7 @@ range_bioreg_pq(
 plot_range_bioreg_pq(...)
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -34,74 +34,77 @@ The column(s) present in the @tax_table slot of the phyloseq object. Can
 be a vector of two columns (e.g. c("Genus", "Species")).}
 
 \item{occ_samp}{(Numeric, default 5000) Number of occurrences to sample from GBIF.
-See [gbif.range::get_gbif()] for more details. It does not bound the
-run time: above 10,000 GBIF records, [gbif.range::get_gbif()] splits the
+See \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}} for more details. It does not bound the
+run time: above 10,000 GBIF records, \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}} splits the
 extent into tiles, counts the records of each tile and applies
-`occ_samp` to each of them, which takes several minutes per taxon. With
-`verbose = TRUE`, the number of GBIF records of each taxon is given
+\code{occ_samp} to each of them, which takes several minutes per taxon. With
+\code{verbose = TRUE}, the number of GBIF records of each taxon is given
 before the fetch.}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages. The
 ecoregion layer is downloaded once and kept in the folder given by
-`getOption("gbif.range.save_dir")`, by default the per-user cache of
-taxinfo (`tools::R_user_dir("taxinfo", "cache")`).}
+\code{getOption("gbif.range.save_dir")}, by default the per-user cache of
+taxinfo (\code{tools::R_user_dir("taxinfo", "cache")}).}
 
 \item{verbose_gbif_range}{(logical, default FALSE) If TRUE, prompt some
 messages from gbif.range functions.}
 
-\item{make_plot}{(logical, default FALSE; TRUE in [plot_range_bioreg_pq()]) If TRUE, return a list of ggplot objects. Else return a list of range outputs from [gbif.range::get_range()].}
+\item{make_plot}{(logical, default FALSE; TRUE in \code{\link[=plot_range_bioreg_pq]{plot_range_bioreg_pq()}}) If TRUE, return a list of ggplot objects. Else return a list of range outputs from \code{\link[gbif.range:get_range]{gbif.range::get_range()}}.}
 
 \item{crop_plot}{(logical, default TRUE) If TRUE, crop the plot to the extent of the bioregion.}
 
 \item{remove_legend}{(logical, default TRUE) If TRUE, remove the legend from the plot.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 
-\item{...}{Additional arguments to pass to [gbif.range::get_gbif()].}
+\item{...}{Additional arguments to pass to \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}}.}
 }
 \value{
 If make_plot = TRUE, a list of ggplot objects, one for each taxon.
-If make_plot = FALSE (default), a list of range outputs from [gbif.range::get_range()].
+If make_plot = FALSE (default), a list of range outputs from \code{\link[gbif.range:get_range]{gbif.range::get_range()}}.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-A wrapper of [gbif.range::get_gbif()] and [gbif.range::get_range()] functions
-  to get and plot the range of taxa using ggplot2.
-  The function takes either a phyloseq object, from which it extracts the
-  taxonomic names at the specified taxonomic rank, or a vector of
-  taxonomic names (`taxnames`).
-  The occurrences are plotted as points on a map, along with the range of
-  the taxon within a specified bioregion. The bioregion used is "eco_terra",
-  which corresponds to terrestrial ecoregions defined by the World Wildlife
- Fund (WWF).
+
+A wrapper of \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}} and \code{\link[gbif.range:get_range]{gbif.range::get_range()}} functions
+to get and plot the range of taxa using ggplot2.
+The function takes either a phyloseq object, from which it extracts the
+taxonomic names at the specified taxonomic rank, or a vector of
+taxonomic names (\code{taxnames}).
+The occurrences are plotted as points on a map, along with the range of
+the taxon within a specified bioregion. The bioregion used is "eco_terra",
+which corresponds to terrestrial ecoregions defined by the World Wildlife
+Fund (WWF).
 }
 \details{
-[plot_range_bioreg_pq()] is a wrapper of just a shortcut for
- `range_bioreg_pq(..., make_plot = TRUE)`.
+\code{\link[=plot_range_bioreg_pq]{plot_range_bioreg_pq()}} is a wrapper of just a shortcut for
+\code{range_bioreg_pq(..., make_plot = TRUE)}.
 }
 \examples{
 \dontrun{
@@ -130,7 +133,7 @@ p[[1]] / p[[2]]
 }
 }
 \seealso{
-[gbif.range::get_gbif()], [plot_tax_gbif_pq()], [gbif.range::get_range()]
+\code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}}, \code{\link[=plot_tax_gbif_pq]{plot_tax_gbif_pq()}}, \code{\link[gbif.range:get_range]{gbif.range::get_range()}}
 }
 \author{
 Adrien Taudiere

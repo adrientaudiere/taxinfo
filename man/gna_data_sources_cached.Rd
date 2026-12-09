@@ -7,7 +7,7 @@
 gna_data_sources_cached()
 }
 \value{
-The data frame of [taxize::gna_data_sources()].
+The data frame of \code{\link[taxize:gna_data_sources]{taxize::gna_data_sources()}}.
 }
 \description{
 List the GNA data sources, fetched once per session

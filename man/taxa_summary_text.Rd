@@ -29,14 +29,17 @@ by samples to take into count this OTUs in this sample. For example,
 if min_nb_seq=2, each value below 2 in the OTU table is set to 0 before
 the summary.}
 
-\item{...}{Additional arguments to pass to [MiscMetabar::subset_taxa_pq()].}
+\item{...}{Additional arguments to pass to \code{\link[MiscMetabar:subset_taxa_pq]{MiscMetabar::subset_taxa_pq()}}.}
 }
 \value{
 A character string summarizing the number of samples, taxa, sequences and occurrences of the selected taxa.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Create a text to summarize the number of samples, taxa, sequences and occurrences of selected taxa in a phyloseq object for a given value in the column of a tax_table
 }

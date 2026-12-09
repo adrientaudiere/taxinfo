@@ -2,22 +2,22 @@
 % Please edit documentation in R/gbif_checklist.R
 \name{gbif_backbone_checklist}
 \alias{gbif_backbone_checklist}
-\title{Checklist-pinned [rgbif::name_backbone_checklist()]}
+\title{Checklist-pinned \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}}
 \usage{
 gbif_backbone_checklist(name_data, checklist = NULL, ...)
 }
 \arguments{
 \item{name_data}{(character vector or data frame) Names to match.}
 
-\item{checklist}{Checklist spec, see [gbif_checklist_key()].}
+\item{checklist}{Checklist spec, see \code{\link[=gbif_checklist_key]{gbif_checklist_key()}}.}
 
-\item{...}{Passed on to [rgbif::name_backbone_checklist()].}
+\item{...}{Passed on to \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}.}
 }
 \description{
-Same interface as [rgbif::name_backbone_checklist()], but the target
-checklist can be pinned explicitly (see [gbif_key_to_col()]) so that
+Same interface as \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}, but the target
+checklist can be pinned explicitly (see \code{\link[=gbif_key_to_col]{gbif_key_to_col()}}) so that
 resolved keys do not depend on the installed rgbif version. The
-`checklistKey` parameter is only sent when it differs from the checklist
+\code{checklistKey} parameter is only sent when it differs from the checklist
 the installed rgbif uses by default: requests stay identical to plain
 rgbif calls unless a pin is actually required. All taxinfo call sites
 resolve GBIF names through this wrapper.

@@ -21,77 +21,80 @@ tax_faprotax_pq(
 
 \item{faprotax_file}{(Character) Path to the FAPROTAX database text file.
 Defaults to the version bundled with the package
-(`system.file("extdata", "FAPROTAX.txt", package = "taxinfo")`).}
+(\code{system.file("extdata", "FAPROTAX.txt", package = "taxinfo")}).}
 
-\item{tax_levels}{(Character vector) Names of the `tax_table` columns, from
+\item{tax_levels}{(Character vector) Names of the \code{tax_table} columns, from
 the highest to the lowest rank, that make up the lineage matched against
 FAPROTAX. Defaults to the 7 standard ranks. Missing columns are silently
 skipped.}
 
-\item{col_prefix}{(Character, default `"faprotax_"`) Prefix applied to all
-columns added to the `tax_table`.}
+\item{col_prefix}{(Character, default \code{"faprotax_"}) Prefix applied to all
+columns added to the \code{tax_table}.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{binary}{(Logical, default `FALSE`) If `TRUE`, add one logical
-`TRUE`/`FALSE`/`NA` column per functional group (prefixed with
-`col_prefix`) in addition to the summary columns. `NA` marks taxa that
-were not found in the FAPROTAX database (`faprotax_groups` is `NA`);
-`FALSE` marks taxa that were found but do not belong to that group.}
+\item{binary}{(Logical, default \code{FALSE}) If \code{TRUE}, add one logical
+\code{TRUE}/\code{FALSE}/\code{NA} column per functional group (prefixed with
+\code{col_prefix}) in addition to the summary columns. \code{NA} marks taxa that
+were not found in the FAPROTAX database (\code{faprotax_groups} is \code{NA});
+\code{FALSE} marks taxa that were found but do not belong to that group.}
 
-\item{valid_word_symbols}{(Character, default `"-"`) Non-alphanumeric
+\item{valid_word_symbols}{(Character, default \code{"-"}) Non-alphanumeric
 characters that count as part of a word when matching pattern tokens
 against the lineage, matching the official FAPROTAX
-`--valid_word_symbols` option. Every other character (including `_`) is a
-word boundary, so e.g. `*Methanobacterium*` matches the GTDB name
-`Methanobacterium_B`.}
+\code{--valid_word_symbols} option. Every other character (including \verb{_}) is a
+word boundary, so e.g. \verb{*Methanobacterium*} matches the GTDB name
+\code{Methanobacterium_B}.}
 
-\item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an updated
-phyloseq object. If `FALSE`, return a tibble of the augmented `tax_table`.}
+\item{add_to_phyloseq}{(Logical, default \code{TRUE}) If \code{TRUE}, return an updated
+phyloseq object. If \code{FALSE}, return a tibble of the augmented \code{tax_table}.}
 
-\item{verbose}{(Logical, default `TRUE`) If `TRUE`, print progress messages.}
+\item{verbose}{(Logical, default \code{TRUE}) If \code{TRUE}, print progress messages.}
 }
 \value{
-Either an updated phyloseq object (when `add_to_phyloseq = TRUE`)
-  or a tibble of the augmented `tax_table`.
+Either an updated phyloseq object (when \code{add_to_phyloseq = TRUE})
+or a tibble of the augmented \code{tax_table}.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Annotates the taxa of a phyloseq object with the ecological/metabolic
 functional groups of the FAPROTAX database (Louca et al. 2016,
 \doi{10.1126/science.aaf4507}). FAPROTAX maps cultured prokaryotic taxa
 (mostly at the genus and species level) to functions such as
-`methanogenesis`, `aerobic_ammonia_oxidation`, `sulfate_respiration`, etc.
+\code{methanogenesis}, \code{aerobic_ammonia_oxidation}, \code{sulfate_respiration}, etc.
 
 The bundled database file is parsed and every functional group is matched
 against the taxonomic lineage of each taxon. A taxon is assigned to a group
-when one of the group's `*level*level*` patterns is found, in order, along
+when one of the group's \verb{*level*level*} patterns is found, in order, along
 its lineage (matching is case-insensitive, exactly as in FAPROTAX). The
-`add_group:` / `remove_group:` / `intersect_group:` set operations used to
+\verb{add_group:} / \verb{remove_group:} / \verb{intersect_group:} set operations used to
 build composite groups are evaluated in file order.
 
-By default a single summary column (`faprotax_groups`, a `;`-separated list
-of assigned groups) and a count column (`faprotax_n_groups`) are added to
-the `tax_table`. Set `binary = TRUE` to additionally get one logical
-`TRUE`/`FALSE`/`NA` column per functional group that was assigned to at
-least one taxon. Taxa that matched no group (`faprotax_groups` is `NA`)
-receive `NA` (not found in the database) rather than `FALSE` (a real
+By default a single summary column (\code{faprotax_groups}, a \verb{;}-separated list
+of assigned groups) and a count column (\code{faprotax_n_groups}) are added to
+the \code{tax_table}. Set \code{binary = TRUE} to additionally get one logical
+\code{TRUE}/\code{FALSE}/\code{NA} column per functional group that was assigned to at
+least one taxon. Taxa that matched no group (\code{faprotax_groups} is \code{NA})
+receive \code{NA} (not found in the database) rather than \code{FALSE} (a real
 "definitely not in this group").
 }
 \details{
 FAPROTAX is a manually curated database built from cultured representatives,
 with names following the NCBI/Bergey taxonomy. Coverage is therefore highest
 for classically named taxa and can be very low for environmental lineages
-known only from GTDB placeholder names (e.g. `JAJZYD01`). This is expected
-behaviour, not a bug: unmatched taxa simply receive `NA`.
+known only from GTDB placeholder names (e.g. \code{JAJZYD01}). This is expected
+behaviour, not a bug: unmatched taxa simply receive \code{NA}.
 
-The bundled `FAPROTAX.txt` is redistributed verbatim, including its original
+The bundled \code{FAPROTAX.txt} is redistributed verbatim, including its original
 copyright notice and BSD-style license (Copyright (c) 2019, Stilianos Louca).
 }
 \examples{
@@ -124,11 +127,11 @@ tib <- tax_faprotax_pq(gp, add_to_phyloseq = FALSE, verbose = FALSE)
 }
 \references{
 Louca, S., Parfrey, L. W., & Doebeli, M. (2016). Decoupling function and
-taxonomy in the global ocean microbiome. *Science*, 353(6305), 1272-1277.
+taxonomy in the global ocean microbiome. \emph{Science}, 353(6305), 1272-1277.
 \doi{10.1126/science.aaf4507}
 }
 \seealso{
-[tax_metatraits_pq()], [fungal_traits_guilds()], [tax_info_pq()]
+\code{\link[=tax_metatraits_pq]{tax_metatraits_pq()}}, \code{\link[=fungal_traits_guilds]{fungal_traits_guilds()}}, \code{\link[=tax_info_pq]{tax_info_pq()}}
 }
 \author{
 Adrien Taudiere

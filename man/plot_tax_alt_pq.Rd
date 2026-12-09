@@ -19,53 +19,56 @@ plot_tax_alt_pq(
 )
 }
 \arguments{
-\item{physeq}{(phyloseq, required) A phyloseq object with a `sam_data`
+\item{physeq}{(phyloseq, required) A phyloseq object with a \code{sam_data}
 slot.}
 
 \item{sample_alt_col}{(character, required) Name of the numeric column of
-the `sam_data` slot giving the altitude of each sample (in meters).}
+the \code{sam_data} slot giving the altitude of each sample (in meters).}
 
 \item{occ_alt}{(data.frame, required) GBIF altitudes of the taxa, with one
-row per occurrence (as returned by [tax_gbif_alt()] with
-`return_raw = TRUE`), with columns `taxa_col` and `elevation_col`.}
+row per occurrence (as returned by \code{\link[=tax_gbif_alt]{tax_gbif_alt()}} with
+\code{return_raw = TRUE}), with columns \code{taxa_col} and \code{elevation_col}.}
 
-\item{taxonomic_rank}{(character, default `"currentCanonicalSimple"`) The
-column(s) of the `tax_table` giving the taxonomic names, matched against
-the `taxa_col` column of `occ_alt`. Can be a vector of two columns (e.g.
-`c("Genus", "Species")`).}
+\item{taxonomic_rank}{(character, default \code{"currentCanonicalSimple"}) The
+column(s) of the \code{tax_table} giving the taxonomic names, matched against
+the \code{taxa_col} column of \code{occ_alt}. Can be a vector of two columns (e.g.
+\code{c("Genus", "Species")}).}
 
-\item{taxa_col}{(character, default `"canonicalName"`) Name of the column of
-`occ_alt` with the taxonomic names.}
+\item{taxa_col}{(character, default \code{"canonicalName"}) Name of the column of
+\code{occ_alt} with the taxonomic names.}
 
-\item{elevation_col}{(character, default `"elevation"`) Name of the column
-of `occ_alt` with the occurrence altitudes (long format only).}
+\item{elevation_col}{(character, default \code{"elevation"}) Name of the column
+of \code{occ_alt} with the occurrence altitudes (long format only).}
 
-\item{min_records}{(integer, default `10`) Minimum number of GBIF
+\item{min_records}{(integer, default \code{10}) Minimum number of GBIF
 altitudes for a taxon to be plotted.}
 
-\item{order_by_ses}{(logical, default `TRUE`) If TRUE, taxa are ordered by
+\item{order_by_ses}{(logical, default \code{TRUE}) If TRUE, taxa are ordered by
 increasing SES, else alphabetically.}
 
-\item{show_ses}{(logical, default `TRUE`) If TRUE, the SES is written to the right
+\item{show_ses}{(logical, default \code{TRUE}) If TRUE, the SES is written to the right
 of the highest altitude of each taxon (GBIF occurrences and samples).}
 
-\item{sample_color}{(character, default `"#C0392B"`) Color of the lines
+\item{sample_color}{(character, default \code{"#C0392B"}) Color of the lines
 depicting the altitude of the samples.}
 
-\item{points_jitter}{(logical, default `TRUE`) If TRUE, the altitude of
+\item{points_jitter}{(logical, default \code{TRUE}) If TRUE, the altitude of
 each GBIF occurrence is plotted as a jittered point behind the violin.}
 }
 \value{
 A ggplot2 object.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 For each taxon, draw the distribution of the altitudes of its GBIF
 occurrences as a violin, and the altitude of each sample in which the taxon
 is present as a horizontal line. The standardized effect size (SES)
-computed by [tax_alt_ses_pq()] is written to the right of the highest
+computed by \code{\link[=tax_alt_ses_pq]{tax_alt_ses_pq()}} is written to the right of the highest
 altitude of each taxon, and taxa are
 ordered by SES.
 }
@@ -85,7 +88,7 @@ plot_tax_alt_pq(data_fungi_mini_cleanNames, "altitude", occ_alt)
 }
 }
 \seealso{
-[tax_alt_ses_pq()], [tax_gbif_alt()]
+\code{\link[=tax_alt_ses_pq]{tax_alt_ses_pq()}}, \code{\link[=tax_gbif_alt]{tax_gbif_alt()}}
 }
 \author{
 Adrien Taudiere

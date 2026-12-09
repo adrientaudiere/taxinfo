@@ -7,7 +7,7 @@
 gbif_ambient_checklist()
 }
 \description{
-`"colxr"` from rgbif 3.9.0 on (COL Extended Release), `"backbone"` before
+\code{"colxr"} from rgbif 3.9.0 on (COL Extended Release), \code{"backbone"} before
 (legacy GBIF Backbone Taxonomy).
 }
 \author{

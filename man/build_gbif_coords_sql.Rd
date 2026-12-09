@@ -2,7 +2,7 @@
 % Please edit documentation in R/tax_gbif_occur_coords.R
 \name{build_gbif_coords_sql}
 \alias{build_gbif_coords_sql}
-\title{Build the SQL query used by [tax_gbif_occur_coords()] download_sql method}
+\title{Build the SQL query used by \code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}} download_sql method}
 \usage{
 build_gbif_coords_sql(keys, country = NULL, year_gte = NULL, year_lte = NULL)
 }
@@ -14,10 +14,10 @@ build_gbif_coords_sql(keys, country = NULL, year_gte = NULL, year_lte = NULL)
 \item{year_gte, year_lte}{(numeric or NULL) Inclusive year bounds.}
 }
 \value{
-A single SQL query string for [rgbif::occ_download_sql()].
+A single SQL query string for \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}}.
 }
 \description{
-Build the SQL query used by [tax_gbif_occur_coords()] download_sql method
+Build the SQL query used by \code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}} download_sql method
 }
 \author{
 Adrien Taudiere

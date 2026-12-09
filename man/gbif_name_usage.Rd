@@ -2,24 +2,24 @@
 % Please edit documentation in R/gbif_checklist.R
 \name{gbif_name_usage}
 \alias{gbif_name_usage}
-\title{Backbone-safe [rgbif::name_usage()]}
+\title{Backbone-safe \code{\link[rgbif:name_usage]{rgbif::name_usage()}}}
 \usage{
 gbif_name_usage(key, data = "all", ...)
 }
 \arguments{
 \item{key}{A GBIF Backbone numeric usage key.}
 
-\item{data}{(character) Passed to [rgbif::name_usage()].}
+\item{data}{(character) Passed to \code{\link[rgbif:name_usage]{rgbif::name_usage()}}.}
 
-\item{...}{Passed on to [rgbif::name_usage()].}
+\item{...}{Passed on to \code{\link[rgbif:name_usage]{rgbif::name_usage()}}.}
 }
 \description{
-`rgbif::name_usage()` only understands legacy GBIF Backbone numeric keys
+\code{rgbif::name_usage()} only understands legacy GBIF Backbone numeric keys
 (it is deprecated for COL XR keys in rgbif 3.9.0 and cannot resolve them,
-even with an explicit `datasetKey`). This wrapper pins the backbone
-`datasetKey` and rejects alpha-numeric keys with an actionable error.
-Call sites using it ([tax_iucn_code_pq()], [tax_photos_pq()]) therefore
-resolve names with `checklist = "backbone"`.
+even with an explicit \code{datasetKey}). This wrapper pins the backbone
+\code{datasetKey} and rejects alpha-numeric keys with an actionable error.
+Call sites using it (\code{\link[=tax_iucn_code_pq]{tax_iucn_code_pq()}}, \code{\link[=tax_photos_pq]{tax_photos_pq()}}) therefore
+resolve names with \code{checklist = "backbone"}.
 }
 \author{
 Adrien Taudiere

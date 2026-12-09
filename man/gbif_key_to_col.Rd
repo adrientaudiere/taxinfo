@@ -8,61 +8,65 @@ gbif_key_to_col(keys)
 }
 \arguments{
 \item{keys}{A vector of GBIF Backbone numeric taxon keys (numeric or
-character), or a data frame with a `usageKey` column of such keys (e.g.
-the output of [rgbif::name_backbone_checklist()] with rgbif < 3.9.0).
-`NA` keys are allowed.}
+character), or a data frame with a \code{usageKey} column of such keys (e.g.
+the output of \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}} with rgbif < 3.9.0).
+\code{NA} keys are allowed.}
 }
 \value{
 For a vector, a character vector of COL XR keys with the length
- and order of `keys` (`NA` for `NA` keys and for keys without a COL XR
- match). For a data frame, the input data frame with an added `col_key`
- column. Requires `rgbif` >= 3.9.0 (`gbif_to_col()`).
+and order of \code{keys} (\code{NA} for \code{NA} keys and for keys without a COL XR
+match). For a data frame, the input data frame with an added \code{col_key}
+column. Requires \code{rgbif} >= 3.9.0 (\code{gbif_to_col()}).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Converts legacy GBIF Backbone numeric taxon keys (e.g. `5231190`,
-*Passer domesticus*) to Catalogue of Life Extended Release ("COL XR")
-alpha-numeric keys (e.g. `"4DXXM"`), the identifiers returned by `rgbif`
+
+Converts legacy GBIF Backbone numeric taxon keys (e.g. \code{5231190},
+\emph{Passer domesticus}) to Catalogue of Life Extended Release ("COL XR")
+alpha-numeric keys (e.g. \code{"4DXXM"}), the identifiers returned by \code{rgbif}
 3.9.0 and later by default. Each key is matched by GBIF with
-`rgbif::gbif_to_col()`; the key of the matched COL XR usage is returned.
+\code{rgbif::gbif_to_col()}; the key of the matched COL XR usage is returned.
 A backbone synonym is therefore converted to its accepted COL XR name
-(e.g. `5451774`, *Agaricus muscarius*, gives `"5TYZ9"`, *Amanita
-muscaria*).
+(e.g. \code{5451774}, \emph{Agaricus muscarius}, gives \code{"5TYZ9"}, \emph{Amanita
+muscaria}).
 }
 \section{GBIF checklist migration (rgbif 3.9.0)}{
 
-Since `rgbif` 3.9.0 the default GBIF taxonomy is the COL Extended Release
-(checklistKey `"7ddf754f-d193-4cc9-b351-99906754a03b"`) instead of the
-legacy GBIF Backbone (`"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"`), and taxon
+Since \code{rgbif} 3.9.0 the default GBIF taxonomy is the COL Extended Release
+(checklistKey \code{"7ddf754f-d193-4cc9-b351-99906754a03b"}) instead of the
+legacy GBIF Backbone (\code{"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"}), and taxon
 keys become alpha-numeric. taxinfo routes every key-resolving call site
 through a pinning wrapper so its behaviour does not silently change across
-rgbif versions (the `checklistKey` pin is only sent when it differs from
+rgbif versions (the \code{checklistKey} pin is only sent when it differs from
 the checklist the installed rgbif uses by default). The checklist used by
-the `tax_*` functions is controlled
+the \verb{tax_*} functions is controlled
 by:
-
-- the `taxinfo.gbif_checklist` option (`"colxr"` or `"backbone"`), e.g.
-  `options(taxinfo.gbif_checklist = "backbone")`. When the option is
-  unset, taxinfo follows the checklist your installed rgbif uses by
-  default (the GBIF Backbone before rgbif 3.9.0, COL XR from 3.9.0 on)
-  and sends no `checklistKey`, so requests stay identical to plain rgbif
-  calls;
-- the `checklist` argument of the functions whose downstream GBIF calls
-  require legacy backbone keys ([tax_iucn_code_pq()] and
-  [tax_photos_pq()]: `rgbif::name_usage()` is a GBIF-Backbone API and
-  cannot resolve COL XR keys), which default to `"backbone"`.
+\itemize{
+\item the \code{taxinfo.gbif_checklist} option (\code{"colxr"} or \code{"backbone"}), e.g.
+\code{options(taxinfo.gbif_checklist = "backbone")}. When the option is
+unset, taxinfo follows the checklist your installed rgbif uses by
+default (the GBIF Backbone before rgbif 3.9.0, COL XR from 3.9.0 on)
+and sends no \code{checklistKey}, so requests stay identical to plain rgbif
+calls;
+\item the \code{checklist} argument of the functions whose downstream GBIF calls
+require legacy backbone keys (\code{\link[=tax_iucn_code_pq]{tax_iucn_code_pq()}} and
+\code{\link[=tax_photos_pq]{tax_photos_pq()}}: \code{rgbif::name_usage()} is a GBIF-Backbone API and
+cannot resolve COL XR keys), which default to \code{"backbone"}.
+}
 
 GBIF occurrence queries interpret taxon keys in the installed rgbif's
-default checklist, so taxinfo sends the `checklistKey` of the resolved keys
+default checklist, so taxinfo sends the \code{checklistKey} of the resolved keys
 (numeric keys: GBIF Backbone, alpha-numeric keys: COL XR) whenever it
 differs from that default. Predicate downloads of COL XR keys therefore
-require rgbif >= 3.9.0, and `method = "download_sql"` re-matches COL XR
-taxa in the GBIF Backbone because the SQL `taxonkey` / `specieskey`
+require rgbif >= 3.9.0, and \code{method = "download_sql"} re-matches COL XR
+taxa in the GBIF Backbone because the SQL \code{taxonkey} / \code{specieskey}
 columns only hold backbone keys.
 
-Use [gbif_key_to_col()] to migrate stored numeric keys to COL XR keys.
+Use \code{\link[=gbif_key_to_col]{gbif_key_to_col()}} to migrate stored numeric keys to COL XR keys.
 }
 
 \examples{
@@ -76,7 +80,7 @@ gbif_key_to_col(data.frame(usageKey = c(5231190, NA, 5451774)))
 }
 }
 \seealso{
-[tax_gbif_occur_coords()], [rgbif::name_backbone_checklist()]
+\code{\link[=tax_gbif_occur_coords]{tax_gbif_occur_coords()}}, \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}
 }
 \author{
 Adrien Taudiere

@@ -9,18 +9,18 @@ gbif_occ_count(taxon_key, ...)
 \arguments{
 \item{taxon_key}{A GBIF taxon key.}
 
-\item{...}{Other occurrence filters (e.g. `hasCoordinate = TRUE`).}
+\item{...}{Other occurrence filters (e.g. \code{hasCoordinate = TRUE}).}
 }
 \value{
 The number of occurrence records (numeric).
 }
 \description{
-[rgbif::occ_count()] does not forward a `checklistKey` to GBIF. When
-`taxon_key` belongs to the default checklist of the installed rgbif the
-call is a plain [rgbif::occ_count()]; otherwise the count is read from an
-equivalent [rgbif::occ_search()] call (`limit = 0`,
-`occurrenceStatus = "PRESENT"`) carrying the `checklistKey` of
-`taxon_key` (see [gbif_occ_checklist_args()]).
+\code{\link[rgbif:occ_count]{rgbif::occ_count()}} does not forward a \code{checklistKey} to GBIF. When
+\code{taxon_key} belongs to the default checklist of the installed rgbif the
+call is a plain \code{\link[rgbif:occ_count]{rgbif::occ_count()}}; otherwise the count is read from an
+equivalent \code{\link[rgbif:occ_search]{rgbif::occ_search()}} call (\code{limit = 0},
+\code{occurrenceStatus = "PRESENT"}) carrying the \code{checklistKey} of
+\code{taxon_key} (see \code{\link[=gbif_occ_checklist_args]{gbif_occ_checklist_args()}}).
 }
 \author{
 Adrien Taudiere

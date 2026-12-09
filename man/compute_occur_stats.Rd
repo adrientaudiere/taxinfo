@@ -7,27 +7,27 @@
 compute_occur_stats(occ_df, longitude, latitude, radius_km, circle_form = TRUE)
 }
 \arguments{
-\item{occ_df}{(data frame) Occurrences with `decimalLongitude` and
-`decimalLatitude` columns. May be `NULL` or empty.}
+\item{occ_df}{(data frame) Occurrences with \code{decimalLongitude} and
+\code{decimalLatitude} columns. May be \code{NULL} or empty.}
 
 \item{longitude, latitude}{(numeric) Reference point in decimal degrees.}
 
 \item{radius_km}{(numeric) Search radius in kilometres.}
 
-\item{circle_form}{(logical, default `TRUE`). If `TRUE`, keep only
-occurrences within `radius_km` of the point (circular area); if `FALSE`, all
-occurrences in `occ_df` are counted.}
+\item{circle_form}{(logical, default \code{TRUE}). If \code{TRUE}, keep only
+occurrences within \code{radius_km} of the point (circular area); if \code{FALSE}, all
+occurrences in \code{occ_df} are counted.}
 }
 \value{
-A list with `count_in_radius`, `closest_distance_km`,
- `mean_distance_km`, `closest_point_lat`, `closest_point_lon` and the
- (filtered) `occ_data`.
+A list with \code{count_in_radius}, \code{closest_distance_km},
+\code{mean_distance_km}, \code{closest_point_lat}, \code{closest_point_lon} and the
+(filtered) \code{occ_data}.
 }
 \description{
-Pure (network-free) helper used by [tax_occur_check()] and its batched
-wrappers. Given a data frame of occurrences with `decimalLongitude` /
-`decimalLatitude` columns and a reference point, it computes the distance of
-each occurrence to the point and summarises how many fall within `radius_km`.
+Pure (network-free) helper used by \code{\link[=tax_occur_check]{tax_occur_check()}} and its batched
+wrappers. Given a data frame of occurrences with \code{decimalLongitude} /
+\code{decimalLatitude} columns and a reference point, it computes the distance of
+each occurrence to the point and summarises how many fall within \code{radius_km}.
 }
 \author{
 Adrien Taudiere

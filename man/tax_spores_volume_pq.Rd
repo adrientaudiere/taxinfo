@@ -25,74 +25,77 @@ tax_spores_volume_pq(
 
 \item{spore_file}{(Character) Path to the spore-trait TSV file. Defaults to
 the version bundled with the package
-(`system.file("extdata", "Spore_data_12Nov21.tsv", package = "taxinfo")`).}
+(\code{system.file("extdata", "Spore_data_12Nov21.tsv", package = "taxinfo")}).}
 
 \item{genus_rank, species_rank, family_rank}{(Character) Names of the
-`tax_table` columns holding the genus, species epithet and family. The
-`species` binomial used for species-level matching is built from
-`genus_rank` and `species_rank` (the genus is prepended automatically when
+\code{tax_table} columns holding the genus, species epithet and family. The
+\code{species} binomial used for species-level matching is built from
+\code{genus_rank} and \code{species_rank} (the genus is prepended automatically when
 the species column holds only the epithet).}
 
-\item{kingdom_rank}{(Character or `NULL`, default `NULL`) Name of the
-`tax_table` column holding the kingdom/domain. When `NULL`, the columns
-`"Kingdom"` and `"Domain"` are looked up automatically. When found, only
-taxa whose value normalises to `"fungi"` are matched. When no such column
+\item{kingdom_rank}{(Character or \code{NULL}, default \code{NULL}) Name of the
+\code{tax_table} column holding the kingdom/domain. When \code{NULL}, the columns
+\code{"Kingdom"} and \code{"Domain"} are looked up automatically. When found, only
+taxa whose value normalises to \code{"fungi"} are matched. When no such column
 exists, the kingdom guard is silently skipped.}
 
 \item{spore_types}{(Character vector) Spore types to annotate. Defaults to all
-four types present in the database: `"Mitospores"`, `"Meiospores"`,
-`"Multinucleate sexual spores"` and `"Multinucleate asexual spores"`.}
+four types present in the database: \code{"Mitospores"}, \code{"Meiospores"},
+\code{"Multinucleate sexual spores"} and \code{"Multinucleate asexual spores"}.}
 
 \item{metrics}{(Character vector) Spore-trait columns to import for each spore
-type. Defaults to `"SporeVolume"`, `"spore_length"`, `"spore_width"`,
-`"SporeArea"` and `"Q_ratio"`.}
+type. Defaults to \code{"SporeVolume"}, \code{"spore_length"}, \code{"spore_width"},
+\code{"SporeArea"} and \code{"Q_ratio"}.}
 
-\item{col_prefix}{(Character, default `"spore_"`) Prefix applied to all
-columns added to the `tax_table`. New columns are named
-`<col_prefix><spore_type>_<metric>` (e.g. `spore_mitospores_volume`) plus
-one `<col_prefix><spore_type>_matching_level` column per spore type.}
+\item{col_prefix}{(Character, default \code{"spore_"}) Prefix applied to all
+columns added to the \code{tax_table}. New columns are named
+\verb{<col_prefix><spore_type>_<metric>} (e.g. \code{spore_mitospores_volume}) plus
+one \verb{<col_prefix><spore_type>_matching_level} column per spore type.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an updated
-phyloseq object. If `FALSE`, return a tibble with one row per taxon.}
+\item{add_to_phyloseq}{(Logical, default \code{TRUE}) If \code{TRUE}, return an updated
+phyloseq object. If \code{FALSE}, return a tibble with one row per taxon.}
 
-\item{verbose}{(Logical, default `TRUE`) If `TRUE`, print progress messages.}
+\item{verbose}{(Logical, default \code{TRUE}) If \code{TRUE}, print progress messages.}
 }
 \value{
-Either an updated phyloseq object (when `add_to_phyloseq = TRUE`)
-  or a tibble of the matched values (when `add_to_phyloseq = FALSE`).
+Either an updated phyloseq object (when \code{add_to_phyloseq = TRUE})
+or a tibble of the matched values (when \code{add_to_phyloseq = FALSE}).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Annotates the taxa of a phyloseq object with fungal spore volume and
 morphology (length, width, projected area, and length/width ratio) from the
 spore-trait database compiled by Aguilar-Trigueros et al. (2023) and
-redistributed by the `q2-fungal-traits` QIIME 2 plugin.
+redistributed by the \code{q2-fungal-traits} QIIME 2 plugin.
 
 Matching follows the same hierarchical strategy as the upstream plugin: for
-every requested spore type, a taxon is first matched at the **species** level
-(exact match on the `genus species` binomial), then, if no species match is
-found, at the **genus** level, and finally at the **family** level. Genus- and
-family-level values are the geometric mean (`10^mean(log10(x))`) of every
+every requested spore type, a taxon is first matched at the \strong{species} level
+(exact match on the \verb{genus species} binomial), then, if no species match is
+found, at the \strong{genus} level, and finally at the \strong{family} level. Genus- and
+family-level values are the geometric mean (\code{10^mean(log10(x))}) of every
 database entry for that rank and spore type, exactly as in the plugin. The
-matched rank is reported in a `*_matching_level` column. Only taxa whose
-kingdom/domain is *Fungi* are matched (when a kingdom column is available),
+matched rank is reported in a \verb{*_matching_level} column. Only taxa whose
+kingdom/domain is \emph{Fungi} are matched (when a kingdom column is available),
 preventing cross-kingdom genus-name collisions.
 }
 \details{
-The bundled `Spore_data_12Nov21.tsv` is redistributed verbatim from the
-`q2-fungal-traits` repository
-(<https://github.com/bokulich-lab/q2-fungal-traits>), which distributes it
+The bundled \code{Spore_data_12Nov21.tsv} is redistributed verbatim from the
+\code{q2-fungal-traits} repository
+(\url{https://github.com/bokulich-lab/q2-fungal-traits}), which distributes it
 under the Modified BSD (3-clause) License. The underlying data were compiled
 by Aguilar-Trigueros et al. (2023). Taxon names are normalised for matching
-the same way the plugin does: square brackets are removed, `-` and `_` are
+the same way the plugin does: square brackets are removed, \code{-} and \verb{_} are
 turned into spaces, whitespace is squished, and names are lower-cased.
 
 The database covers roughly 25,000 species, 4,200 genera and 600 families,
@@ -127,12 +130,12 @@ if (requireNamespace("tidypq", quietly = TRUE)) {
 \references{
 Aguilar-Trigueros, C. A., Krah, F.-S., Cornwell, W. K., Zanne, A. E.,
 Abrego, N., Anderson, I. C., ... & Bassler, C. (2023). Symbiotic status
-alters fungal eco-evolutionary offspring trajectories. *Ecology Letters*,
+alters fungal eco-evolutionary offspring trajectories. \emph{Ecology Letters},
 26(9), 1523-1534. \doi{10.1111/ele.14271}
 }
 \seealso{
-[tax_spores_size_pq()], [fungal_traits_guilds()],
-  [tax_faprotax_pq()], [tax_info_pq()]
+\code{\link[=tax_spores_size_pq]{tax_spores_size_pq()}}, \code{\link[=fungal_traits_guilds]{fungal_traits_guilds()}},
+\code{\link[=tax_faprotax_pq]{tax_faprotax_pq()}}, \code{\link[=tax_info_pq]{tax_info_pq()}}
 }
 \author{
 Adrien Taudiere

@@ -24,7 +24,7 @@ tax_get_wk_info_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -35,28 +35,28 @@ be a vector of two columns (e.g. the c("Genus", "Species")).}
 \item{add_to_phyloseq}{(logical, default TRUE when physeq is provided, FALSE when taxnames is provided)
 If TRUE, a new phyloseq object is returned with new columns in the tax_table.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
 \item{languages_pages}{(Character vector or NULL, default NULL)
 If not NULL, only the languages present in this vector will be queried.
-  The language codes are the two- or three-letter codes defined by ISO 639-1.
-  For example, c("en", "fr", "de") will query only the English, French and
-  German Wikipedia pages. If NULL (default), all languages will be queried.
-  See https://en.wikipedia.org/wiki/List_of_Wikipedias for the
-  list of language codes. Note that some taxa may not have pages in the
-  specified languages. In this case, the function will return NA for these
-  taxa.}
+The language codes are the two- or three-letter codes defined by ISO 639-1.
+For example, c("en", "fr", "de") will query only the English, French and
+German Wikipedia pages. If NULL (default), all languages will be queried.
+See https://en.wikipedia.org/wiki/List_of_Wikipedias for the
+list of language codes. Note that some taxa may not have pages in the
+specified languages. In this case, the function will return NA for these
+taxa.}
 
 \item{time_to_sleep}{(numeric, default 0.3) Time to sleep between two calls to
 wikipedia API.}
@@ -71,38 +71,45 @@ across languages. Default is "sum".}
 
 \item{start_date}{The start date for the page views. If NULL (default),
 the start date is set to 'n_days' before the end date. Passed to
-[tax_get_wk_pages_info()].}
+\code{\link[=tax_get_wk_pages_info]{tax_get_wk_pages_info()}}.}
 
 \item{end_date}{The end date for the page views. If NULL (default),
 the end date is set to yesterday's date. Passed to
-[tax_get_wk_pages_info()].}
+\code{\link[=tax_get_wk_pages_info]{tax_get_wk_pages_info()}}.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
 The tibble contains the following columns:
-  - `lang`: Number of languages in which the taxon has a wikipedia page
-  - `page_length`: Mean length of the wikipedia pages (in characters)
-  - `page_views`: Total number of page views over the last 'n_days' days
-    (`NA` when a page-view request fails, e.g. when the API throttles it)
-  - `taxon_id`: Wikidata taxon identifier (e.g. "Q10723171" for Stereum ostrea)
-  - `taxa_name`: Taxonomic name used to query wikipedia
+\itemize{
+\item \code{lang}: Number of languages in which the taxon has a wikipedia page
+\item \code{page_length}: Mean length of the wikipedia pages (in characters)
+\item \code{page_views}: Total number of page views over the last 'n_days' days
+(\code{NA} when a page-view request fails, e.g. when the API throttles it)
+\item \code{taxon_id}: Wikidata taxon identifier (e.g. "Q10723171" for Stereum ostrea)
+\item \code{taxa_name}: Taxonomic name used to query wikipedia
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
+
+Retrieve information about taxa from wikipedia.
 }
 \details{
 This is a very brut/raw approach of the notion of cultural keystone species
 (see Mattalia et al. 2025, https://doi.org/10.1002/pan3.10653 for a review of the concept).
- Taxa with only genus name are discarded.
+Taxa with only genus name are discarded.
 }
 \examples{
 \dontrun{
@@ -139,5 +146,5 @@ subset_taxa(data_fungi_mini_cleanNames_wk_info, !is.na(page_views)) |>
 }
 }
 \seealso{
-[tax_get_wk_lang()], [tax_get_wk_pages_info()], [tax_photos_pq()]
+\code{\link[=tax_get_wk_lang]{tax_get_wk_lang()}}, \code{\link[=tax_get_wk_pages_info]{tax_get_wk_pages_info()}}, \code{\link[=tax_photos_pq]{tax_photos_pq()}}
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/augment_tax_table.R
 \name{drop_existing_tax_cols}
 \alias{drop_existing_tax_cols}
-\title{Single rule for new `tax_table` columns that already exist}
+\title{Single rule for new \code{tax_table} columns that already exist}
 \usage{
 drop_existing_tax_cols(
   physeq,
@@ -20,17 +20,17 @@ drop_existing_tax_cols(
 \item{overwrite}{(logical) Replace the existing columns instead of stopping.}
 
 \item{protected}{(character) Columns that are never replaced (the
-`taxonomic_rank` used as join key).}
+\code{taxonomic_rank} used as join key).}
 
 \item{call}{Environment used in the error message.}
 }
 \value{
-`physeq`, without the columns of `new_cols` when `overwrite` is
- `TRUE`.
+\code{physeq}, without the columns of \code{new_cols} when \code{overwrite} is
+\code{TRUE}.
 }
 \description{
-Every function that adds columns to a `tax_table` goes through this check:
-it stops when a new column already exists, unless `overwrite = TRUE`, in
+Every function that adds columns to a \code{tax_table} goes through this check:
+it stops when a new column already exists, unless \code{overwrite = TRUE}, in
 which case the existing columns are dropped so that the new ones replace
 them.
 }

@@ -14,52 +14,57 @@ tax_alt_ses_pq(
 )
 }
 \arguments{
-\item{physeq}{(phyloseq, required) A phyloseq object with a `sam_data`
+\item{physeq}{(phyloseq, required) A phyloseq object with a \code{sam_data}
 slot.}
 
 \item{sample_alt_col}{(character, required) Name of the numeric column of
-the `sam_data` slot giving the altitude of each sample (in meters).}
+the \code{sam_data} slot giving the altitude of each sample (in meters).}
 
 \item{occ_alt}{(data.frame, required) GBIF altitudes of the taxa, either:
-- a long table with one row per occurrence (as returned by
-  [tax_gbif_alt()] with `return_raw = TRUE`), with columns `taxa_col`
-  and `elevation_col`;
-- or a per-taxon summary (as returned by [tax_gbif_alt()] with
-  `add_to_phyloseq = FALSE`), with columns `taxa_col`, `altitude_mean`,
-  `altitude_sd` and `altitude_n_records`.}
+\itemize{
+\item a long table with one row per occurrence (as returned by
+\code{\link[=tax_gbif_alt]{tax_gbif_alt()}} with \code{return_raw = TRUE}), with columns \code{taxa_col}
+and \code{elevation_col};
+\item or a per-taxon summary (as returned by \code{\link[=tax_gbif_alt]{tax_gbif_alt()}} with
+\code{add_to_phyloseq = FALSE}), with columns \code{taxa_col}, \code{altitude_mean},
+\code{altitude_sd} and \code{altitude_n_records}.
+}}
 
-\item{taxonomic_rank}{(character, default `"currentCanonicalSimple"`) The
-column(s) of the `tax_table` giving the taxonomic names, matched against
-the `taxa_col` column of `occ_alt`. Can be a vector of two columns (e.g.
-`c("Genus", "Species")`).}
+\item{taxonomic_rank}{(character, default \code{"currentCanonicalSimple"}) The
+column(s) of the \code{tax_table} giving the taxonomic names, matched against
+the \code{taxa_col} column of \code{occ_alt}. Can be a vector of two columns (e.g.
+\code{c("Genus", "Species")}).}
 
-\item{taxa_col}{(character, default `"canonicalName"`) Name of the column of
-`occ_alt` with the taxonomic names.}
+\item{taxa_col}{(character, default \code{"canonicalName"}) Name of the column of
+\code{occ_alt} with the taxonomic names.}
 
-\item{elevation_col}{(character, default `"elevation"`) Name of the column
-of `occ_alt` with the occurrence altitudes (long format only).}
+\item{elevation_col}{(character, default \code{"elevation"}) Name of the column
+of \code{occ_alt} with the occurrence altitudes (long format only).}
 }
 \value{
-A tibble with one row per taxonomic name of `physeq`, sorted by
-  decreasing SES: `taxa_name`, `n_samples` (number of samples with an
-  altitude where the taxon is present), `sample_alt_mean`, `gbif_alt_mean`,
-  `gbif_alt_sd`, `gbif_n_records` and `ses` (`NA` when the taxon has no
-  GBIF altitude, is absent from all samples, or when `gbif_alt_sd` is `NA`
-  or zero).
+A tibble with one row per taxonomic name of \code{physeq}, sorted by
+decreasing SES: \code{taxa_name}, \code{n_samples} (number of samples with an
+altitude where the taxon is present), \code{sample_alt_mean}, \code{gbif_alt_mean},
+\code{gbif_alt_sd}, \code{gbif_n_records} and \code{ses} (\code{NA} when the taxon has no
+GBIF altitude, is absent from all samples, or when \code{gbif_alt_sd} is \code{NA}
+or zero).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 For each taxon, compare the altitude of the samples where it is present
 with the altitudes of its GBIF occurrences, using a standardized effect
 size (SES, a z-score):
 
-`SES = (sample_alt_mean - gbif_alt_mean) / gbif_alt_sd`
+\code{SES = (sample_alt_mean - gbif_alt_mean) / gbif_alt_sd}
 
-where `sample_alt_mean` is the mean altitude of the samples in which the
+where \code{sample_alt_mean} is the mean altitude of the samples in which the
 taxon is present (presence/absence, not weighted by abundance) and
-`gbif_alt_mean` / `gbif_alt_sd` are the mean and standard deviation of the
+\code{gbif_alt_mean} / \code{gbif_alt_sd} are the mean and standard deviation of the
 altitudes of its GBIF occurrences. A positive SES means that the taxon was
 found higher than usual according to GBIF, a negative SES lower than usual.
 }
@@ -78,7 +83,7 @@ tax_alt_ses_pq(data_fungi_mini_cleanNames, "altitude", occ_alt)
 }
 }
 \seealso{
-[plot_tax_alt_pq()], [tax_gbif_alt()]
+\code{\link[=plot_tax_alt_pq]{plot_tax_alt_pq()}}, \code{\link[=tax_gbif_alt]{tax_gbif_alt()}}
 }
 \author{
 Adrien Taudiere

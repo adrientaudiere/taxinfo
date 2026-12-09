@@ -16,27 +16,29 @@ fetch_occur_bbox(
 \arguments{
 \item{taxon_key}{(integer) GBIF usage key.}
 
-\item{bbox}{(list) Bounding box with `xmin`, `xmax`, `ymin`, `ymax`.}
+\item{bbox}{(list) Bounding box with \code{xmin}, \code{xmax}, \code{ymin}, \code{ymax}.}
 
-\item{method}{(character, default `"download"`). How occurrences are fetched:
-- `"download"`: a single [rgbif::occ_download()] request constrained to the
-  search bounding box (mints a citable DOI). **Requires GBIF credentials**
-  (see [check_gbif_credentials()]).
-- `"search"`: the legacy [rgbif::occ_search()] call (fast, capped at
-  `n_occur` records, no credentials).}
+\item{method}{(character, default \code{"download"}). How occurrences are fetched:
+\itemize{
+\item \code{"download"}: a single \code{\link[rgbif:occ_download]{rgbif::occ_download()}} request constrained to the
+search bounding box (mints a citable DOI). \strong{Requires GBIF credentials}
+(see \code{\link[=check_gbif_credentials]{check_gbif_credentials()}}).
+\item \code{"search"}: the legacy \code{\link[rgbif:occ_search]{rgbif::occ_search()}} call (fast, capped at
+\code{n_occur} records, no credentials).
+}}
 
 \item{n_occur}{Numeric (default: 1000). Maximum number of occurrences to
-retrieve from GBIF. A server-side limit with `method = "search"`; applied as
-a local sample after import with `method = "download"`.}
+retrieve from GBIF. A server-side limit with \code{method = "search"}; applied as
+a local sample after import with \code{method = "download"}.}
 
 \item{verbose}{(Logical, default: TRUE). Whether to print progress messages.}
 
-\item{...}{Additional parameters passed to [rgbif::occ_search()] (only used
-when `method = "search"`).}
+\item{...}{Additional parameters passed to \code{\link[rgbif:occ_search]{rgbif::occ_search()}} (only used
+when \code{method = "search"}).}
 }
 \value{
-A list with `data` (occurrence data frame) and `count` (number of
- records in the bounding box).
+A list with \code{data} (occurrence data frame) and \code{count} (number of
+records in the bounding box).
 }
 \description{
 Fetch GBIF occurrences for one taxon within a bounding box

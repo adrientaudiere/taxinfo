@@ -16,7 +16,7 @@ idest_colors(
 \item{palette_name}{The name of the palette to use.
 The available palette are c("all_color_idest", "ligth_color_idest",
 "dark_color_idest", "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu",
-"Hokusai2", "Hokusai3"). See [idest_pal] for more details.}
+"Hokusai2", "Hokusai3"). See \link{idest_pal} for more details.}
 
 \item{n}{Number of colors to return.}
 
@@ -30,8 +30,13 @@ The available palette are c("all_color_idest", "ligth_color_idest",
 A vector of colors.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
+
+IdEst colors for ggplot theme_idest.
 }
 \examples{
 idest_colors("Picasso", n = 3)

@@ -319,7 +319,7 @@ parse_faprotax <- function(faprotax_file) {
 
 #' Compute FAPROTAX group membership for a set of lineages
 #'
-#' @param groups Output of [parse_faprotax()].
+#' @param groups Output of `parse_faprotax()`.
 #' @param lineage Character vector of lowercased, space-separated lineage
 #'   strings (one per taxon).
 #' @param valid_word_symbols Non-alphanumeric characters that count as part of a

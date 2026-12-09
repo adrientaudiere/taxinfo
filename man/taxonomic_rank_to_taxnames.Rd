@@ -32,12 +32,15 @@ taxonomic names.}
 A vector of unique taxonomic names
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-  Mainly a internal function for function [gna_verifier_pq()], [tax_oa_pq()],
- [tax_gbif_occur_pq()], [tax_iucn_code_pq()], [tax_globi_pq()],
- [plot_tax_gbif_pq()], ...
+
+Mainly a internal function for function \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}, \code{\link[=tax_oa_pq]{tax_oa_pq()}},
+\code{\link[=tax_gbif_occur_pq]{tax_gbif_occur_pq()}}, \code{\link[=tax_iucn_code_pq]{tax_iucn_code_pq()}}, \code{\link[=tax_globi_pq]{tax_globi_pq()}},
+\code{\link[=plot_tax_gbif_pq]{plot_tax_gbif_pq()}}, ...
 }
 \examples{
 taxonomic_rank_to_taxnames(data_fungi_mini)

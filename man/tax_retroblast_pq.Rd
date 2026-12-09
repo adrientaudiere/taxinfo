@@ -38,7 +38,7 @@ for fungal ITS sequences.
 Note that the marker names should be present in the title of the sequences
 in NCBI nucleotide database.}
 
-\item{id_cut}{(default: 99) minimum % identity to consider a BLAST hit
+\item{id_cut}{(default: 99) minimum \% identity to consider a BLAST hit
 as a good match. A 100 value means that only perfect matches are considered
 as good matches.}
 
@@ -48,10 +48,10 @@ from NCBI nucleotide database for each taxon name.}
 \item{add_to_phyloseq}{(logical, default TRUE) If TRUE, a new phyloseq object
 is returned with new columns in the tax_table.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
@@ -78,7 +78,7 @@ are retrieved. Note that using refseq_only = TRUE is experimental and may
 lead to no sequence retrieved for some taxon names.}
 
 \item{sup_params}{(char) Additional parameters to be added to the search term.
-By default set to ("NOT uncultured[Title] NOT clone[Title]") to exclude
+By default set to \code{"NOT uncultured[Title] NOT clone[Title]"} to exclude
 uncultured and clone sequences.}
 
 \item{min_cover_cut}{(default: 50) minimum percentage of the ASV/OTU
@@ -86,45 +86,51 @@ sequence covered by the alignment. The cover is computed on the ASV/OTU
 sequence, not on the NCBI one, which is usually much longer than a
 metabarcoding amplicon.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
 \item{...}{Additional parameters to be passed to
-[MiscMetabar::blast_to_phyloseq()] including: `nproc`, `e_value_cut` and
- `args_blastn`}
+\code{\link[MiscMetabar:blast_to_phyloseq]{MiscMetabar::blast_to_phyloseq()}} including: \code{nproc}, \code{e_value_cut} and
+\code{args_blastn}}
 }
 \value{
 Either a list (if add_to_phyloseq = FALSE) or a new phyloseq
 object, if add_to_phyloseq = TRUE, with new columns based on the
- `tib_retroblast` tibble describe below:
+\code{tib_retroblast} tibble describe below:
 
- The list is composed of two elements:
-  1. `tib_retroblast`: A tibble with one row for each taxa of the phyloseq object:
-     - `taxa_name`: Name of the taxa (ASV/OTU) in the phyloseq object
-     - `taxnames_species`: Taxonomic name of the taxa, used to query NCBI
-     nucleotide database
-     - `blast_queried`: (logical) TRUE if the taxonomic name was queried
-     for sequences
-     - `blast_result`: (logical) TRUE if the queried name has at least one
-      blast result
-     - `good_assign`: (logical) TRUE for a good assignation (best blast
-     hit with %identity >= id_cut corresponding to the same taxon name
-     as the one assigned to the ASV/OTU)
-     - `alt_assign`: (character) The alternative assignation proposed
-     (best blast hit with %identity >= id_cut and taxon name present in
-      the phyloseq object), `NA` for a taxa without alternative. The
-      column is `FALSE` when no taxa has an alternative.
-
-  2. `entrez_search`: A list of the rentrez::entrez_search results
-  for each taxon name
+The list is composed of two elements:
+\enumerate{
+\item \code{tib_retroblast}: A tibble with one row for each taxa of the phyloseq object:
+\itemize{
+\item \code{taxa_name}: Name of the taxa (ASV/OTU) in the phyloseq object
+\item \code{taxnames_species}: Taxonomic name of the taxa, used to query NCBI
+nucleotide database
+\item \code{blast_queried}: (logical) TRUE if the taxonomic name was queried
+for sequences
+\item \code{blast_result}: (logical) TRUE if the queried name has at least one
+blast result
+\item \code{good_assign}: (logical) TRUE for a good assignation (best blast
+hit with \%identity >= id_cut corresponding to the same taxon name
+as the one assigned to the ASV/OTU)
+\item \code{alt_assign}: (character) The alternative assignation proposed
+(best blast hit with \%identity >= id_cut and taxon name present in
+the phyloseq object), \code{NA} for a taxa without alternative. The
+column is \code{FALSE} when no taxa has an alternative.
+}
+\item \code{entrez_search}: A list of the rentrez::entrez_search results
+for each taxon name
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 The idea is to take the binomial taxonomic name assigned to each ASV/OTU at
 the Genus_species level, search for sequences in NCBI nucleotide database
@@ -183,7 +189,7 @@ res_retro_100$tib_retroblast$alt_assign |>
 }
 }
 \seealso{
-[MiscMetabar::blast_to_phyloseq()], [rentrez::entrez_search()]
+\code{\link[MiscMetabar:blast_to_phyloseq]{MiscMetabar::blast_to_phyloseq()}}, \code{\link[rentrez:entrez_search]{rentrez::entrez_search()}}
 }
 \author{
 Adrien Taudiere

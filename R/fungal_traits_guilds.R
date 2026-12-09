@@ -326,7 +326,7 @@ fungal_traits_guilds <- function(
 #' mode (e.g. `"Saprotroph"` in `"Pathotroph-Saprotroph"`); the comparison is
 #' made taxon by taxon, and FUNGuild values are trimmed (some carry a leading
 #' space).
-#' @param ft_norm FungalTraits trophic modes (output of [ft_to_trophic_mode()]).
+#' @param ft_norm FungalTraits trophic modes (output of `ft_to_trophic_mode()`).
 #' @param fg_trophic FUNGuild `trophicMode` values (`""` means unknown).
 #' @returns A list with `consensus` (the shared mode, the only available one,
 #'  `"Conflicting"` or `NA`) and `agreement` (`"Agree"`, `"Disagree"` or

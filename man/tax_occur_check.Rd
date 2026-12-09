@@ -32,12 +32,14 @@ tax_occur_check(
 
 \item{radius_km}{Numeric. Search radius in kilometers (default: 50).}
 
-\item{method}{(character, default `"download"`). How occurrences are fetched:
-- `"download"`: a single [rgbif::occ_download()] request constrained to the
-  search bounding box (mints a citable DOI). **Requires GBIF credentials**
-  (see [check_gbif_credentials()]).
-- `"search"`: the legacy [rgbif::occ_search()] call (fast, capped at
-  `n_occur` records, no credentials).}
+\item{method}{(character, default \code{"download"}). How occurrences are fetched:
+\itemize{
+\item \code{"download"}: a single \code{\link[rgbif:occ_download]{rgbif::occ_download()}} request constrained to the
+search bounding box (mints a citable DOI). \strong{Requires GBIF credentials}
+(see \code{\link[=check_gbif_credentials]{check_gbif_credentials()}}).
+\item \code{"search"}: the legacy \code{\link[rgbif:occ_search]{rgbif::occ_search()}} call (fast, capped at
+\code{n_occur} records, no credentials).
+}}
 
 \item{circle_form}{(Logical, default: TRUE). Whether to use a circular
 search area. If FALSE, a square bounding box is used.}
@@ -47,10 +49,10 @@ using CoordinateCleaner}
 
 \item{info_names}{Character vector. Columns to select from GBIF data
 (default:c("decimalLongitude", "decimalLatitude", "country", "year",
- "scientificName", "recordedBy", "gbifRegion")). Note that "scientificName",
+"scientificName", "recordedBy", "gbifRegion")). Note that "scientificName",
 "decimalLongitude" and "decimalLatitude" are required. With
-`method = "download"`, `"country"` is mapped to `"countryCode"` and
-download-only absent columns (e.g. `"gbifRegion"`) are silently dropped.}
+\code{method = "download"}, \code{"country"} is mapped to \code{"countryCode"} and
+download-only absent columns (e.g. \code{"gbifRegion"}) are silently dropped.}
 
 \item{return_all_occ}{(Logical, default: FALSE). If TRUE, return all occurrences
 found within the radius in a data frame called "occ_data" in the resulting list.}
@@ -61,61 +63,66 @@ found within the radius in a data frame called "occ_data" in the resulting list.
 from CoordinateCleaner.}
 
 \item{n_occur}{Numeric (default: 1000). Maximum number of occurrences to
-retrieve from GBIF. A server-side limit with `method = "search"`; applied as
-a local sample after import with `method = "download"`.}
+retrieve from GBIF. A server-side limit with \code{method = "search"}; applied as
+a local sample after import with \code{method = "download"}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 
-\item{...}{Additional parameters passed to [rgbif::occ_search()] (only used
-when `method = "search"`).}
+\item{...}{Additional parameters passed to \code{\link[rgbif:occ_search]{rgbif::occ_search()}} (only used
+when \code{method = "search"}).}
 }
 \value{
 A list containing:
- - count_in_radius: Number of occurrences found within the radius
- - closest_distance_km: Distance to the closest occurrence in kilometers
- - mean_distance_km: Mean distance to all occurrences in kilometers
- - total_count_in_world: Total number of occurrences with coordinates worldwide
- - search_radius: The search radius used (in kilometers)
- - closest_point_lat: Latitude of the closest occurrence
- - closest_point_lon: Longitude of the closest occurrence
- - sample_point_lat: Latitude of the tested point
- - sample_point_lon: Longitude of the tested point
- - occ_data (optional, if `return_all_occ` is TRUE): Data frame of all occurrences
- found within the radius
+\itemize{
+\item count_in_radius: Number of occurrences found within the radius
+\item closest_distance_km: Distance to the closest occurrence in kilometers
+\item mean_distance_km: Mean distance to all occurrences in kilometers
+\item total_count_in_world: Total number of occurrences with coordinates worldwide
+\item search_radius: The search radius used (in kilometers)
+\item closest_point_lat: Latitude of the closest occurrence
+\item closest_point_lon: Longitude of the closest occurrence
+\item sample_point_lat: Latitude of the tested point
+\item sample_point_lon: Longitude of the tested point
+\item occ_data (optional, if \code{return_all_occ} is TRUE): Data frame of all occurrences
+found within the radius
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Performs a species occurrence check within a fixed radius around a GPS point using
-  GBIF occurrence data.
+GBIF occurrence data.
 }
 \section{Coordinate cleaning}{
 
-With `clean_coord = TRUE`, the occurrences are converted to a plain data
-frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+With \code{clean_coord = TRUE}, the occurrences are converted to a plain data
+frame before they are passed to \code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}}.
 Given a tibble that holds several species, the outlier test of
 CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
 species, then removes the flagged row numbers from the whole table. The
 outliers of one species are thus removed from another one: the result
 depends on the order of the rows, and a taxon with few records can lose all
 of them when it is queried along with a taxon with many records. Results
-obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+obtained with \code{clean_coord = TRUE} and an earlier version of taxinfo may be
 affected, e.g. a number of occurrences that decreases when the search
 radius increases.
 }
@@ -163,8 +170,8 @@ leaflet() |>
 
 }
 \seealso{
-[tax_occur_check_pq()], [tax_occur_multi_check_pq()],
- [rgbif::occ_download()]
+\code{\link[=tax_occur_check_pq]{tax_occur_check_pq()}}, \code{\link[=tax_occur_multi_check_pq]{tax_occur_multi_check_pq()}},
+\code{\link[rgbif:occ_download]{rgbif::occ_download()}}
 }
 \author{
 Adrien Taudiere

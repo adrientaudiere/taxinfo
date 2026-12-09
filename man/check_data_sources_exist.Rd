@@ -8,12 +8,12 @@ check_data_sources_exist(data_sources, call = parent.frame())
 }
 \arguments{
 \item{data_sources}{(integer/character) The GNA data source id(s) passed to
-[gna_verifier_pq()].}
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}}.}
 
 \item{call}{Environment used in the error message.}
 }
 \value{
-Invisibly `NULL`, called for its error.
+Invisibly \code{NULL}, called for its error.
 }
 \description{
 The GNA Verifier ignores an unknown data source id and answers that no name

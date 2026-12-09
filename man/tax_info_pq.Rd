@@ -24,7 +24,7 @@ tax_info_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -40,17 +40,17 @@ containing the taxonomic names. Must match the taxonomic_rank of the phyloseq.}
 \item{add_to_phyloseq}{(logical, default TRUE when physeq is provided, FALSE when taxnames is provided)
 If TRUE, add new column(s) in the tax_table of the phyloseq object.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object. When a
-column of the csv file already exists in the tax_table (e.g. `Phylum`),
-the function stops unless a `col_prefix` or `overwrite = TRUE` is given.}
+column of the csv file already exists in the tax_table (e.g. \code{Phylum}),
+the function stops unless a \code{col_prefix} or \code{overwrite = TRUE} is given.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{use_duck_db}{(logical, default FALSE) If TRUE, use duckdb to read
@@ -59,54 +59,57 @@ reading the whole file in memory. Useful for large csv files.}
 
 \item{csv_cols_select}{A character vector of the column names to select in the csv file.}
 
-\item{sep}{the field separator character. See [utils::read.csv()].}
+\item{sep}{the field separator character. See \code{\link[utils:read.csv]{utils::read.csv()}}.}
 
-\item{dec}{(character, default `"."`) The decimal separator of the file.
-Every column is read as text. When `dec` is not `"."`, the cells that
-are entirely a number written with `dec` get a `"."` instead (e.g.
-`"1,5"` becomes `"1.5"` with `dec = ","`), so that `as.numeric()` reads
-them; other cells (e.g. `"007"`, `"a,b"`) and the `csv_taxonomic_rank`
-column are kept as written. A cell such as `"1,5"` standing for two
+\item{dec}{(character, default \code{"."}) The decimal separator of the file.
+Every column is read as text. When \code{dec} is not \code{"."}, the cells that
+are entirely a number written with \code{dec} get a \code{"."} instead (e.g.
+\code{"1,5"} becomes \code{"1.5"} with \code{dec = ","}), so that \code{as.numeric()} reads
+them; other cells (e.g. \code{"007"}, \code{"a,b"}) and the \code{csv_taxonomic_rank}
+column are kept as written. A cell such as \code{"1,5"} standing for two
 codes is converted too.}
 
 \item{verbose}{(logical, default TRUE) If TRUE, prompt some messages.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
-The new columns (the `csv_taxonomic_rank` column, `NA` for taxa without a
-match, and the `csv_cols_select` columns, all prefixed by `col_prefix`)
+The new columns (the \code{csv_taxonomic_rank} column, \code{NA} for taxa without a
+match, and the \code{csv_cols_select} columns, all prefixed by \code{col_prefix})
 are appended after the existing columns of the tax_table, which are left
-untouched (including a `taxa_name` column). When `taxnames` is provided,
-the tibble has one row per name, starting with a `taxa_name` column. When
-a value of `csv_taxonomic_rank` is duplicated in the csv file, only its
+untouched (including a \code{taxa_name} column). When \code{taxnames} is provided,
+the tibble has one row per name, starting with a \code{taxa_name} column. When
+a value of \code{csv_taxonomic_rank} is duplicated in the csv file, only its
 first row is used.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+}}
 
- A function to add information from a custom csv file (e.g. FungalTraits,
- Taxref, ...) to the tax_table slot of a phyloseq object by joining
- taxonomic names from phyloseq object (column `taxonomic_rank`) with a
- column of the csv file (`csv_taxonomic_rank`) containing the correspondant
- taxonomic names. Be careful that the taxonomic names in the csv file must
- match exactly the taxonomic names in the phyloseq object. For example, if
- the taxonomic names in the phyloseq object are in the form "Genus species"
- the taxonomic names in the csv file must be in the same form
- (not "Genus_species" or "Genus Species Author"...).
 
- Note that the csv file need to be in a wide-format, i.e. one line for each
- distinct value in the `csv_taxonomic_rank` columns. You may want to transform
- your data.frame using [tidyr::pivot_wider()] fonctions prior to write it in
- a new file.
+A function to add information from a custom csv file (e.g. FungalTraits,
+Taxref, ...) to the tax_table slot of a phyloseq object by joining
+taxonomic names from phyloseq object (column \code{taxonomic_rank}) with a
+column of the csv file (\code{csv_taxonomic_rank}) containing the correspondant
+taxonomic names. Be careful that the taxonomic names in the csv file must
+match exactly the taxonomic names in the phyloseq object. For example, if
+the taxonomic names in the phyloseq object are in the form "Genus species"
+the taxonomic names in the csv file must be in the same form
+(not "Genus_species" or "Genus Species Author"...).
+
+Note that the csv file need to be in a wide-format, i.e. one line for each
+distinct value in the \code{csv_taxonomic_rank} columns. You may want to transform
+your data.frame using \code{\link[tidyr:pivot_wider]{tidyr::pivot_wider()}} fonctions prior to write it in
+a new file.
 }
 \examples{
 \dontrun{

@@ -20,120 +20,123 @@ tax_harmonize_backbone_pq(
 )
 }
 \arguments{
-\item{physeq}{(phyloseq, required) A phyloseq object with a `tax_table`.}
+\item{physeq}{(phyloseq, required) A phyloseq object with a \code{tax_table}.}
 
-\item{anchor}{(character of length 1, default `"last_assigned"`) Either
-`"last_assigned"` (use each taxon's deepest assigned rank) or the name of a
-single rank present in `ranks` (e.g. `"Genus"`).}
+\item{anchor}{(character of length 1, default \code{"last_assigned"}) Either
+\code{"last_assigned"} (use each taxon's deepest assigned rank) or the name of a
+single rank present in \code{ranks} (e.g. \code{"Genus"}).}
 
-\item{suffixes}{(character, default `""`) One entry per taxonomy track. Each
-suffix is appended verbatim to the `ranks` names to locate that track's
-columns (e.g. `"_Euk"` targets `Genus_Euk`, `Family_Euk`, ...). The default
-`""` harmonises the plain rank columns only.}
+\item{suffixes}{(character, default \code{""}) One entry per taxonomy track. Each
+suffix is appended verbatim to the \code{ranks} names to locate that track's
+columns (e.g. \code{"_Euk"} targets \code{Genus_Euk}, \code{Family_Euk}, ...). The default
+\code{""} harmonises the plain rank columns only.}
 
 \item{ranks}{(character, default the seven Linnaean ranks) The canonical rank
 order, from the highest (left) to the lowest (right). Determines which
 columns count as "above" the anchor.}
 
-\item{kingdom}{(character of length 1, default `NULL`) Optional kingdom used
-to disambiguate every backbone query (e.g. `"Fungi"`). Ignored when a local
-`backbone` is supplied.}
+\item{kingdom}{(character of length 1, default \code{NULL}) Optional kingdom used
+to disambiguate every backbone query (e.g. \code{"Fungi"}). Ignored when a local
+\code{backbone} is supplied.}
 
-\item{backbone}{(data.frame, default `NULL`) Optional **local** backbone to
-use instead of querying GBIF online. Must contain a `name` column (matched
-against the anchor values) and one column per rank named as in `ranks`
+\item{backbone}{(data.frame, default \code{NULL}) Optional \strong{local} backbone to
+use instead of querying GBIF online. Must contain a \code{name} column (matched
+against the anchor values) and one column per rank named as in \code{ranks}
 (case-insensitive). When supplied, every matching row is treated as a
-trusted `EXACT` match (the online match gating is bypassed).}
+trusted \code{EXACT} match (the online match gating is bypassed).}
 
-\item{min_confidence}{(numeric of length 1, default `80`) Minimum GBIF
-`confidence` required to apply an online backbone match. Ignored for a
-local `backbone`.}
+\item{min_confidence}{(numeric of length 1, default \code{80}) Minimum GBIF
+\code{confidence} required to apply an online backbone match. Ignored for a
+local \code{backbone}.}
 
-\item{match_types}{(character, default `"EXACT"`) GBIF `matchType` values
-accepted for an online match. Ignored for a local `backbone`.}
+\item{match_types}{(character, default \code{"EXACT"}) GBIF \code{matchType} values
+accepted for an online match. Ignored for a local \code{backbone}.}
 
-\item{resolve_ambiguous}{(logical, default `FALSE`) If `TRUE`, anchor names
-that the fast [rgbif::name_backbone_checklist()] fails to place (e.g. a bare
-ambiguous genus that backs off to `HIGHERRANK`) are retried per name with
-[rgbif::name_backbone()] and `verbose = TRUE`; among the returned
-alternatives, the accepted candidate at the requested rank (and `kingdom`
-when given) with the highest `confidence` is used. This recovers names such
-as `"Boletus"` (chosen as the accepted genus in Boletaceae) but issues one
+\item{resolve_ambiguous}{(logical, default \code{FALSE}) If \code{TRUE}, anchor names
+that the fast \code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}} fails to place (e.g. a bare
+ambiguous genus that backs off to \code{HIGHERRANK}) are retried per name with
+\code{\link[rgbif:name_backbone]{rgbif::name_backbone()}} and \code{verbose = TRUE}; among the returned
+alternatives, the accepted candidate at the requested rank (and \code{kingdom}
+when given) with the highest \code{confidence} is used. This recovers names such
+as \code{"Boletus"} (chosen as the accepted genus in Boletaceae) but issues one
 extra API call per unresolved name, so it is slower. Ignored for a local
-`backbone`.}
+\code{backbone}.}
 
-\item{keep_original}{(logical, default `FALSE`) If `TRUE`, the pre-existing
+\item{keep_original}{(logical, default \code{FALSE}) If \code{TRUE}, the pre-existing
 value of every overwritten column is preserved in a companion column named
-`<column><original_suffix>`.}
+\verb{<column><original_suffix>}.}
 
-\item{original_suffix}{(character of length 1, default `"_orig"`) Suffix of
-the companion columns created when `keep_original = TRUE`.}
+\item{original_suffix}{(character of length 1, default \code{"_orig"}) Suffix of
+the companion columns created when \code{keep_original = TRUE}.}
 
-\item{verbose}{(logical, default `TRUE`) If `TRUE`, print a summary of the
+\item{verbose}{(logical, default \code{TRUE}) If \code{TRUE}, print a summary of the
 changes with \pkg{cli}.}
 }
 \value{
 The phyloseq object with harmonised higher-rank columns in its
-  `tax_table` (original taxa order and names preserved).
+\code{tax_table} (original taxa order and names preserved).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Rebuild the **parent (higher) taxonomic ranks** of a phyloseq object from a
-single trusted taxonomic backbone, starting from a chosen *anchor* rank (or,
-per taxon, the deepest assigned rank). The anchor value (e.g. a `Genus` name)
-is looked up in the backbone and every rank **above** the anchor
-(`Family`, `Order`, `Class`, ...) is overwritten with the backbone lineage.
 
-This makes taxonomies obtained from **different reference databases**
+Rebuild the \strong{parent (higher) taxonomic ranks} of a phyloseq object from a
+single trusted taxonomic backbone, starting from a chosen \emph{anchor} rank (or,
+per taxon, the deepest assigned rank). The anchor value (e.g. a \code{Genus} name)
+is looked up in the backbone and every rank \strong{above} the anchor
+(\code{Family}, \code{Order}, \code{Class}, ...) is overwritten with the backbone lineage.
+
+This makes taxonomies obtained from \strong{different reference databases}
 comparable: two databases often agree on a species or genus name but then
-diverge on the higher ranks (different `Class`, `Family`, ...). Re-deriving
+diverge on the higher ranks (different \code{Class}, \code{Family}, ...). Re-deriving
 those higher ranks from one common backbone removes that spurious divergence.
 
-Several databases can be harmonised at once through **suffix-based tracks**.
-For example, if UNITE assignments live in the plain columns (`Kingdom`,
-`Genus`, ...) and Eukaryome assignments live in suffixed columns
-(`Kingdom_Euk`, `Genus_Euk`, ...), pass `suffixes = c("", "_Euk")` and both
+Several databases can be harmonised at once through \strong{suffix-based tracks}.
+For example, if UNITE assignments live in the plain columns (\code{Kingdom},
+\code{Genus}, ...) and Eukaryome assignments live in suffixed columns
+(\code{Kingdom_Euk}, \code{Genus_Euk}, ...), pass \code{suffixes = c("", "_Euk")} and both
 tracks are harmonised independently against the same backbone.
 }
 \details{
-**Anchor.** With `anchor = "last_assigned"` (default), each taxon is anchored
+\strong{Anchor.} With \code{anchor = "last_assigned"} (default), each taxon is anchored
 at its deepest assigned rank (the right-most non-missing rank of the track,
-e.g. `Genus` when `Species` is `NA`). With an explicit rank
-(`anchor = "Genus"`), that rank is used for every taxon of every track (the
-track suffix is appended, so the `_Euk` track is anchored on `Genus_Euk`).
+e.g. \code{Genus} when \code{Species} is \code{NA}). With an explicit rank
+(\code{anchor = "Genus"}), that rank is used for every taxon of every track (the
+track suffix is appended, so the \verb{_Euk} track is anchored on \code{Genus_Euk}).
 
-**Match gating.** A backbone match is applied only when it is trustworthy:
-`matchType` must be in `match_types` and `confidence` at least
-`min_confidence`. Taxa that fail the gate keep their original ranks and are
+\strong{Match gating.} A backbone match is applied only when it is trustworthy:
+\code{matchType} must be in \code{match_types} and \code{confidence} at least
+\code{min_confidence}. Taxa that fail the gate keep their original ranks and are
 reported as unresolved, so a poor match never corrupts existing data.
-Ambiguous or homonymous names (e.g. `"Boletus"`) that GBIF resolves only to a
-higher rank (`matchType = "HIGHERRANK"`) are therefore left unchanged by
-default. `"Boletus"` is a real example: although GBIF does hold an accepted
-fungal genus `Boletus`, the bare string is too ambiguous to place (a large
+Ambiguous or homonymous names (e.g. \code{"Boletus"}) that GBIF resolves only to a
+higher rank (\code{matchType = "HIGHERRANK"}) are therefore left unchanged by
+default. \code{"Boletus"} is a real example: although GBIF does hold an accepted
+fungal genus \code{Boletus}, the bare string is too ambiguous to place (a large
 tangle of fungal synonyms across several families, plus minor cross-kingdom
-string collisions), so the matcher backs off to `HIGHERRANK` (kingdom) rather
-than commit -- and a `rank` hint biases the scorer but does not override that
+string collisions), so the matcher backs off to \code{HIGHERRANK} (kingdom) rather
+than commit -- and a \code{rank} hint biases the scorer but does not override that
 back-off. Anchoring deeper resolves such cases -- the binomial
-`"Boletus edulis"` matches `EXACT` -- which is why `anchor = "last_assigned"`
-(which queries the `Genus species` binomial at the species level) is the
+\code{"Boletus edulis"} matches \code{EXACT} -- which is why \code{anchor = "last_assigned"}
+(which queries the \verb{Genus species} binomial at the species level) is the
 default. To recover such names at the anchor rank itself, set
-`resolve_ambiguous = TRUE`: the failed names are re-queried with the verbose
-[rgbif::name_backbone()] alternatives and the accepted candidate at the
-requested rank is kept (so `"Boletus"` resolves to the accepted genus in
-Boletaceae). You can also relax `match_types` (e.g. `c("EXACT", "HIGHERRANK")`,
-still safe because ranks the backbone returns as `NA` are never written),
-lower `min_confidence`, or harmonise the names first with [gna_verifier_pq()]
+\code{resolve_ambiguous = TRUE}: the failed names are re-queried with the verbose
+\code{\link[rgbif:name_backbone]{rgbif::name_backbone()}} alternatives and the accepted candidate at the
+requested rank is kept (so \code{"Boletus"} resolves to the accepted genus in
+Boletaceae). You can also relax \code{match_types} (e.g. \code{c("EXACT", "HIGHERRANK")},
+still safe because ranks the backbone returns as \code{NA} are never written),
+lower \code{min_confidence}, or harmonise the names first with \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}
 and anchor on the resulting canonical column.
 
-**Homonym disambiguation.** A bare name can resolve in several kingdoms
-(a genus name shared by fungi and animals). Pass `kingdom` (e.g. `"Fungi"`)
+\strong{Homonym disambiguation.} A bare name can resolve in several kingdoms
+(a genus name shared by fungi and animals). Pass \code{kingdom} (e.g. \code{"Fungi"})
 to constrain the backbone query and avoid pulling the wrong lineage.
 
-**Only higher ranks change.** The anchor rank and every rank *below* it are
+\strong{Only higher ranks change.} The anchor rank and every rank \emph{below} it are
 left untouched; only ranks strictly above the anchor are re-derived. Ranks in
-`ranks` that the backbone does not provide are skipped.
+\code{ranks} that the backbone does not provide are skipped.
 }
 \examples{
 library(phyloseq)
@@ -198,8 +201,8 @@ tax_harmonize_backbone_pq(
 }
 }
 \seealso{
-[tax_crosscheck_gbif_pq()], [gna_verifier_pq()],
-  [rgbif::name_backbone_checklist()]
+\code{\link[=tax_crosscheck_gbif_pq]{tax_crosscheck_gbif_pq()}}, \code{\link[=gna_verifier_pq]{gna_verifier_pq()}},
+\code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}}
 }
 \author{
 Adrien Taudière

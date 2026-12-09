@@ -25,7 +25,7 @@ tax_globi_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -40,35 +40,35 @@ where the source_taxon_name is a synonym of the taxon name used to query}
 If TRUE, return a new phyloseq object with new columns in the tax_table slot. If FALSE, return a tibble
 with the interactions found for each taxon.
 Automatically set to TRUE when a phyloseq object is provided and FALSE when taxnames is provided.
-Cannot be TRUE if `taxnames` is provided.}
+Cannot be TRUE if \code{taxnames} is provided.}
 
 \item{col_prefix}{A character string to be added as a prefix to the new
 columns names added to the tax_table slot of the phyloseq object (default: NULL).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
 \item{interaction_types}{A character vector of interaction types to
-query. See [rglobi::get_interaction_types()]. If NULL (default),
+query. See \code{\link[rglobi:get_interaction_types]{rglobi::get_interaction_types()}}. If NULL (default),
 all interaction types are queried.}
 
 \item{valid_taxo_target_taxon}{(logical, default TRUE) If TRUE, verify the
-scientific names of the target_taxon_name using [taxize::gna_verifier()]
+scientific names of the target_taxon_name using \code{\link[taxize:gna_verifier]{taxize::gna_verifier()}}
 function and keep only valid names.}
 
 \item{add_target_canonical}{(logical, default TRUE) Only used if
-`valid_taxo_target_taxon` is TRUE. If TRUE, the interaction columns hold
+\code{valid_taxo_target_taxon} is TRUE. If TRUE, the interaction columns hold
 the current accepted name (resolve the synonymie) of the target taxa,
-given by [taxize::gna_verifier()]. If FALSE, they hold the verified names
+given by \code{\link[taxize:gna_verifier]{taxize::gna_verifier()}}. If FALSE, they hold the verified names
 as GloBI returns them.}
 
-\item{data_sources}{(integer, default `1`, Catalogue of Life) GNA data
+\item{data_sources}{(integer, default \code{1}, Catalogue of Life) GNA data
 source used to verify the target taxon names. Use a single data source:
-several ids mix several taxonomic backbones (see [gna_verifier_pq()] and
-`vignette("data-sources")`).}
+several ids mix several taxonomic backbones (see \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} and
+\code{vignette("data-sources")}).}
 
 \item{verbose}{(logical, default FALSE) If TRUE, prompt some messages.}
 
@@ -76,41 +76,44 @@ several ids mix several taxonomic backbones (see [gna_verifier_pq()] and
 interactions exactly matching the interaction_types provided. If FALSE, keep
 all interactions returned by rglobi for the queried taxon. For example,
 rglobi for interaction_types = "hasHost" will also return interactions
- with interaction_type = "pathogenOf" and "parasiteOf" if
- strict_interaction_types is set to FALSE.}
+with interaction_type = "pathogenOf" and "parasiteOf" if
+strict_interaction_types is set to FALSE.}
 
 \item{max_interactions}{(numeric, default 1000) The maximum number of interactions
 to query for each taxon.}
 
 \item{batch_size_gna_verifier}{(numeric, default 50) The number of names to
-verify at once with' [taxize::gna_verifier()] function. Its a hack because
+verify at once with' \code{\link[taxize:gna_verifier]{taxize::gna_verifier()}} function. Its a hack because
 gna_verifier seems to fail when too many names are sent at once including
 strange ones such as what is obtain with rglobi. Only used if
- `valid_taxo_target_taxon` is set to TRUE.}
+\code{valid_taxo_target_taxon} is set to TRUE.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 }
 \value{
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq
 object, if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
-When no interaction is found for any taxon, `NULL` (if
+When no interaction is found for any taxon, \code{NULL} (if
 add_to_phyloseq = FALSE) or the unchanged phyloseq object.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
- A wrapper of [rglobi::get_interactions_by_taxa()] function to get biotic
- interactions for each taxa of a phyloseq object
+
+A wrapper of \code{\link[rglobi:get_interactions_by_taxa]{rglobi::get_interactions_by_taxa()}} function to get biotic
+interactions for each taxa of a phyloseq object
 }
 \details{
 This function is mainly a wrapper of the work of others.
- Please cite `rglobi` and `taxize` packages.
+Please cite \code{rglobi} and \code{taxize} packages.
 }
 \examples{
 \dontrun{

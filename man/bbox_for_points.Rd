@@ -12,7 +12,7 @@ bbox_for_points(longitudes, latitudes, radius_km)
 \item{radius_km}{(numeric) Radius in kilometres to expand the box by.}
 }
 \value{
-A list with `xmin`, `xmax`, `ymin`, `ymax`.
+A list with \code{xmin}, \code{xmax}, \code{ymin}, \code{ymax}.
 }
 \description{
 Bounding box covering several points, expanded by a radius

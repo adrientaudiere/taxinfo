@@ -2,7 +2,7 @@
 % Please edit documentation in R/ecoregion_sampling.R
 \name{gbif_occ_search_page}
 \alias{gbif_occ_search_page}
-\title{Default `fetch_page`: one `occ_search` page for a single taxon key}
+\title{Default \code{fetch_page}: one \code{occ_search} page for a single taxon key}
 \usage{
 gbif_occ_search_page(
   taxon_key,
@@ -24,20 +24,20 @@ gbif_occ_search_page(
 \item{time_to_sleep}{(numeric) Seconds to sleep before the call (GBIF
 rate-limiting courtesy delay).}
 
-\item{country}{(character or `NULL`) ISO 3166-1 alpha-2 country codes used
+\item{country}{(character or \code{NULL}) ISO 3166-1 alpha-2 country codes used
 as a server-side filter.}
 
-\item{geometry}{(character or `NULL`) WKT polygon used as a server-side
+\item{geometry}{(character or \code{NULL}) WKT polygon used as a server-side
 spatial filter.}
 
 \item{cols}{(character) Occurrence columns to keep, when available.}
 }
 \value{
-A tibble with `decimalLongitude`, `decimalLatitude` and, when
- available, `countryCode`, `year` and `gbifID`.
+A tibble with \code{decimalLongitude}, \code{decimalLatitude} and, when
+available, \code{countryCode}, \code{year} and \code{gbifID}.
 }
 \description{
-Default `fetch_page`: one `occ_search` page for a single taxon key
+Default \code{fetch_page}: one \code{occ_search} page for a single taxon key
 }
 \author{
 Adrien Taudiere

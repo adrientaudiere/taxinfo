@@ -519,7 +519,7 @@ harmonize_resolve <- function(
 #' Recover an ambiguous anchor via the verbose GBIF alternatives
 #'
 #' Queries [rgbif::name_backbone()] with `verbose = TRUE` and returns the single
-#' best alternative at the requested rank (see [harmonize_pick_candidate()]), or
+#' best alternative at the requested rank (see `harmonize_pick_candidate()`), or
 #' `NULL` when none qualifies.
 #'
 #' @param name Anchor name to resolve.
@@ -556,7 +556,7 @@ harmonize_recover_one <- function(
 
 #' Pick the best rank-matched candidate from GBIF verbose alternatives
 #'
-#' Pure selection logic (no network) shared by [harmonize_recover_one()]. Keeps
+#' Pure selection logic (no network) shared by `harmonize_recover_one()`. Keeps
 #' only alternatives at `want_rank` (and `kingdom` when given) that pass the
 #' `match_types` / `min_confidence` gate, then prefers `ACCEPTED` status and the
 #' highest `confidence`. This avoids selecting a same-rank *synonym* that would

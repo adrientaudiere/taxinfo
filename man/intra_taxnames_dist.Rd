@@ -22,46 +22,51 @@ intra_taxnames_dist(
 taxonomic assignments to compute intra-taxa distances. Can be a vector of
 two columns (e.g. c("Genus", "Species"), the default). Names without a
 space (e.g. a genus alone) are discarded: a single column of uninomial
-names such as `"Genus"` gives an empty table.}
+names such as \code{"Genus"} gives an empty table.}
 
 \item{verbose}{Logical. Print progress messages (default: TRUE)}
 
 \item{verbose_DECIPHER}{Logical. If TRUE, print messages from the aligner and
-from `DECIPHER::DistanceMatrix()` (default: FALSE)}
+from \code{DECIPHER::DistanceMatrix()} (default: FALSE)}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{align_method}{Aligner passed to [MiscMetabar::align_pq()], either
-`"decipher"` (default, pure R) or `"mafft"` (external program, much faster
-on large `refseq` slots).}
+\item{align_method}{Aligner passed to \code{\link[MiscMetabar:align_pq]{MiscMetabar::align_pq()}}, either
+\code{"decipher"} (default, pure R) or \code{"mafft"} (external program, much faster
+on large \code{refseq} slots).}
 
 \item{mafft_exec}{Path to the MAFFT executable. Only used when
-`align_method = "mafft"`. Default to NULL, i.e. the usual lookup of
-[MiscMetabar::is_mafft_installed()].}
+\code{align_method = "mafft"}. Default to NULL, i.e. the usual lookup of
+\code{\link[MiscMetabar:is_mafft_installed]{MiscMetabar::is_mafft_installed()}}.}
 
-\item{...}{Additional arguments to pass to [MiscMetabar::align_pq()], which
-sends them to the aligner (`DECIPHER::AlignSeqs()` or MAFFT).}
+\item{...}{Additional arguments to pass to \code{\link[MiscMetabar:align_pq]{MiscMetabar::align_pq()}}, which
+sends them to the aligner (\code{DECIPHER::AlignSeqs()} or MAFFT).}
 }
 \value{
 A data.frame with columns:
-- taxnames: taxonomic names
-- n_taxa: number of taxa assigned to this taxnames
-- mean_dist: mean intra-taxanames distance
-- min_dist: minimum intra-taxanames distance
-- max_dist: maximum intra-taxanames distance
+\itemize{
+\item taxnames: taxonomic names
+\item n_taxa: number of taxa assigned to this taxnames
+\item mean_dist: mean intra-taxanames distance
+\item min_dist: minimum intra-taxanames distance
+\item max_dist: maximum intra-taxanames distance
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 This function computes intra-taxanames distances for each taxonomic names
- (e.g. Genus species) in a phyloseq object containing ASV/OTU sequences and taxonomy.
+(e.g. Genus species) in a phyloseq object containing ASV/OTU sequences and taxonomy.
 
-The sequences are aligned with [MiscMetabar::align_pq()] — either the pure-R
-`DECIPHER::AlignSeqs()` or the much faster MAFFT command-line aligner,
-depending on `align_method` — and the distance matrix is then computed with
-`DECIPHER::DistanceMatrix()`.
+The sequences are aligned with \code{\link[MiscMetabar:align_pq]{MiscMetabar::align_pq()}} — either the pure-R
+\code{DECIPHER::AlignSeqs()} or the much faster MAFFT command-line aligner,
+depending on \code{align_method} — and the distance matrix is then computed with
+\code{DECIPHER::DistanceMatrix()}.
 }
 \examples{
 intra_taxn_dist <- intra_taxnames_dist(data_fungi_mini)
@@ -70,7 +75,7 @@ plot(intra_taxn_dist$min_dist, intra_taxn_dist$n_taxa)
 plot(intra_taxn_dist$max_dist, intra_taxn_dist$n_taxa)
 }
 \seealso{
-[MiscMetabar::align_pq()], [DECIPHER::DistanceMatrix()]
+\code{\link[MiscMetabar:align_pq]{MiscMetabar::align_pq()}}, \code{\link[DECIPHER:DistanceMatrix]{DECIPHER::DistanceMatrix()}}
 }
 \author{
 Adrien Taudiere

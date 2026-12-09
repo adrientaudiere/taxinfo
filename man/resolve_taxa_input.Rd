@@ -2,7 +2,7 @@
 % Please edit documentation in R/resolve_taxa_input.R
 \name{resolve_taxa_input}
 \alias{resolve_taxa_input}
-\title{Resolve the phyloseq-or-taxnames input of a `tax_*_pq()` function}
+\title{Resolve the phyloseq-or-taxnames input of a \verb{tax_*_pq()} function}
 \usage{
 resolve_taxa_input(
   physeq = NULL,
@@ -14,39 +14,42 @@ resolve_taxa_input(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames`
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames}
 must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
-\item{add_to_phyloseq}{(logical or `NULL`) The caller's `add_to_phyloseq`
-argument. When `NULL`, it defaults to `TRUE` if `physeq` is provided and
-`FALSE` otherwise. Aborts if `TRUE` while `taxnames` is supplied. Pass
-`NA` for callers that have no `add_to_phyloseq` concept (the returned value
+\item{add_to_phyloseq}{(logical or \code{NULL}) The caller's \code{add_to_phyloseq}
+argument. When \code{NULL}, it defaults to \code{TRUE} if \code{physeq} is provided and
+\code{FALSE} otherwise. Aborts if \code{TRUE} while \code{taxnames} is supplied. Pass
+\code{NA} for callers that have no \code{add_to_phyloseq} concept (the returned value
 is then meaningless and can be ignored).}
 
-\item{taxonomic_rank}{(character) The column(s) of `physeq@tax_table` used to
-build the taxon names. Forwarded to [taxonomic_rank_to_taxnames()].}
+\item{taxonomic_rank}{(character) The column(s) of \code{physeq@tax_table} used to
+build the taxon names. Forwarded to \code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
 \item{discard_genus_alone, discard_NA}{(logical) Forwarded to
-[taxonomic_rank_to_taxnames()].}
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 }
 \value{
-A list with two elements: `taxnames` (the resolved character vector)
- and `add_to_phyloseq` (the resolved logical).
+A list with two elements: \code{taxnames} (the resolved character vector)
+and \code{add_to_phyloseq} (the resolved logical).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Internal helper shared by the `tax_*_pq` family. It validates the mutually
-exclusive `physeq` / `taxnames` input, resolves the default for
-`add_to_phyloseq`, and extracts the taxon names from `physeq` (via
-[taxonomic_rank_to_taxnames()]) when `taxnames` is not supplied. It is the
-"front-matter" counterpart of the "merge-back" helper [augment_tax_table()].
+
+Internal helper shared by the \verb{tax_*_pq} family. It validates the mutually
+exclusive \code{physeq} / \code{taxnames} input, resolves the default for
+\code{add_to_phyloseq}, and extracts the taxon names from \code{physeq} (via
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}) when \code{taxnames} is not supplied. It is the
+"front-matter" counterpart of the "merge-back" helper \code{\link[=augment_tax_table]{augment_tax_table()}}.
 }
 \seealso{
-[augment_tax_table()], [taxonomic_rank_to_taxnames()]
+\code{\link[=augment_tax_table]{augment_tax_table()}}, \code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}
 }
 \author{
 Adrien Taudiere

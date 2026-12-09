@@ -7,16 +7,16 @@
 scale_y_italic_species(...)
 }
 \arguments{
-\item{...}{Arguments passed to [ggplot2::scale_y_discrete()].}
+\item{...}{Arguments passed to \code{\link[ggplot2:scale_y_discrete]{ggplot2::scale_y_discrete()}}.}
 }
 \value{
-A `scale_y_discrete` ggplot2 scale object.
+A \code{scale_y_discrete} ggplot2 scale object.
 }
 \description{
-A drop-in replacement for [ggplot2::scale_y_discrete()] that automatically
+A drop-in replacement for \code{\link[ggplot2:scale_y_discrete]{ggplot2::scale_y_discrete()}} that automatically
 renders binomial species names (labels containing a space) in italic using
 plotmath expressions, while leaving single-word labels unchanged.
-Works with any theme, including complete themes like [theme_idest()].
+Works with any theme, including complete themes like \code{\link[=theme_idest]{theme_idest()}}.
 }
 \examples{
 library(ggplot2)
@@ -30,7 +30,7 @@ ggplot(df, aes(y = sp, x = n)) +
   scale_y_italic_species()
 }
 \seealso{
-[scale_x_italic_species()], [label_italic_species()]
+\code{\link[=scale_x_italic_species]{scale_x_italic_species()}}, \code{\link[=label_italic_species]{label_italic_species()}}
 }
 \author{
 Adrien Taudiere

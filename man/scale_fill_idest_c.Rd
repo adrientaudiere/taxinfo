@@ -3,8 +3,8 @@
 \name{scale_fill_idest_c}
 \alias{scale_fill_idest_c}
 \title{IdEst continuous fill scales for ggplot2
-<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>}
+\if{html}{\out{<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">}}
+\if{html}{\out{<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental">}}\if{html}{\out{</a>}}}
 \usage{
 scale_fill_idest_c(palette_name = "all_color_idest", direction = 1, ...)
 }
@@ -12,19 +12,19 @@ scale_fill_idest_c(palette_name = "all_color_idest", direction = 1, ...)
 \item{palette_name}{The name of the palette to use.
 The available palette are c("all_color_idest", "ligth_color_idest",
 "dark_color_idest", "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu",
-"Hokusai2", "Hokusai3"). See [idest_pal] for more details.}
+"Hokusai2", "Hokusai3"). See \link{idest_pal} for more details.}
 
 \item{direction}{Direction of the palette. 1 for standard, -1 for reversed.}
 
-\item{...}{Additional arguments passed to [ggplot2::scale_fill_gradientn()].}
+\item{...}{Additional arguments passed to \code{\link[ggplot2:scale_fill_gradientn]{ggplot2::scale_fill_gradientn()}}.}
 }
 \value{
 A ggplot2 scale object.
 }
 \description{
 IdEst continuous fill scales for ggplot2
-<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+\if{html}{\out{<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">}}
+\if{html}{\out{<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental">}}\if{html}{\out{</a>}}
 }
 \examples{
 library(ggplot2)

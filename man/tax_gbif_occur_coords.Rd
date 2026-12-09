@@ -22,95 +22,100 @@ tax_gbif_occur_coords(
 \arguments{
 \item{taxnames}{(character vector) Scientific names of the taxa to query.}
 
-\item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
-keep per taxon. With `method = "search"` this is a server-side limit; with
+\item{n_occur}{(numeric, default \code{1000}). Maximum number of occurrences to
+keep per taxon. With \code{method = "search"} this is a server-side limit; with
 the download methods it is applied as a local sample after import (a warning
-is issued when a taxon exceeded `n_occur`).}
+is issued when a taxon exceeded \code{n_occur}).}
 
-\item{method}{(character, default `"download"`). How occurrences are
-fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+\item{method}{(character, default \code{"download"}). How occurrences are
+fetched. \strong{Prefer \code{"download"} whenever GBIF credentials are available}:
 a single asynchronous request for all taxa is much lighter for the GBIF
-infrastructure than repeated [rgbif::occ_search()] calls, it is not
-capped, it mints a citable DOI and `n_occur` is then a random sample of
-all the records. Keep `"search"` for quick looks at a few taxa.
-- `"download"`: a single [rgbif::occ_download()] request for all taxa at
-  once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
-  credentials** (see [check_gbif_credentials()]).
-- `"download_sql"`: [rgbif::occ_download_sql()] with server-side column
-  selection and `WHERE` filtering (gated preview, must be enabled for your
-  account). **Requires GBIF credentials.** Because GBIF SQL `taxonkey` is not
-  hierarchical, this method matches `taxonkey`/`specieskey` directly and may
-  under-return records for names matched at a higher rank (`HIGHERRANK`); use
-  `"download"` if you need full hierarchical coverage.
-- `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-  at 100,000 records, no credentials). The `n_occur` records are the first
-  ones returned by GBIF, **not a random sample**.}
+infrastructure than repeated \code{\link[rgbif:occ_search]{rgbif::occ_search()}} calls, it is not
+capped, it mints a citable DOI and \code{n_occur} is then a random sample of
+all the records. Keep \code{"search"} for quick looks at a few taxa.
+\itemize{
+\item \code{"download"}: a single \code{\link[rgbif:occ_download]{rgbif::occ_download()}} request for all taxa at
+once (no 100,000-record cap, mints a citable DOI). \strong{Requires GBIF
+credentials} (see \code{\link[=check_gbif_credentials]{check_gbif_credentials()}}).
+\item \code{"download_sql"}: \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}} with server-side column
+selection and \code{WHERE} filtering (gated preview, must be enabled for your
+account). \strong{Requires GBIF credentials.} Because GBIF SQL \code{taxonkey} is not
+hierarchical, this method matches \code{taxonkey}/\code{specieskey} directly and may
+under-return records for names matched at a higher rank (\code{HIGHERRANK}); use
+\code{"download"} if you need full hierarchical coverage.
+\item \code{"search"}: the legacy per-taxon \code{\link[rgbif:occ_search]{rgbif::occ_search()}} loop (fast, capped
+at 100,000 records, no credentials). The \code{n_occur} records are the first
+ones returned by GBIF, \strong{not a random sample}.
+}}
 
-\item{country}{(character vector, default `NULL`). Optional ISO 3166-1
-alpha-2 country codes (e.g. `"FR"` or `c("FR", "CH")`) used as a
+\item{country}{(character vector, default \code{NULL}). Optional ISO 3166-1
+alpha-2 country codes (e.g. \code{"FR"} or \code{c("FR", "CH")}) used as a
 server-side filter by the three methods.}
 
-\item{year_gte, year_lte}{(numeric, default `NULL`). Optional inclusive year
+\item{year_gte, year_lte}{(numeric, default \code{NULL}). Optional inclusive year
 bounds used as server-side filters for the download methods.}
 
-\item{geometry}{(character, default `NULL`). Optional WKT polygon used as a
-server-side spatial filter for `method = "download"`
-(via [rgbif::pred_within()]). Not supported with `method = "download_sql"`.}
+\item{geometry}{(character, default \code{NULL}). Optional WKT polygon used as a
+server-side spatial filter for \code{method = "download"}
+(via \code{\link[rgbif:pred_within]{rgbif::pred_within()}}). Not supported with \code{method = "download_sql"}.}
 
-\item{clean_coord}{(logical, default `FALSE`). If `TRUE`, run
-[CoordinateCleaner::clean_coordinates()] on the result (requires the
-`CoordinateCleaner` package).}
+\item{clean_coord}{(logical, default \code{FALSE}). If \code{TRUE}, run
+\code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}} on the result (requires the
+\code{CoordinateCleaner} package).}
 
-\item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). If \code{TRUE}, print progress messages.}
 
-\item{time_to_sleep}{(numeric, default `0.3`). Seconds to pause between
-[rgbif::occ_search()] calls to avoid GBIF rate-limiting. Only used when
-`method = "search"`.}
+\item{time_to_sleep}{(numeric, default \code{0.3}). Seconds to pause between
+\code{\link[rgbif:occ_search]{rgbif::occ_search()}} calls to avoid GBIF rate-limiting. Only used when
+\code{method = "search"}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 }
 \value{
-A tibble with columns `taxon_name`, `usageKey`, `decimalLongitude`,
- `decimalLatitude`, `countryCode`, `year`, `gbifID`. Taxa with zero valid
- occurrences are listed in `attr(result, "missing_taxa")`.
+A tibble with columns \code{taxon_name}, \code{usageKey}, \code{decimalLongitude},
+\code{decimalLatitude}, \code{countryCode}, \code{year}, \code{gbifID}. Taxa with zero valid
+occurrences are listed in \code{attr(result, "missing_taxa")}.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Retrieves georeferenced GBIF occurrences for each name in `taxnames` and
+
+Retrieves georeferenced GBIF occurrences for each name in \code{taxnames} and
 returns them as a long tibble. Taxa are resolved to GBIF usage keys once via
-[rgbif::name_backbone_checklist()] (keeping the `"EXACT"` matches, and the
-`"HIGHERRANK"` ones with `gbif_higherrank = TRUE`), then occurrences are fetched
-with one of three methods (see `method`). Rows with missing coordinates are
+\code{\link[rgbif:name_backbone_checklist]{rgbif::name_backbone_checklist()}} (keeping the \code{"EXACT"} matches, and the
+\code{"HIGHERRANK"} ones with \code{gbif_higherrank = TRUE}), then occurrences are fetched
+with one of three methods (see \code{method}). Rows with missing coordinates are
 dropped.
 }
 \section{Coordinate cleaning}{
 
-With `clean_coord = TRUE`, the occurrences are converted to a plain data
-frame before they are passed to [CoordinateCleaner::clean_coordinates()].
+With \code{clean_coord = TRUE}, the occurrences are converted to a plain data
+frame before they are passed to \code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}}.
 Given a tibble that holds several species, the outlier test of
 CoordinateCleaner (seen in version 3.0.1) numbers the rows within each
 species, then removes the flagged row numbers from the whole table. The
 outliers of one species are thus removed from another one: the result
 depends on the order of the rows, and a taxon with few records can lose all
 of them when it is queried along with a taxon with many records. Results
-obtained with `clean_coord = TRUE` and an earlier version of taxinfo may be
+obtained with \code{clean_coord = TRUE} and an earlier version of taxinfo may be
 affected, e.g. a number of occurrences that decreases when the search
 radius increases.
 }
@@ -139,8 +144,8 @@ tax_gbif_occur_coords(
 }
 }
 \seealso{
-[tax_ecoregion_occur()], [rgbif::occ_download()],
- [rgbif::occ_download_sql()], [rgbif::occ_search()]
+\code{\link[=tax_ecoregion_occur]{tax_ecoregion_occur()}}, \code{\link[rgbif:occ_download]{rgbif::occ_download()}},
+\code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}}, \code{\link[rgbif:occ_search]{rgbif::occ_search()}}
 }
 \author{
 Adrien Taudiere

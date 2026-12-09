@@ -7,21 +7,21 @@
 ecoregion_occur_summary(occ, taxnames, min_nb_occur = 0, min_proportion = 0)
 }
 \arguments{
-\item{occ}{A tibble of occurrences with `taxon_name`, `decimalLongitude`
-and `decimalLatitude`, and the optional attributes `"missing_taxa"` and
-`"saturation"`.}
+\item{occ}{A tibble of occurrences with \code{taxon_name}, \code{decimalLongitude}
+and \code{decimalLatitude}, and the optional attributes \code{"missing_taxa"} and
+\code{"saturation"}.}
 
 \item{taxnames}{(character vector) Scientific names of the taxa to query.}
 
-\item{min_nb_occur}{(numeric, default `0`). Keep only (taxon, ecoregion)
+\item{min_nb_occur}{(numeric, default \code{0}). Keep only (taxon, ecoregion)
 pairs with at least this many occurrences.}
 
-\item{min_proportion}{(numeric, default `0`). Keep only (taxon, ecoregion)
-pairs whose share of the taxon's total occurrences is `>= min_proportion`
-(a number in `[0, 1]`). Combined with `min_nb_occur` via AND.}
+\item{min_proportion}{(numeric, default \code{0}). Keep only (taxon, ecoregion)
+pairs whose share of the taxon's total occurrences is \verb{>= min_proportion}
+(a number in \verb{[0, 1]}). Combined with \code{min_nb_occur} via AND.}
 }
 \value{
-The long tibble documented in [tax_ecoregion_occur()].
+The long tibble documented in \code{\link[=tax_ecoregion_occur]{tax_ecoregion_occur()}}.
 }
 \description{
 Count occurrences per (taxon, ecoregion)

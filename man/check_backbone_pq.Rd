@@ -15,46 +15,49 @@ check_backbone_pq(
 }
 \arguments{
 \item{physeq}{(phyloseq, required) A phyloseq object, typically the output
-of [gna_verifier_pq()].}
+of \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}.}
 
-\item{expected_source}{(integer vector, default `NULL`) GNA data source
-id(s) of the backbone queried downstream (e.g. `11` for the GBIF backbone,
-`4` for NCBI, `210` for TaxRef). If `NULL`, it is derived from
-`checklist`.}
+\item{expected_source}{(integer vector, default \code{NULL}) GNA data source
+id(s) of the backbone queried downstream (e.g. \code{11} for the GBIF backbone,
+\code{4} for NCBI, \code{210} for TaxRef). If \code{NULL}, it is derived from
+\code{checklist}.}
 
-\item{checklist}{(character, default `NULL`) GBIF checklist spec used when
-`expected_source` is `NULL`: `"backbone"`, `"colxr"` or `NULL` (use the
-`taxinfo.gbif_checklist` option). A custom checklist UUID cannot be mapped
+\item{checklist}{(character, default \code{NULL}) GBIF checklist spec used when
+\code{expected_source} is \code{NULL}: \code{"backbone"}, \code{"colxr"} or \code{NULL} (use the
+\code{taxinfo.gbif_checklist} option). A custom checklist UUID cannot be mapped
 to a GNA data source, so the check is skipped.}
 
-\item{taxonomic_rank}{(character, default `"currentCanonicalSimple"`) The
-`tax_table` column(s) used as taxonomic names by the downstream function.
-The data source column is `<taxonomic_rank>_dataSourceId`. For the other
-[gna_verifier_pq()] output columns (e.g. `"genusEpithet"` or
-`"taxref_genusSpeciesEpithet"`), the source column of the
-`currentCanonicalSimple` column with the same prefix is used. When no
-source column applies (e.g. `c("Genus", "Species")`), nothing is checked.}
+\item{taxonomic_rank}{(character, default \code{"currentCanonicalSimple"}) The
+\code{tax_table} column(s) used as taxonomic names by the downstream function.
+The data source column is \verb{<taxonomic_rank>_dataSourceId}. For the other
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}} output columns (e.g. \code{"genusEpithet"} or
+\code{"taxref_genusSpeciesEpithet"}), the source column of the
+\code{currentCanonicalSimple} column with the same prefix is used. When no
+source column applies (e.g. \code{c("Genus", "Species")}), nothing is checked.}
 
-\item{source_col}{(character, default `NULL`) Name of the data source
-column, to bypass the lookup from `taxonomic_rank`.}
+\item{source_col}{(character, default \code{NULL}) Name of the data source
+column, to bypass the lookup from \code{taxonomic_rank}.}
 
-\item{verbose}{(logical, default `TRUE`) If `TRUE`, prompt the messages.}
+\item{verbose}{(logical, default \code{TRUE}) If \code{TRUE}, prompt the messages.}
 }
 \value{
-Invisibly, a tibble with one row per data source: `dataSourceId`,
-  `dataSourceTitleShort`, `n_taxa` and `expected` (logical, `NA` for
-  unmatched taxa), or `NULL` when no data source column is found.
+Invisibly, a tibble with one row per data source: \code{dataSourceId},
+\code{dataSourceTitleShort}, \code{n_taxa} and \code{expected} (logical, \code{NA} for
+unmatched taxa), or \code{NULL} when no data source column is found.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-[gna_verifier_pq()] records, for each taxon, the Global Names Architecture
+
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}} records, for each taxon, the Global Names Architecture
 (GNA) data source of its best match, in columns named after the column they
-document: `currentCanonicalSimple_dataSourceId` and
-`currentCanonicalSimple_dataSourceTitleShort` (prefixed like the other
-columns when `col_prefix` is used, e.g.
-`taxref_currentCanonicalSimple_dataSourceId`). This function compares these
+document: \code{currentCanonicalSimple_dataSourceId} and
+\code{currentCanonicalSimple_dataSourceTitleShort} (prefixed like the other
+columns when \code{col_prefix} is used, e.g.
+\code{taxref_currentCanonicalSimple_dataSourceId}). This function compares these
 data sources with the backbone queried by a downstream function and emits
 an informative message when they differ. Mixing two sources of taxonomic
 truth (e.g. names verified against TAXREF then queried in the GBIF
@@ -62,18 +65,18 @@ backbone) silently lowers match rates, because each backbone has its own
 synonymy and spelling.
 
 By default the expected backbone is the GBIF checklist used by the GBIF
-functions of taxinfo (see the `taxinfo.gbif_checklist` option in
-[gbif_key_to_col()]): the GBIF backbone (GNA data source `11`) or the
-Catalogue of Life Extended Release (GNA data source `13`, Catalogue of Life
-XR; names verified against the base Catalogue of Life, GNA data source `1`,
-are also accepted). The GBIF functions ([tax_gbif_occur_pq()],
-[tax_gbif_alt()], [tax_iucn_code_pq()], [tax_photos_pq()],
-[tax_occur_check_pq()], [tax_ecoregion_occur_pq()]) call this check
+functions of taxinfo (see the \code{taxinfo.gbif_checklist} option in
+\code{\link[=gbif_key_to_col]{gbif_key_to_col()}}): the GBIF backbone (GNA data source \code{11}) or the
+Catalogue of Life Extended Release (GNA data source \code{13}, Catalogue of Life
+XR; names verified against the base Catalogue of Life, GNA data source \code{1},
+are also accepted). The GBIF functions (\code{\link[=tax_gbif_occur_pq]{tax_gbif_occur_pq()}},
+\code{\link[=tax_gbif_alt]{tax_gbif_alt()}}, \code{\link[=tax_iucn_code_pq]{tax_iucn_code_pq()}}, \code{\link[=tax_photos_pq]{tax_photos_pq()}},
+\code{\link[=tax_occur_check_pq]{tax_occur_check_pq()}}, \code{\link[=tax_ecoregion_occur_pq]{tax_ecoregion_occur_pq()}}) call this check
 automatically when a phyloseq object is provided. So do
-[tax_retroblast_pq()] (expected data source: NCBI, `4`),
-[tax_get_wk_info_pq()] and [tax_photos_pq()] with `source = "wikitaxa"`
-(expected data source: Wikidata, `207`). See
-`vignette("data-sources")` for the data source matching each function.
+\code{\link[=tax_retroblast_pq]{tax_retroblast_pq()}} (expected data source: NCBI, \code{4}),
+\code{\link[=tax_get_wk_info_pq]{tax_get_wk_info_pq()}} and \code{\link[=tax_photos_pq]{tax_photos_pq()}} with \code{source = "wikitaxa"}
+(expected data source: Wikidata, \code{207}). See
+\code{vignette("data-sources")} for the data source matching each function.
 }
 \examples{
 \dontrun{
@@ -95,7 +98,7 @@ check_backbone_pq(
 }
 }
 \seealso{
-[gna_verifier_pq()], [gbif_key_to_col()]
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}}, \code{\link[=gbif_key_to_col]{gbif_key_to_col()}}
 }
 \author{
 Adrien Taudiere

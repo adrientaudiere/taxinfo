@@ -8,12 +8,12 @@ check_wk_dates(start_date, end_date, call = parent.frame())
 }
 \arguments{
 \item{start_date, end_date}{Dates, or character strings read by
-[as.Date()], or `NULL`.}
+\code{\link[=as.Date]{as.Date()}}, or \code{NULL}.}
 
 \item{call}{Environment used in the error message.}
 }
 \value{
-`NULL`, invisibly. Called for its error.
+\code{NULL}, invisibly. Called for its error.
 }
 \description{
 Check the page-view dates of the Wikipedia functions

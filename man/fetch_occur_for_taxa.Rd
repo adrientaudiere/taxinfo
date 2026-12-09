@@ -15,51 +15,53 @@ fetch_occur_for_taxa(
 )
 }
 \arguments{
-\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey`, `canonicalName` and
-(for `method = "search"`) the bounding-box constraint applied per taxon.}
+\item{gbif_taxa}{(tibble) Resolved taxa with \code{usageKey}, \code{canonicalName} and
+(for \code{method = "search"}) the bounding-box constraint applied per taxon.}
 
-\item{method}{(character, default `"download"`). How occurrences are
-fetched. **Prefer `"download"` whenever GBIF credentials are available**:
+\item{method}{(character, default \code{"download"}). How occurrences are
+fetched. \strong{Prefer \code{"download"} whenever GBIF credentials are available}:
 a single asynchronous request for all taxa is much lighter for the GBIF
-infrastructure than repeated [rgbif::occ_search()] calls, it is not
-capped, it mints a citable DOI and `n_occur` is then a random sample of
-all the records. Keep `"search"` for quick looks at a few taxa.
-- `"download"`: a single [rgbif::occ_download()] request for all taxa at
-  once (no 100,000-record cap, mints a citable DOI). **Requires GBIF
-  credentials** (see [check_gbif_credentials()]).
-- `"download_sql"`: [rgbif::occ_download_sql()] with server-side column
-  selection and `WHERE` filtering (gated preview, must be enabled for your
-  account). **Requires GBIF credentials.** Because GBIF SQL `taxonkey` is not
-  hierarchical, this method matches `taxonkey`/`specieskey` directly and may
-  under-return records for names matched at a higher rank (`HIGHERRANK`); use
-  `"download"` if you need full hierarchical coverage.
-- `"search"`: the legacy per-taxon [rgbif::occ_search()] loop (fast, capped
-  at 100,000 records, no credentials). The `n_occur` records are the first
-  ones returned by GBIF, **not a random sample**.}
+infrastructure than repeated \code{\link[rgbif:occ_search]{rgbif::occ_search()}} calls, it is not
+capped, it mints a citable DOI and \code{n_occur} is then a random sample of
+all the records. Keep \code{"search"} for quick looks at a few taxa.
+\itemize{
+\item \code{"download"}: a single \code{\link[rgbif:occ_download]{rgbif::occ_download()}} request for all taxa at
+once (no 100,000-record cap, mints a citable DOI). \strong{Requires GBIF
+credentials} (see \code{\link[=check_gbif_credentials]{check_gbif_credentials()}}).
+\item \code{"download_sql"}: \code{\link[rgbif:occ_download_sql]{rgbif::occ_download_sql()}} with server-side column
+selection and \code{WHERE} filtering (gated preview, must be enabled for your
+account). \strong{Requires GBIF credentials.} Because GBIF SQL \code{taxonkey} is not
+hierarchical, this method matches \code{taxonkey}/\code{specieskey} directly and may
+under-return records for names matched at a higher rank (\code{HIGHERRANK}); use
+\code{"download"} if you need full hierarchical coverage.
+\item \code{"search"}: the legacy per-taxon \code{\link[rgbif:occ_search]{rgbif::occ_search()}} loop (fast, capped
+at 100,000 records, no credentials). The \code{n_occur} records are the first
+ones returned by GBIF, \strong{not a random sample}.
+}}
 
-\item{n_occur}{(numeric, default `1000`). Maximum number of occurrences to
-keep per taxon. With `method = "search"` this is a server-side limit; with
+\item{n_occur}{(numeric, default \code{1000}). Maximum number of occurrences to
+keep per taxon. With \code{method = "search"} this is a server-side limit; with
 the download methods it is applied as a local sample after import (a warning
-is issued when a taxon exceeded `n_occur`).}
+is issued when a taxon exceeded \code{n_occur}).}
 
-\item{bbox}{(list or NULL) Optional bounding box (`xmin`/`xmax`/`ymin`/`ymax`)
+\item{bbox}{(list or NULL) Optional bounding box (\code{xmin}/\code{xmax}/\code{ymin}/\code{ymax})
 used as a server-side spatial filter.}
 
 \item{clean_coord, clean_coord_verbose}{Passed to
-[CoordinateCleaner::clean_coordinates()].}
+\code{\link[CoordinateCleaner:clean_coordinates]{CoordinateCleaner::clean_coordinates()}}.}
 
-\item{verbose}{(logical, default `TRUE`). If `TRUE`, print progress messages.}
+\item{verbose}{(logical, default \code{TRUE}). If \code{TRUE}, print progress messages.}
 }
 \value{
-A data frame of attributed occurrences (`taxon_name`, `usageKey`,
- `decimalLongitude`, `decimalLatitude`, `scientificName`, ...), or `NULL`.
+A data frame of attributed occurrences (\code{taxon_name}, \code{usageKey},
+\code{decimalLongitude}, \code{decimalLatitude}, \code{scientificName}, ...), or \code{NULL}.
 }
 \description{
-Shared back-end for [tax_occur_check_pq()] and [tax_occur_multi_check_pq()].
-With `method = "download"`/`"download_sql"` it issues a **single** GBIF
-download for all taxa (optionally constrained to `bbox`) and attributes each
-record with [attribute_gbif_records()]. With `method = "search"` it falls
-back to a per-taxon [rgbif::occ_search()] loop.
+Shared back-end for \code{\link[=tax_occur_check_pq]{tax_occur_check_pq()}} and \code{\link[=tax_occur_multi_check_pq]{tax_occur_multi_check_pq()}}.
+With \code{method = "download"}/\code{"download_sql"} it issues a \strong{single} GBIF
+download for all taxa (optionally constrained to \code{bbox}) and attributes each
+record with \code{\link[=attribute_gbif_records]{attribute_gbif_records()}}. With \code{method = "search"} it falls
+back to a per-taxon \code{\link[rgbif:occ_search]{rgbif::occ_search()}} loop.
 }
 \author{
 Adrien Taudiere

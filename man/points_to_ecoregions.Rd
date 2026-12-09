@@ -8,25 +8,28 @@ points_to_ecoregions(longitudes, latitudes, ecoregions = NULL)
 }
 \arguments{
 \item{longitudes}{(numeric vector). Longitudes of the points to locate, in
-decimal degrees in `[-180, 180]`.}
+decimal degrees in \verb{[-180, 180]}.}
 
 \item{latitudes}{(numeric vector). Latitudes of the points to locate, in
-decimal degrees in `[-90, 90]`. Must have the same length as `longitudes`.}
+decimal degrees in \verb{[-90, 90]}. Must have the same length as \code{longitudes}.}
 
-\item{ecoregions}{(optional `sf` object, default `NULL`). Ecoregion polygon
-layer to use. If `NULL`, the shipped WWF/TNC layer is loaded via
-[load_ecoregions()] (result is cached, so passing `NULL` is usually the
+\item{ecoregions}{(optional \code{sf} object, default \code{NULL}). Ecoregion polygon
+layer to use. If \code{NULL}, the shipped WWF/TNC layer is loaded via
+\code{\link[=load_ecoregions]{load_ecoregions()}} (result is cached, so passing \code{NULL} is usually the
 right choice).}
 }
 \value{
 A tibble with one row per input point and the columns
- `point_id` (integer), `longitude`, `latitude`, `ECO_NAME`, `biome`, `realm`.
- Points falling outside any ecoregion (oceans, poles...) have `NA` in the
- three ecoregion columns.
+\code{point_id} (integer), \code{longitude}, \code{latitude}, \code{ECO_NAME}, \code{biome}, \code{realm}.
+Points falling outside any ecoregion (oceans, poles...) have \code{NA} in the
+three ecoregion columns.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Assigns each GPS point (pair of longitude/latitude in decimal degrees, WGS84)
 to the WWF/TNC terrestrial ecoregion, biome and realm that contains it.
@@ -40,7 +43,7 @@ points_to_ecoregions(
 }
 }
 \seealso{
-[tax_check_ecoregion()], [tax_ecoregion_occur()]
+\code{\link[=tax_check_ecoregion]{tax_check_ecoregion()}}, \code{\link[=tax_ecoregion_occur]{tax_ecoregion_occur()}}
 }
 \author{
 Adrien Taudiere

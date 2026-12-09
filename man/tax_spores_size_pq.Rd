@@ -18,7 +18,7 @@ tax_spores_size_pq(
 )
 }
 \arguments{
-\item{physeq}{(optional) A phyloseq object. Either `physeq` or `taxnames` must be provided, but not both.}
+\item{physeq}{(optional) A phyloseq object. Either \code{physeq} or \code{taxnames} must be provided, but not both.}
 
 \item{taxnames}{(optional) A character vector of taxonomic names.}
 
@@ -33,40 +33,43 @@ to mycoDB, in seconds.}
 
 \item{add_to_phyloseq}{(logical, default NULL) If TRUE, add the spore size
 information to the phyloseq object. If FALSE, return a data.frame.
-If NULL (default), add to phyloseq if `physeq` is provided,
+If NULL (default), add to phyloseq if \code{physeq} is provided,
 else return a data.frame.}
 
 \item{col_prefix}{(character, default NULL)
 If not NULL, prefix to add to the new columns added to the phyloseq object.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 }
 \value{
-If `add_to_phyloseq` is TRUE, returns a phyloseq object with
-new columns in the tax_table slot: `spore_size` (the size as written in
-mycoDB, e.g. "9-11 x 6-8" followed by the unit), `spore_length_max`,
-`spore_length_min`, `spore_width_max`, `spore_width_min`,
-`spore_length_mean` and `spore_width_mean` (in micrometres; the length is
+If \code{add_to_phyloseq} is TRUE, returns a phyloseq object with
+new columns in the tax_table slot: \code{spore_size} (the size as written in
+mycoDB, e.g. "9-11 x 6-8" followed by the unit), \code{spore_length_max},
+\code{spore_length_min}, \code{spore_width_max}, \code{spore_width_min},
+\code{spore_length_mean} and \code{spore_width_mean} (in micrometres; the length is
 the larger of the two
-dimensions). If `add_to_phyloseq` is FALSE, returns a data.frame with the
-same columns and `taxa_name`.
+dimensions). If \code{add_to_phyloseq} is FALSE, returns a data.frame with the
+same columns and \code{taxa_name}.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
- Extract spore size information from mycoDB (https://www.mycodb.fr/).
+
+Extract spore size information from mycoDB (https://www.mycodb.fr/).
 }
 \examples{
 \dontrun{
@@ -152,7 +155,7 @@ psmelt(data_fungi_mini_spore_size) |>
 }
 }
 \seealso{
-[extract_spores_mycodb()]
+\code{\link[=extract_spores_mycodb]{extract_spores_mycodb()}}
 }
 \author{
 Adrien Taudiere

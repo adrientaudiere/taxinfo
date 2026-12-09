@@ -18,8 +18,13 @@ the species is found but no spore size info is available, returns
 "No spore size info in mycoDB".
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
+
+Extract spore size from mycoDB for a single species.
 }
 \examples{
 extract_spores_mycodb("Amanita muscaria")
@@ -29,7 +34,7 @@ extract_spores_mycodb("Nonexistent species")
 extract_spores_mycodb("Amanita")
 }
 \seealso{
-[tax_spores_size_pq()]
+\code{\link[=tax_spores_size_pq]{tax_spores_size_pq()}}
 }
 \author{
 Adrien Taudiere

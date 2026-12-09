@@ -10,11 +10,11 @@ gbif_key_checklist(keys)
 \item{keys}{GBIF taxon keys.}
 }
 \value{
-`"backbone"` or `"colxr"`.
+\code{"backbone"} or \code{"colxr"}.
 }
 \description{
-Legacy GBIF Backbone keys are numeric (`5231190`), COL XR keys are
-alpha-numeric (`"Q2M4"`): the same rule rgbif 3.9.0 uses to route its
+Legacy GBIF Backbone keys are numeric (\code{5231190}), COL XR keys are
+alpha-numeric (\code{"Q2M4"}): the same rule rgbif 3.9.0 uses to route its
 occurrence queries.
 }
 \author{

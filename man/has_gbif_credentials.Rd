@@ -10,10 +10,10 @@ has_gbif_credentials()
 A logical scalar.
 }
 \description{
-Non-throwing predicate that returns `TRUE` when all three GBIF credential
-environment variables (`GBIF_USER`, `GBIF_PWD`, `GBIF_EMAIL`) are set to a
-non-empty value. Single source of truth used by [check_gbif_credentials()]
-and by the test helper `skip_if_no_gbif_credentials()`.
+Non-throwing predicate that returns \code{TRUE} when all three GBIF credential
+environment variables (\code{GBIF_USER}, \code{GBIF_PWD}, \code{GBIF_EMAIL}) are set to a
+non-empty value. Single source of truth used by \code{\link[=check_gbif_credentials]{check_gbif_credentials()}}
+and by the test helper \code{skip_if_no_gbif_credentials()}.
 }
 \author{
 Adrien Taudiere

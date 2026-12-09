@@ -14,23 +14,26 @@ If not NULL, only the languages present in this vector will be queried.}
 }
 \value{
 A tibble with three columns, "title", "site" and "lang", and one
- row per wikipedia page. Three cases return a tibble of one row instead,
- with `title` set to `taxon_id`: `site` and `lang` are `NA` if the
- wikidata api returns a response different from 200 or if the taxon_id is
- set to NA or "", and `0` if the taxon has no page in any language. The
- tibble has no row when no page matches `languages_pages`. `NA` is returned
- when the request fails.
+row per wikipedia page. Three cases return a tibble of one row instead,
+with \code{title} set to \code{taxon_id}: \code{site} and \code{lang} are \code{NA} if the
+wikidata api returns a response different from 200 or if the taxon_id is
+set to NA or "", and \code{0} if the taxon has no page in any language. The
+tibble has no row when no page matches \code{languages_pages}. \code{NA} is returned
+when the request fails.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Filter only wikipedia page link to a language with a two- or three-letter code
 defined by ISO 639-1 or ISO 639-3 (e.g. "en" for English, "fr" for French,
 "de" for German). We also add a list of more-than-three-letter codes for
 some languages: c("zh-yue", "nds-nl", "ru-sib", "bat-smg", "fiu-vro",
- "roa-rup", "map-bms", "cbk-zam", "roa-tara", "tokipona", "be-tarask",
-  "zh-min-nan", "zh-classical"))
+"roa-rup", "map-bms", "cbk-zam", "roa-tara", "tokipona", "be-tarask",
+"zh-min-nan", "zh-classical"))
 }
 \examples{
 tax_get_wk_lang("Q10723171")
@@ -40,5 +43,5 @@ tax_get_wk_lang("Q10723171") |>
 tax_get_wk_lang("Q10723171")
 }
 \seealso{
-[tax_get_wk_pages_info()], [tax_get_wk_info_pq()], [tax_photos_pq()]
+\code{\link[=tax_get_wk_pages_info]{tax_get_wk_pages_info()}}, \code{\link[=tax_get_wk_info_pq]{tax_get_wk_info_pq()}}, \code{\link[=tax_photos_pq]{tax_photos_pq()}}
 }

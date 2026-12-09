@@ -31,7 +31,7 @@
 #' @param caption_size Font size for caption (default is 9).
 #' @param caption_face Font face for caption (default is "plain").
 #' @param caption_margin Margin above caption (default is 10).
-#' @param axis_text_size Font size for axis text (default is 80\% of base_size).
+#' @param axis_text_size Font size for axis text (default is 80% of base_size).
 #' @param axis_text_family  Font family for axis text (default is sans_family).
 #' @param axis_title_family Font family for axis titles (default is mono_family).
 #' @param axis_title_size Font size for axis titles (default is 12).
@@ -511,8 +511,11 @@ idest_pal <- list(
 
 #' IdEst continuous color scales for ggplot2
 #'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#'
+#' IdEst continuous color scales for ggplot2.
 #'
 #' @param palette_name The name of the palette to use.
 #'  The available palette are c("all_color_idest", "ligth_color_idest",
@@ -601,8 +604,11 @@ scale_fill_idest_c <- function(
 
 #' IdEst discrete color scales for ggplot2
 #'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#'
+#' IdEst discrete color scales for ggplot2.
 #'
 #' @param palette_name The name of the palette to use.
 #'  The available palette are c("all_color_idest", "ligth_color_idest",
@@ -688,8 +694,11 @@ scale_fill_idest_d <- function(
 
 #' IdEst colors for ggplot theme_idest
 #'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#'
+#' IdEst colors for ggplot theme_idest.
 #'
 #' @param palette_name The name of the palette to use.
 #' The available palette are c("all_color_idest", "ligth_color_idest",

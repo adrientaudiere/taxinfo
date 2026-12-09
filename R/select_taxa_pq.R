@@ -1,7 +1,10 @@
 #' Select taxa in a phyloseq object based on names in a given column of the tax_table
 #'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#'
+#' Select taxa in a phyloseq object based on names in a given column of the tax_table.
 #'
 #' @param physeq A phyloseq object
 #' @param taxnames (required) A character vector of taxonomic names to

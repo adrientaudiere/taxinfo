@@ -123,28 +123,31 @@ axis and the second for the y axis, among "l" or "b" (start), "c" or "m"
 \item{ticks}{Logical, whether to show axis ticks (default is FALSE).}
 
 \item{x_is_species_name}{Logical (default FALSE). If TRUE, automatically
-apply [scale_x_italic_species()] so that binomial species names on the
+apply \code{\link[=scale_x_italic_species]{scale_x_italic_species()}} so that binomial species names on the
 x-axis are rendered in italic.  When set, the function returns a list
 (theme + scale) rather than a bare theme; ggplot2 unpacks the list
-automatically when added with `+`.}
+automatically when added with \code{+}.}
 
 \item{y_is_species_name}{Logical (default FALSE). Same as
-`x_is_species_name` but for the y-axis.}
+\code{x_is_species_name} but for the y-axis.}
 }
 \value{
-When both `x_is_species_name` and `y_is_species_name` are `FALSE`
-  (the default), a ggplot2 theme object.  When either flag is `TRUE`, a
-  list containing the theme object and one or two
-  `scale_*_discrete(labels = label_italic_species)` objects, which ggplot2
-  automatically unpacks when added with `+`.
+When both \code{x_is_species_name} and \code{y_is_species_name} are \code{FALSE}
+(the default), a ggplot2 theme object.  When either flag is \code{TRUE}, a
+list containing the theme object and one or two
+\verb{scale_*_discrete(labels = label_italic_species)} objects, which ggplot2
+automatically unpacks when added with \code{+}.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-This theme is used by Adrien Taudiere [IdEst](https://adrientaudiere.com/).
- Based on [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes/tree/master)
-`hrbrthemes::theme_ipsum()` by boB Rudis.
+
+This theme is used by Adrien Taudiere \href{https://adrientaudiere.com/}{IdEst}.
+Based on \href{https://github.com/hrbrmstr/hrbrthemes/tree/master}{hrbrthemes}
+\code{hrbrthemes::theme_ipsum()} by boB Rudis.
 }
 \examples{
 library(ggplot2)

@@ -16,13 +16,13 @@ occur_check_compute_df(
 }
 \arguments{
 \item{occ_all}{(data frame) Attributed occurrences for all taxa (output of
-[fetch_occur_for_taxa()]).}
+\code{\link[=fetch_occur_for_taxa]{fetch_occur_for_taxa()}}).}
 
-\item{gbif_taxa}{(tibble) Resolved taxa with `usageKey` and `verbatim_name`
-(the submitted name, which keys the result: see [augment_tax_table()]).}
+\item{gbif_taxa}{(tibble) Resolved taxa with \code{usageKey} and \code{verbatim_name}
+(the submitted name, which keys the result: see \code{\link[=augment_tax_table]{augment_tax_table()}}).}
 
 \item{world_counts}{(numeric) Per-taxon worldwide georeferenced counts,
-aligned with the rows of `gbif_taxa`.}
+aligned with the rows of \code{gbif_taxa}.}
 
 \item{longitude}{Numeric. Longitude of the test point in decimal degrees.}
 
@@ -34,8 +34,8 @@ aligned with the rows of `gbif_taxa`.}
 search area. If FALSE, a square bounding box is used.}
 }
 \value{
-A tibble with one row per taxon and the [tax_occur_check()] statistic
- columns.
+A tibble with one row per taxon and the \code{\link[=tax_occur_check]{tax_occur_check()}} statistic
+columns.
 }
 \description{
 Per-taxon occurrence statistics at one point from pre-fetched occurrences

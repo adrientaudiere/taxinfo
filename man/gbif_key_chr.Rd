@@ -10,11 +10,11 @@ gbif_key_chr(keys)
 \item{keys}{GBIF taxon keys (numeric or character).}
 }
 \value{
-A character vector (`NA` for `NA` keys).
+A character vector (\code{NA} for \code{NA} keys).
 }
 \description{
-`as.character()` writes round numeric keys in scientific notation
-(`as.character(2e6)` is `"2e+06"`), so numeric and character keys would
+\code{as.character()} writes round numeric keys in scientific notation
+(\code{as.character(2e6)} is \code{"2e+06"}), so numeric and character keys would
 not compare equal. Numeric keys are written in full instead.
 }
 \author{

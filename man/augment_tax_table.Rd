@@ -18,60 +18,63 @@ augment_tax_table(
 \item{physeq}{(required) A phyloseq object.}
 
 \item{info_tbl}{(required) A tibble or data frame with one row per taxon,
-keyed by `info_key`. All other columns are added to the `tax_table`.}
+keyed by \code{info_key}. All other columns are added to the \code{tax_table}.}
 
-\item{taxonomic_rank}{(character) The column(s) of `physeq@tax_table` whose
-pasted value (via [taxnames_from_rank()]) forms the join key.}
+\item{taxonomic_rank}{(character) The column(s) of \code{physeq@tax_table} whose
+pasted value (via \code{\link[=taxnames_from_rank]{taxnames_from_rank()}}) forms the join key.}
 
-\item{info_key}{(character, default `"taxa_name"`) The column of `info_tbl`
+\item{info_key}{(character, default \code{"taxa_name"}) The column of \code{info_tbl}
 holding the submitted query name to join on.}
 
-\item{col_prefix}{(character, default `NULL`) Prefix added to every new
+\item{col_prefix}{(character, default \code{NULL}) Prefix added to every new
 column.}
 
-\item{keep_key}{(logical, default `TRUE`) If `TRUE`, retain the join key in
-the result as a `taxa_name` column (overwriting any existing one); if
-`FALSE`, drop it and leave any existing `taxa_name` column untouched.}
+\item{keep_key}{(logical, default \code{TRUE}) If \code{TRUE}, retain the join key in
+the result as a \code{taxa_name} column (overwriting any existing one); if
+\code{FALSE}, drop it and leave any existing \code{taxa_name} column untouched.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 }
 \value{
-A phyloseq object whose `tax_table` carries the new columns, with
- the original taxa order and `taxa_names()` preserved.
+A phyloseq object whose \code{tax_table} carries the new columns, with
+the original taxa order and \code{taxa_names()} preserved.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Internal helper shared by the `tax_*_pq` family. It owns the "merge-back"
+
+Internal helper shared by the \verb{tax_*_pq} family. It owns the "merge-back"
 step common to every function that augments a phyloseq object with
 externally-fetched, per-taxon information: build the join key from the
-`taxonomic_rank` column(s), handle `col_prefix` collisions, left-join the
-information tibble, and rebuild the `tax_table` slot while preserving the
-original taxa order and names. Each `tax_*_pq` function only has to produce
-`info_tbl`; the external fetch stays in the caller.
+\code{taxonomic_rank} column(s), handle \code{col_prefix} collisions, left-join the
+information tibble, and rebuild the \code{tax_table} slot while preserving the
+original taxa order and names. Each \verb{tax_*_pq} function only has to produce
+\code{info_tbl}; the external fetch stays in the caller.
 }
 \details{
-**Key invariant.** `info_tbl` must be keyed (column `info_key`) by the
-*submitted query name* -- the value produced by [taxnames_from_rank()] /
-[taxonomic_rank_to_taxnames()] that was sent to the external database -- and
-**not** by whatever name the database returned. Keying on the query name is
+\strong{Key invariant.} \code{info_tbl} must be keyed (column \code{info_key}) by the
+\emph{submitted query name} -- the value produced by \code{\link[=taxnames_from_rank]{taxnames_from_rank()}} /
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}} that was sent to the external database -- and
+\strong{not} by whatever name the database returned. Keying on the query name is
 what makes the join correct without re-verifying names: both sides live in
 the same namespace by construction. This module is deliberately network-free
-and does not call [gna_verifier_pq()]; name harmonisation belongs upstream
-(run [gna_verifier_pq()] first and pass
-`taxonomic_rank = "currentCanonicalSimple"`) or inside the caller's fetch.
+and does not call \code{\link[=gna_verifier_pq]{gna_verifier_pq()}}; name harmonisation belongs upstream
+(run \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} first and pass
+\code{taxonomic_rank = "currentCanonicalSimple"}) or inside the caller's fetch.
 
-The join is a `left_join` with `relationship = "many-to-one"`: every taxon is
-kept (unmatched taxa get `NA`), and a duplicated key in `info_tbl` is a hard
+The join is a \code{left_join} with \code{relationship = "many-to-one"}: every taxon is
+kept (unmatched taxa get \code{NA}), and a duplicated key in \code{info_tbl} is a hard
 error rather than a silent row multiplication.
 }
 \seealso{
-[taxnames_from_rank()], [taxonomic_rank_to_taxnames()]
+\code{\link[=taxnames_from_rank]{taxnames_from_rank()}}, \code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}
 }
 \author{
 Adrien Taudiere

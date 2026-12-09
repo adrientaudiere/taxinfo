@@ -7,36 +7,39 @@
 taxnames_from_rank(tax_table, taxonomic_rank, clean = TRUE)
 }
 \arguments{
-\item{tax_table}{A `tax_table` (taxonomyTable) or character matrix.}
+\item{tax_table}{A \code{tax_table} (taxonomyTable) or character matrix.}
 
-\item{taxonomic_rank}{(character) The column(s) of `tax_table` to paste
-together, in order (e.g. `"currentCanonicalSimple"` or
-`c("Genus", "Species")`).}
+\item{taxonomic_rank}{(character) The column(s) of \code{tax_table} to paste
+together, in order (e.g. \code{"currentCanonicalSimple"} or
+\code{c("Genus", "Species")}).}
 
-\item{clean}{(logical, default `TRUE`) If `TRUE`, drop the `"NA"` tokens
-produced when a rank cell is missing (`"Amanita NA"` becomes `"Amanita"`,
-`"NA NA"` becomes `""`) and trim surrounding whitespace.}
+\item{clean}{(logical, default \code{TRUE}) If \code{TRUE}, drop the \code{"NA"} tokens
+produced when a rank cell is missing (\code{"Amanita NA"} becomes \code{"Amanita"},
+\code{"NA NA"} becomes \code{""}) and trim surrounding whitespace.}
 }
 \value{
 An unnamed character vector with one element per taxon.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Internal key-builder shared by [taxonomic_rank_to_taxnames()] (the query
-side) and [augment_tax_table()] (the merge side). It pastes the
-`taxonomic_rank` column(s) of a `tax_table` into a single name per taxon and
+
+Internal key-builder shared by \code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}} (the query
+side) and \code{\link[=augment_tax_table]{augment_tax_table()}} (the merge side). It pastes the
+\code{taxonomic_rank} column(s) of a \code{tax_table} into a single name per taxon and
 drops the missing cells in the same way, so that the names sent to an
 external database and the join key used to merge the results back are
 guaranteed to be identical.
 
-Unlike [taxonomic_rank_to_taxnames()], this helper never discards or
+Unlike \code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}, this helper never discards or
 de-duplicates rows: it returns exactly one (possibly empty) string per taxon,
-aligned to `rownames(tax_table)`.
+aligned to \code{rownames(tax_table)}.
 }
 \seealso{
-[taxonomic_rank_to_taxnames()], [augment_tax_table()]
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}, \code{\link[=augment_tax_table]{augment_tax_table()}}
 }
 \author{
 Adrien Taudiere

@@ -37,66 +37,69 @@ fungal_traits_guilds(
 \item{fungal_traits_file}{(Character) Path to the FungalTraits CSV file.
 Defaults to the simplified version bundled with the package.}
 
-\item{ft_taxonomic_rank}{(Character, default `"genusEpithet"`) Column in
-`tax_table` used to match against the FungalTraits genus column.}
+\item{ft_taxonomic_rank}{(Character, default \code{"genusEpithet"}) Column in
+\code{tax_table} used to match against the FungalTraits genus column.}
 
-\item{ft_csv_rank}{(Character, default `"GENUS"`) Column in the FungalTraits
+\item{ft_csv_rank}{(Character, default \code{"GENUS"}) Column in the FungalTraits
 CSV file that contains genus names.}
 
-\item{ft_sep}{(Character, default `"\\t"`, a tabulation) Field separator of the FungalTraits
-CSV file. See [utils::read.csv()].}
+\item{ft_sep}{(Character, default \code{"\\\\t"}, a tabulation) Field separator of the FungalTraits
+CSV file. See \code{\link[utils:read.csv]{utils::read.csv()}}.}
 
-\item{ft_col_prefix}{(Character, default `"ft_"`) Prefix applied to all
+\item{ft_col_prefix}{(Character, default \code{"ft_"}) Prefix applied to all
 columns imported from FungalTraits.}
 
 \item{fg_tax_levels}{(Character vector) Names of the tax_table columns that
 represent the 7 standard taxonomic ranks fed to FUNGuild.}
 
-\item{fg_col_prefix}{(Character, default `"fg_"`) Prefix applied to all
+\item{fg_col_prefix}{(Character, default \code{"fg_"}) Prefix applied to all
 columns imported from FUNGuild.}
 
 \item{ft_csv_cols_select}{A character vector of the column names to select
 from the FungalTraits CSV file.}
 
 \item{db_url}{(Character) URL of the FUNGuild database.
-See [MiscMetabar::get_funguild_db()].}
+See \code{\link[MiscMetabar:get_funguild_db]{MiscMetabar::get_funguild_db()}}.}
 
-\item{add_consensus}{(Logical, default `TRUE`) If `TRUE`, add consensus
+\item{add_consensus}{(Logical, default \code{TRUE}) If \code{TRUE}, add consensus
 columns comparing trophic modes assigned by the two databases.}
 
-\item{consensus_col_prefix}{(Character, default `"cons_"`) Prefix applied to
+\item{consensus_col_prefix}{(Character, default \code{"cons_"}) Prefix applied to
 consensus columns.}
 
-\item{add_to_phyloseq}{(Logical, default `TRUE`) If `TRUE`, return an
-updated phyloseq object. If `FALSE`, return a tibble of the tax_table.}
+\item{add_to_phyloseq}{(Logical, default \code{TRUE}) If \code{TRUE}, return an
+updated phyloseq object. If \code{FALSE}, return a tibble of the tax_table.}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{gna_data_sources}{(integer, default `1`, Catalogue of Life) GNA data
-source passed to [gna_verifier_pq()] when taxonomic names need to be
-verified. Use a single data source (see `vignette("data-sources")`).}
+\item{gna_data_sources}{(integer, default \code{1}, Catalogue of Life) GNA data
+source passed to \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} when taxonomic names need to be
+verified. Use a single data source (see \code{vignette("data-sources")}).}
 
-\item{verbose}{(Logical, default `TRUE`) If `TRUE`, print progress messages.}
+\item{verbose}{(Logical, default \code{TRUE}) If \code{TRUE}, print progress messages.}
 }
 \value{
-Either an updated phyloseq object (when `add_to_phyloseq = TRUE`)
-  or a tibble of the augmented tax_table.
+Either an updated phyloseq object (when \code{add_to_phyloseq = TRUE})
+or a tibble of the augmented tax_table.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+}}
+
 
 A convenience wrapper that adds guild and trait information from both the
-FungalTraits database and the FUNGuild database to the `tax_table` slot of
+FungalTraits database and the FUNGuild database to the \code{tax_table} slot of
 a phyloseq object. Optionally creates consensus columns that summarise
 agreement between the two databases.
 
-If `currentCanonicalSimple` is not already present in the `tax_table`,
-[gna_verifier_pq()] is called internally to clean and verify the taxonomic
+If \code{currentCanonicalSimple} is not already present in the \code{tax_table},
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}} is called internally to clean and verify the taxonomic
 names before querying the databases.
 }
 \examples{
@@ -133,8 +136,8 @@ tax_bar_pq(res_guild_2, "Height", "cons_trophicMode", add_ribbon=TRUE)
 }
 }
 \seealso{
-[tax_info_pq()], [gna_verifier_pq()],
-  [MiscMetabar::add_funguild_info()], [MiscMetabar::funguild_assign()]
+\code{\link[=tax_info_pq]{tax_info_pq()}}, \code{\link[=gna_verifier_pq]{gna_verifier_pq()}},
+\code{\link[MiscMetabar:add_funguild_info]{MiscMetabar::add_funguild_info()}}, \code{\link[MiscMetabar:funguild_assign]{MiscMetabar::funguild_assign()}}
 }
 \author{
 Adrien Taudiere

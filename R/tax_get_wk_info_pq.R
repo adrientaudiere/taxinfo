@@ -1,7 +1,10 @@
 #' Retrieve information about taxa from wikipedia
 #'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 #' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#'
+#' Retrieve information about taxa from wikipedia.
 #'
 #' @details
 #' This is a very brut/raw approach of the notion of cultural keystone species

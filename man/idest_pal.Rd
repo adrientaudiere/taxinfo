@@ -8,12 +8,12 @@ idest_pal
 }
 \description{
 Palettes of color for IdEst including also
- some palettes from MoMAColors
-  <https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R>
+some palettes from MoMAColors
+\url{https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R}
 
- The available palette are c("all_color_idest", "ligth_color_idest",
- "dark_color_idest", "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu",
- "Hokusai2", "Hokusai3")
+The available palette are c("all_color_idest", "ligth_color_idest",
+"dark_color_idest", "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu",
+"Hokusai2", "Hokusai3")
 }
 \author{
 Adrien Taudiere

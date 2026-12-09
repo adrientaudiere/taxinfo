@@ -46,62 +46,65 @@ If FALSE, plot the occurrences as points.}
 
 \item{countries}{A character vector of country names to filter the occurrences. If NULL (default), all countries are used (no filter).}
 
-\item{n_occur}{(numeric, default `1000`) Maximum number of occurrences
-fetched per taxon, with a direct [rgbif::occ_search()] request (about one
+\item{n_occur}{(numeric, default \code{1000}) Maximum number of occurrences
+fetched per taxon, with a direct \code{\link[rgbif:occ_search]{rgbif::occ_search()}} request (about one
 second per 100 occurrences, whatever the number of GBIF records of the
 taxon). These are the first records returned by GBIF, not a random
 sample: for a widespread taxon they can come from a few countries, and
-with `hexagons = TRUE` the counts describe this sample. Set
-`n_occur = Inf` to fetch every occurrence with [gbif.range::get_gbif()],
+with \code{hexagons = TRUE} the counts describe this sample. Set
+\code{n_occur = Inf} to fetch every occurrence with \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}},
 which takes several minutes per taxon above 10,000 GBIF records.}
 
 \item{info_names}{(Character vector)
 The information to retrieve from GBIF for each occurrence. See
-[gbif.range::get_gbif()] for more details.}
+\code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}} for more details.}
 
-\item{discard_genus_alone}{(logical, default `TRUE` when
-`taxonomic_rank == "currentCanonicalSimple"`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_genus_alone}{(logical, default \code{TRUE} when
+\code{taxonomic_rank == "currentCanonicalSimple"}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{discard_NA}{(logical, default `TRUE`). Passed to
-[taxonomic_rank_to_taxnames()].}
+\item{discard_NA}{(logical, default \code{TRUE}). Passed to
+\code{\link[=taxonomic_rank_to_taxnames]{taxonomic_rank_to_taxnames()}}.}
 
-\item{gbif_higherrank}{(logical, default `FALSE`) What to do with a name
+\item{gbif_higherrank}{(logical, default \code{FALSE}) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, \code{matchType} \code{"HIGHERRANK"}). If \code{FALSE}
+(recommended), the name is left out and gets \code{NA}. If \code{TRUE}, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).}
+\code{gbif_higherrank}, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. \emph{Tremella mesenterica}
+(Schaeff.) Pers., where \emph{Tremella mesenterica} Retz. is a synonym of
+\emph{Auricularia} species).}
 
-\item{gbif_kingdom}{(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.}
+\item{gbif_kingdom}{(character of length 1, default \code{NULL}) Kingdom sent
+to GBIF with every name (e.g. \code{"Fungi"}), to match a name shared by taxa
+of several kingdoms (e.g. \emph{Clavulina rugosa} matches nothing without
+\code{gbif_kingdom = "Fungi"}). If \code{NULL}, names are matched without kingdom.}
 
-\item{...}{Additional arguments to pass to [gbif.range::get_gbif()]. Only
-used with `n_occur = Inf`.}
+\item{...}{Additional arguments to pass to \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}}. Only
+used with \code{n_occur = Inf}.}
 }
 \value{
 A list of ggplot2 objects, one for each taxon, or of mapview
- objects with `interactive_plot = TRUE` (which requires `physeq`). A taxon
- without GBIF match or occurrence gets no plot.
+objects with \code{interactive_plot = TRUE} (which requires \code{physeq}). A taxon
+without GBIF match or occurrence gets no plot.
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
 
-Plot the GBIF occurrences of taxa (at most `n_occur` per taxon by default,
-  all of them through [gbif.range::get_gbif()] with `n_occur = Inf`)
-  using ggplot2. The function can take either a phyloseq object or a vector of
-  taxonomic names. If a phyloseq object is provided, the taxonomic names are
-  extracted from the specified taxonomic rank.
-  The occurrences are plotted either as points or using hexagonal binning.
-  The function can also filter the occurrences by country.
+
+Plot the GBIF occurrences of taxa (at most \code{n_occur} per taxon by default,
+all of them through \code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}} with \code{n_occur = Inf})
+using ggplot2. The function can take either a phyloseq object or a vector of
+taxonomic names. If a phyloseq object is provided, the taxonomic names are
+extracted from the specified taxonomic rank.
+The occurrences are plotted either as points or using hexagonal binning.
+The function can also filter the occurrences by country.
 }
 \examples{
 \dontrun{
@@ -152,7 +155,7 @@ requireNamespace("patchwork")
 }
 }
 \seealso{
-[gbif.range::get_gbif()], [range_bioreg_pq()], [tax_occur_check_pq()], [tax_check_ecoregion()]
+\code{\link[gbif.range:get_gbif]{gbif.range::get_gbif()}}, \code{\link[=range_bioreg_pq]{range_bioreg_pq()}}, \code{\link[=tax_occur_check_pq]{tax_occur_check_pq()}}, \code{\link[=tax_check_ecoregion]{tax_check_ecoregion()}}
 }
 \author{
 Adrien Taudiere

@@ -11,25 +11,25 @@ label_italic_species(x)
 }
 \value{
 A list of plotmath expressions (for species names) and plain
-  character strings (for non-species labels), suitable for use as `labels`
-  in [ggplot2::scale_x_discrete()] or [ggplot2::scale_y_discrete()].
+character strings (for non-species labels), suitable for use as \code{labels}
+in \code{\link[ggplot2:scale_x_discrete]{ggplot2::scale_x_discrete()}} or \code{\link[ggplot2:scale_y_discrete]{ggplot2::scale_y_discrete()}}.
 }
 \description{
 Returns plotmath expressions that render binomial or trinomial species names
 (labels containing a space) in italic, leaving single-word labels (genus,
-family, etc.) unchanged.  Intended as a `labels` formatter for discrete
+family, etc.) unchanged.  Intended as a \code{labels} formatter for discrete
 ggplot2 scales, or as a standalone helper.
 
-Uses plotmath `italic()` expressions instead of markdown, so no
-`ggtext::element_markdown()` theme element is required.  This makes the
+Uses plotmath \code{italic()} expressions instead of markdown, so no
+\code{ggtext::element_markdown()} theme element is required.  This makes the
 function compatible with any ggplot2 theme, including complete themes such
-as [theme_idest()].
+as \code{\link[=theme_idest]{theme_idest()}}.
 }
 \examples{
 label_italic_species(c("Russula nigricans", "Amanita", "Boletus edulis"))
 }
 \seealso{
-[scale_x_italic_species()], [scale_y_italic_species()]
+\code{\link[=scale_x_italic_species]{scale_x_italic_species()}}, \code{\link[=scale_y_italic_species]{scale_y_italic_species()}}
 }
 \author{
 Adrien Taudiere

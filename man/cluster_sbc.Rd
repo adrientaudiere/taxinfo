@@ -28,75 +28,84 @@ taxonomic assignments to build SBC. Can be a vector of two columns
 separately (default: TRUE)}
 
 \item{regroup_cluster}{Logical. If TRUE, regroup taxa in the phyloseq object
-based on their cluster_ID using [MiscMetabar::merge_taxa_vec()] (default: TRUE)}
+based on their cluster_ID using \code{\link[MiscMetabar:merge_taxa_vec]{MiscMetabar::merge_taxa_vec()}} (default: TRUE)}
 
-\item{tax_adjust}{(integer, default `1L`). See ?[MiscMetabar::merge_taxa_vec()]
+\item{tax_adjust}{(integer, default \code{1L}). See ?\code{\link[MiscMetabar:merge_taxa_vec]{MiscMetabar::merge_taxa_vec()}}
 0: no adjustment; 1: phyloseq-compatible adjustment; 2: conservative adjustment}
 
 \item{verbose}{Logical. Print progress messages (default: TRUE)}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 }
 \value{
 A list containing:
-  - clusters: data.frame with taxa_id, taxnames, cluster_ID, optimal_d,
-    other_taxnames_in_cluster and unassigned_taxa_in_cluster
-  - summary: data.frame of one row with summary statistics
-    - n_taxnames: number of unique taxnames
-    - n_taxa: total number of taxa
-    - n_unassigned: number of unassigned taxa
-    - n_already_SBC: number of taxnames already represented by a single taxa
-    - n_taxa_to_cluster: number of taxa of the taxnames represented by
-      several taxa (`n_taxa - n_unassigned - n_already_SBC`)
-    - avg_cluster_size: mean number of assigned taxa per SBC
-    - avg_cluster_size_excluding_singleton: mean number of taxa per new SBC
-    - n_new_SBC: number of SBC clusters created
-    - n_SBC: total number of SBC (`n_new_SBC + n_already_SBC`)
-    - mean_d, median_d: mean and median of the optimal d values
-  - d_per_taxnames: data.frame with taxnames, n_taxa, optimal_d, n_clusters,
-    other_taxnames, unassigned_taxa
-  - physeq_with_info: modified phyloseq object with cluster info added to tax_table
-    - cluster_ID: The id of the SBC cluster
-    - cluster_d: The optimal d value used to create the SBC cluster
-    - other_taxnames_in_cluster (logical)
-    - unassigned_taxa_in_cluster (logical)
-  - physeq_SBC: modified phyloseq object with cluster info added to tax_table
+\itemize{
+\item clusters: data.frame with taxa_id, taxnames, cluster_ID, optimal_d,
+other_taxnames_in_cluster and unassigned_taxa_in_cluster
+\item summary: data.frame of one row with summary statistics
+\itemize{
+\item n_taxnames: number of unique taxnames
+\item n_taxa: total number of taxa
+\item n_unassigned: number of unassigned taxa
+\item n_already_SBC: number of taxnames already represented by a single taxa
+\item n_taxa_to_cluster: number of taxa of the taxnames represented by
+several taxa (\code{n_taxa - n_unassigned - n_already_SBC})
+\item avg_cluster_size: mean number of assigned taxa per SBC
+\item avg_cluster_size_excluding_singleton: mean number of taxa per new SBC
+\item n_new_SBC: number of SBC clusters created
+\item n_SBC: total number of SBC (\code{n_new_SBC + n_already_SBC})
+\item mean_d, median_d: mean and median of the optimal d values
+}
+\item d_per_taxnames: data.frame with taxnames, n_taxa, optimal_d, n_clusters,
+other_taxnames, unassigned_taxa
+\item physeq_with_info: modified phyloseq object with cluster info added to tax_table
+\itemize{
+\item cluster_ID: The id of the SBC cluster
+\item cluster_d: The optimal d value used to create the SBC cluster
+\item other_taxnames_in_cluster (logical)
+\item unassigned_taxa_in_cluster (logical)
+}
+\item physeq_SBC: modified phyloseq object with cluster info added to tax_table
+}
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 This function creates Species-Bound Clusters (SBC) from a phyloseq object
 containing taxa (ASV/OTU) sequences and taxonomy based on a proposition
-by Riley *et al.* 2025 (<https://doi.org/10.1186/s12915-025-02284-x>).
+by Riley \emph{et al.} 2025 (\url{https://doi.org/10.1186/s12915-025-02284-x}).
 
- SBC (Species bound cluster) are defined as "clusters that include all and only
-  ESVs assigned to one species, the sequence similarity threshold can vary
-  between these clusters" (Riley *et al.* 2025
-  <https://doi.org/10.1186/s12915-025-02284-x>).
+SBC (Species bound cluster) are defined as "clusters that include all and only
+ESVs assigned to one species, the sequence similarity threshold can vary
+between these clusters" (Riley \emph{et al.} 2025
+\url{https://doi.org/10.1186/s12915-025-02284-x}).
 
- It uses the SWARM algorithm to cluster
+It uses the SWARM algorithm to cluster
 taxa within each taxnames (e.g. Genus species) based on sequence similarity,
 allowing for variable d values to optimize clustering.
 
 Run swarm with d=1 to d=max_d, then for each taxnames (e.g. Species binomial name),
- find the lowest d that clusters all taxa assigned to this taxnames into one
- cluster. If a taxnames is represented by only one taxa, it is not clustered.
- Taxnames containing "NA" are considered as unassigned. By default, unassigned
- ASVs are clustered into other cluster without counting for their own taxnames.
- Set include_unassigned = FALSE to force cluster to included all taxa with a
- given taxnames but none of the unassigned ones.
+find the lowest d that clusters all taxa assigned to this taxnames into one
+cluster. If a taxnames is represented by only one taxa, it is not clustered.
+Taxnames containing "NA" are considered as unassigned. By default, unassigned
+ASVs are clustered into other cluster without counting for their own taxnames.
+Set include_unassigned = FALSE to force cluster to included all taxa with a
+given taxnames but none of the unassigned ones.
 
- If the maximum d is reached, keep the clustering at this d and print a
- warning: the taxa of this taxnames are then spread over several clusters.
+If the maximum d is reached, keep the clustering at this d and print a
+warning: the taxa of this taxnames are then spread over several clusters.
 
- The function returns a data.frame with the cluster assignments and
- the optimal d value for each taxnames, as well as a modified phyloseq object
- with the cluster information added to the taxonomy table.
+The function returns a data.frame with the cluster assignments and
+the optimal d value for each taxnames, as well as a modified phyloseq object
+with the cluster information added to the taxonomy table.
 }
 \examples{
 res <- cluster_sbc(data_fungi_mini)
@@ -124,7 +133,7 @@ ggplot(
   theme(axis.text.y = element_text(size = 10, face = "italic"))
 }
 \seealso{
-[MiscMetabar::swarm_clustering()], [MiscMetabar::postcluster_pq()]
+\code{\link[MiscMetabar:swarm_clustering]{MiscMetabar::swarm_clustering()}}, \code{\link[MiscMetabar:postcluster_pq]{MiscMetabar::postcluster_pq()}}
 }
 \author{
 Adrien Taudiere

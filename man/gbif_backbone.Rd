@@ -2,20 +2,20 @@
 % Please edit documentation in R/gbif_checklist.R
 \name{gbif_backbone}
 \alias{gbif_backbone}
-\title{Checklist-pinned [rgbif::name_backbone()]}
+\title{Checklist-pinned \code{\link[rgbif:name_backbone]{rgbif::name_backbone()}}}
 \usage{
 gbif_backbone(name, checklist = NULL, ...)
 }
 \arguments{
 \item{name}{(character) Name to match.}
 
-\item{checklist}{Checklist spec, see [gbif_checklist_key()].}
+\item{checklist}{Checklist spec, see \code{\link[=gbif_checklist_key]{gbif_checklist_key()}}.}
 
-\item{...}{Passed on to [rgbif::name_backbone()].}
+\item{...}{Passed on to \code{\link[rgbif:name_backbone]{rgbif::name_backbone()}}.}
 }
 \description{
-Same interface as [rgbif::name_backbone()], with the checklist pinned as in
-[gbif_backbone_checklist()].
+Same interface as \code{\link[rgbif:name_backbone]{rgbif::name_backbone()}}, with the checklist pinned as in
+\code{\link[=gbif_backbone_checklist]{gbif_backbone_checklist()}}.
 }
 \author{
 Adrien Taudiere

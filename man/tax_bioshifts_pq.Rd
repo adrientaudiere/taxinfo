@@ -22,78 +22,81 @@ tax_bioshifts_pq(
 }
 \arguments{
 \item{physeq}{(required) A \code{\link[phyloseq]{phyloseq-class}} object with
-a `tax_table` containing the `taxonomic_rank` column(s).}
+a \code{tax_table} containing the \code{taxonomic_rank} column(s).}
 
-\item{taxonomic_rank}{(character, default `"currentCanonicalSimple"`) The
-`tax_table` column(s) holding the taxon name used for matching. May be a
-single column (typically the GNA-verified `currentCanonicalSimple`, see
-[gna_verifier_pq()], or a `"Genus_species"` binomial column) or a vector of
-columns pasted together in order (e.g. `c("Genus", "Species")` when the
+\item{taxonomic_rank}{(character, default \code{"currentCanonicalSimple"}) The
+\code{tax_table} column(s) holding the taxon name used for matching. May be a
+single column (typically the GNA-verified \code{currentCanonicalSimple}, see
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}}, or a \code{"Genus_species"} binomial column) or a vector of
+columns pasted together in order (e.g. \code{c("Genus", "Species")} when the
 genus and the species epithet are stored separately).}
 
 \item{group, eco, continent, type}{Filters passed to
-`BioShiftR::get_shifts()`. `type` is the shift dimension(s) to summarize and
-accepts any subset of `c("LAT", "ELE")`. See `?BioShiftR::get_shifts`.}
+\code{BioShiftR::get_shifts()}. \code{type} is the shift dimension(s) to summarize and
+accepts any subset of \code{c("LAT", "ELE")}. See \code{?BioShiftR::get_shifts}.}
 
-\item{skip_name_verification}{(logical, default `FALSE`) If `FALSE` (the
-default), the BioShifts `sp_name_checked` names are harmonized with
-[gna_verifier_pq()] and matched to the `phyloseq` names on
-`currentCanonicalSimple`. If `TRUE`, this correction is skipped and the raw
-`sp_name_checked` values are matched directly. Set to `TRUE` for offline
+\item{skip_name_verification}{(logical, default \code{FALSE}) If \code{FALSE} (the
+default), the BioShifts \code{sp_name_checked} names are harmonized with
+\code{\link[=gna_verifier_pq]{gna_verifier_pq()}} and matched to the \code{phyloseq} names on
+\code{currentCanonicalSimple}. If \code{TRUE}, this correction is skipped and the raw
+\code{sp_name_checked} values are matched directly. Set to \code{TRUE} for offline
 use or when the names are already known to be consistent.}
 
-\item{data_sources}{(numeric, default `1`, Catalogue of Life) GNA data
-source passed to [gna_verifier_pq()] when
-`skip_name_verification = FALSE`. Use a single data source, the same as
-the one used to verify the names of `physeq` (see `vignette("data-sources")`).}
+\item{data_sources}{(numeric, default \code{1}, Catalogue of Life) GNA data
+source passed to \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} when
+\code{skip_name_verification = FALSE}. Use a single data source, the same as
+the one used to verify the names of \code{physeq} (see \code{vignette("data-sources")}).}
 
 \item{shifts_data}{(optional data.frame) A pre-fetched
-`BioShiftR::get_shifts()` result (with columns `sp_name_checked`, `type`
-and `calc_rate`). When supplied, the live query is skipped and `group` /
-`eco` / `continent` / `type` are only used to select which `type`s to
+\code{BioShiftR::get_shifts()} result (with columns \code{sp_name_checked}, \code{type}
+and \code{calc_rate}). When supplied, the live query is skipped and \code{group} /
+\code{eco} / \code{continent} / \code{type} are only used to select which \code{type}s to
 summarize. Useful for reproducible analyses and tests.}
 
-\item{col_prefix}{(character, default `"bioshift_"`) Prefix applied to the
-added columns (`bioshift_LAT_rate`, `bioshift_ELE_rate`,
-`bioshift_n_records`).}
+\item{col_prefix}{(character, default \code{"bioshift_"}) Prefix applied to the
+added columns (\code{bioshift_LAT_rate}, \code{bioshift_ELE_rate},
+\code{bioshift_n_records}).}
 
-\item{overwrite}{(logical, default `FALSE`) What to do when a new column
-already exists in the `tax_table`, for instance when the function is run
-a second time on its own result. If `FALSE`, the function stops; if
-`TRUE`, the existing columns are replaced. A `col_prefix` adds the new
+\item{overwrite}{(logical, default \code{FALSE}) What to do when a new column
+already exists in the \code{tax_table}, for instance when the function is run
+a second time on its own result. If \code{FALSE}, the function stops; if
+\code{TRUE}, the existing columns are replaced. A \code{col_prefix} adds the new
 columns under other names instead.}
 
-\item{add_to_phyloseq}{(logical, default `TRUE`) If `TRUE`, return the
-phyloseq object with the new columns added to its `tax_table`; if `FALSE`,
-return the augmented `tax_table` as a tibble.}
+\item{add_to_phyloseq}{(logical, default \code{TRUE}) If \code{TRUE}, return the
+phyloseq object with the new columns added to its \code{tax_table}; if \code{FALSE},
+return the augmented \code{tax_table} as a tibble.}
 
-\item{verbose}{(logical, default `TRUE`) Print a summary message.}
+\item{verbose}{(logical, default \code{TRUE}) Print a summary message.}
 }
 \value{
-Either an updated `phyloseq` object (when `add_to_phyloseq = TRUE`)
-  or a tibble of the augmented `tax_table` (when `add_to_phyloseq = FALSE`).
+Either an updated \code{phyloseq} object (when \code{add_to_phyloseq = TRUE})
+or a tibble of the augmented \code{tax_table} (when \code{add_to_phyloseq = FALSE}).
 }
 \description{
+\if{html}{\out{
 <a href="https://adrientaudiere.github.io/taxinfo/articles/Rules.html#lifecycle">
 <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+}}
+
 
 Query the BioShifts database (a global compilation of documented species
-range shifts under climate change) through the `BioShiftR` package and
-attach, for each taxon of a `phyloseq` object, a summary of the observed
-range-shift rates. Latitudinal (`"LAT"`) and elevational (`"ELE"`) shifts are
+range shifts under climate change) through the \code{BioShiftR} package and
+attach, for each taxon of a \code{phyloseq} object, a summary of the observed
+range-shift rates. Latitudinal (\code{"LAT"}) and elevational (\code{"ELE"}) shifts are
 summarized separately as the mean shift rate across all matching records,
 together with the number of records found.
 
-Species are matched by name between the `taxonomic_rank` column(s) of the
-`tax_table` and the `sp_name_checked` column returned by
-`BioShiftR::get_shifts()`. By default the BioShifts names are first
-harmonized with [gna_verifier_pq()] and the join is performed on the
-resulting `currentCanonicalSimple` names, so that synonyms and orthographic
+Species are matched by name between the \code{taxonomic_rank} column(s) of the
+\code{tax_table} and the \code{sp_name_checked} column returned by
+\code{BioShiftR::get_shifts()}. By default the BioShifts names are first
+harmonized with \code{\link[=gna_verifier_pq]{gna_verifier_pq()}} and the join is performed on the
+resulting \code{currentCanonicalSimple} names, so that synonyms and orthographic
 variants on the BioShifts side are reconciled with the (already GNA-verified)
-names of the `phyloseq` object. Set `skip_name_verification = TRUE` to skip
-this correction and match the raw `sp_name_checked` values directly. Matching
-is always case- and separator-insensitive, so a single `"Genus_species"`
-column (underscores) matches BioShifts' `"Genus species"` (spaces).
+names of the \code{phyloseq} object. Set \code{skip_name_verification = TRUE} to skip
+this correction and match the raw \code{sp_name_checked} values directly. Matching
+is always case- and separator-insensitive, so a single \code{"Genus_species"}
+column (underscores) matches BioShifts' \code{"Genus species"} (spaces).
 }
 \examples{
 \dontrun{
@@ -139,18 +142,18 @@ tax_bioshifts_pq(
 }
 \references{
 Comte, L., Bertrand, R., Diamond, S., Lenoir, J. et al. (2024) Mechanisms,
-  detection and impacts of species redistributions under climate change.
-  Nature Reviews Earth & Environment.
+detection and impacts of species redistributions under climate change.
+Nature Reviews Earth & Environment.
 
-  Lenoir, J., Bertrand, R., Comte, L. et al. (2020) Species better track
-  climate warming in the oceans than on land. Nature Ecology & Evolution 4,
-  1044-1059.
+Lenoir, J., Bertrand, R., Comte, L. et al. (2020) Species better track
+climate warming in the oceans than on land. Nature Ecology & Evolution 4,
+1044-1059.
 
-  Data are queried through the in-development `BioShiftR` package
-  (\url{https://bioshifts.github.io/BioShiftR/}), which serves the current
-  BioShifts release: the original BioShifts merged with the CoRE database
-  (Rubenstein et al.), amounting to roughly 31,760 range-shift estimates for
-  about 12,912 species across marine, freshwater and terrestrial ecosystems.
+Data are queried through the in-development \code{BioShiftR} package
+(\url{https://bioshifts.github.io/BioShiftR/}), which serves the current
+BioShifts release: the original BioShifts merged with the CoRE database
+(Rubenstein et al.), amounting to roughly 31,760 range-shift estimates for
+about 12,912 species across marine, freshwater and terrestrial ecosystems.
 }
 \seealso{
 \code{\link{tax_metatraits_pq}}, \code{\link{gna_verifier_pq}}

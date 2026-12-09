@@ -435,7 +435,7 @@ BT_RANK_COLS <- c(
 #'
 #' The DOI resolves to a single zip of about 1.9 GB (the whole R project of
 #' the authors); only the strain-level dataset is read from it, see
-#' [zip_remote_entry()].
+#' `zip_remote_entry()`.
 #' @noRd
 BT_ARCHIVE_URL <- "https://doi.org/10.24396/ORDAR-182"
 BT_ARCHIVE_ENTRY <- "BACTOTRAITS_R_PROJECT/OUTPUTS/BACTOTRAITS_DATASET.csv"
@@ -466,7 +466,7 @@ bt_cache_file <- function(cache_dir, kind) {
 #'
 #' The authors only distribute the strain-level dataset (and a genus-level
 #' one), so the species- and genus-level files are computed here with
-#' [bt_aggregate_strains()].
+#' `bt_aggregate_strains()`.
 #' @noRd
 bt_build_cache <- function(cache_dir, refresh, verbose) {
   if (!dir.exists(cache_dir)) {
