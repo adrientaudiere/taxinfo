@@ -150,11 +150,9 @@ information on sociocultural groups.
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
 #> ■■■■■■■                           20% | ETA: 22s
-#> ■■■■■■■■■■                        30% | ETA: 18s
-#> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■■■■■                        30% | ETA: 18s
+#> ■■■■■■■                           20% | ETA: 22s
 #> ■■■■■■■■■■■■■                     40% | ETA: 32s
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
@@ -165,11 +163,11 @@ information on sociocultural groups.
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
 #> ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 18s
 #> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
 #> 
-#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#> ■■■■■■■■■■■■■■■■■■■               60% | ETA: 18s
 #> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #> 
 #> ℹ Getting page views from Wikipedia for Mycena renatii
@@ -261,34 +259,34 @@ Analyze Wikipedia coverage across languages:
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum ostrea
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
+#> ■■■■■■■                           20% | ETA:  5s
 #> 
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
+#> ■■■■■■■                           20% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
+#> ■■■■■■■                           20% | ETA:  5s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
+#> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
 #> 
-#> ■■■■■■■                           20% | ETA:  6s
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
-#> 
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Mycena renatii
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Cerocorticium molare
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ℹ Getting page views from Wikipedia for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#> ■■■■■■■■■■■■■                     40% | ETA:  5s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Getting page views from Wikipedia for Hypochnicium analogum
@@ -431,11 +429,20 @@ relationships.](figures/external-information-unnamed-chunk-6-1.png)
 
 Get detailed interaction data for further analysis:
 
+🛈
+
+×
+
+**Messages**
+
+``` popup-pre
+#> theme_idest: applying italic species labels to the y-axis. If species names are on the x-axis, use `x_is_species_name = TRUE` instead.
+```
+
 ``` r
 # Get detailed interaction tibble (not added to phyloseq)
 detailed_interactions <- tax_globi_pq(data_clean,
   interaction_types = c("parasiteOf", "hasHost", "pathogenOf"),
-  max_interactions = 100,
   add_to_phyloseq = FALSE
 )
 
@@ -459,63 +466,37 @@ interaction_summary <- detailed_interactions |>
     .default = "other"
   ))
 
-# Visualize interaction networks
-ggplot(interaction_summary, aes(
-  x = interaction_type, y = nb,
-  fill = interaction_type
-)) +
-  geom_violin() +
-  geom_jitter(col = "grey40", alpha = 0.2, height = 0) +
+# Number of target taxa per fungal taxon and interaction type
+interaction_summary |>
+  count(taxa_name, interaction_type, name = "n_targets") |>
+  ggplot(aes(
+    x = n_targets,
+    y = forcats::fct_reorder(taxa_name, n_targets, .fun = sum),
+    fill = interaction_type
+  )) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  geom_text(
+    aes(label = ifelse(n_targets > max(n_targets) / 20, n_targets, "")),
+    position = position_stack(vjust = 0.5, reverse = TRUE),
+    size = 3
+  ) +
+  scale_fill_manual(
+    values = c(hasHost = "#E69F00", other = "#56B4E9", parasiteOf = "#009E73"),
+    name = "Interaction type"
+  ) +
   labs(
     title = "Species Interaction Diversity",
-    x = "Interaction Type",
-    y = "Number of Target Taxa"
+    x = "Number of target taxa",
+    y = NULL
   ) +
-  theme_idest() +
-  theme(legend.position = "none")
+  theme_idest(y_is_species_name = TRUE) +
+  theme(legend.position = "bottom")
 ```
 
-![Violin plot with jittered points showing the distribution of number of
-target taxa by interaction type (hasHost, parasiteOf, other). Each
-violin is filled by interaction
-type.](figures/external-information-unnamed-chunk-7-1.png)
-
-``` r
-ggplot(
-  interaction_summary,
-  aes(x = taxa_name, y = target_taxon_name)
-) +
-  geom_segment(
-    aes(
-      x = taxa_name, xend = target_taxon_name,
-      y = 0, yend = 1,
-      color = interaction_type,
-      linewidth = nb
-    ),
-    alpha = 0.6
-  ) +
-  geom_point(aes(x = taxa_name, y = 0), size = 3, color = "darkred") +
-  geom_point(aes(x = target_taxon_name, y = 1), size = 3, color = "darkgreen") +
-  scale_linewidth_continuous(range = c(0.5, 3), name = "Number of interactions") +
-  scale_color_viridis_d(name = "Interaction type") +
-  theme_minimal() +
-  theme(
-    axis.title = element_blank(),
-    axis.text = element_blank(),
-    axis.ticks = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "bottom",
-    legend.box = "vertical"
-  ) +
-  coord_flip() +
-  labs(title = "Fungal-Plant Interaction Network")
-```
-
-![Network diagram showing fungal-plant interactions as segments
-connecting fungal taxa (darkred points at bottom) to plant target taxa
-(darkgreen points at top). Segments are colored by interaction type and
-sized by number of
-interactions.](figures/external-information-unnamed-chunk-8-1.png)
+![Horizontal stacked bar chart showing the number of target taxa of each
+fungal taxon. Bars are filled by interaction type (hasHost, other,
+parasiteOf) and the widest segments are labelled with their
+count.](figures/external-information-unnamed-chunk-7-1.png)
 
 ``` r
 library(ggraph)
@@ -542,7 +523,10 @@ ggraph(graph, layout = "fr") +
     aes(filter = node_type == "Fungal", label = name),
     repel = TRUE, size = 3, fontface = "italic", fill = alpha("white", 0.8), label.size = 0
   ) +
-  scale_edge_width_continuous(range = c(0.5, 3), name = "Number of interactions") +
+  scale_edge_width_continuous(
+    range = c(0.5, 3), name = "Number of interactions",
+    breaks = \(x) unique(round(pretty(x)))
+  ) +
   scale_edge_color_manual(name = "Interaction type", values = c("grey60", "purple", "cyan", "green")) +
   scale_fill_manual(name = "Node", values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
   theme_idest(grid = FALSE, axis_text_size = 0) +
@@ -557,7 +541,7 @@ ggraph(graph, layout = "fr") +
 interaction network. Fungal nodes are shown in orange and plant nodes in
 light green. Edges are colored by interaction type and sized by number
 of interactions. Only fungal taxa names are
-labeled.](figures/external-information-unnamed-chunk-9-1.png)
+labeled.](figures/external-information-unnamed-chunk-8-1.png)
 
 ## Scientific Literature with OpenAlex
 
@@ -574,30 +558,31 @@ wikipedia-enhanced dataset:
 
 ``` popup-pre
 #> ℹ Fetching OpenAlex works for taxon: Stereum ostrea
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
+#> Fetching OpenAlex ■■■■                              10% |  ETA: 24s
 #> ℹ Fetching OpenAlex works for taxon: Ossicaulis lachnopus
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
-ℹ Fetching OpenAlex works for taxon: Stereum hirsutum
-#> Fetching OpenAlex ■■■■                              10% |  ETA: 27s
-Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37s
+#> Fetching OpenAlex ■■■■                              10% |  ETA: 24s
+Fetching OpenAlex ■■■■■■■                           20% |  ETA: 15s
+#> ℹ Fetching OpenAlex works for taxon: Stereum hirsutum
+#> Fetching OpenAlex ■■■■■■■                           20% |  ETA: 15s
+Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 35s
 #> ℹ Fetching OpenAlex works for taxon: Basidiodendron eyrei
-#> Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37s
-Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
+#> Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 35s
+Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 25s
 #> ℹ Fetching OpenAlex works for taxon: Sistotrema oblongisporum
-#> Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
-Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19s
+#> Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 25s
+Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 18s
 #> ℹ Fetching OpenAlex works for taxon: Fomes fomentarius
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19s
-Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 18s
+Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #> ℹ Fetching OpenAlex works for taxon: Mycena renatii
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #> ℹ Fetching OpenAlex works for taxon: Cerocorticium molare
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #> ℹ Fetching OpenAlex works for taxon: Aporpium canescens
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
-ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
-#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
+Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
+#> ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
+#> Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
 ```
 
 ×
@@ -705,7 +690,7 @@ log scale) to public interest (Wikipedia page views, log scale). Points
 are sized by mean citations per publication and colored by number of
 Wikipedia languages. A linear regression line with equation and
 R-squared value is shown. Taxonomic names are
-labeled.](figures/external-information-unnamed-chunk-11-1.png)
+labeled.](figures/external-information-unnamed-chunk-10-1.png)
 
 ## Custom Database Integration
 
@@ -744,7 +729,7 @@ information, even with less taxa.
 #> 
 #> ℹ 148 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #>   (`species_only` = TRUE)
-#> ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/fun_trait_mini.csv' (20 columns) found for 22 of the 198 taxonomic names.
+#> ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/fun_trait_mini.csv' (20 columns) found for 22 of the 198 taxonomic names.
 ```
 
 ``` r
@@ -792,7 +777,7 @@ Here’s an example of fungal livestyle distribution
 ![Horizontal bar chart showing fungal lifestyle distribution. Bars are
 colored by Guild (e.g., saprotroph, plant pathogen) and ordered by
 occurrence (number of samples). Text labels show molecular abundance for
-each taxon.](figures/external-information-unnamed-chunk-13-1.png)
+each taxon.](figures/external-information-unnamed-chunk-12-1.png)
 
 ### TAXREF Integration
 
@@ -805,7 +790,7 @@ For French taxonomic data, integrate TAXREF:
 **Messages**
 
 ``` popup-pre
-#> ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 10 of the 10 taxonomic names.
+#> ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 10 of the 10 taxonomic names.
 ```
 
 ``` r
@@ -882,7 +867,7 @@ ggplot(psm, aes(
 ![Horizontal bar chart showing number of sample of taxa. Bars are
 colored by Order. Taxa known in France (i.e. present in TAXREF) are
 shown in bold. French vernacular names are shown as text
-labels.](figures/external-information-unnamed-chunk-15-1.png)
+labels.](figures/external-information-unnamed-chunk-14-1.png)
 
 ## Comprehensive Data Integration
 
@@ -929,62 +914,62 @@ Combine multiple data sources for comprehensive profiles:
 #> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #> 
-#> ■■■■■■                            16% | ETA:  7s
+#> ■■■■■■                            16% | ETA:  8s
 #> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA:  7s
-#> ■■■■■■■                           21% | ETA:  6s
-#> 
+#> ■■■■■■                            16% | ETA:  8s
 #> ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           21% | ETA:  6s
+#> ■■■■■■                            16% | ETA:  8s
 #> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           21% | ETA:  6s
+#> ■■■■■■                            16% | ETA:  8s
 #> ℹ Processing GBIF occurrences for Fomes fomentarius
 #> 
-#> ■■■■■■■                           21% | ETA:  6s
+#> ■■■■■■                            16% | ETA:  8s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
+#> 
 #> ℹ Processing GBIF occurrences for Mycena renati
 #> 
-#> ■■■■■■■                           21% | ETA:  6s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
 #> 
-#> ■■■■■■■                           21% | ETA:  6s
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#> 
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Aporpium canescens
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Hypochnicium analogum
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
 #> ℹ Processing GBIF occurrences for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■                      37% | ETA:  6s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
+#> 
 #> ℹ Processing GBIF occurrences for Trametes versicolor
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Peniophora versiformis
 #> 
-#> ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
-#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Exidia glandulosa
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Peniophorella pubera
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #> ℹ Processing GBIF occurrences for Auricularia mesenterica
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
+#> 
 #> ℹ Processing GBIF occurrences for Hericium coralloides
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Processing GBIF occurrences for Xylodon flaviporus
@@ -1003,19 +988,21 @@ Combine multiple data sources for comprehensive profiles:
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
 #> ■■■■                              11% | ETA:  1m
-#> ■■■■■■                            16% | ETA: 48s
+#> ■■■■■■                            16% | ETA: 46s
 #> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA: 48s
+#> ■■■■■■                            16% | ETA: 46s
 #> ■■■■■■■                           21% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
 #> ■■■■■■■                           21% | ETA:  1m
+#> ■■■■■■■■■                         26% | ETA:  1m
+#> 
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #> 
-#> ■■■■■■■                           21% | ETA:  1m
+#> ■■■■■■■■■                         26% | ETA:  1m
 #> ■■■■■■■■■■                        32% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Fomes fomentarius
@@ -1038,11 +1025,11 @@ Combine multiple data sources for comprehensive profiles:
 #> ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
 #> 
 #> ■■■■■■■■■■■■                      37% | ETA:  2m
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
 #> 
 #> ℹ Getting page views from Wikipedia for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
 #> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
 #> 
 #> ℹ Getting page views from Wikipedia for Trametes versicolor
@@ -1077,7 +1064,7 @@ Combine multiple data sources for comprehensive profiles:
 #> 
 #> ℹ Getting page views from Wikipedia for Xylodon flaviporus
 #> 
-#> ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 19 of the 19 taxonomic names.
+#> ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 19 of the 19 taxonomic names.
 ```
 
 ``` r
@@ -1136,7 +1123,7 @@ data_fungi_full@tax_table[1:3, ]
     #> ASV12 NA                  "1821"              "Gray"     "Pers."          
     #>       scientificNameAuthorship Global_occurences lang page_length page_views
     #> ASV7  NA                       NA                NA   NA          NA        
-    #> ASV8  "(Blume & T.Nees) Fr."   " 12133"          "10" "4845.200"  " 1620"   
+    #> ASV8  "(Blume & T.Nees) Fr."   " 12133"          "10" "4845.200"  " 1619"   
     #> ASV12 "(Pers.) Gray"           NA                NA   NA          NA        
     #>       taxon_id   n_doi  target_taxon_name nb parasiteOf pathogenOf
     #> ASV7  NA         NA     NA                NA NA         NA        
@@ -1241,7 +1228,7 @@ ggplot(completeness_analysis, aes(
 different external data sources (GBIF, Wikipedia, GLOBI, TAXREF,
 OpenAlex). Each bar shows the percentage of taxa with available data
 from that source, with percentage labels in the middle of each
-bar.](figures/external-information-unnamed-chunk-18-1.png)
+bar.](figures/external-information-unnamed-chunk-17-1.png)
 
 ### Integration Visualization
 
@@ -1321,7 +1308,7 @@ ggplot(viz_data, aes(
 Wikipedia page views (y-axis, log scale). Points are colored by Order,
 shaped by presence in France (TAXREF), and sized by number of
 publications (log
-scale).](figures/external-information-unnamed-chunk-19-1.png)
+scale).](figures/external-information-unnamed-chunk-18-1.png)
 
 ### Knowledge Gap Identification
 
@@ -1399,7 +1386,7 @@ knowledge_gaps |>
 information sources (GBIF, Wikipedia, OpenAlex, TAXREF, GLOBI).
 Horizontal bars show the size of each data source, and vertical bars
 show the size of unique combinations of sources for different
-taxa.](figures/external-information-unnamed-chunk-21-1.png)
+taxa.](figures/external-information-unnamed-chunk-20-1.png)
 
 ## Best Practices
 

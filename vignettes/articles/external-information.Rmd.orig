@@ -193,11 +193,10 @@ psmelt(data_clean_globi) |>
 
 Get detailed interaction data for further analysis:
 
-```{r, fig.alt="Violin plot with jittered points showing the distribution of number of target taxa by interaction type (hasHost, parasiteOf, other). Each violin is filled by interaction type."}
+```{r, fig.alt="Horizontal stacked bar chart showing the number of target taxa of each fungal taxon. Bars are filled by interaction type (hasHost, other, parasiteOf) and the widest segments are labelled with their count."}
 # Get detailed interaction tibble (not added to phyloseq)
 detailed_interactions <- tax_globi_pq(data_clean,
   interaction_types = c("parasiteOf", "hasHost", "pathogenOf"),
-  max_interactions = 100,
   add_to_phyloseq = FALSE
 )
 
@@ -221,51 +220,31 @@ interaction_summary <- detailed_interactions |>
     .default = "other"
   ))
 
-# Visualize interaction networks
-ggplot(interaction_summary, aes(
-  x = interaction_type, y = nb,
-  fill = interaction_type
-)) +
-  geom_violin() +
-  geom_jitter(col = "grey40", alpha = 0.2, height = 0) +
+# Number of target taxa per fungal taxon and interaction type
+interaction_summary |>
+  count(taxa_name, interaction_type, name = "n_targets") |>
+  ggplot(aes(
+    x = n_targets,
+    y = forcats::fct_reorder(taxa_name, n_targets, .fun = sum),
+    fill = interaction_type
+  )) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  geom_text(
+    aes(label = ifelse(n_targets > max(n_targets) / 20, n_targets, "")),
+    position = position_stack(vjust = 0.5, reverse = TRUE),
+    size = 3
+  ) +
+  scale_fill_manual(
+    values = c(hasHost = "#E69F00", other = "#56B4E9", parasiteOf = "#009E73"),
+    name = "Interaction type"
+  ) +
   labs(
     title = "Species Interaction Diversity",
-    x = "Interaction Type",
-    y = "Number of Target Taxa"
+    x = "Number of target taxa",
+    y = NULL
   ) +
-  theme_idest() +
-  theme(legend.position = "none")
-```
-
-```{r, fig.alt="Network diagram showing fungal-plant interactions as segments connecting fungal taxa (darkred points at bottom) to plant target taxa (darkgreen points at top). Segments are colored by interaction type and sized by number of interactions."}
-ggplot(
-  interaction_summary,
-  aes(x = taxa_name, y = target_taxon_name)
-) +
-  geom_segment(
-    aes(
-      x = taxa_name, xend = target_taxon_name,
-      y = 0, yend = 1,
-      color = interaction_type,
-      linewidth = nb
-    ),
-    alpha = 0.6
-  ) +
-  geom_point(aes(x = taxa_name, y = 0), size = 3, color = "darkred") +
-  geom_point(aes(x = target_taxon_name, y = 1), size = 3, color = "darkgreen") +
-  scale_linewidth_continuous(range = c(0.5, 3), name = "Number of interactions") +
-  scale_color_viridis_d(name = "Interaction type") +
-  theme_minimal() +
-  theme(
-    axis.title = element_blank(),
-    axis.text = element_blank(),
-    axis.ticks = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "bottom",
-    legend.box = "vertical"
-  ) +
-  coord_flip() +
-  labs(title = "Fungal-Plant Interaction Network")
+  theme_idest(y_is_species_name = TRUE) +
+  theme(legend.position = "bottom")
 ```
 
 ```{r, eval=requireNamespace("ggraph", quietly=TRUE) && requireNamespace("igraph", quietly=TRUE), fig.alt="Network graph using Fruchterman-Reingold layout showing fungal-plant interaction network. Fungal nodes are shown in orange and plant nodes in light green. Edges are colored by interaction type and sized by number of interactions. Only fungal taxa names are labeled."}
@@ -293,7 +272,10 @@ ggraph(graph, layout = "fr") +
     aes(filter = node_type == "Fungal", label = name),
     repel = TRUE, size = 3, fontface = "italic", fill = alpha("white", 0.8), label.size = 0
   ) +
-  scale_edge_width_continuous(range = c(0.5, 3), name = "Number of interactions") +
+  scale_edge_width_continuous(
+    range = c(0.5, 3), name = "Number of interactions",
+    breaks = \(x) unique(round(pretty(x)))
+  ) +
   scale_edge_color_manual(name = "Interaction type", values = c("grey60", "purple", "cyan", "green")) +
   scale_fill_manual(name = "Node", values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
   theme_idest(grid = FALSE, axis_text_size = 0) +

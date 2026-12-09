@@ -327,11 +327,9 @@ The idea behind the wikipedia integration is a very brut/raw approach of the not
 #&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #&gt; 
 #&gt; ■■■■■■■                           20% | ETA: 22s
-#&gt; ■■■■■■■■■■                        30% | ETA: 18s
-#&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■■■■■                        30% | ETA: 18s
+#&gt; ■■■■■■■                           20% | ETA: 22s
 #&gt; ■■■■■■■■■■■■■                     40% | ETA: 32s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei
@@ -342,11 +340,11 @@ The idea behind the wikipedia integration is a very brut/raw approach of the not
 #&gt; ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #&gt; 
 #&gt; ■■■■■■■■■■■■■■■■                  50% | ETA: 23s
-#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 18s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 17s
+#&gt; ■■■■■■■■■■■■■■■■■■■               60% | ETA: 18s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA: 22s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Mycena renatii
@@ -427,34 +425,34 @@ Analyze Wikipedia coverage across languages:
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Stereum ostrea
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
+#&gt; ■■■■■■■                           20% | ETA:  5s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
+#&gt; ■■■■■■■                           20% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
+#&gt; ■■■■■■■                           20% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
+#&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■■                           20% | ETA:  6s
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
-#&gt; 
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Mycena renatii
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Cerocorticium molare
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ℹ Getting page views from Wikipedia for Aporpium canescens
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■            70% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■                     40% | ETA:  5s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Hypochnicium analogum
@@ -598,13 +596,16 @@ psmelt(data_clean_globi) |>
 
 Get detailed interaction data for further analysis:
 
+<div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-7' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
+<div id='msg-popup-unnamed-chunk-7' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; theme_idest: applying italic species labels to the y-axis. If species names are on the x-axis, use `x_is_species_name = TRUE` instead.
+</pre></div>
 
 
 ``` r
 # Get detailed interaction tibble (not added to phyloseq)
 detailed_interactions <- tax_globi_pq(data_clean,
   interaction_types = c("parasiteOf", "hasHost", "pathogenOf"),
-  max_interactions = 100,
   add_to_phyloseq = FALSE
 )
 
@@ -628,58 +629,35 @@ interaction_summary <- detailed_interactions |>
     .default = "other"
   ))
 
-# Visualize interaction networks
-ggplot(interaction_summary, aes(
-  x = interaction_type, y = nb,
-  fill = interaction_type
-)) +
-  geom_violin() +
-  geom_jitter(col = "grey40", alpha = 0.2, height = 0) +
+# Number of target taxa per fungal taxon and interaction type
+interaction_summary |>
+  count(taxa_name, interaction_type, name = "n_targets") |>
+  ggplot(aes(
+    x = n_targets,
+    y = forcats::fct_reorder(taxa_name, n_targets, .fun = sum),
+    fill = interaction_type
+  )) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  geom_text(
+    aes(label = ifelse(n_targets > max(n_targets) / 20, n_targets, "")),
+    position = position_stack(vjust = 0.5, reverse = TRUE),
+    size = 3
+  ) +
+  scale_fill_manual(
+    values = c(hasHost = "#E69F00", other = "#56B4E9", parasiteOf = "#009E73"),
+    name = "Interaction type"
+  ) +
   labs(
     title = "Species Interaction Diversity",
-    x = "Interaction Type",
-    y = "Number of Target Taxa"
+    x = "Number of target taxa",
+    y = NULL
   ) +
-  theme_idest() +
-  theme(legend.position = "none")
+  theme_idest(y_is_species_name = TRUE) +
+  theme(legend.position = "bottom")
 ```
 
-<img src="figures/external-information-unnamed-chunk-7-1.png" alt="Violin plot with jittered points showing the distribution of number of target taxa by interaction type (hasHost, parasiteOf, other). Each violin is filled by interaction type." width="100%" />
+<img src="figures/external-information-unnamed-chunk-7-1.png" alt="Horizontal stacked bar chart showing the number of target taxa of each fungal taxon. Bars are filled by interaction type (hasHost, other, parasiteOf) and the widest segments are labelled with their count." width="100%" /></div>
 
-
-
-``` r
-ggplot(
-  interaction_summary,
-  aes(x = taxa_name, y = target_taxon_name)
-) +
-  geom_segment(
-    aes(
-      x = taxa_name, xend = target_taxon_name,
-      y = 0, yend = 1,
-      color = interaction_type,
-      linewidth = nb
-    ),
-    alpha = 0.6
-  ) +
-  geom_point(aes(x = taxa_name, y = 0), size = 3, color = "darkred") +
-  geom_point(aes(x = target_taxon_name, y = 1), size = 3, color = "darkgreen") +
-  scale_linewidth_continuous(range = c(0.5, 3), name = "Number of interactions") +
-  scale_color_viridis_d(name = "Interaction type") +
-  theme_minimal() +
-  theme(
-    axis.title = element_blank(),
-    axis.text = element_blank(),
-    axis.ticks = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "bottom",
-    legend.box = "vertical"
-  ) +
-  coord_flip() +
-  labs(title = "Fungal-Plant Interaction Network")
-```
-
-<img src="figures/external-information-unnamed-chunk-8-1.png" alt="Network diagram showing fungal-plant interactions as segments connecting fungal taxa (darkred points at bottom) to plant target taxa (darkgreen points at top). Segments are colored by interaction type and sized by number of interactions." width="100%" />
 
 
 
@@ -708,7 +686,10 @@ ggraph(graph, layout = "fr") +
     aes(filter = node_type == "Fungal", label = name),
     repel = TRUE, size = 3, fontface = "italic", fill = alpha("white", 0.8), label.size = 0
   ) +
-  scale_edge_width_continuous(range = c(0.5, 3), name = "Number of interactions") +
+  scale_edge_width_continuous(
+    range = c(0.5, 3), name = "Number of interactions",
+    breaks = \(x) unique(round(pretty(x)))
+  ) +
   scale_edge_color_manual(name = "Interaction type", values = c("grey60", "purple", "cyan", "green")) +
   scale_fill_manual(name = "Node", values = c("Plant" = "lightgreen", "Fungal" = "orange")) +
   theme_idest(grid = FALSE, axis_text_size = 0) +
@@ -719,7 +700,7 @@ ggraph(graph, layout = "fr") +
   )
 ```
 
-<img src="figures/external-information-unnamed-chunk-9-1.png" alt="Network graph using Fruchterman-Reingold layout showing fungal-plant interaction network. Fungal nodes are shown in orange and plant nodes in light green. Edges are colored by interaction type and sized by number of interactions. Only fungal taxa names are labeled." width="100%" />
+<img src="figures/external-information-unnamed-chunk-8-1.png" alt="Network graph using Fruchterman-Reingold layout showing fungal-plant interaction network. Fungal nodes are shown in orange and plant nodes in light green. Edges are colored by interaction type and sized by number of interactions. Only fungal taxa names are labeled." width="100%" />
 
 
 ## Scientific Literature with OpenAlex
@@ -729,28 +710,29 @@ ggraph(graph, layout = "fr") +
 Get publication data for your taxa and add it to the previous wikipedia-enhanced dataset:
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-10' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-10' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-<div id='msg-popup-unnamed-chunk-10' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Fetching OpenAlex works for taxon: Stereum ostrea
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 27s
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-9' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-9' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
+<div id='msg-popup-unnamed-chunk-9' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Fetching OpenAlex works for taxon: Stereum ostrea
+#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 24s
 #&gt; ℹ Fetching OpenAlex works for taxon: Ossicaulis lachnopus
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 27sℹ Fetching OpenAlex works for taxon: Stereum hirsutum
-#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 27sFetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37s
+#&gt; Fetching OpenAlex ■■■■                              10% |  ETA: 24sFetching OpenAlex ■■■■■■■                           20% |  ETA: 15s
+#&gt; ℹ Fetching OpenAlex works for taxon: Stereum hirsutum
+#&gt; Fetching OpenAlex ■■■■■■■                           20% |  ETA: 15sFetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 35s
 #&gt; ℹ Fetching OpenAlex works for taxon: Basidiodendron eyrei
-#&gt; Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 37sFetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27s
+#&gt; Fetching OpenAlex ■■■■■■■■■■                        30% |  ETA: 35sFetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 25s
 #&gt; ℹ Fetching OpenAlex works for taxon: Sistotrema oblongisporum
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 27sFetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■                     40% |  ETA: 25sFetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 18s
 #&gt; ℹ Fetching OpenAlex works for taxon: Fomes fomentarius
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 19sFetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■                  50% |  ETA: 18sFetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #&gt; ℹ Fetching OpenAlex works for taxon: Mycena renatii
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 25s
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #&gt; ℹ Fetching OpenAlex works for taxon: Cerocorticium molare
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23s
 #&gt; ℹ Fetching OpenAlex works for taxon: Aporpium canescens
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16sℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
-#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■            70% |  ETA: 16s
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■               60% |  ETA: 23sFetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
+#&gt; ℹ Fetching OpenAlex works for taxon: Hypochnicium analogum
+#&gt; Fetching OpenAlex ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% |  ETA:  4s
 </pre></div>
-<div id='warn-popup-unnamed-chunk-10' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: No records found!
+<div id='warn-popup-unnamed-chunk-9' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: No records found!
 #&gt; Warning: No records found!
 </pre></div>
 
@@ -788,10 +770,10 @@ head(data_clean_oa@tax_table[, c(
 Analyze research patterns:
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-11' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-11' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-<div id='msg-popup-unnamed-chunk-11' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; `geom_smooth()` using formula = 'y ~ x'
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-10' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-10' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
+<div id='msg-popup-unnamed-chunk-10' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; `geom_smooth()` using formula = 'y ~ x'
 </pre></div>
-<div id='warn-popup-unnamed-chunk-11' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: The dot-dot notation (`..eq.label..`) was deprecated in ggplot2 3.4.0.
+<div id='warn-popup-unnamed-chunk-10' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: The dot-dot notation (`..eq.label..`) was deprecated in ggplot2 3.4.0.
 #&gt; ℹ Please use `after_stat(eq.label)` instead.
 #&gt; This warning is displayed once per session.
 #&gt; Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
@@ -842,7 +824,7 @@ data_clean_oa@tax_table |>
   )
 ```
 
-<img src="figures/external-information-unnamed-chunk-11-1.png" alt="Scatter plot comparing scientific interest (number of publications, log scale) to public interest (Wikipedia page views, log scale). Points are sized by mean citations per publication and colored by number of Wikipedia languages. A linear regression line with equation and R-squared value is shown. Taxonomic names are labeled." width="100%" /></div>
+<img src="figures/external-information-unnamed-chunk-10-1.png" alt="Scatter plot comparing scientific interest (number of publications, log scale) to public interest (Wikipedia page views, log scale). Points are sized by mean citations per publication and colored by number of Wikipedia languages. A linear regression line with equation and R-squared value is shown. Taxonomic names are labeled." width="100%" /></div>
 
 
 ## Custom Database Integration
@@ -854,8 +836,8 @@ phyloseq object to found more informations in the mini-trait database. When
 using true database, you should find more information, even with less taxa.
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-12' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
-<div id='msg-popup-unnamed-chunk-12' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-11' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
+<div id='msg-popup-unnamed-chunk-11' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
 #&gt;   recent taxa:
 #&gt;   TAXREF (id 210): last updated 2025-04-02
 #&gt; ℹ Compare update dates at &lt;https://verifier.globalnames.org/data_sources&gt;.
@@ -875,7 +857,7 @@ using true database, you should find more information, even with less taxa.
 #&gt; 
 #&gt; ℹ 148 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #&gt;   (`species_only` = TRUE)
-#&gt; ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/fun_trait_mini.csv' (20 columns) found for 22 of the 198 taxonomic names.
+#&gt; ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/fun_trait_mini.csv' (20 columns) found for 22 of the 198 taxonomic names.
 </pre></div>
 
 
@@ -930,15 +912,15 @@ data_clean_ft@tax_table |>
 
 Here's an example of fungal livestyle distribution
 
-<img src="figures/external-information-unnamed-chunk-13-1.png" alt="Horizontal bar chart showing fungal lifestyle distribution. Bars are colored by Guild (e.g., saprotroph, plant pathogen) and ordered by occurrence (number of samples). Text labels show molecular abundance for each taxon." width="100%" />
+<img src="figures/external-information-unnamed-chunk-12-1.png" alt="Horizontal bar chart showing fungal lifestyle distribution. Bars are colored by Guild (e.g., saprotroph, plant pathogen) and ordered by occurrence (number of samples). Text labels show molecular abundance for each taxon." width="100%" />
 
 ### TAXREF Integration
 
 For French taxonomic data, integrate TAXREF:
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-14' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
-<div id='msg-popup-unnamed-chunk-14' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 10 of the 10 taxonomic names.
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-13' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
+<div id='msg-popup-unnamed-chunk-13' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 10 of the 10 taxonomic names.
 </pre></div>
 
 
@@ -961,8 +943,8 @@ data_clean_taxref <- tax_info_pq(data_clean,
 
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-15' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-<div id='warn-popup-unnamed-chunk-15' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: Removed 8 rows containing missing values or values outside the scale range
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-14' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
+<div id='warn-popup-unnamed-chunk-14' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: Removed 8 rows containing missing values or values outside the scale range
 #&gt; (`geom_text()`).
 </pre></div>
 
@@ -1012,7 +994,7 @@ ggplot(psm, aes(
   scale_y_continuous(expand = expansion(mult = c(0.35, 0.05)))
 ```
 
-<img src="figures/external-information-unnamed-chunk-15-1.png" alt="Horizontal bar chart showing number of sample of taxa. Bars are colored by Order. Taxa known in France (i.e. present in TAXREF) are shown in bold. French vernacular names are shown as text labels." width="100%" /></div>
+<img src="figures/external-information-unnamed-chunk-14-1.png" alt="Horizontal bar chart showing number of sample of taxa. Bars are colored by Order. Taxa known in France (i.e. present in TAXREF) are shown in bold. French vernacular names are shown as text labels." width="100%" /></div>
 
 
 
@@ -1023,8 +1005,8 @@ ggplot(psm, aes(
 Combine multiple data sources for comprehensive profiles:
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-16' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
-<div id='msg-popup-unnamed-chunk-16' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='msg-popup-unnamed-chunk-15' title='Messages' aria-haspopup='true' aria-expanded='false'>🛈</span></div>
+<div id='msg-popup-unnamed-chunk-15' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Messages</strong></div><pre class='popup-pre'>#&gt; ℹ Some GNA `data_sources` are older than 365 days; name resolution may miss
 #&gt;   recent taxa:
 #&gt;   TAXREF (id 210): last updated 2025-04-02
 #&gt; ℹ Compare update dates at &lt;https://verifier.globalnames.org/data_sources&gt;.
@@ -1056,62 +1038,62 @@ Combine multiple data sources for comprehensive profiles:
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Ossicaulis lachnopus
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  7s
+#&gt; ■■■■■■                            16% | ETA:  8s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA:  7s
-#&gt; ■■■■■■■                           21% | ETA:  6s
-#&gt; 
+#&gt; ■■■■■■                            16% | ETA:  8s
 #&gt; ℹ Processing GBIF occurrences for Basidiodendron eyrei
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  6s
+#&gt; ■■■■■■                            16% | ETA:  8s
 #&gt; ℹ Processing GBIF occurrences for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  6s
+#&gt; ■■■■■■                            16% | ETA:  8s
 #&gt; ℹ Processing GBIF occurrences for Fomes fomentarius
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  6s
+#&gt; ■■■■■■                            16% | ETA:  8s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Mycena renati
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  6s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
 #&gt; ℹ Processing GBIF occurrences for Cerocorticium molare
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  6s
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#&gt; 
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
 #&gt; ℹ Processing GBIF occurrences for Aporpium canescens
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
 #&gt; ℹ Processing GBIF occurrences for Hypochnicium analogum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
 #&gt; ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
 #&gt; ℹ Processing GBIF occurrences for Hyphoderma setigerum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■                      37% | ETA:  6s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Trametes versicolor
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Peniophora versiformis
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■                   47% | ETA:  5s
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
-#&gt; 
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Exidia glandulosa
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Peniophorella pubera
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
 #&gt; ℹ Processing GBIF occurrences for Auricularia mesenterica
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA:  3s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
+#&gt; 
 #&gt; ℹ Processing GBIF occurrences for Hericium coralloides
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA:  2s
+#&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #&gt; 
 #&gt; ℹ Processing GBIF occurrences for Xylodon flaviporus
@@ -1130,19 +1112,21 @@ Combine multiple data sources for comprehensive profiles:
 #&gt; ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #&gt; 
 #&gt; ■■■■                              11% | ETA:  1m
-#&gt; ■■■■■■                            16% | ETA: 48s
+#&gt; ■■■■■■                            16% | ETA: 46s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Stereum hirsutum
 #&gt; 
-#&gt; ■■■■■■                            16% | ETA: 48s
+#&gt; ■■■■■■                            16% | ETA: 46s
 #&gt; ■■■■■■■                           21% | ETA:  1m
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #&gt; 
 #&gt; ■■■■■■■                           21% | ETA:  1m
+#&gt; ■■■■■■■■■                         26% | ETA:  1m
+#&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
 #&gt; 
-#&gt; ■■■■■■■                           21% | ETA:  1m
+#&gt; ■■■■■■■■■                         26% | ETA:  1m
 #&gt; ■■■■■■■■■■                        32% | ETA:  1m
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Fomes fomentarius
@@ -1165,11 +1149,11 @@ Combine multiple data sources for comprehensive profiles:
 #&gt; ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
 #&gt; 
 #&gt; ■■■■■■■■■■■■                      37% | ETA:  2m
-#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
+#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Hyphoderma setigerum
 #&gt; 
-#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 34s
+#&gt; ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
 #&gt; ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Trametes versicolor
@@ -1204,7 +1188,7 @@ Combine multiple data sources for comprehensive profiles:
 #&gt; 
 #&gt; ℹ Getting page views from Wikipedia for Xylodon flaviporus
 #&gt; 
-#&gt; ✔ Information from '/tmp/claude-1000/s/311788265095/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 19 of the 19 taxonomic names.
+#&gt; ✔ Information from '/tmp/claude-1000/s/302668130614/scratchpad/lib/taxinfo/extdata/TAXREFv18_fungi.csv' (45 columns) found for 19 of the 19 taxonomic names.
 </pre></div>
 
 
@@ -1267,7 +1251,7 @@ data_fungi_full@tax_table[1:3, ]
 #> ASV12 NA                  "1821"              "Gray"     "Pers."          
 #>       scientificNameAuthorship Global_occurences lang page_length page_views
 #> ASV7  NA                       NA                NA   NA          NA        
-#> ASV8  "(Blume & T.Nees) Fr."   " 12133"          "10" "4845.200"  " 1620"   
+#> ASV8  "(Blume & T.Nees) Fr."   " 12133"          "10" "4845.200"  " 1619"   
 #> ASV12 "(Pers.) Gray"           NA                NA   NA          NA        
 #>       taxon_id   n_doi  target_taxon_name nb parasiteOf pathogenOf
 #> ASV7  NA         NA     NA                NA NA         NA        
@@ -1377,15 +1361,15 @@ ggplot(completeness_analysis, aes(
   theme(legend.position = "none")
 ```
 
-<img src="figures/external-information-unnamed-chunk-18-1.png" alt="Horizontal bar chart showing data completeness percentages for different external data sources (GBIF, Wikipedia, GLOBI, TAXREF, OpenAlex). Each bar shows the percentage of taxa with available data from that source, with percentage labels in the middle of each bar." width="100%" />
+<img src="figures/external-information-unnamed-chunk-17-1.png" alt="Horizontal bar chart showing data completeness percentages for different external data sources (GBIF, Wikipedia, GLOBI, TAXREF, OpenAlex). Each bar shows the percentage of taxa with available data from that source, with percentage labels in the middle of each bar." width="100%" />
 
 ### Integration Visualization
 
 Create comprehensive visualization of integrated data:
 
 <div class='chunk-with-popups' style='position: relative; margin: 0; padding: 0;'>
-<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-19' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
-<div id='warn-popup-unnamed-chunk-19' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: There was 1 warning in `mutate()`.
+<div class='popup-icons' style='position: absolute; bottom: 5px; right: 5px; z-index: 10; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 4px;'><span class='popup-toggle' data-target='warn-popup-unnamed-chunk-18' title='Warnings' aria-haspopup='true' aria-expanded='false'>⚠</span></div>
+<div id='warn-popup-unnamed-chunk-18' class='popup' role='dialog' aria-hidden='true' onclick='event.stopPropagation();'><button class='popup-close' aria-label='Close'>&times;</button><div class='popup-header'><strong>Warnings</strong></div><pre class='popup-pre'>#&gt; Warning: There was 1 warning in `mutate()`.
 #&gt; ℹ In argument: `globi_nb_interactions = as.numeric(nb)`.
 #&gt; Caused by warning:
 #&gt; ! NAs introduits lors de la conversion automatique
@@ -1451,7 +1435,7 @@ ggplot(viz_data, aes(
   )
 ```
 
-<img src="figures/external-information-unnamed-chunk-19-1.png" alt="Scatter plot showing GBIF occurrences (x-axis, log scale) versus Wikipedia page views (y-axis, log scale). Points are colored by Order, shaped by presence in France (TAXREF), and sized by number of publications (log scale)." width="100%" /></div>
+<img src="figures/external-information-unnamed-chunk-18-1.png" alt="Scatter plot showing GBIF occurrences (x-axis, log scale) versus Wikipedia page views (y-axis, log scale). Points are colored by Order, shaped by presence in France (TAXREF), and sized by number of publications (log scale)." width="100%" /></div>
 
 
 
@@ -1542,7 +1526,7 @@ knowledge_gaps |>
   ) + theme_idest()
 ```
 
-<img src="figures/external-information-unnamed-chunk-21-1.png" alt="UpSet plot showing intersections of data availability across five information sources (GBIF, Wikipedia, OpenAlex, TAXREF, GLOBI). Horizontal bars show the size of each data source, and vertical bars show the size of unique combinations of sources for different taxa." width="100%" />
+<img src="figures/external-information-unnamed-chunk-20-1.png" alt="UpSet plot showing intersections of data availability across five information sources (GBIF, Wikipedia, OpenAlex, TAXREF, GLOBI). Horizontal bars show the size of each data source, and vertical bars show the size of unique combinations of sources for different taxa." width="100%" />
 
 
 ## Best Practices
