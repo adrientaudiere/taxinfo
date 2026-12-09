@@ -1,9 +1,6 @@
 # Verify taxonomic assignment using BLAST against NCBI nucleotide database
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 The idea is to take the binomial taxonomic name assigned to each ASV/OTU
 at the Genus_species level, search for sequences in NCBI nucleotide
@@ -67,8 +64,9 @@ tax_retroblast_pq(
 
 - id_cut:
 
-  (default: 99) minimum as a good match. A 100 value means that only
-  perfect matches are considered as good matches.
+  (default: 99) minimum % identity to consider a BLAST hit as a good
+  match. A 100 value means that only perfect matches are considered as
+  good matches.
 
 - retmax:
 
@@ -82,11 +80,11 @@ tax_retroblast_pq(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - verbose:
 
@@ -124,8 +122,8 @@ tax_retroblast_pq(
 - sup_params:
 
   (char) Additional parameters to be added to the search term. By
-  default set to ("NOT uncultured\[Title\] NOT clone\[Title\]") to
-  exclude uncultured and clone sequences.
+  default set to `"NOT uncultured[Title] NOT clone[Title]"` to exclude
+  uncultured and clone sequences.
 
 - min_cover_cut:
 
@@ -136,45 +134,59 @@ tax_retroblast_pq(
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - ...:
 
   Additional parameters to be passed to
-  \[MiscMetabar::blast_to_phyloseq()\] including: \`nproc\`,
-  \`e_value_cut\` and \`args_blastn\`
+  [`MiscMetabar::blast_to_phyloseq()`](https://adrientaudiere.github.io/MiscMetabar/reference/blast_to_phyloseq.html)
+  including: `nproc`, `e_value_cut` and `args_blastn`
 
 ## Value
 
 Either a list (if add_to_phyloseq = FALSE) or a new phyloseq object, if
-add_to_phyloseq = TRUE, with new columns based on the \`tib_retroblast\`
+add_to_phyloseq = TRUE, with new columns based on the `tib_retroblast`
 tibble describe below:
 
-The list is composed of two elements: 1. \`tib_retroblast\`: A tibble
-with one row for each taxa of the phyloseq object: - \`taxa_name\`: Name
-of the taxa (ASV/OTU) in the phyloseq object - \`taxnames_species\`:
-Taxonomic name of the taxa, used to query NCBI nucleotide database -
-\`blast_queried\`: (logical) TRUE if the taxonomic name was queried for
-sequences - \`blast_result\`: (logical) TRUE if the queried name has at
-least one blast result - \`good_assign\`: (logical) TRUE for a good
-assignation (best blast hit with as the one assigned to the ASV/OTU) -
-\`alt_assign\`: (character) The alternative assignation proposed (best
-blast hit with the phyloseq object), \`NA\` for a taxa without
-alternative. The column is \`FALSE\` when no taxa has an alternative.
+The list is composed of two elements:
 
-2\. \`entrez_search\`: A list of the rentrez::entrez_search results for
-each taxon name
+1.  `tib_retroblast`: A tibble with one row for each taxa of the
+    phyloseq object:
+
+    - `taxa_name`: Name of the taxa (ASV/OTU) in the phyloseq object
+
+    - `taxnames_species`: Taxonomic name of the taxa, used to query NCBI
+      nucleotide database
+
+    - `blast_queried`: (logical) TRUE if the taxonomic name was queried
+      for sequences
+
+    - `blast_result`: (logical) TRUE if the queried name has at least
+      one blast result
+
+    - `good_assign`: (logical) TRUE for a good assignation (best blast
+      hit with %identity \>= id_cut corresponding to the same taxon name
+      as the one assigned to the ASV/OTU)
+
+    - `alt_assign`: (character) The alternative assignation proposed
+      (best blast hit with %identity \>= id_cut and taxon name present
+      in the phyloseq object), `NA` for a taxa without alternative. The
+      column is `FALSE` when no taxa has an alternative.
+
+2.  `entrez_search`: A list of the rentrez::entrez_search results for
+    each taxon name
 
 ## See also
 
-\[MiscMetabar::blast_to_phyloseq()\], \[rentrez::entrez_search()\]
+[`MiscMetabar::blast_to_phyloseq()`](https://adrientaudiere.github.io/MiscMetabar/reference/blast_to_phyloseq.html),
+[`rentrez::entrez_search()`](https://docs.ropensci.org/rentrez/reference/entrez_search.html)
 
 ## Author
 

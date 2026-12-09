@@ -1,9 +1,9 @@
 # Select taxa in a phyloseq object based on names in a given column of the tax_table
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
+Select taxa in a phyloseq object based on names in a given column of the
+tax_table.
 
 ## Usage
 
@@ -27,8 +27,8 @@ select_taxa_pq(
 - taxnames:
 
   (required) A character vector of taxonomic names to select. When a
-  single taxon is selected, the phylogenetic tree of \`physeq\` is
-  dropped (a tree cannot hold a single tip).
+  single taxon is selected, the phylogenetic tree of `physeq` is dropped
+  (a tree cannot hold a single tip).
 
 - taxonomic_rank:
 
@@ -48,7 +48,8 @@ select_taxa_pq(
 
 - ...:
 
-  Additional arguments to pass to \[MiscMetabar::subset_taxa_pq()\].
+  Additional arguments to pass to
+  [`MiscMetabar::subset_taxa_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/subset_taxa_pq.html).
 
 ## Value
 
@@ -56,7 +57,7 @@ A new phyloseq object containing only the selected taxa.
 
 ## See also
 
-\[MiscMetabar::subset_taxa_pq()\]
+[`MiscMetabar::subset_taxa_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/subset_taxa_pq.html)
 
 ## Author
 

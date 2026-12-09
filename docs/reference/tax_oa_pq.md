@@ -1,14 +1,13 @@
 # Get scientific works about taxa present in a phyloseq object
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
-A wrapper of \[openalexR::oa_fetch()\] function to get the number of
-scientific works (and a list of doi if count_only is set to FALSE) for
-each taxa of a phyloseq object. Each taxa name is searched in the title
-and abstract of the works present in Open Alex database.
+A wrapper of
+[`openalexR::oa_fetch()`](https://docs.ropensci.org/openalexR/reference/oa_fetch.html)
+function to get the number of scientific works (and a list of doi if
+count_only is set to FALSE) for each taxa of a phyloseq object. Each
+taxa name is searched in the title and abstract of the works present in
+Open Alex database.
 
 ## Usage
 
@@ -34,8 +33,8 @@ tax_oa_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -50,10 +49,11 @@ tax_oa_pq(
 - count_only:
 
   (Logical, default FALSE) If TRUE, only the number of works on a given
-  taxa is return, leading to a faster call to \`openalexR::oa_fetch()\`.
+  taxa is return, leading to a faster call to
+  [`openalexR::oa_fetch()`](https://docs.ropensci.org/openalexR/reference/oa_fetch.html).
   Note that if count_only is set to TRUE all works (including e.g.
   preprint and dataset) are count, leading to higher number of works
-  than if count_only is set to FALSE (see parameter \`type_works\`).
+  than if count_only is set to FALSE (see parameter `type_works`).
 
 - return_raw_oa:
 
@@ -69,7 +69,7 @@ tax_oa_pq(
   provided and FALSE if return_raw_oa is set to TRUE). If TRUE, return a
   new phyloseq object with new columns in the tax_table slot.
   Automatically set to TRUE when a phyloseq object is provided and FALSE
-  when taxnames is provided. Cannot be TRUE if \`taxnames\` is provided.
+  when taxnames is provided. Cannot be TRUE if `taxnames` is provided.
 
 - col_prefix:
 
@@ -78,16 +78,16 @@ tax_oa_pq(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - type_works:
 
   (A list of type to select) See Open Alex
-  \[documentation\](https://docs.openalex.org/api-entities/works/work-object#type).
+  [documentation](https://docs.openalex.org/api-entities/works/work-object#type).
   Only used if count_only is set to FALSE Default is c("article",
   "review", "book-chapter", "book", "letter").
 
@@ -97,37 +97,42 @@ tax_oa_pq(
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - ...:
 
-  Other params to passed on \[openalexR::oa_fetch()\]
+  Other params to passed on
+  [`openalexR::oa_fetch()`](https://docs.ropensci.org/openalexR/reference/oa_fetch.html)
 
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
-if add_to_phyloseq = TRUE, with 1 (\`n_doi\`) or 4 (\`n_doi\`,
-\`list_doi\`, \`n_citation\` and \`list_keywords\` if \`count_only\` is
-FALSE) new column(s) in the tax_table. With \`return_raw_oa = TRUE\`, a
-list named by taxonomic name holding, for each name, the raw result of
-\[openalexR::oa_fetch()\].
+if add_to_phyloseq = TRUE, with 1 (`n_doi`) or 4 (`n_doi`, `list_doi`,
+`n_citation` and `list_keywords` if `count_only` is FALSE) new column(s)
+in the tax_table. With `return_raw_oa = TRUE`, a list named by taxonomic
+name holding, for each name, the raw result of
+[`openalexR::oa_fetch()`](https://docs.ropensci.org/openalexR/reference/oa_fetch.html).
 
-\- n_doi: number of publications citing this taxa in title or abstract -
-list_doi: list of DOIs separate by ";" - n_citation: total number of
-citations for all publications citing this taxa - list_keywords: list of
-keywords from all publications citing this taxa
+- n_doi: number of publications citing this taxa in title or abstract
+
+- list_doi: list of DOIs separate by ";"
+
+- n_citation: total number of citations for all publications citing this
+  taxa
+
+- list_keywords: list of keywords from all publications citing this taxa
 
 ## Details
 
 This function is mainly a wrapper of the work of others. Please cite
-\`openalexR\` package.
+`openalexR` package.
 
 ## Author
 

@@ -1,7 +1,7 @@
 # Checklist a set of GBIF taxon keys belongs to
 
-Legacy GBIF Backbone keys are numeric (\`5231190\`), COL XR keys are
-alpha-numeric (\`"Q2M4"\`): the same rule rgbif 3.9.0 uses to route its
+Legacy GBIF Backbone keys are numeric (`5231190`), COL XR keys are
+alpha-numeric (`"Q2M4"`): the same rule rgbif 3.9.0 uses to route its
 occurrence queries.
 
 ## Usage
@@ -18,7 +18,7 @@ gbif_key_checklist(keys)
 
 ## Value
 
-\`"backbone"\` or \`"colxr"\`.
+`"backbone"` or `"colxr"`.
 
 ## Author
 

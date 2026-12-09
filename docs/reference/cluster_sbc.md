@@ -1,19 +1,16 @@
 # Create Species-Bound Clusters using SWARM algorithm
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 This function creates Species-Bound Clusters (SBC) from a phyloseq
 object containing taxa (ASV/OTU) sequences and taxonomy based on a
-proposition by Riley \*et al.\* 2025
-(\<https://doi.org/10.1186/s12915-025-02284-x\>).
+proposition by Riley *et al.* 2025
+(<https://doi.org/10.1186/s12915-025-02284-x>).
 
 SBC (Species bound cluster) are defined as "clusters that include all
 and only ESVs assigned to one species, the sequence similarity threshold
-can vary between these clusters" (Riley \*et al.\* 2025
-\<https://doi.org/10.1186/s12915-025-02284-x\>).
+can vary between these clusters" (Riley *et al.* 2025
+<https://doi.org/10.1186/s12915-025-02284-x>).
 
 It uses the SWARM algorithm to cluster taxa within each taxnames (e.g.
 Genus species) based on sequence similarity, allowing for variable d
@@ -74,12 +71,15 @@ cluster_sbc(
 - regroup_cluster:
 
   Logical. If TRUE, regroup taxa in the phyloseq object based on their
-  cluster_ID using \[MiscMetabar::merge_taxa_vec()\] (default: TRUE)
+  cluster_ID using
+  [`MiscMetabar::merge_taxa_vec()`](https://adrientaudiere.github.io/MiscMetabar/reference/merge_taxa_vec.html)
+  (default: TRUE)
 
 - tax_adjust:
 
-  (integer, default \`1L\`). See ?\[MiscMetabar::merge_taxa_vec()\] 0:
-  no adjustment; 1: phyloseq-compatible adjustment; 2: conservative
+  (integer, default `1L`). See
+  ?[`MiscMetabar::merge_taxa_vec()`](https://adrientaudiere.github.io/MiscMetabar/reference/merge_taxa_vec.html)
+  0: no adjustment; 1: phyloseq-compatible adjustment; 2: conservative
   adjustment
 
 - verbose:
@@ -88,38 +88,65 @@ cluster_sbc(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 ## Value
 
-A list containing: - clusters: data.frame with taxa_id, taxnames,
-cluster_ID, optimal_d, other_taxnames_in_cluster and
-unassigned_taxa_in_cluster - summary: data.frame of one row with summary
-statistics - n_taxnames: number of unique taxnames - n_taxa: total
-number of taxa - n_unassigned: number of unassigned taxa -
-n_already_SBC: number of taxnames already represented by a single taxa -
-n_taxa_to_cluster: number of taxa of the taxnames represented by several
-taxa (\`n_taxa - n_unassigned - n_already_SBC\`) - avg_cluster_size:
-mean number of assigned taxa per SBC -
-avg_cluster_size_excluding_singleton: mean number of taxa per new SBC -
-n_new_SBC: number of SBC clusters created - n_SBC: total number of SBC
-(\`n_new_SBC + n_already_SBC\`) - mean_d, median_d: mean and median of
-the optimal d values - d_per_taxnames: data.frame with taxnames, n_taxa,
-optimal_d, n_clusters, other_taxnames, unassigned_taxa -
-physeq_with_info: modified phyloseq object with cluster info added to
-tax_table - cluster_ID: The id of the SBC cluster - cluster_d: The
-optimal d value used to create the SBC cluster -
-other_taxnames_in_cluster (logical) - unassigned_taxa_in_cluster
-(logical) - physeq_SBC: modified phyloseq object with cluster info added
-to tax_table
+A list containing:
+
+- clusters: data.frame with taxa_id, taxnames, cluster_ID, optimal_d,
+  other_taxnames_in_cluster and unassigned_taxa_in_cluster
+
+- summary: data.frame of one row with summary statistics
+
+  - n_taxnames: number of unique taxnames
+
+  - n_taxa: total number of taxa
+
+  - n_unassigned: number of unassigned taxa
+
+  - n_already_SBC: number of taxnames already represented by a single
+    taxa
+
+  - n_taxa_to_cluster: number of taxa of the taxnames represented by
+    several taxa (`n_taxa - n_unassigned - n_already_SBC`)
+
+  - avg_cluster_size: mean number of assigned taxa per SBC
+
+  - avg_cluster_size_excluding_singleton: mean number of taxa per new
+    SBC
+
+  - n_new_SBC: number of SBC clusters created
+
+  - n_SBC: total number of SBC (`n_new_SBC + n_already_SBC`)
+
+  - mean_d, median_d: mean and median of the optimal d values
+
+- d_per_taxnames: data.frame with taxnames, n_taxa, optimal_d,
+  n_clusters, other_taxnames, unassigned_taxa
+
+- physeq_with_info: modified phyloseq object with cluster info added to
+  tax_table
+
+  - cluster_ID: The id of the SBC cluster
+
+  - cluster_d: The optimal d value used to create the SBC cluster
+
+  - other_taxnames_in_cluster (logical)
+
+  - unassigned_taxa_in_cluster (logical)
+
+- physeq_SBC: modified phyloseq object with cluster info added to
+  tax_table
 
 ## See also
 
-\[MiscMetabar::swarm_clustering()\], \[MiscMetabar::postcluster_pq()\]
+[`MiscMetabar::swarm_clustering()`](https://adrientaudiere.github.io/MiscMetabar/reference/swarm_clustering.html),
+[`MiscMetabar::postcluster_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/postcluster_pq.html)
 
 ## Author
 

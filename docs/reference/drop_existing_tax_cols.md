@@ -1,9 +1,9 @@
-# Single rule for new \`tax_table\` columns that already exist
+# Single rule for new `tax_table` columns that already exist
 
-Every function that adds columns to a \`tax_table\` goes through this
-check: it stops when a new column already exists, unless \`overwrite =
-TRUE\`, in which case the existing columns are dropped so that the new
-ones replace them.
+Every function that adds columns to a `tax_table` goes through this
+check: it stops when a new column already exists, unless
+`overwrite = TRUE`, in which case the existing columns are dropped so
+that the new ones replace them.
 
 ## Usage
 
@@ -33,8 +33,8 @@ drop_existing_tax_cols(
 
 - protected:
 
-  (character) Columns that are never replaced (the \`taxonomic_rank\`
-  used as join key).
+  (character) Columns that are never replaced (the `taxonomic_rank` used
+  as join key).
 
 - call:
 
@@ -42,8 +42,7 @@ drop_existing_tax_cols(
 
 ## Value
 
-\`physeq\`, without the columns of \`new_cols\` when \`overwrite\` is
-\`TRUE\`.
+`physeq`, without the columns of `new_cols` when `overwrite` is `TRUE`.
 
 ## Author
 

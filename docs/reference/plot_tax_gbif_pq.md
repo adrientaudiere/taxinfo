@@ -1,17 +1,15 @@
 # Plot the taxa occurrence using gbif.range package
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
-Plot the GBIF occurrences of taxa (at most \`n_occur\` per taxon by
-default, all of them through \[gbif.range::get_gbif()\] with \`n_occur =
-Inf\`) using ggplot2. The function can take either a phyloseq object or
-a vector of taxonomic names. If a phyloseq object is provided, the
-taxonomic names are extracted from the specified taxonomic rank. The
-occurrences are plotted either as points or using hexagonal binning. The
-function can also filter the occurrences by country.
+Plot the GBIF occurrences of taxa (at most `n_occur` per taxon by
+default, all of them through
+[`gbif.range::get_gbif()`](https://8ginette8.github.io/gbif.range/reference/get_gbif.html)
+with `n_occur = Inf`) using ggplot2. The function can take either a
+phyloseq object or a vector of taxonomic names. If a phyloseq object is
+provided, the taxonomic names are extracted from the specified taxonomic
+rank. The occurrences are plotted either as points or using hexagonal
+binning. The function can also filter the occurrences by country.
 
 ## Usage
 
@@ -86,69 +84,75 @@ plot_tax_gbif_pq(
 
 - n_occur:
 
-  (numeric, default \`1000\`) Maximum number of occurrences fetched per
-  taxon, with a direct \[rgbif::occ_search()\] request (about one second
-  per 100 occurrences, whatever the number of GBIF records of the
-  taxon). These are the first records returned by GBIF, not a random
-  sample: for a widespread taxon they can come from a few countries, and
-  with \`hexagons = TRUE\` the counts describe this sample. Set
-  \`n_occur = Inf\` to fetch every occurrence with
-  \[gbif.range::get_gbif()\], which takes several minutes per taxon
-  above 10,000 GBIF records.
+  (numeric, default `1000`) Maximum number of occurrences fetched per
+  taxon, with a direct
+  [`rgbif::occ_search()`](https://docs.ropensci.org/rgbif/reference/occ_search.html)
+  request (about one second per 100 occurrences, whatever the number of
+  GBIF records of the taxon). These are the first records returned by
+  GBIF, not a random sample: for a widespread taxon they can come from a
+  few countries, and with `hexagons = TRUE` the counts describe this
+  sample. Set `n_occur = Inf` to fetch every occurrence with
+  [`gbif.range::get_gbif()`](https://8ginette8.github.io/gbif.range/reference/get_gbif.html),
+  which takes several minutes per taxon above 10,000 GBIF records.
 
 - info_names:
 
   (Character vector) The information to retrieve from GBIF for each
-  occurrence. See \[gbif.range::get_gbif()\] for more details.
+  occurrence. See
+  [`gbif.range::get_gbif()`](https://8ginette8.github.io/gbif.range/reference/get_gbif.html)
+  for more details.
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - gbif_higherrank:
 
-  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  (logical, default `FALSE`) What to do with a name that GBIF does not
   know and only matches at a higher rank (e.g. the genus of an unknown
-  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
-  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
-  and gets the values of the higher-rank taxon, e.g. the occurrences of
-  the whole genus. GBIF also falls back to a higher rank for a name
-  shared by homonyms (same name, different authors): whatever the value
-  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
-  them is accepted and the others are synonyms (e.g. \*Tremella
-  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
-  is a synonym of \*Auricularia\* species).
+  species, `matchType` `"HIGHERRANK"`). If `FALSE` (recommended), the
+  name is left out and gets `NA`. If `TRUE`, the name is kept and gets
+  the values of the higher-rank taxon, e.g. the occurrences of the whole
+  genus. GBIF also falls back to a higher rank for a name shared by
+  homonyms (same name, different authors): whatever the value of
+  `gbif_higherrank`, such a name gets its homonym if exactly one of them
+  is accepted and the others are synonyms (e.g. *Tremella mesenterica*
+  (Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+  *Auricularia* species).
 
 - gbif_kingdom:
 
-  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
-  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
-  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
-  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  (character of length 1, default `NULL`) Kingdom sent to GBIF with
+  every name (e.g. `"Fungi"`), to match a name shared by taxa of several
+  kingdoms (e.g. *Clavulina rugosa* matches nothing without
+  `gbif_kingdom = "Fungi"`). If `NULL`, names are matched without
   kingdom.
 
 - ...:
 
-  Additional arguments to pass to \[gbif.range::get_gbif()\]. Only used
-  with \`n_occur = Inf\`.
+  Additional arguments to pass to
+  [`gbif.range::get_gbif()`](https://8ginette8.github.io/gbif.range/reference/get_gbif.html).
+  Only used with `n_occur = Inf`.
 
 ## Value
 
 A list of ggplot2 objects, one for each taxon, or of mapview objects
-with \`interactive_plot = TRUE\` (which requires \`physeq\`). A taxon
+with `interactive_plot = TRUE` (which requires `physeq`). A taxon
 without GBIF match or occurrence gets no plot.
 
 ## See also
 
-\[gbif.range::get_gbif()\], \[range_bioreg_pq()\],
-\[tax_occur_check_pq()\], \[tax_check_ecoregion()\]
+[`gbif.range::get_gbif()`](https://8ginette8.github.io/gbif.range/reference/get_gbif.html),
+[`range_bioreg_pq()`](https://adrientaudiere.github.io/taxinfo/reference/range_bioreg_pq.md),
+[`tax_occur_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check_pq.md),
+[`tax_check_ecoregion()`](https://adrientaudiere.github.io/taxinfo/reference/tax_check_ecoregion.md)
 
 ## Author
 

@@ -1,9 +1,6 @@
 # Extract spore size from mycoDB
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 Extract spore size information from mycoDB (https://www.mycodb.fr/).
 
@@ -28,8 +25,8 @@ tax_spores_size_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -54,7 +51,7 @@ tax_spores_size_pq(
 
   (logical, default NULL) If TRUE, add the spore size information to the
   phyloseq object. If FALSE, return a data.frame. If NULL (default), add
-  to phyloseq if \`physeq\` is provided, else return a data.frame.
+  to phyloseq if `physeq` is provided, else return a data.frame.
 
 - col_prefix:
 
@@ -63,36 +60,36 @@ tax_spores_size_pq(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 ## Value
 
-If \`add_to_phyloseq\` is TRUE, returns a phyloseq object with new
-columns in the tax_table slot: \`spore_size\` (the size as written in
-mycoDB, e.g. "9-11 x 6-8" followed by the unit), \`spore_length_max\`,
-\`spore_length_min\`, \`spore_width_max\`, \`spore_width_min\`,
-\`spore_length_mean\` and \`spore_width_mean\` (in micrometres; the
-length is the larger of the two dimensions). If \`add_to_phyloseq\` is
-FALSE, returns a data.frame with the same columns and \`taxa_name\`.
+If `add_to_phyloseq` is TRUE, returns a phyloseq object with new columns
+in the tax_table slot: `spore_size` (the size as written in mycoDB, e.g.
+"9-11 x 6-8" followed by the unit), `spore_length_max`,
+`spore_length_min`, `spore_width_max`, `spore_width_min`,
+`spore_length_mean` and `spore_width_mean` (in micrometres; the length
+is the larger of the two dimensions). If `add_to_phyloseq` is FALSE,
+returns a data.frame with the same columns and `taxa_name`.
 
 ## See also
 
-\[extract_spores_mycodb()\]
+[`extract_spores_mycodb()`](https://adrientaudiere.github.io/taxinfo/reference/extract_spores_mycodb.md)
 
 ## Author
 

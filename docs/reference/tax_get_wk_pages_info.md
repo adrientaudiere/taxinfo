@@ -1,12 +1,10 @@
 # Retrieve information about wikipedia pages for a given taxon id
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 Input can be either a taxon_id (Wikidata taxon identifier) or a tibble
-as returned by \[tax_get_wk_lang()\].
+as returned by
+[`tax_get_wk_lang()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_lang.md).
 
 ## Usage
 
@@ -29,14 +27,14 @@ tax_get_wk_pages_info(
 
 - taxon_id:
 
-  (Character string) The Wikidata taxon identifier; either \`taxon_id\`
-  or \`tib_list\` must be given (e.g. "Q10723171" for Xylobolus
-  subpileatus)
+  (Character string) The Wikidata taxon identifier; either `taxon_id` or
+  `tib_list` must be given (e.g. "Q10723171" for Xylobolus subpileatus)
 
 - tib_list:
 
-  A tibble as returned by \[tax_get_wk_lang()\] with columns "title",
-  "site" and "lang".
+  A tibble as returned by
+  [`tax_get_wk_lang()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_lang.md)
+  with columns "title", "site" and "lang".
 
 - languages_pages:
 
@@ -80,17 +78,21 @@ tax_get_wk_pages_info(
 
 ## Value
 
-A list with two elements: - \`page_length\`: Mean length of the
-wikipedia pages (in characters) - \`page_views\`: Total number of page
-views over the last 'n_days' days (\`NA\` when a page-view request
-fails, e.g. when the API throttles it)
+A list with two elements:
 
-Both are \`0\` when the taxon has no page. \`NA\` is returned instead of
-the list when the computation fails.
+- `page_length`: Mean length of the wikipedia pages (in characters)
+
+- `page_views`: Total number of page views over the last 'n_days' days
+  (`NA` when a page-view request fails, e.g. when the API throttles it)
+
+Both are `0` when the taxon has no page. `NA` is returned instead of the
+list when the computation fails.
 
 ## See also
 
-\[tax_get_wk_lang()\], \[tax_get_wk_info_pq()\], \[tax_photos_pq()\]
+[`tax_get_wk_lang()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_lang.md),
+[`tax_get_wk_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_info_pq.md),
+[`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md)
 
 ## Author
 

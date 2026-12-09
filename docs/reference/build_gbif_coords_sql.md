@@ -1,7 +1,8 @@
-# Build the SQL query used by \[tax_gbif_occur_coords()\] download_sql method
+# Build the SQL query used by [`tax_gbif_occur_coords()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_occur_coords.md) download_sql method
 
-Build the SQL query used by \[tax_gbif_occur_coords()\] download_sql
-method
+Build the SQL query used by
+[`tax_gbif_occur_coords()`](https://adrientaudiere.github.io/taxinfo/reference/tax_gbif_occur_coords.md)
+download_sql method
 
 ## Usage
 
@@ -25,7 +26,8 @@ build_gbif_coords_sql(keys, country = NULL, year_gte = NULL, year_lte = NULL)
 
 ## Value
 
-A single SQL query string for \[rgbif::occ_download_sql()\].
+A single SQL query string for
+[`rgbif::occ_download_sql()`](https://docs.ropensci.org/rgbif/reference/occ_download_sql.html).
 
 ## Author
 

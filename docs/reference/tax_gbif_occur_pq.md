@@ -1,13 +1,11 @@
 # Get number of occurrences for each taxa of a phyloseq object
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
-A wrapper of \[rgbif::occ_search()\] function to get the number of
-occurrences. Optionally, the number of occurrences can be obtained by
-years or by country.
+A wrapper of
+[`rgbif::occ_search()`](https://docs.ropensci.org/rgbif/reference/occ_search.html)
+function to get the number of occurrences. Optionally, the number of
+occurrences can be obtained by years or by country.
 
 ## Usage
 
@@ -34,8 +32,8 @@ tax_gbif_occur_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -52,7 +50,7 @@ tax_gbif_occur_pq(
   (logical, default TRUE when physeq is provided, FALSE when taxnames is
   provided) If TRUE, add new column(s) in the tax_table of the phyloseq
   object. Automatically set to TRUE when a phyloseq object is provided
-  and FALSE when taxnames is provided. Cannot be TRUE if \`taxnames\` is
+  and FALSE when taxnames is provided. Cannot be TRUE if `taxnames` is
   provided.
 
 - col_prefix:
@@ -62,11 +60,11 @@ tax_gbif_occur_pq(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - by_country:
 
@@ -91,35 +89,35 @@ tax_gbif_occur_pq(
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - gbif_higherrank:
 
-  (logical, default \`FALSE\`) What to do with a name that GBIF does not
+  (logical, default `FALSE`) What to do with a name that GBIF does not
   know and only matches at a higher rank (e.g. the genus of an unknown
-  species, \`matchType\` \`"HIGHERRANK"\`). If \`FALSE\` (recommended),
-  the name is left out and gets \`NA\`. If \`TRUE\`, the name is kept
-  and gets the values of the higher-rank taxon, e.g. the occurrences of
-  the whole genus. GBIF also falls back to a higher rank for a name
-  shared by homonyms (same name, different authors): whatever the value
-  of \`gbif_higherrank\`, such a name gets its homonym if exactly one of
-  them is accepted and the others are synonyms (e.g. \*Tremella
-  mesenterica\* (Schaeff.) Pers., where \*Tremella mesenterica\* Retz.
-  is a synonym of \*Auricularia\* species).
+  species, `matchType` `"HIGHERRANK"`). If `FALSE` (recommended), the
+  name is left out and gets `NA`. If `TRUE`, the name is kept and gets
+  the values of the higher-rank taxon, e.g. the occurrences of the whole
+  genus. GBIF also falls back to a higher rank for a name shared by
+  homonyms (same name, different authors): whatever the value of
+  `gbif_higherrank`, such a name gets its homonym if exactly one of them
+  is accepted and the others are synonyms (e.g. *Tremella mesenterica*
+  (Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
+  *Auricularia* species).
 
 - gbif_kingdom:
 
-  (character of length 1, default \`NULL\`) Kingdom sent to GBIF with
-  every name (e.g. \`"Fungi"\`), to match a name shared by taxa of
-  several kingdoms (e.g. \*Clavulina rugosa\* matches nothing without
-  \`gbif_kingdom = "Fungi"\`). If \`NULL\`, names are matched without
+  (character of length 1, default `NULL`) Kingdom sent to GBIF with
+  every name (e.g. `"Fungi"`), to match a name shared by taxa of several
+  kingdoms (e.g. *Clavulina rugosa* matches nothing without
+  `gbif_kingdom = "Fungi"`). If `NULL`, names are matched without
   kingdom.
 
 ## Value
@@ -130,12 +128,13 @@ if add_to_phyloseq = TRUE, with new column(s) in the tax_table.
 ## Details
 
 This function is mainly a wrapper of the work of others. Please cite
-\`rgbif\` package.
+`rgbif` package.
 
 ## See also
 
-\[rgbif::occ_search()\], \[plot_tax_gbif_pq()\],
-\[tax_occur_check_pq()\]
+[`rgbif::occ_search()`](https://docs.ropensci.org/rgbif/reference/occ_search.html),
+[`plot_tax_gbif_pq()`](https://adrientaudiere.github.io/taxinfo/reference/plot_tax_gbif_pq.md),
+[`tax_occur_check_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check_pq.md)
 
 ## Author
 

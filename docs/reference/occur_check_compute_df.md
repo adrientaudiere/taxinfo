@@ -22,17 +22,18 @@ occur_check_compute_df(
 - occ_all:
 
   (data frame) Attributed occurrences for all taxa (output of
-  \[fetch_occur_for_taxa()\]).
+  [`fetch_occur_for_taxa()`](https://adrientaudiere.github.io/taxinfo/reference/fetch_occur_for_taxa.md)).
 
 - gbif_taxa:
 
-  (tibble) Resolved taxa with \`usageKey\` and \`verbatim_name\` (the
-  submitted name, which keys the result: see \[augment_tax_table()\]).
+  (tibble) Resolved taxa with `usageKey` and `verbatim_name` (the
+  submitted name, which keys the result: see
+  [`augment_tax_table()`](https://adrientaudiere.github.io/taxinfo/reference/augment_tax_table.md)).
 
 - world_counts:
 
   (numeric) Per-taxon worldwide georeferenced counts, aligned with the
-  rows of \`gbif_taxa\`.
+  rows of `gbif_taxa`.
 
 - longitude:
 
@@ -53,8 +54,9 @@ occur_check_compute_df(
 
 ## Value
 
-A tibble with one row per taxon and the \[tax_occur_check()\] statistic
-columns.
+A tibble with one row per taxon and the
+[`tax_occur_check()`](https://adrientaudiere.github.io/taxinfo/reference/tax_occur_check.md)
+statistic columns.
 
 ## Author
 

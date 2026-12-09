@@ -813,32 +813,43 @@ themes.
 
 - [`check_package()`](https://adrientaudiere.github.io/taxinfo/reference/check_package.md)
   : Check package availability and propose installation instructions
+
 - [`taxa_summary_text()`](https://adrientaudiere.github.io/taxinfo/reference/taxa_summary_text.md)
   : Text summary for a taxonomic rank
+
 - [`idest_colors()`](https://adrientaudiere.github.io/taxinfo/reference/idest_colors.md)
   : IdEst colors for ggplot theme_idest
+
 - [`idest_pal`](https://adrientaudiere.github.io/taxinfo/reference/idest_pal.md)
   : IdEst color palettes
+
 - [`scale_color_idest_c()`](https://adrientaudiere.github.io/taxinfo/reference/scale_color_idest_c.md)
   : IdEst continuous color scales for ggplot2
+
 - [`scale_color_idest_d()`](https://adrientaudiere.github.io/taxinfo/reference/scale_color_idest_d.md)
   : IdEst discrete color scales for ggplot2
+
 - [`scale_fill_idest_c()`](https://adrientaudiere.github.io/taxinfo/reference/scale_fill_idest_c.md)
-  : IdEst continuous fill scales for ggplot2 \<a
-  href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-  \<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-  alt="lifecycle-experimental"\>\</a\>
+  :
+
+  IdEst continuous fill scales for ggplot2
+  [![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
 - [`scale_fill_idest_d()`](https://adrientaudiere.github.io/taxinfo/reference/scale_fill_idest_d.md)
-  : IdEst discrete fill scales for ggplot2 \<a
-  href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-  \<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-  alt="lifecycle-experimental"\>\</a\>
+  :
+
+  IdEst discrete fill scales for ggplot2
+  [![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
 - [`theme_idest()`](https://adrientaudiere.github.io/taxinfo/reference/theme_idest.md)
   : ggplot theme for IdEst
+
 - [`label_italic_species()`](https://adrientaudiere.github.io/taxinfo/reference/label_italic_species.md)
   : Format taxon labels with species names in italic
+
 - [`scale_x_italic_species()`](https://adrientaudiere.github.io/taxinfo/reference/scale_x_italic_species.md)
   : Discrete x-axis scale with species names in italic
+
 - [`scale_y_italic_species()`](https://adrientaudiere.github.io/taxinfo/reference/scale_y_italic_species.md)
   : Discrete y-axis scale with species names in italic
 

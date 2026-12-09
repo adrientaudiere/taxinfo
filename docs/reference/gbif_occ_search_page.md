@@ -1,6 +1,6 @@
-# Default \`fetch_page\`: one \`occ_search\` page for a single taxon key
+# Default `fetch_page`: one `occ_search` page for a single taxon key
 
-Default \`fetch_page\`: one \`occ_search\` page for a single taxon key
+Default `fetch_page`: one `occ_search` page for a single taxon key
 
 ## Usage
 
@@ -37,12 +37,12 @@ gbif_occ_search_page(
 
 - country:
 
-  (character or \`NULL\`) ISO 3166-1 alpha-2 country codes used as a
+  (character or `NULL`) ISO 3166-1 alpha-2 country codes used as a
   server-side filter.
 
 - geometry:
 
-  (character or \`NULL\`) WKT polygon used as a server-side spatial
+  (character or `NULL`) WKT polygon used as a server-side spatial
   filter.
 
 - cols:
@@ -51,8 +51,8 @@ gbif_occ_search_page(
 
 ## Value
 
-A tibble with \`decimalLongitude\`, \`decimalLatitude\` and, when
-available, \`countryCode\`, \`year\` and \`gbifID\`.
+A tibble with `decimalLongitude`, `decimalLatitude` and, when available,
+`countryCode`, `year` and `gbifID`.
 
 ## Author
 

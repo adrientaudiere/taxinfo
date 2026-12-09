@@ -15,7 +15,7 @@ check_data_sources_exist(data_sources, call = parent.frame())
 - data_sources:
 
   (integer/character) The GNA data source id(s) passed to
-  \[gna_verifier_pq()\].
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md).
 
 - call:
 
@@ -23,7 +23,7 @@ check_data_sources_exist(data_sources, call = parent.frame())
 
 ## Value
 
-Invisibly \`NULL\`, called for its error.
+Invisibly `NULL`, called for its error.
 
 ## Author
 

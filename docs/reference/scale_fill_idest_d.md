@@ -1,9 +1,7 @@
-# IdEst discrete fill scales for ggplot2 \<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\> \<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"\>\</a\>
+# IdEst discrete fill scales for ggplot2 [![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
-IdEst discrete fill scales for ggplot2 \<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+IdEst discrete fill scales for ggplot2
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 ## Usage
 
@@ -23,7 +21,9 @@ scale_fill_idest_d(
   The name of the palette to use. The available palette are
   c("all_color_idest", "ligth_color_idest", "dark_color_idest",
   "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu", "Hokusai2",
-  "Hokusai3"). See \[idest_pal\] for more details.
+  "Hokusai3"). See
+  [idest_pal](https://adrientaudiere.github.io/taxinfo/reference/idest_pal.md)
+  for more details.
 
 - direction:
 
@@ -35,7 +35,8 @@ scale_fill_idest_d(
 
 - ...:
 
-  Additional arguments passed to \[ggplot2::discrete_scale()\].
+  Additional arguments passed to
+  [`ggplot2::discrete_scale()`](https://ggplot2.tidyverse.org/reference/discrete_scale.html).
 
 ## Value
 

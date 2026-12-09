@@ -18,14 +18,14 @@ ecoregion_saturation_step(
 
 - state:
 
-  A list with elements \`n_points\` (numeric), \`seen\` (character
-  vector of grouping keys already observed) and \`stale\` (number of
-  consecutive batches that brought no new key).
+  A list with elements `n_points` (numeric), `seen` (character vector of
+  grouping keys already observed) and `stale` (number of consecutive
+  batches that brought no new key).
 
 - batch_keys:
 
-  (character) Grouping keys (e.g. \`ECO_NAME\` values) of the new batch.
-  \`NA\` and empty values are ignored.
+  (character) Grouping keys (e.g. `ECO_NAME` values) of the new batch.
+  `NA` and empty values are ignored.
 
 - n_batch_points:
 
@@ -42,7 +42,7 @@ ecoregion_saturation_step(
 
 ## Value
 
-The updated \`state\`, with a new logical element \`saturated\`.
+The updated `state`, with a new logical element `saturated`.
 
 ## Author
 

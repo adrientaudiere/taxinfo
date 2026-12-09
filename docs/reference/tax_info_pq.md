@@ -1,14 +1,11 @@
 # Get information from a custom csv file using taxonomic names present in a phyloseq object
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-maturing-blue"
-alt="lifecycle-maturing"\>\</a\>
+[![lifecycle-maturing](https://img.shields.io/badge/lifecycle-maturing-blue)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 A function to add information from a custom csv file (e.g. FungalTraits,
 Taxref, ...) to the tax_table slot of a phyloseq object by joining
-taxonomic names from phyloseq object (column \`taxonomic_rank\`) with a
-column of the csv file (\`csv_taxonomic_rank\`) containing the
+taxonomic names from phyloseq object (column `taxonomic_rank`) with a
+column of the csv file (`csv_taxonomic_rank`) containing the
 correspondant taxonomic names. Be careful that the taxonomic names in
 the csv file must match exactly the taxonomic names in the phyloseq
 object. For example, if the taxonomic names in the phyloseq object are
@@ -16,9 +13,10 @@ in the form "Genus species" the taxonomic names in the csv file must be
 in the same form (not "Genus_species" or "Genus Species Author"...).
 
 Note that the csv file need to be in a wide-format, i.e. one line for
-each distinct value in the \`csv_taxonomic_rank\` columns. You may want
-to transform your data.frame using \[tidyr::pivot_wider()\] fonctions
-prior to write it in a new file.
+each distinct value in the `csv_taxonomic_rank` columns. You may want to
+transform your data.frame using
+[`tidyr::pivot_wider()`](https://tidyr.tidyverse.org/reference/pivot_wider.html)
+fonctions prior to write it in a new file.
 
 ## Usage
 
@@ -46,8 +44,8 @@ tax_info_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -73,24 +71,23 @@ tax_info_pq(
   (logical, default TRUE when physeq is provided, FALSE when taxnames is
   provided) If TRUE, add new column(s) in the tax_table of the phyloseq
   object. Automatically set to TRUE when a phyloseq object is provided
-  and FALSE when taxnames is provided. Cannot be TRUE if \`taxnames\` is
+  and FALSE when taxnames is provided. Cannot be TRUE if `taxnames` is
   provided.
 
 - col_prefix:
 
   A character string to be added as a prefix to the new columns names
   added to the tax_table slot of the phyloseq object. When a column of
-  the csv file already exists in the tax_table (e.g. \`Phylum\`), the
-  function stops unless a \`col_prefix\` or \`overwrite = TRUE\` is
-  given.
+  the csv file already exists in the tax_table (e.g. `Phylum`), the
+  function stops unless a `col_prefix` or `overwrite = TRUE` is given.
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - use_duck_db:
 
@@ -104,17 +101,19 @@ tax_info_pq(
 
 - sep:
 
-  the field separator character. See \[utils::read.csv()\].
+  the field separator character. See
+  [`utils::read.csv()`](https://rdrr.io/r/utils/read.table.html).
 
 - dec:
 
-  (character, default \`"."\`) The decimal separator of the file. Every
-  column is read as text. When \`dec\` is not \`"."\`, the cells that
-  are entirely a number written with \`dec\` get a \`"."\` instead (e.g.
-  \`"1,5"\` becomes \`"1.5"\` with \`dec = ","\`), so that
-  \`as.numeric()\` reads them; other cells (e.g. \`"007"\`, \`"a,b"\`)
-  and the \`csv_taxonomic_rank\` column are kept as written. A cell such
-  as \`"1,5"\` standing for two codes is converted too.
+  (character, default `"."`) The decimal separator of the file. Every
+  column is read as text. When `dec` is not `"."`, the cells that are
+  entirely a number written with `dec` get a `"."` instead (e.g. `"1,5"`
+  becomes `"1.5"` with `dec = ","`), so that
+  [`as.numeric()`](https://rdrr.io/r/base/numeric.html) reads them;
+  other cells (e.g. `"007"`, `"a,b"`) and the `csv_taxonomic_rank`
+  column are kept as written. A cell such as `"1,5"` standing for two
+  codes is converted too.
 
 - verbose:
 
@@ -122,26 +121,26 @@ tax_info_pq(
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
 if add_to_phyloseq = TRUE, with new column(s) in the tax_table. The new
-columns (the \`csv_taxonomic_rank\` column, \`NA\` for taxa without a
-match, and the \`csv_cols_select\` columns, all prefixed by
-\`col_prefix\`) are appended after the existing columns of the
-tax_table, which are left untouched (including a \`taxa_name\` column).
-When \`taxnames\` is provided, the tibble has one row per name, starting
-with a \`taxa_name\` column. When a value of \`csv_taxonomic_rank\` is
-duplicated in the csv file, only its first row is used.
+columns (the `csv_taxonomic_rank` column, `NA` for taxa without a match,
+and the `csv_cols_select` columns, all prefixed by `col_prefix`) are
+appended after the existing columns of the tax_table, which are left
+untouched (including a `taxa_name` column). When `taxnames` is provided,
+the tibble has one row per name, starting with a `taxa_name` column.
+When a value of `csv_taxonomic_rank` is duplicated in the csv file, only
+its first row is used.
 
 ## Author
 

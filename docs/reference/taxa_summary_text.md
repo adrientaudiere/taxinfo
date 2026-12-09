@@ -1,9 +1,6 @@
 # Text summary for a taxonomic rank
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 Create a text to summarize the number of samples, taxa, sequences and
 occurrences of selected taxa in a phyloseq object for a given value in
@@ -51,7 +48,8 @@ taxa_summary_text(
 
 - ...:
 
-  Additional arguments to pass to \[MiscMetabar::subset_taxa_pq()\].
+  Additional arguments to pass to
+  [`MiscMetabar::subset_taxa_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/subset_taxa_pq.html).
 
 ## Value
 

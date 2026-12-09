@@ -1,17 +1,16 @@
 # Cross-check taxonomic names using GBIF backbone and GNA Verifier
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 Compares name-verification results from two independent sources:
 
-- **GNA Verifier** (via \[taxize::gna_verifier()\]) with \`data_sources
-  = 11\` (GBIF Backbone Taxonomy)
+- **GNA Verifier** (via
+  [`taxize::gna_verifier()`](https://docs.ropensci.org/taxize/reference/gna_verifier.html))
+  with `data_sources = 11` (GBIF Backbone Taxonomy)
 
-- **rgbif backbone** (via \[rgbif::name_backbone_checklist()\], on the
-  GBIF Backbone Taxonomy whatever the default checklist of rgbif)
+- **rgbif backbone** (via
+  [`rgbif::name_backbone_checklist()`](https://docs.ropensci.org/rgbif/reference/name_backbone_checklist.html),
+  on the GBIF Backbone Taxonomy whatever the default checklist of rgbif)
 
 Because the two services use different matching algorithms and update
 schedules, discrepancies highlight taxa that may need manual review. A
@@ -35,8 +34,8 @@ tax_crosscheck_gbif_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -44,39 +43,42 @@ tax_crosscheck_gbif_pq(
 
 - taxonomic_rank:
 
-  Character vector. The column(s) in the \`@tax_table\` slot used to
-  construct taxon names when \`physeq\` is provided. Default
-  \`c("Genus", "Species")\`.
+  Character vector. The column(s) in the `@tax_table` slot used to
+  construct taxon names when `physeq` is provided. Default
+  `c("Genus", "Species")`.
 
 - data_sources:
 
-  Integer or character vector passed to \[taxize::gna_verifier()\].
-  Default \`11\` (GBIF Backbone Taxonomy). Use \`c(1, 11)\` to also
-  include Catalogue of Life, for example.
+  Integer or character vector passed to
+  [`taxize::gna_verifier()`](https://docs.ropensci.org/taxize/reference/gna_verifier.html).
+  Default `11` (GBIF Backbone Taxonomy). Use `c(1, 11)` to also include
+  Catalogue of Life, for example.
 
 - plot:
 
-  (logical, default \`TRUE\`). If \`TRUE\` and ggVennDiagram is
-  installed, a Venn diagram of the two sets of matched canonical names
-  is included in the returned list.
+  (logical, default `TRUE`). If `TRUE` and ggVennDiagram is installed, a
+  Venn diagram of the two sets of matched canonical names is included in
+  the returned list.
 
 - verbose:
 
-  (logical, default \`TRUE\`). Print progress messages.
+  (logical, default `TRUE`). Print progress messages.
 
 - ...:
 
-  Additional arguments passed to \[gna_verifier_pq()\].
+  Additional arguments passed to
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md).
 
 ## Value
 
 A list with the following elements:
 
-- `gna_results`: tibble returned by \[gna_verifier_pq()\] (with
-  \`add_to_phyloseq = FALSE\`).
+- `gna_results`: tibble returned by
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+  (with `add_to_phyloseq = FALSE`).
 
 - `backbone_results`: tibble returned by
-  \[rgbif::name_backbone_checklist()\].
+  [`rgbif::name_backbone_checklist()`](https://docs.ropensci.org/rgbif/reference/name_backbone_checklist.html).
 
 - `comparison`: data.frame with one row per submitted taxon, columns for
   the canonical name from each source, and a `status` column (`"match"`,
@@ -89,7 +91,8 @@ A list with the following elements:
 
 ## See also
 
-\[gna_verifier_pq()\], \[rgbif::name_backbone_checklist()\]
+[`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md),
+[`rgbif::name_backbone_checklist()`](https://docs.ropensci.org/rgbif/reference/name_backbone_checklist.html)
 
 ## Author
 

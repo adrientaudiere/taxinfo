@@ -1,9 +1,8 @@
 # Retrieve information about taxa from wikipedia
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
+Retrieve information about taxa from wikipedia.
 
 ## Usage
 
@@ -32,8 +31,8 @@ tax_get_wk_info_pq(
 
 - physeq:
 
-  (optional) A phyloseq object. Either \`physeq\` or \`taxnames\` must
-  be provided, but not both.
+  (optional) A phyloseq object. Either `physeq` or `taxnames` must be
+  provided, but not both.
 
 - taxnames:
 
@@ -51,7 +50,7 @@ tax_get_wk_info_pq(
   provided) If TRUE, a new phyloseq object is returned with new columns
   in the tax_table. Automatically set to TRUE when a phyloseq object is
   provided and FALSE when taxnames is provided. Cannot be TRUE if
-  \`taxnames\` is provided.
+  `taxnames` is provided.
 
 - col_prefix:
 
@@ -60,11 +59,11 @@ tax_get_wk_info_pq(
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - verbose:
 
@@ -105,35 +104,42 @@ tax_get_wk_info_pq(
 
   The start date for the page views. If NULL (default), the start date
   is set to 'n_days' before the end date. Passed to
-  \[tax_get_wk_pages_info()\].
+  [`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md).
 
 - end_date:
 
   The end date for the page views. If NULL (default), the end date is
-  set to yesterday's date. Passed to \[tax_get_wk_pages_info()\].
+  set to yesterday's date. Passed to
+  [`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md).
 
 - discard_genus_alone:
 
-  (logical, default \`TRUE\` when \`taxonomic_rank ==
-  "currentCanonicalSimple"\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE` when
+  `taxonomic_rank == "currentCanonicalSimple"`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 ## Value
 
 Either a tibble (if add_to_phyloseq = FALSE) or a new phyloseq object,
 if add_to_phyloseq = TRUE, with new column(s) in the tax_table. The
-tibble contains the following columns: - \`lang\`: Number of languages
-in which the taxon has a wikipedia page - \`page_length\`: Mean length
-of the wikipedia pages (in characters) - \`page_views\`: Total number of
-page views over the last 'n_days' days (\`NA\` when a page-view request
-fails, e.g. when the API throttles it) - \`taxon_id\`: Wikidata taxon
-identifier (e.g. "Q10723171" for Stereum ostrea) - \`taxa_name\`:
-Taxonomic name used to query wikipedia
+tibble contains the following columns:
+
+- `lang`: Number of languages in which the taxon has a wikipedia page
+
+- `page_length`: Mean length of the wikipedia pages (in characters)
+
+- `page_views`: Total number of page views over the last 'n_days' days
+  (`NA` when a page-view request fails, e.g. when the API throttles it)
+
+- `taxon_id`: Wikidata taxon identifier (e.g. "Q10723171" for Stereum
+  ostrea)
+
+- `taxa_name`: Taxonomic name used to query wikipedia
 
 ## Details
 
@@ -143,7 +149,9 @@ for a review of the concept). Taxa with only genus name are discarded.
 
 ## See also
 
-\[tax_get_wk_lang()\], \[tax_get_wk_pages_info()\], \[tax_photos_pq()\]
+[`tax_get_wk_lang()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_lang.md),
+[`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md),
+[`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md)
 
 ## Examples
 

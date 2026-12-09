@@ -1,9 +1,8 @@
 # IdEst colors for ggplot theme_idest
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
+IdEst colors for ggplot theme_idest.
 
 ## Usage
 
@@ -24,7 +23,9 @@ idest_colors(
   The name of the palette to use. The available palette are
   c("all_color_idest", "ligth_color_idest", "dark_color_idest",
   "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu", "Hokusai2",
-  "Hokusai3"). See \[idest_pal\] for more details.
+  "Hokusai3"). See
+  [idest_pal](https://adrientaudiere.github.io/taxinfo/reference/idest_pal.md)
+  for more details.
 
 - n:
 

@@ -1,18 +1,18 @@
 # Compute intra-taxanames distances for each taxa names
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 This function computes intra-taxanames distances for each taxonomic
 names (e.g. Genus species) in a phyloseq object containing ASV/OTU
 sequences and taxonomy.
 
-The sequences are aligned with \[MiscMetabar::align_pq()\] — either the
-pure-R \`DECIPHER::AlignSeqs()\` or the much faster MAFFT command-line
-aligner, depending on \`align_method\` — and the distance matrix is then
-computed with \`DECIPHER::DistanceMatrix()\`.
+The sequences are aligned with
+[`MiscMetabar::align_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/align_pq.html)
+— either the pure-R
+[`DECIPHER::AlignSeqs()`](https://rdrr.io/pkg/DECIPHER/man/AlignSeqs.html)
+or the much faster MAFFT command-line aligner, depending on
+`align_method` — and the distance matrix is then computed with
+[`DECIPHER::DistanceMatrix()`](https://rdrr.io/pkg/DECIPHER/man/DistanceMatrix.html).
 
 ## Usage
 
@@ -41,7 +41,7 @@ intra_taxnames_dist(
   assignments to compute intra-taxa distances. Can be a vector of two
   columns (e.g. c("Genus", "Species"), the default). Names without a
   space (e.g. a genus alone) are discarded: a single column of uninomial
-  names such as \`"Genus"\` gives an empty table.
+  names such as `"Genus"` gives an empty table.
 
 - verbose:
 
@@ -50,40 +50,53 @@ intra_taxnames_dist(
 - verbose_DECIPHER:
 
   Logical. If TRUE, print messages from the aligner and from
-  \`DECIPHER::DistanceMatrix()\` (default: FALSE)
+  [`DECIPHER::DistanceMatrix()`](https://rdrr.io/pkg/DECIPHER/man/DistanceMatrix.html)
+  (default: FALSE)
 
 - discard_NA:
 
-  (logical, default \`TRUE\`). Passed to
-  \[taxonomic_rank_to_taxnames()\].
+  (logical, default `TRUE`). Passed to
+  [`taxonomic_rank_to_taxnames()`](https://adrientaudiere.github.io/taxinfo/reference/taxonomic_rank_to_taxnames.md).
 
 - align_method:
 
-  Aligner passed to \[MiscMetabar::align_pq()\], either \`"decipher"\`
-  (default, pure R) or \`"mafft"\` (external program, much faster on
-  large \`refseq\` slots).
+  Aligner passed to
+  [`MiscMetabar::align_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/align_pq.html),
+  either `"decipher"` (default, pure R) or `"mafft"` (external program,
+  much faster on large `refseq` slots).
 
 - mafft_exec:
 
-  Path to the MAFFT executable. Only used when \`align_method =
-  "mafft"\`. Default to NULL, i.e. the usual lookup of
-  \[MiscMetabar::is_mafft_installed()\].
+  Path to the MAFFT executable. Only used when `align_method = "mafft"`.
+  Default to NULL, i.e. the usual lookup of
+  [`MiscMetabar::is_mafft_installed()`](https://adrientaudiere.github.io/MiscMetabar/reference/is_mafft_installed.html).
 
 - ...:
 
-  Additional arguments to pass to \[MiscMetabar::align_pq()\], which
-  sends them to the aligner (\`DECIPHER::AlignSeqs()\` or MAFFT).
+  Additional arguments to pass to
+  [`MiscMetabar::align_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/align_pq.html),
+  which sends them to the aligner
+  ([`DECIPHER::AlignSeqs()`](https://rdrr.io/pkg/DECIPHER/man/AlignSeqs.html)
+  or MAFFT).
 
 ## Value
 
-A data.frame with columns: - taxnames: taxonomic names - n_taxa: number
-of taxa assigned to this taxnames - mean_dist: mean intra-taxanames
-distance - min_dist: minimum intra-taxanames distance - max_dist:
-maximum intra-taxanames distance
+A data.frame with columns:
+
+- taxnames: taxonomic names
+
+- n_taxa: number of taxa assigned to this taxnames
+
+- mean_dist: mean intra-taxanames distance
+
+- min_dist: minimum intra-taxanames distance
+
+- max_dist: maximum intra-taxanames distance
 
 ## See also
 
-\[MiscMetabar::align_pq()\], \[DECIPHER::DistanceMatrix()\]
+[`MiscMetabar::align_pq()`](https://adrientaudiere.github.io/MiscMetabar/reference/align_pq.html),
+[`DECIPHER::DistanceMatrix()`](https://rdrr.io/pkg/DECIPHER/man/DistanceMatrix.html)
 
 ## Author
 

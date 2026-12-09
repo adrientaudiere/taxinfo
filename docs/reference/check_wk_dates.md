@@ -12,7 +12,8 @@ check_wk_dates(start_date, end_date, call = parent.frame())
 
 - start_date, end_date:
 
-  Dates, or character strings read by \[as.Date()\], or \`NULL\`.
+  Dates, or character strings read by
+  [`as.Date()`](https://rdrr.io/r/base/as.Date.html), or `NULL`.
 
 - call:
 
@@ -20,7 +21,7 @@ check_wk_dates(start_date, end_date, call = parent.frame())
 
 ## Value
 
-\`NULL\`, invisibly. Called for its error.
+`NULL`, invisibly. Called for its error.
 
 ## Author
 

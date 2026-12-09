@@ -72,14 +72,14 @@
 
 
 <dl><dt id="arg-taxnames">taxnames<a class="anchor" aria-label="anchor" href="#arg-taxnames"></a></dt>
-<dd><p>(character) Query names. Ignored when `gbif_taxa` is
+<dd><p>(character) Query names. Ignored when <code>gbif_taxa</code> is
 supplied.</p></dd>
 
 
 <dt id="arg-gbif-taxa">gbif_taxa<a class="anchor" aria-label="anchor" href="#arg-gbif-taxa"></a></dt>
-<dd><p>(tibble or `NULL`) Resolved GBIF taxa with columns
-`usageKey` and `verbatim_name` (as returned by
-[rgbif::name_backbone_checklist()]). When `NULL`, `taxnames` are resolved
+<dd><p>(tibble or <code>NULL</code>) Resolved GBIF taxa with columns
+<code>usageKey</code> and <code>verbatim_name</code> (as returned by
+<code><a href="https://docs.ropensci.org/rgbif/reference/name_backbone_checklist.html" class="external-link">rgbif::name_backbone_checklist()</a></code>). When <code>NULL</code>, <code>taxnames</code> are resolved
 through the GBIF backbone (network).</p></dd>
 
 
@@ -89,7 +89,7 @@ taxon.</p></dd>
 
 
 <dt id="arg-batch-size">batch_size<a class="anchor" aria-label="anchor" href="#arg-batch-size"></a></dt>
-<dd><p>(numeric) Page size of each `fetch_page` call.</p></dd>
+<dd><p>(numeric) Page size of each <code>fetch_page</code> call.</p></dd>
 
 
 <dt id="arg-min-points">min_points<a class="anchor" aria-label="anchor" href="#arg-min-points"></a></dt>
@@ -103,13 +103,13 @@ tolerated before stopping.</p></dd>
 
 
 <dt id="arg-clean-coord">clean_coord<a class="anchor" aria-label="anchor" href="#arg-clean-coord"></a></dt>
-<dd><p>(logical) If `TRUE`, run
-[CoordinateCleaner::clean_coordinates()] on the result.</p></dd>
+<dd><p>(logical) If <code>TRUE</code>, run
+<code><a href="https://ropensci.github.io/CoordinateCleaner/reference/clean_coordinates.html" class="external-link">CoordinateCleaner::clean_coordinates()</a></code> on the result.</p></dd>
 
 
 <dt id="arg-time-to-sleep">time_to_sleep<a class="anchor" aria-label="anchor" href="#arg-time-to-sleep"></a></dt>
 <dd><p>(numeric) Courtesy delay between GBIF calls (used by
-the default `fetch_page`).</p></dd>
+the default <code>fetch_page</code>).</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -117,49 +117,48 @@ the default `fetch_page`).</p></dd>
 
 
 <dt id="arg-fetch-page">fetch_page<a class="anchor" aria-label="anchor" href="#arg-fetch-page"></a></dt>
-<dd><p>(function or `NULL`) `function(taxon_key, limit, start)`
-returning one page of occurrences. Defaults to [gbif_occ_search_page()].</p></dd>
+<dd><p>(function or <code>NULL</code>) <code>function(taxon_key, limit, start)</code>
+returning one page of occurrences. Defaults to <code><a href="gbif_occ_search_page.html">gbif_occ_search_page()</a></code>.</p></dd>
 
 
 <dt id="arg-key-fun">key_fun<a class="anchor" aria-label="anchor" href="#arg-key-fun"></a></dt>
-<dd><p>(function or `NULL`) `function(batch)` returning the
+<dd><p>(function or <code>NULL</code>) <code>function(batch)</code> returning the
 grouping keys (ecoregion names) of one batch of points. Defaults to a
-WWF/TNC lookup through [points_to_ecoregions()].</p></dd>
+WWF/TNC lookup through <code><a href="points_to_ecoregions.html">points_to_ecoregions()</a></code>.</p></dd>
 
 
 <dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
-<dd><p>(character or `NULL`) ISO 3166-1 alpha-2 country codes used
-as a server-side filter by the default `fetch_page`.</p></dd>
+<dd><p>(character or <code>NULL</code>) ISO 3166-1 alpha-2 country codes used
+as a server-side filter by the default <code>fetch_page</code>.</p></dd>
 
 
 <dt id="arg-gbif-higherrank">gbif_higherrank<a class="anchor" aria-label="anchor" href="#arg-gbif-higherrank"></a></dt>
-<dd><p>(logical, default `FALSE`) What to do with a name
+<dd><p>(logical, default <code>FALSE</code>) What to do with a name
 that GBIF does not know and only matches at a higher rank (e.g. the genus
-of an unknown species, `matchType` `"HIGHERRANK"`). If `FALSE`
-(recommended), the name is left out and gets `NA`. If `TRUE`, the name is
+of an unknown species, <code>matchType</code> <code>"HIGHERRANK"</code>). If <code>FALSE</code>
+(recommended), the name is left out and gets <code>NA</code>. If <code>TRUE</code>, the name is
 kept and gets the values of the higher-rank taxon, e.g. the occurrences
 of the whole genus. GBIF also falls back to a higher rank for a name
 shared by homonyms (same name, different authors): whatever the value of
-`gbif_higherrank`, such a name gets its homonym if exactly one of them is
-accepted and the others are synonyms (e.g. *Tremella mesenterica*
-(Schaeff.) Pers., where *Tremella mesenterica* Retz. is a synonym of
-*Auricularia* species).</p></dd>
+<code>gbif_higherrank</code>, such a name gets its homonym if exactly one of them is
+accepted and the others are synonyms (e.g. <em>Tremella mesenterica</em>
+(Schaeff.) Pers., where <em>Tremella mesenterica</em> Retz. is a synonym of
+<em>Auricularia</em> species).</p></dd>
 
 
 <dt id="arg-gbif-kingdom">gbif_kingdom<a class="anchor" aria-label="anchor" href="#arg-gbif-kingdom"></a></dt>
-<dd><p>(character of length 1, default `NULL`) Kingdom sent
-to GBIF with every name (e.g. `"Fungi"`), to match a name shared by taxa
-of several kingdoms (e.g. *Clavulina rugosa* matches nothing without
-`gbif_kingdom = "Fungi"`). If `NULL`, names are matched without kingdom.</p></dd>
+<dd><p>(character of length 1, default <code>NULL</code>) Kingdom sent
+to GBIF with every name (e.g. <code>"Fungi"</code>), to match a name shared by taxa
+of several kingdoms (e.g. <em>Clavulina rugosa</em> matches nothing without
+<code>gbif_kingdom = "Fungi"</code>). If <code>NULL</code>, names are matched without kingdom.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A tibble of occurrences with `taxon_name` and `usageKey`, with
- `attr(, "missing_taxa")` (query names without any occurrence) and
- `attr(, "saturation")` (one row per fetched taxon: `taxon_name`,
- `n_points`, `n_ecoregions`, `n_batches`, `status` in `c("saturated",
- "exhausted", "cap")`).</p>
+    <p>A tibble of occurrences with <code>taxon_name</code> and <code>usageKey</code>, with
+<code>attr(, "missing_taxa")</code> (query names without any occurrence) and
+<code>attr(, "saturation")</code> (one row per fetched taxon: <code>taxon_name</code>,
+<code>n_points</code>, <code>n_ecoregions</code>, <code>n_batches</code>, <code>status</code> in <code>c("saturated", "exhausted", "cap")</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

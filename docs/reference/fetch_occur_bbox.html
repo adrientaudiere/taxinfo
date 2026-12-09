@@ -68,22 +68,22 @@
 
 
 <dt id="arg-bbox">bbox<a class="anchor" aria-label="anchor" href="#arg-bbox"></a></dt>
-<dd><p>(list) Bounding box with `xmin`, `xmax`, `ymin`, `ymax`.</p></dd>
+<dd><p>(list) Bounding box with <code>xmin</code>, <code>xmax</code>, <code>ymin</code>, <code>ymax</code>.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>(character, default `"download"`). How occurrences are fetched:
-- `"download"`: a single [rgbif::occ_download()] request constrained to the
-  search bounding box (mints a citable DOI). **Requires GBIF credentials**
-  (see [check_gbif_credentials()]).
-- `"search"`: the legacy [rgbif::occ_search()] call (fast, capped at
-  `n_occur` records, no credentials).</p></dd>
+<dd><p>(character, default <code>"download"</code>). How occurrences are fetched:</p><ul><li><p><code>"download"</code>: a single <code><a href="https://docs.ropensci.org/rgbif/reference/occ_download.html" class="external-link">rgbif::occ_download()</a></code> request constrained to the
+search bounding box (mints a citable DOI). <strong>Requires GBIF credentials</strong>
+(see <code><a href="check_gbif_credentials.html">check_gbif_credentials()</a></code>).</p></li>
+<li><p><code>"search"</code>: the legacy <code><a href="https://docs.ropensci.org/rgbif/reference/occ_search.html" class="external-link">rgbif::occ_search()</a></code> call (fast, capped at
+<code>n_occur</code> records, no credentials).</p></li>
+</ul></dd>
 
 
 <dt id="arg-n-occur">n_occur<a class="anchor" aria-label="anchor" href="#arg-n-occur"></a></dt>
 <dd><p>Numeric (default: 1000). Maximum number of occurrences to
-retrieve from GBIF. A server-side limit with `method = "search"`; applied as
-a local sample after import with `method = "download"`.</p></dd>
+retrieve from GBIF. A server-side limit with <code>method = "search"</code>; applied as
+a local sample after import with <code>method = "download"</code>.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -91,14 +91,14 @@ a local sample after import with `method = "download"`.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional parameters passed to [rgbif::occ_search()] (only used
-when `method = "search"`).</p></dd>
+<dd><p>Additional parameters passed to <code><a href="https://docs.ropensci.org/rgbif/reference/occ_search.html" class="external-link">rgbif::occ_search()</a></code> (only used
+when <code>method = "search"</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with `data` (occurrence data frame) and `count` (number of
- records in the bounding box).</p>
+    <p>A list with <code>data</code> (occurrence data frame) and <code>count</code> (number of
+records in the bounding box).</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

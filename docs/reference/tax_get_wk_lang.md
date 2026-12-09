@@ -1,9 +1,6 @@
 # Retrieve the wikipedia pages for a given Wikidata taxon identifier
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 Filter only wikipedia page link to a language with a two- or
 three-letter code defined by ISO 639-1 or ISO 639-3 (e.g. "en" for
@@ -34,16 +31,17 @@ tax_get_wk_lang(taxon_id, languages_pages = NULL)
 
 A tibble with three columns, "title", "site" and "lang", and one row per
 wikipedia page. Three cases return a tibble of one row instead, with
-\`title\` set to \`taxon_id\`: \`site\` and \`lang\` are \`NA\` if the
-wikidata api returns a response different from 200 or if the taxon_id is
-set to NA or "", and \`0\` if the taxon has no page in any language. The
-tibble has no row when no page matches \`languages_pages\`. \`NA\` is
-returned when the request fails.
+`title` set to `taxon_id`: `site` and `lang` are `NA` if the wikidata
+api returns a response different from 200 or if the taxon_id is set to
+NA or "", and `0` if the taxon has no page in any language. The tibble
+has no row when no page matches `languages_pages`. `NA` is returned when
+the request fails.
 
 ## See also
 
-\[tax_get_wk_pages_info()\], \[tax_get_wk_info_pq()\],
-\[tax_photos_pq()\]
+[`tax_get_wk_pages_info()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_pages_info.md),
+[`tax_get_wk_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_get_wk_info_pq.md),
+[`tax_photos_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_photos_pq.md)
 
 ## Examples
 

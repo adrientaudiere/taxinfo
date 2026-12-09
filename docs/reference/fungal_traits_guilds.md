@@ -1,18 +1,16 @@
 # Add FungalTraits and FUNGuild information to a phyloseq object
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-maturing-blue"
-alt="lifecycle-maturing"\>\</a\>
+[![lifecycle-maturing](https://img.shields.io/badge/lifecycle-maturing-blue)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 A convenience wrapper that adds guild and trait information from both
-the FungalTraits database and the FUNGuild database to the \`tax_table\`
+the FungalTraits database and the FUNGuild database to the `tax_table`
 slot of a phyloseq object. Optionally creates consensus columns that
 summarise agreement between the two databases.
 
-If \`currentCanonicalSimple\` is not already present in the
-\`tax_table\`, \[gna_verifier_pq()\] is called internally to clean and
-verify the taxonomic names before querying the databases.
+If `currentCanonicalSimple` is not already present in the `tax_table`,
+[`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+is called internally to clean and verify the taxonomic names before
+querying the databases.
 
 ## Usage
 
@@ -58,22 +56,23 @@ fungal_traits_guilds(
 
 - ft_taxonomic_rank:
 
-  (Character, default \`"genusEpithet"\`) Column in \`tax_table\` used
-  to match against the FungalTraits genus column.
+  (Character, default `"genusEpithet"`) Column in `tax_table` used to
+  match against the FungalTraits genus column.
 
 - ft_csv_rank:
 
-  (Character, default \`"GENUS"\`) Column in the FungalTraits CSV file
+  (Character, default `"GENUS"`) Column in the FungalTraits CSV file
   that contains genus names.
 
 - ft_sep:
 
-  (Character, default \`"\t"\`, a tabulation) Field separator of the
-  FungalTraits CSV file. See \[utils::read.csv()\].
+  (Character, default `"\\t"`, a tabulation) Field separator of the
+  FungalTraits CSV file. See
+  [`utils::read.csv()`](https://rdrr.io/r/utils/read.table.html).
 
 - ft_col_prefix:
 
-  (Character, default \`"ft\_"\`) Prefix applied to all columns imported
+  (Character, default `"ft_"`) Prefix applied to all columns imported
   from FungalTraits.
 
 - fg_tax_levels:
@@ -83,7 +82,7 @@ fungal_traits_guilds(
 
 - fg_col_prefix:
 
-  (Character, default \`"fg\_"\`) Prefix applied to all columns imported
+  (Character, default `"fg_"`) Prefix applied to all columns imported
   from FUNGuild.
 
 - ft_csv_cols_select:
@@ -94,49 +93,53 @@ fungal_traits_guilds(
 - db_url:
 
   (Character) URL of the FUNGuild database. See
-  \[MiscMetabar::get_funguild_db()\].
+  [`MiscMetabar::get_funguild_db()`](https://adrientaudiere.github.io/MiscMetabar/reference/get_funguild_db.html).
 
 - add_consensus:
 
-  (Logical, default \`TRUE\`) If \`TRUE\`, add consensus columns
-  comparing trophic modes assigned by the two databases.
+  (Logical, default `TRUE`) If `TRUE`, add consensus columns comparing
+  trophic modes assigned by the two databases.
 
 - consensus_col_prefix:
 
-  (Character, default \`"cons\_"\`) Prefix applied to consensus columns.
+  (Character, default `"cons_"`) Prefix applied to consensus columns.
 
 - add_to_phyloseq:
 
-  (Logical, default \`TRUE\`) If \`TRUE\`, return an updated phyloseq
-  object. If \`FALSE\`, return a tibble of the tax_table.
+  (Logical, default `TRUE`) If `TRUE`, return an updated phyloseq
+  object. If `FALSE`, return a tibble of the tax_table.
 
 - overwrite:
 
-  (logical, default \`FALSE\`) What to do when a new column already
-  exists in the \`tax_table\`, for instance when the function is run a
-  second time on its own result. If \`FALSE\`, the function stops; if
-  \`TRUE\`, the existing columns are replaced. A \`col_prefix\` adds the
-  new columns under other names instead.
+  (logical, default `FALSE`) What to do when a new column already exists
+  in the `tax_table`, for instance when the function is run a second
+  time on its own result. If `FALSE`, the function stops; if `TRUE`, the
+  existing columns are replaced. A `col_prefix` adds the new columns
+  under other names instead.
 
 - gna_data_sources:
 
-  (integer, default \`1\`, Catalogue of Life) GNA data source passed to
-  \[gna_verifier_pq()\] when taxonomic names need to be verified. Use a
-  single data source (see \`vignette("data-sources")\`).
+  (integer, default `1`, Catalogue of Life) GNA data source passed to
+  [`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md)
+  when taxonomic names need to be verified. Use a single data source
+  (see
+  [`vignette("data-sources")`](https://adrientaudiere.github.io/taxinfo/articles/data-sources.md)).
 
 - verbose:
 
-  (Logical, default \`TRUE\`) If \`TRUE\`, print progress messages.
+  (Logical, default `TRUE`) If `TRUE`, print progress messages.
 
 ## Value
 
-Either an updated phyloseq object (when \`add_to_phyloseq = TRUE\`) or a
+Either an updated phyloseq object (when `add_to_phyloseq = TRUE`) or a
 tibble of the augmented tax_table.
 
 ## See also
 
-\[tax_info_pq()\], \[gna_verifier_pq()\],
-\[MiscMetabar::add_funguild_info()\], \[MiscMetabar::funguild_assign()\]
+[`tax_info_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_info_pq.md),
+[`gna_verifier_pq()`](https://adrientaudiere.github.io/taxinfo/reference/gna_verifier_pq.md),
+[`MiscMetabar::add_funguild_info()`](https://adrientaudiere.github.io/MiscMetabar/reference/add_funguild_info.html),
+[`MiscMetabar::funguild_assign()`](https://adrientaudiere.github.io/MiscMetabar/reference/funguild_assign.html)
 
 ## Author
 
@@ -180,7 +183,7 @@ res_guild_2 <- fungal_traits_guilds(data_fungi_mini, gna_data_sources = 210)
 #> • Accepted names: 21 (including 6 uninomial)
 #> ℹ 6 uninomial accepted name(s) have `currentCanonicalSimple` set to "NA"
 #>   (`species_only` = TRUE)
-#> ✔ Information from /tmp/Rtmp5lJZXF/temp_libpath1b11f6b84e854/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 21 taxonomic names.
+#> ✔ Information from /tmp/RtmpKkOviA/temp_libpath1d152c6147ea5b/taxinfo/extdata/fungal_traits.csv (19 columns) found for 21 of the 21 taxonomic names.
 #> Warning: Some `fg_tax_levels` not found in tax_table: "Kingdom".
 #> ✔ Added 11 FUNGuild columns to tax_table.
 #> ✔ Added 2 consensus columns:

@@ -1,9 +1,8 @@
 # Extract spore size from mycoDB for a single species
 
-\<a
-href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle"\>
-\<img src="https://img.shields.io/badge/lifecycle-experimental-orange"
-alt="lifecycle-experimental"\>\</a\>
+[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
+Extract spore size from mycoDB for a single species.
 
 ## Usage
 
@@ -30,7 +29,7 @@ size info in mycoDB".
 
 ## See also
 
-\[tax_spores_size_pq()\]
+[`tax_spores_size_pq()`](https://adrientaudiere.github.io/taxinfo/reference/tax_spores_size_pq.md)
 
 ## Author
 
@@ -47,7 +46,7 @@ extract_spores_mycodb("Boletus edulis")
 extract_spores_mycodb("Xylobolus subpileatus")
 #> [1] "No spore size info in mycoDB"
 extract_spores_mycodb("Nonexistent species")
-#> [1] "Not in mycoDB"
+#> [1] "No spore size info in mycoDB"
 extract_spores_mycodb("Amanita")
 #> [1] "No spore size info in mycoDB"
 ```

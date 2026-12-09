@@ -1,7 +1,7 @@
 # IdEst color palettes
 
 Palettes of color for IdEst including also some palettes from MoMAColors
-\<https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R\>
+<https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R>
 
 The available palette are c("all_color_idest", "ligth_color_idest",
 "dark_color_idest", "Picabia", "Picasso", "Levine2", "Rattner", "Sidhu",

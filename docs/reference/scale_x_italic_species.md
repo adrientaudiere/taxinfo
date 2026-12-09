@@ -1,10 +1,11 @@
 # Discrete x-axis scale with species names in italic
 
-A drop-in replacement for \[ggplot2::scale_x_discrete()\] that
-automatically renders binomial species names (labels containing a space)
-in italic using plotmath expressions, while leaving single-word labels
-unchanged. Works with any theme, including complete themes like
-\[theme_idest()\].
+A drop-in replacement for
+[`ggplot2::scale_x_discrete()`](https://ggplot2.tidyverse.org/reference/scale_discrete.html)
+that automatically renders binomial species names (labels containing a
+space) in italic using plotmath expressions, while leaving single-word
+labels unchanged. Works with any theme, including complete themes like
+[`theme_idest()`](https://adrientaudiere.github.io/taxinfo/reference/theme_idest.md).
 
 ## Usage
 
@@ -16,15 +17,17 @@ scale_x_italic_species(...)
 
 - ...:
 
-  Arguments passed to \[ggplot2::scale_x_discrete()\].
+  Arguments passed to
+  [`ggplot2::scale_x_discrete()`](https://ggplot2.tidyverse.org/reference/scale_discrete.html).
 
 ## Value
 
-A \`scale_x_discrete\` ggplot2 scale object.
+A `scale_x_discrete` ggplot2 scale object.
 
 ## See also
 
-\[scale_y_italic_species()\], \[label_italic_species()\]
+[`scale_y_italic_species()`](https://adrientaudiere.github.io/taxinfo/reference/scale_y_italic_species.md),
+[`label_italic_species()`](https://adrientaudiere.github.io/taxinfo/reference/label_italic_species.md)
 
 ## Author
 

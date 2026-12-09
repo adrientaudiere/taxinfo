@@ -20,7 +20,7 @@ bbox_for_points(longitudes, latitudes, radius_km)
 
 ## Value
 
-A list with \`xmin\`, \`xmax\`, \`ymin\`, \`ymax\`.
+A list with `xmin`, `xmax`, `ymin`, `ymax`.
 
 ## Author
 

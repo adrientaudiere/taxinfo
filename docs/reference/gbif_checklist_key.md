@@ -12,9 +12,10 @@ gbif_checklist_key(checklist = NULL)
 
 - checklist:
 
-  \`NULL\` (use the \`taxinfo.gbif_checklist\` option, falling back to
-  \[gbif_ambient_checklist()\]), \`"colxr"\`, \`"backbone"\`, or a raw
-  GBIF dataset UUID (passed through unchanged).
+  `NULL` (use the `taxinfo.gbif_checklist` option, falling back to
+  [`gbif_ambient_checklist()`](https://adrientaudiere.github.io/taxinfo/reference/gbif_ambient_checklist.md)),
+  `"colxr"`, `"backbone"`, or a raw GBIF dataset UUID (passed through
+  unchanged).
 
 ## Value
 
