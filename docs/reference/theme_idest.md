@@ -1,6 +1,6 @@
 # ggplot theme for IdEst
 
-[![lifecycle-experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+[![lifecycle-deprecated](https://img.shields.io/badge/lifecycle-deprecated-orange)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
 
 This theme is used by Adrien Taudiere
 [IdEst](https://adrientaudiere.com/). Based on

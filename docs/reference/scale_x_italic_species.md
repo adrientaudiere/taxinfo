@@ -1,5 +1,7 @@
 # Discrete x-axis scale with species names in italic
 
+[![lifecycle-maturing](https://img.shields.io/badge/lifecycle-maturing-blue)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
 A drop-in replacement for
 [`ggplot2::scale_x_discrete()`](https://ggplot2.tidyverse.org/reference/scale_discrete.html)
 that automatically renders binomial species names (labels containing a

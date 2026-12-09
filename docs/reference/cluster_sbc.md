@@ -157,6 +157,8 @@ Adrien Taudiere
 ``` r
 res <- cluster_sbc(data_fungi_mini)
 #> ℹ Computing SWARM clustering for d = 1 to 20 ...
+#> Computing SWARM ■■■■■■■■■■■■■■■■                  50% | ETA:  1s
+#> Computing SWARM ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> ℹ Finding optimal d values for each taxonomic names...
 #> ℹ Processing Stereum ostrea - 3 taxa
 #> ! Multiple taxa clustered into a single group at optimal d = 17 for Stereum ostrea with "Stereum ostrea" and "Stereum hirsutum" taxnames inside

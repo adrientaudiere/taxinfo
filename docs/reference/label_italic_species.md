@@ -1,5 +1,7 @@
 # Format taxon labels with species names in italic
 
+[![lifecycle-maturing](https://img.shields.io/badge/lifecycle-maturing-blue)](https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle)
+
 Returns plotmath expressions that render binomial or trinomial species
 names (labels containing a space) in italic, leaving single-word labels
 (genus, family, etc.) unchanged. Intended as a `labels` formatter for
