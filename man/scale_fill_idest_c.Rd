@@ -2,9 +2,7 @@
 % Please edit documentation in R/style.R
 \name{scale_fill_idest_c}
 \alias{scale_fill_idest_c}
-\title{IdEst continuous fill scales for ggplot2
-\if{html}{\out{<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">}}
-\if{html}{\out{<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental">}}\if{html}{\out{</a>}}}
+\title{IdEst continuous fill scales for ggplot2}
 \usage{
 scale_fill_idest_c(palette_name = "all_color_idest", direction = 1, ...)
 }
@@ -22,9 +20,13 @@ The available palette are c("all_color_idest", "ligth_color_idest",
 A ggplot2 scale object.
 }
 \description{
-IdEst continuous fill scales for ggplot2
-\if{html}{\out{<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">}}
-\if{html}{\out{<img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental">}}\if{html}{\out{</a>}}
+\if{html}{\out{
+<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+<img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
+}}
+
+
+IdEst continuous fill scales for ggplot2.
 }
 \examples{
 library(ggplot2)

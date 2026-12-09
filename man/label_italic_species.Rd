@@ -15,6 +15,12 @@ character strings (for non-species labels), suitable for use as \code{labels}
 in \code{\link[ggplot2:scale_x_discrete]{ggplot2::scale_x_discrete()}} or \code{\link[ggplot2:scale_y_discrete]{ggplot2::scale_y_discrete()}}.
 }
 \description{
+\if{html}{\out{
+<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+<img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+}}
+
+
 Returns plotmath expressions that render binomial or trinomial species names
 (labels containing a space) in italic, leaving single-word labels (genus,
 family, etc.) unchanged.  Intended as a \code{labels} formatter for discrete

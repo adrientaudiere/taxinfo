@@ -13,6 +13,12 @@ scale_x_italic_species(...)
 A \code{scale_x_discrete} ggplot2 scale object.
 }
 \description{
+\if{html}{\out{
+<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+<img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+}}
+
+
 A drop-in replacement for \code{\link[ggplot2:scale_x_discrete]{ggplot2::scale_x_discrete()}} that automatically
 renders binomial species names (labels containing a space) in italic using
 plotmath expressions, while leaving single-word labels unchanged.

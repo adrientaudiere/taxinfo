@@ -7,6 +7,12 @@
 idest_pal
 }
 \description{
+\if{html}{\out{
+<a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+<img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+}}
+
+
 Palettes of color for IdEst including also
 some palettes from MoMAColors
 \url{https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R}

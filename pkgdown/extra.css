@@ -130,3 +130,18 @@
   font-display: swap;
   src: url("fonts/fira-code-latin-700-normal.woff2") format("woff2");
 }
+
+/* Wide article tables grow past the 50rem text column, up to the page width.
+   They paint over the sticky table of contents while scrolling past it.
+   The 1.5rem margin absorbs the row centring pkgdown applies at 1200-1399px. */
+.container.template-article {
+  container-type: inline-size;
+}
+.template-article main table.table {
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100cqw - 1.5rem);
+  position: relative;
+  z-index: 1;
+  background-color: var(--bs-body-bg);
+}

@@ -98,21 +98,29 @@ name vectors**: Returns tibbles for standalone queries
 ### Glossary
 
 Following the [Darwin core standards](https://dwc.tdwg.org/terms/), here
-are some key terms used in taxinfo (camel case naming convention): -
-**scientificName**: The full scientific name with authorship and date
-information if known (e.g., “Stereum ostrea (Blume & T.Nees) Fr.,
-1838”) - **genusEpithet**: Just the genus part (e.g., “Stereum”). Note
-that the correct Darwin core term is `genus`, but in taxinfo we use
-`genusEpithet` to avoid confusion with the `genus` field from phyloseq
-which is often used for the full scientific name. - **specificEpithet**:
-Just the species epithet part (e.g., “ostrea”) -
-**namePublishedInYear**: The year the name was published (e.g., “1838”)
+are some key terms used in taxinfo (camel case naming convention):
+
+- **scientificName**: The full scientific name with authorship and date
+  information if known (e.g., “Stereum ostrea (Blume & T.Nees) Fr.,
+  1838”)
+
+- **genusEpithet**: Just the genus part (e.g., “Stereum”). Note that the
+  correct Darwin core term is `genus`, but in taxinfo we use
+  `genusEpithet` to avoid confusion with the `genus` field from phyloseq
+  which is often used for the full scientific name.
+
+- **specificEpithet**: Just the species epithet part (e.g., “ostrea”)
+
+- **namePublishedInYear**: The year the name was published (e.g.,
+  “1838”)
 
 Other term come from [verifier
 globalnames](https://verifier.globalnames.org/) (camel case naming
-convention): - **currentCanonicalSimple**: The simplified scientific
-name without authorship (e.g., “Stereum ostrea”). It correspond to
-concatenation of the `genusEpithet` and `specificEpithet` fields.
+convention):
+
+- **currentCanonicalSimple**: The simplified scientific name without
+  authorship (e.g., “Stereum ostrea”). It correspond to concatenation of
+  the `genusEpithet` and `specificEpithet` fields.
 
 - We add the terms **genusSpeciesEpithet**: Same as
   `currentCanonicalSimple` but `NA` for genus-only names (i.e. when
@@ -165,27 +173,70 @@ data_with_gbif <- tax_gbif_occur_pq(data_fungi_clean)
 #> • TAXREF (id 210): 36 taxa
 #> ℹ Aligning the names on the queried backbone improves match rates, e.g.
 #>   `gna_verifier_pq(data_sources = 13)`.
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> • Mycena renatii → Mycena renati
 #> ℹ Processing GBIF occurrences for Stereum ostrea
+#> 
 #> ℹ Processing GBIF occurrences for Ossicaulis lachnopus
-#> ■■■■■■                            17% | ETA:  9s
+#> 
+#> ■■■■■■                            16% | ETA:  9s
+#> 
 #> ℹ Processing GBIF occurrences for Stereum hirsutum
-#> ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Basidiodendron eyrei
-#> ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Sistotrema oblongisporum
-#> ■■■■■■                            17% | ETA:  9sℹ Processing GBIF occurrences for Fomes fomentarius
-#> ■■■■■■                            17% | ETA:  9s■■■■■■■■■■■■■                     39% | ETA:  6s
+#> 
+#> ■■■■■■                            16% | ETA:  9s
+#> ℹ Processing GBIF occurrences for Basidiodendron eyrei
+#> 
+#> ■■■■■■                            16% | ETA:  9s
+#> ℹ Processing GBIF occurrences for Sistotrema oblongisporum
+#> 
+#> ■■■■■■                            16% | ETA:  9s
+#> ■■■■■■■■■■                        32% | ETA:  8s
+#> 
+#> ℹ Processing GBIF occurrences for Fomes fomentarius
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  8s
+#> ℹ Processing GBIF occurrences for Mycena renati
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  8s
 #> ℹ Processing GBIF occurrences for Cerocorticium molare
-#> ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Aporpium canescens
-#> ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hypochnicium analogum
-#> ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma roseocremeum
-#> ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Hyphoderma setigerum
-#> ■■■■■■■■■■■■■                     39% | ETA:  6sℹ Processing GBIF occurrences for Trametes versicolor
-#> ■■■■■■■■■■■■■                     39% | ETA:  6s■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3s
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  8s
+#> ℹ Processing GBIF occurrences for Aporpium canescens
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  8s
+#> ℹ Processing GBIF occurrences for Hypochnicium analogum
+#> 
+#> ■■■■■■■■■■                        32% | ETA:  8s
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> 
+#> ℹ Processing GBIF occurrences for Hyphoderma roseocremeum
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Hyphoderma setigerum
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Trametes versicolor
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
 #> ℹ Processing GBIF occurrences for Peniophora versiformis
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Exidia glandulosa
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Peniophorella pubera
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Auricularia mesenterica
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3sℹ Processing GBIF occurrences for Hericium coralloides
-#> ■■■■■■■■■■■■■■■■■■■■■■■           72% | ETA:  3s■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Exidia glandulosa
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Peniophorella pubera
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ℹ Processing GBIF occurrences for Auricularia mesenterica
+#> 
+#> ■■■■■■■■■■■■■■■■■■                58% | ETA:  5s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
+#> 
+#> ℹ Processing GBIF occurrences for Hericium coralloides
+#> 
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  1s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> 
 #> ℹ Processing GBIF occurrences for Xylodon flaviporus
 
 # Step 3: Add trait information
@@ -197,7 +248,7 @@ data_with_traits <- tax_info_pq(data_with_gbif,
   col_prefix = "ft_",
   sep = "\t"
 )
-#> ✔ Information from '/tmp/RtmpYbRw13/temp_libpath26194824f61f82/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 22 taxonomic names.
+#> ✔ Information from '/tmp/RtmpB9POAv/temp_libpath1ff42e5f4c8e34/taxinfo/extdata/fungal_traits.csv' (25 columns) found for 21 of the 21 taxonomic names.
 
 # Step 4: Add Wikipedia information (add_to_phyloseq defaults to TRUE)
 data_final <- tax_get_wk_info_pq(data_with_traits)
@@ -215,16 +266,14 @@ data_final <- tax_get_wk_info_pq(data_with_traits)
 #> ℹ Getting page views from Wikipedia for Ossicaulis lachnopus
 #> 
 #> ■■■■                              11% | ETA:  1m
-#> ■■■■■■                            16% | ETA:  1m
-#> 
 #> ℹ Getting page views from Wikipedia for Stereum hirsutum
 #> 
-#> ■■■■■■                            16% | ETA:  1m
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■                              11% | ETA:  1m
+#> ■■■■■■■                           21% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Basidiodendron eyrei
 #> 
-#> ■■■■■■■                           21% | ETA:  2m
+#> ■■■■■■■                           21% | ETA:  1m
 #> ■■■■■■■■■                         26% | ETA:  1m
 #> 
 #> ℹ Getting page views from Wikipedia for Sistotrema oblongisporum
@@ -252,41 +301,41 @@ data_final <- tax_get_wk_info_pq(data_with_traits)
 #> ℹ Getting page views from Wikipedia for Hyphoderma roseocremeum
 #> 
 #> ■■■■■■■■■■■■                      37% | ETA:  2m
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 36s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
 #> 
 #> ℹ Getting page views from Wikipedia for Hyphoderma setigerum
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 36s
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 30s
+#> ■■■■■■■■■■■■■■■■■■■■              63% | ETA: 33s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
 #> 
 #> ℹ Getting page views from Wikipedia for Trametes versicolor
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 30s
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 32s
+#> ■■■■■■■■■■■■■■■■■■■■■■            68% | ETA: 28s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 30s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophora versiformis
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 32s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
+#> ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA: 30s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 23s
 #> 
 #> ℹ Getting page views from Wikipedia for Exidia glandulosa
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 25s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■         79% | ETA: 23s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 18s
 #> 
 #> ℹ Getting page views from Wikipedia for Peniophorella pubera
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 20s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA: 18s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 12s
 #> 
 #> ℹ Getting page views from Wikipedia for Auricularia mesenterica
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 13s
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA: 12s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  6s
 #> 
 #> ℹ Getting page views from Wikipedia for Hericium coralloides
 #> 
-#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  7s
+#> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     95% | ETA:  6s
 #> ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ℹ Getting page views from Wikipedia for Xylodon flaviporus
@@ -345,11 +394,11 @@ head(data_final@tax_table)
 #> ASV26 "Stereum hirsutum"     "1800"              "Pers."    "Willd."         
 #>       scientificNameAuthorship Global_occurences ft_GENUS     ft_jrk_template
 #> ASV7  NA                       NA                NA           NA             
-#> ASV8  "(Blume & T.Nees) Fr."   " 12121"          "Stereum"    "jrk08394"     
+#> ASV8  "(Blume & T.Nees) Fr."   " 12133"          "Stereum"    "jrk08394"     
 #> ASV12 "(Pers.) Gray"           NA                "Xylodon"    "jrk09485"     
-#> ASV18 "(Blume & T.Nees) Fr."   " 12121"          "Stereum"    "jrk08394"     
-#> ASV25 "(Fr.) Contu"            "   236"          "Ossicaulis" "jrk05975"     
-#> ASV26 "(Willd.) Pers."         "125670"          "Stereum"    "jrk08394"     
+#> ASV18 "(Blume & T.Nees) Fr."   " 12133"          "Stereum"    "jrk08394"     
+#> ASV25 "(Fr.) Contu"            "   237"          "Ossicaulis" "jrk05975"     
+#> ASV26 "(Willd.) Pers."         "125881"          "Stereum"    "jrk08394"     
 #>       ft_Phylum       ft_Class         ft_Order          ft_Family       
 #> ASV7  NA              NA               NA                NA              
 #> ASV8  "Basidiomycota" "Agaricomycetes" "Russulales"      "Stereaceae"    
@@ -422,15 +471,15 @@ head(data_final@tax_table)
 #> ASV26 ""                                 ""                   
 #>       ft_secondary_photobiont ft_X lang page_length page_views taxon_id   
 #> ASV7  NA                      NA   NA   NA          NA         NA         
-#> ASV8  ""                      ""   "10" "6048.500"  "1391"     "Q2710042" 
+#> ASV8  ""                      ""   "10" "4845.200"  " 1619"    "Q2710042" 
 #> ASV12 ""                      ""   NA   NA          NA         NA         
-#> ASV18 ""                      ""   "10" "6048.500"  "1391"     "Q2710042" 
-#> ASV25 ""                      ""   " 4" "2337.667"  "   0"     "Q10613125"
-#> ASV26 ""                      ""   "25" "4714.667"  "   0"     "Q557377"  
+#> ASV18 ""                      ""   "10" "4845.200"  " 1619"    "Q2710042" 
+#> ASV25 ""                      ""   " 4" "2221.500"  "   60"    "Q10613125"
+#> ASV26 ""                      ""   "25" "5483.320"  " 3092"    "Q557377"  
 #>       taxa_name             
-#> ASV7  "NA"                  
+#> ASV7  ""                    
 #> ASV8  "Stereum ostrea"      
-#> ASV12 "NA"                  
+#> ASV12 ""                    
 #> ASV18 "Stereum ostrea"      
 #> ASV25 "Ossicaulis lachnopus"
 #> ASV26 "Stereum hirsutum"
@@ -440,7 +489,10 @@ taxa_info <- tax_gbif_occur_pq(
   taxnames = c("Amanita muscaria", "Boletus edulis"),
   by_country = TRUE
 )
+#> ℹ 1 queried name matched GBIF as a spelling variant (queried → GBIF):
+#> •  →
 #> ℹ Processing GBIF occurrences for Amanita muscaria
+#> 
 #> ℹ Processing GBIF occurrences for Boletus edulis
 
 # Returns a tibble instead of phyloseq object
@@ -449,8 +501,8 @@ head(taxa_info)
 #> # Groups:   query_name [2]
 #>   query_name      NL    US    DE    GB    CA    DK    SE    RU    AT    AU    NO
 #>   <chr>        <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
-#> 1 Amanita mu… 136077 34852 32126 28672 11912 10302 10238  9998  8407  8369    NA
-#> 2 Boletus ed…   6869  5801  5731 11092    NA  6361 13615  4635  4021    NA  4755
+#> 1 Amanita mu… 136284 35222 32234 28826 12185 10309 10240 10013  8423  8389    NA
+#> 2 Boletus ed…   6880  5847  5820 11100    NA  6364 13616  4643  4021    NA  4758
 #> # ℹ 1 more variable: CH <int>
 ```
 
@@ -589,6 +641,47 @@ it is used for, with its size on 2026-11-12. They are generated by
 - **BDC-Statuts v18**: PatriNat (OFB-CNRS-MNHN-IRD). Base de
   connaissance Statuts des especes, version 18.
 - **EPPO: organisms regulated in France**: EPPO. EPPO Global Database.
+
+## Computation time
+
+The table and the figure below give the elapsed time of the main
+functions for datasets of increasing size, measured on 2026-12-09. They
+are generated by `data-raw/timings.R`.
+
+- **Size of a dataset**: its number of distinct species names, because
+  each function queries a name only once, however many taxa bear it. The
+  datasets are subsets of `data_fungi` (MiscMetabar), each one
+  containing the smaller ones.
+- **Functions**: called with their default arguments on names verified
+  by `gna_verifier_pq()`. `tax_info_pq()` joins the FungalTraits file
+  bundled with taxinfo. All the others query an online service.
+- **Values**: a single run each, which depends on the network and on the
+  load of the service that day. They give an order of magnitude.
+- `tax_gbif_alt()` is timed with its default method (`method = "gbif"`),
+  which needs GBIF credentials. It files a single download request for
+  all the names, then waits for GBIF to prepare the archive. Most of its
+  time is this wait, so it depends little on the number of names.
+- `tax_check_ecoregion()` tests one point (Paris) with
+  `method = "search"`, up to 1,000 occurrences per name. With GBIF
+  credentials, `method = "download"` is lighter for GBIF.
+- `tax_oa_pq()` downloads the list of publications of each taxon: its
+  time depends on how studied the taxa are more than on their number.
+  Use `count_only = TRUE` for a faster call.
+
+| Function                | 5 names (6 taxa) | 20 names (48 taxa) | 80 names (152 taxa) |
+|:------------------------|-----------------:|-------------------:|--------------------:|
+| `gna_verifier_pq()`     |              0.4 |                0.4 |                 0.8 |
+| `tax_gbif_occur_pq()`   |              2.1 |                9.8 |                  40 |
+| `tax_gbif_alt()`        |              1.2 |                107 |                 114 |
+| `tax_check_ecoregion()` |               33 |                 73 |                 315 |
+| `tax_get_wk_info_pq()`  |               11 |                 79 |                 279 |
+| `tax_globi_pq()`        |              2.4 |                 14 |                  52 |
+| `tax_oa_pq()`           |              4.3 |                 64 |                 204 |
+| `tax_info_pq()`         |              0.1 |                0.1 |                 0.1 |
+
+Elapsed time in seconds.
+
+<img src="man/figures/README-timings-plot-1.png" alt="Line chart of the elapsed time of the main taxinfo functions as a function of the number of distinct species names of the dataset, both axes on a log scale." width="100%" />
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 #'
 #' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
 #'
 #' This theme is used by Adrien Taudiere [IdEst](https://adrientaudiere.com/).
 #'  Based on [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes/tree/master)
@@ -381,6 +381,9 @@ theme_idest <- function(
 #' IdEst color palettes
 #'
 #' @description
+#' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+#' <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+#'
 #'  Palettes of color for IdEst including also
 #'  some palettes from MoMAColors
 #'   <https://github.com/BlakeRMills/MoMAColors/blob/main/R/Functions.R>
@@ -513,7 +516,7 @@ idest_pal <- list(
 #'
 #' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
 #'
 #' IdEst continuous color scales for ggplot2.
 #'
@@ -561,8 +564,12 @@ scale_color_idest_c <- function(
 }
 
 #' IdEst continuous fill scales for ggplot2
+#'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
+#'
+#' IdEst continuous fill scales for ggplot2.
 #'
 #' @inheritParams scale_color_idest_c
 #' @param ... Additional arguments passed to [ggplot2::scale_fill_gradientn()].
@@ -606,7 +613,7 @@ scale_fill_idest_c <- function(
 #'
 #' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
 #'
 #' IdEst discrete color scales for ggplot2.
 #'
@@ -653,8 +660,12 @@ scale_color_idest_d <- function(
 }
 
 #' IdEst discrete fill scales for ggplot2
+#'
+#' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-deprecated-orange" alt="lifecycle-deprecated"></a>
+#'
+#' IdEst discrete fill scales for ggplot2.
 #'
 #' @inheritParams scale_color_idest_d
 #' @returns A ggplot2 scale object.
@@ -696,7 +707,7 @@ scale_fill_idest_d <- function(
 #'
 #' @description
 #' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
-#' <img src="https://img.shields.io/badge/lifecycle-experimental-orange" alt="lifecycle-experimental"></a>
+#' <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
 #'
 #' IdEst colors for ggplot theme_idest.
 #'
@@ -792,6 +803,9 @@ idest_colors <- function(
 #' Format taxon labels with species names in italic
 #'
 #' @description
+#' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+#' <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+#'
 #' Returns plotmath expressions that render binomial or trinomial species names
 #' (labels containing a space) in italic, leaving single-word labels (genus,
 #' family, etc.) unchanged.  Intended as a `labels` formatter for discrete
@@ -826,6 +840,9 @@ label_italic_species <- function(x) {
 #' Discrete x-axis scale with species names in italic
 #'
 #' @description
+#' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+#' <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+#'
 #' A drop-in replacement for [ggplot2::scale_x_discrete()] that automatically
 #' renders binomial species names (labels containing a space) in italic using
 #' plotmath expressions, while leaving single-word labels unchanged.
@@ -855,6 +872,9 @@ scale_x_italic_species <- function(...) {
 #' Discrete y-axis scale with species names in italic
 #'
 #' @description
+#' <a href="https://adrientaudiere.github.io/MiscMetabar/articles/Rules.html#lifecycle">
+#' <img src="https://img.shields.io/badge/lifecycle-maturing-blue" alt="lifecycle-maturing"></a>
+#'
 #' A drop-in replacement for [ggplot2::scale_y_discrete()] that automatically
 #' renders binomial species names (labels containing a space) in italic using
 #' plotmath expressions, while leaving single-word labels unchanged.
